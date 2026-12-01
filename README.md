@@ -14,4 +14,5 @@
 - Game by Audrey.
 
 ## License
-No license is granted yet. All rights reserved, apart from third-party parts that carry their own license file.
+The game, its art, music and text: [CC BY-NC-ND 4.0](LICENSE). You can play it and share it unchanged with credit, not for money, and not as changed copies.
+Third-party parts keep their own licenses (see `LICENSE`).
