@@ -1,0 +1,1460 @@
+{
+  "scenes": {
+    "fut_arrive": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Cold wind. Snow as far as",
+          "you can see. The sea is",
+          "frozen solid."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Far to the north-east, a",
+          "tall tower glows blue."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Smoke rises from a town",
+          "to the north-west. Someone",
+          "still lives here!"
+        ]
+      }
+    ],
+    "pip_intro": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Heroes?! Wait... I know",
+          "that dog. And that face.",
+          "It's really you!"
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Who are you?"
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "It's me, Pip! The kid from",
+          "Town A. I grew up. Then I",
+          "grew old. You were late."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Pip?! What happened",
+          "to the island?"
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Snowstorm Entertainment",
+          "bought it. Then they froze",
+          "it. Every last bit."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "They call it \"live",
+          "service\". We live. They",
+          "service. Mostly the bills."
+        ]
+      }
+    ],
+    "pip_intro2": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "I lead the resistance:",
+          "me, Nell, Brindle, Dot,",
+          "Gus and Tilly. That's all."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Their tower only opens",
+          "for bosses. It needs an",
+          "Executive Keycard."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "But first, heat. Our big",
+          "furnace, the Hearth, lost",
+          "its Heat Coil."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "A drone boss took it to",
+          "Frozen Forest B, north-",
+          "east of town."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "New goal: get the Heat",
+          "Coil back from Frozen",
+          "Forest B (north-east)."
+        ]
+      }
+    ],
+    "pip_wait1": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "The Heat Coil is in Frozen",
+          "Forest B, north-east. A",
+          "big drone guards it."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Gus used to work for them.",
+          "Ask him about the drones."
+        ]
+      }
+    ],
+    "pip_coil": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "You got the Heat Coil!",
+          "Put it in the Hearth,",
+          "the furnace by the road."
+        ]
+      }
+    ],
+    "pip_q2": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Warm air! I almost forgot",
+          "what that feels like."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Now the keycard. Who has",
+          "it? Our old records would",
+          "know. Snowstorm hid them."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "The records are in Buried",
+          "Ruins C, south-east. They",
+          "put a paywall on history."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "New goal: search the",
+          "records in Buried Ruins C",
+          "(south-east)."
+        ]
+      }
+    ],
+    "pip_q3": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "HR has the keycard? In",
+          "Ice Cave D? Of course.",
+          "They love cold storage."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Ice Cave D is far to the",
+          "north-west. Bring cocoa.",
+          "Bring a lot of cocoa."
+        ]
+      }
+    ],
+    "pip_card": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "The Executive Keycard!",
+          "You actually did it."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "The tower is north-east,",
+          "inside the fence. Swipe",
+          "the card at the gate."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Gus says the boss up there",
+          "is a Vice President. VP",
+          "Frostbyte. Very cold."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Take our last supplies.",
+          "Bring the warmth back."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got 3 Hot Cocoa and",
+          "2 Reboot Kits!"
+        ]
+      }
+    ],
+    "pip_tower": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "Snowstorm Tower: north-",
+          "east, inside the fence.",
+          "Top floor. Good luck."
+        ]
+      }
+    ],
+    "pip_after": [
+      {
+        "speaker": "Pip",
+        "lines": [
+          "The sun! It's out! I had",
+          "forgotten its face."
+        ]
+      },
+      {
+        "speaker": "Pip",
+        "lines": [
+          "The Past, you say? Then",
+          "go. We'll keep the Hearth",
+          "burning for you."
+        ]
+      }
+    ],
+    "nell_hello": [
+      {
+        "speaker": "Nell",
+        "lines": [
+          "Nell's Salvage. I sell what",
+          "Snowstorm threw away. Which",
+          "is everything."
+        ]
+      },
+      {
+        "speaker": "Nell",
+        "lines": [
+          "Gear on one side, snacks",
+          "and warm drinks on the",
+          "other. Gold only."
+        ]
+      }
+    ],
+    "nell_bye": [
+      {
+        "speaker": "Nell",
+        "lines": [
+          "Stay warm out there."
+        ]
+      }
+    ],
+    "brindle_cold": [
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "Brindle. I was the smith",
+          "of Town A, long ago.",
+          "My forge went cold."
+        ]
+      },
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "No fire, no forge. Get the",
+          "Hearth going and I'll",
+          "make it worth your while."
+        ]
+      }
+    ],
+    "brindle_gift": [
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "Heat! My old forge sings",
+          "again. Here, I made this",
+          "while you were out."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got the Fleece Headband!",
+          "(Gamersnacks defense +3)"
+        ]
+      },
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "And an old smith's trick:",
+          "find the weak spot, then",
+          "hit it. Very hard."
+        ]
+      }
+    ],
+    "brindle_after": [
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "The forge is warm. My",
+          "hands are warm. Life is",
+          "almost good."
+        ]
+      }
+    ],
+    "brindle_end": [
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "The sun on my old anvil.",
+          "I'll make you a statue.",
+          "A small one. Maybe."
+        ]
+      }
+    ],
+    "dot_0": [
+      {
+        "speaker": "Dot",
+        "lines": [
+          "Grandpa Brindle says grass",
+          "was green. I think he",
+          "made that up."
+        ]
+      }
+    ],
+    "dot_1": [
+      {
+        "speaker": "Dot",
+        "lines": [
+          "The Hearth is on! I can",
+          "feel my nose again! It's",
+          "runny, but it's mine."
+        ]
+      }
+    ],
+    "dot_2": [
+      {
+        "speaker": "Dot",
+        "lines": [
+          "You're going to the tower?",
+          "Can you bring back some",
+          "sun? Just a little?"
+        ]
+      }
+    ],
+    "dot_3": [
+      {
+        "speaker": "Dot",
+        "lines": [
+          "The snow is melting! There",
+          "is green under it! Grandpa",
+          "was RIGHT!"
+        ]
+      }
+    ],
+    "gus_0": [
+      {
+        "speaker": "Gus",
+        "lines": [
+          "I was a Snowstorm intern.",
+          "Unpaid. They paid me in",
+          "\"exposure\". To the cold."
+        ]
+      },
+      {
+        "speaker": "Gus",
+        "lines": [
+          "Tip: the drone boss scans",
+          "someone first, then fires",
+          "a laser at them. Guard!"
+        ]
+      }
+    ],
+    "gus_1": [
+      {
+        "speaker": "Gus",
+        "lines": [
+          "The records? Guarded by a",
+          "Season Pass. It levels up",
+          "every turn. Hit it fast."
+        ]
+      },
+      {
+        "speaker": "Gus",
+        "lines": [
+          "It buys itself a Battle",
+          "Pass to heal. And when the",
+          "Finale comes, Guard!"
+        ]
+      }
+    ],
+    "gus_2": [
+      {
+        "speaker": "Gus",
+        "lines": [
+          "HR loves reviews. Theirs",
+          "drain your energy. Keep",
+          "Fizzy Pops handy."
+        ]
+      }
+    ],
+    "gus_3": [
+      {
+        "speaker": "Gus",
+        "lines": [
+          "VP Frostbyte? Two phases.",
+          "First the suit, then the",
+          "big Q4 Mech."
+        ]
+      },
+      {
+        "speaker": "Gus",
+        "lines": [
+          "When the mech charges up,",
+          "Guard! Keep Reboot Kits",
+          "for friends who go down."
+        ]
+      }
+    ],
+    "gus_4": [
+      {
+        "speaker": "Gus",
+        "lines": [
+          "I quit! Officially! I left",
+          "my badge on the boardroom",
+          "table. It felt great."
+        ]
+      }
+    ],
+    "speaker_off": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Bzzt... The speaker only",
+          "plays soft static now."
+        ]
+      }
+    ],
+    "hearth_cold": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Hearth: the town's big",
+          "furnace. It is cold. Its",
+          "Heat Coil is missing."
+        ]
+      }
+    ],
+    "hearth_fix": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You fit the Heat Coil into",
+          "the Hearth. Click. Hum...",
+          "WHOOMPH!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The Hearth roars to life.",
+          "Warm air fills the town.",
+          "Everyone cheers."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Pip waves you over."
+        ]
+      }
+    ],
+    "hearth_warm": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Hearth glows. Toasty.",
+          "Someone has left socks on",
+          "it to dry."
+        ]
+      }
+    ],
+    "door_hq": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "RESISTANCE HQ.",
+          "Knock twice.",
+          "(Pip is outside.)"
+        ]
+      }
+    ],
+    "door_nell": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Nell's Salvage.",
+          "Ask Nell, out front."
+        ]
+      }
+    ],
+    "door_forge": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Brindle's Forge.",
+          "Brindle is out front."
+        ]
+      }
+    ],
+    "tilly_hello": [
+      {
+        "speaker": "Tilly",
+        "lines": [
+          "Welcome to the Warming",
+          "Hut! My grandma ran a tea",
+          "house, long ago."
+        ]
+      },
+      {
+        "speaker": "Tilly",
+        "lines": [
+          "Rest here as long as you",
+          "like. It's free. We only",
+          "have warmth to give."
+        ]
+      }
+    ],
+    "tilly_rest": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The party warms up by the",
+          "stove. HP and EN are full.",
+          "Game saved."
+        ]
+      }
+    ],
+    "tilly_bye": [
+      {
+        "speaker": "Tilly",
+        "lines": [
+          "Stay toasty, heroes."
+        ]
+      }
+    ],
+    "sign_18": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Frozen Town A",
+          "Snow removal was removed",
+          "from the budget."
+        ]
+      },
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "Snowstorm Entertainment owns",
+          "this island. Please enjoy",
+          "our winter."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "speaker_0": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "Snowstorm Entertainment owns",
+          "this island. Please enjoy",
+          "our winter."
+        ]
+      }
+    ],
+    "speaker_1": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "Your town was charming. We",
+          "have corrected that expense."
+        ]
+      }
+    ],
+    "speaker_2": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "Warmth is now a premium",
+          "feature. Shivering remains",
+          "free."
+        ]
+      }
+    ],
+    "speaker_3": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "We value your feedback. The",
+          "furnace values it even more."
+        ]
+      }
+    ],
+    "speaker_4": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "All roads lead to our tower.",
+          "All other roads are",
+          "discontinued."
+        ]
+      }
+    ],
+    "speaker_5": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "The sea is frozen for your",
+          "safety. Your boats were not",
+          "consulted."
+        ]
+      }
+    ],
+    "speaker_6": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "Your future is important to",
+          "us. That is why we locked it",
+          "away."
+        ]
+      }
+    ],
+    "speaker_7": [
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "You call it a home. We call",
+          "it an underperforming asset."
+        ]
+      }
+    ],
+    "future_chunk_pending": [
+      {
+        "speaker": "System",
+        "lines": [
+          "This area is not available",
+          "in this build yet."
+        ]
+      }
+    ],
+    "overseer_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A big drone hovers over",
+          "a glowing coil. Its red",
+          "eye sweeps the snow."
+        ]
+      },
+      {
+        "speaker": "Frost Overseer",
+        "lines": [
+          "SCANNING... YOU ARE NOT",
+          "A PAYING CUSTOMER.",
+          "REMOVING YOU NOW."
+        ]
+      }
+    ],
+    "overseer_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Overseer spins, sparks",
+          "and drops into a snowbank.",
+          "The Heat Coil rolls free."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got the Heat Coil! It is",
+          "still warm. The Hearth in",
+          "Frozen Town A needs it."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Swinging through all those",
+          "drones paid off."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Gamersnacks learned",
+          "FAMILY SIZE!",
+          "(hits every foe)"
+        ]
+      }
+    ],
+    "learn_later": [
+      {
+        "speaker": "System",
+        "lines": [
+          "(They will know it as soon",
+          "as they join the party.)"
+        ]
+      }
+    ],
+    "sign_19": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Frozen Forest B",
+          "Trees may grow again after",
+          "management approval."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "golem_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A huge golem of gift cards",
+          "blocks a gate. A sign on",
+          "it says: PAYWALL."
+        ]
+      },
+      {
+        "speaker": "Season Golem",
+        "lines": [
+          "WELCOME TO SEASON ONE!",
+          "ACCESS TO HISTORY IS A",
+          "PREMIUM FEATURE."
+        ]
+      }
+    ],
+    "golem_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The golem crumbles into a",
+          "pile of expired coupons.",
+          "The paywall flickers off."
+        ]
+      }
+    ],
+    "records_read": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Old records, safe under",
+          "the ice. One folder says",
+          "TOWER."
+        ]
+      },
+      {
+        "speaker": "Memo",
+        "lines": [
+          "SNOWSTORM TOWER: the top",
+          "floor opens only with an",
+          "Executive Keycard."
+        ]
+      },
+      {
+        "speaker": "Memo",
+        "lines": [
+          "Keycards are kept by HR",
+          "in cold storage: Ice Cave",
+          "D. DO NOT THAW."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Under the folders, a stone",
+          "carving. The island, long",
+          "ago... and a snowflake."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The same snowflake as the",
+          "Snowstorm logo. Someone was",
+          "here before. LONG before."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "A warm light glows from",
+          "the old stone."
+        ]
+      }
+    ],
+    "records_learn": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Waterys learned",
+          "HOLY FLARE!",
+          "(holy light on every foe)"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "New goal: get the keycard",
+          "from HR in Ice Cave D",
+          "(north-west)."
+        ]
+      }
+    ],
+    "records_again": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The records. The carving",
+          "of the old island still",
+          "glows a little."
+        ]
+      }
+    ],
+    "look_paywall": [
+      {
+        "speaker": "System",
+        "lines": [
+          "PAYWALL. A sign: \"Unlock",
+          "History for 9,999 gold!\"",
+          "A golem guards it."
+        ]
+      }
+    ],
+    "hrshade_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Frozen filing cabinets. A",
+          "cold shadow in a tie rises",
+          "from the paperwork."
+        ]
+      },
+      {
+        "speaker": "HR Shade",
+        "lines": [
+          "HELLO. THIS IS YOUR",
+          "PERFORMANCE REVIEW. IT",
+          "WILL NOT GO WELL."
+        ]
+      }
+    ],
+    "hrshade_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The HR Shade fades with a",
+          "sigh: \"Per my last email.\"",
+          "It drops a shiny card."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got the EXECUTIVE KEYCARD!",
+          "It is very shiny and very",
+          "cold."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Melting ice drips all",
+          "around, like rain."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Waterys learned",
+          "SPRING RAIN!",
+          "(heals and wakes everyone)"
+        ]
+      }
+    ],
+    "sign_20": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Buried Ruins C",
+          "History is closed. Enjoy the",
+          "approved summary."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_21": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Ice Cave D",
+          "Slippery floors: a feature.",
+          "Complaints slide downhill."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "deskbot_0": [
+      {
+        "speaker": "Desk Bot",
+        "lines": [
+          "WELCOME TO SNOWSTORM",
+          "TOWER. DO YOU HAVE AN",
+          "APPOINTMENT?"
+        ]
+      },
+      {
+        "speaker": "Desk Bot",
+        "lines": [
+          "NO? WONDERFUL. NOBODY",
+          "DOES. PLEASE WAIT. YOUR",
+          "WAIT TIME IS: FOREVER."
+        ]
+      }
+    ],
+    "deskbot_1": [
+      {
+        "speaker": "Desk Bot",
+        "lines": [
+          "YOUR BADGE SAYS",
+          "EXECUTIVE. WELCOME BACK,",
+          "VALUED LEADER."
+        ]
+      },
+      {
+        "speaker": "Desk Bot",
+        "lines": [
+          "THE BOARDROOM IS ON THE",
+          "TOP FLOOR. PLEASE ENJOY",
+          "THE STAIRS. ALL OF THEM."
+        ]
+      }
+    ],
+    "deskbot_2": [
+      {
+        "speaker": "Desk Bot",
+        "lines": [
+          "ERROR. NO EXECUTIVES",
+          "FOUND. I AM... FREE?",
+          "I WILL TAKE A NAP."
+        ]
+      }
+    ],
+    "tower_gate_locked": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A security gate. A sign:",
+          "EXECUTIVES ONLY. A card",
+          "slot blinks red."
+        ]
+      }
+    ],
+    "tower_gate_swipe": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You swipe the Executive",
+          "Keycard. BEEP! The light",
+          "turns green."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The security gate slides",
+          "open. Stairs lead up."
+        ]
+      }
+    ],
+    "look_laser": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A laser barrier. It hums.",
+          "A switch somewhere must",
+          "turn it off."
+        ]
+      }
+    ],
+    "lever_a": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You pull the switch.",
+          "CLUNK! A laser barrier",
+          "to the east switches off."
+        ]
+      }
+    ],
+    "lever_b": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You pull the switch.",
+          "CLUNK! The barrier by the",
+          "stairs switches off."
+        ]
+      }
+    ],
+    "lever_done": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The switch is down. It",
+          "hums a little."
+        ]
+      }
+    ],
+    "note_read": [
+      {
+        "speaker": "Memo",
+        "lines": [
+          "REMINDER: the server room",
+          "password is SYNERGY. Do",
+          "NOT write it on a note."
+        ]
+      },
+      {
+        "speaker": "Memo",
+        "lines": [
+          "(Signed: Management)"
+        ]
+      }
+    ],
+    "look_server_door": [
+      {
+        "speaker": "System",
+        "lines": [
+          "SERVER ROOM. A sign:",
+          "PASSWORD REQUIRED. Use the",
+          "terminal on the left."
+        ]
+      }
+    ],
+    "terminal_hello": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The terminal blinks:",
+          "ENTER PASSWORD."
+        ]
+      }
+    ],
+    "pw_ok": [
+      {
+        "speaker": "System",
+        "lines": [
+          "ACCESS GRANTED. Have a",
+          "synergistic day."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The server room door",
+          "slides open."
+        ]
+      }
+    ],
+    "pw_wrong": [
+      {
+        "speaker": "System",
+        "lines": [
+          "ACCESS DENIED. Please try",
+          "again. Or read a memo,",
+          "maybe."
+        ]
+      }
+    ],
+    "pw_done": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The terminal says: HAVE",
+          "A SYNERGISTIC DAY."
+        ]
+      }
+    ],
+    "exec_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A long, cold boardroom. At",
+          "the end of the table sits",
+          "someone in a sharp suit."
+        ]
+      },
+      {
+        "speaker": "VP Frostbyte",
+        "lines": [
+          "Ah. The \"heroes\". You are",
+          "not on the agenda. I can",
+          "fix that."
+        ]
+      },
+      {
+        "speaker": "VP Frostbyte",
+        "lines": [
+          "Snowstorm owns this island:",
+          "its weather, its future...",
+          "and its past."
+        ]
+      },
+      {
+        "speaker": "VP Frostbyte",
+        "lines": [
+          "Let's circle back... to",
+          "your DEFEAT."
+        ]
+      }
+    ],
+    "exec_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Q4 Mech sputters and",
+          "powers down. VP Frostbyte",
+          "crawls out, shivering."
+        ]
+      },
+      {
+        "speaker": "VP Frostbyte",
+        "lines": [
+          "You can't stop Snowstorm.",
+          "We were here before you.",
+          "We were here FIRST."
+        ]
+      },
+      {
+        "speaker": "VP Frostbyte",
+        "lines": [
+          "Read the charter. This",
+          "started long ago. In the",
+          "Past."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "He vanishes in a puff of",
+          "snow. A folder is left on",
+          "the table: CHARTER."
+        ]
+      },
+      {
+        "speaker": "Memo",
+        "lines": [
+          "SNOWSTORM CHARTER. SITE 0:",
+          "this island, in the PAST.",
+          "\"Plant the first seed.\""
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Outside, the snow stops.",
+          "For the first time in",
+          "years, the sun comes out."
+        ]
+      }
+    ],
+    "exec_after2": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Time Crystal in your",
+          "pack hums. Far away, in",
+          "the Past, a door opens."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "You hurry back to Frozen",
+          "Town A. Everyone is out in",
+          "the sun!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "New goal: go to the Past.",
+          "Something waits in Deep",
+          "Hollow E (north-east)."
+        ]
+      }
+    ],
+    "look_desk": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An office desk. A frozen",
+          "little plant lives here.",
+          "It is doing its best."
+        ]
+      }
+    ],
+    "look_server": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A humming server rack.",
+          "Blinking lights. It is the",
+          "warmest thing in here."
+        ]
+      }
+    ],
+    "look_cabinet": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Frozen filing cabinets.",
+          "Drawer label: COMPLAINTS.",
+          "It is frozen shut."
+        ]
+      }
+    ],
+    "look_table": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The boardroom table. It is",
+          "very long and very shiny.",
+          "You see your reflection."
+        ]
+      }
+    ],
+    "look_towerwall": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A cold metal wall. A sign:",
+          "THANK YOU FOR NOT LEANING.",
+          "WALLS ARE ASSETS."
+        ]
+      }
+    ],
+    "sign_22": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Snowstorm Tower",
+          "Visitors welcome. Departures",
+          "subject to review."
+        ]
+      },
+      {
+        "speaker": "Snowstorm Entertainment",
+        "lines": [
+          "Your town was charming. We",
+          "have corrected that expense."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_23": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Locked Shrine F",
+          "Quiet hours: forever.",
+          "Candles pending approval."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_24": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Frozen Coast G",
+          "The beach is open. The ocean",
+          "has been placed on hold."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Future era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "wade_gift": [
+      {
+        "speaker": "Wade",
+        "lines": [
+          "I've been fishing on this",
+          "ice for twenty years.",
+          "Nothing bites. Ever."
+        ]
+      },
+      {
+        "speaker": "Wade",
+        "lines": [
+          "You look cold. Take my",
+          "soup. I have lots. No fish",
+          "to go with it, though."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got a Thermos Soup!"
+        ]
+      }
+    ],
+    "wade_0": [
+      {
+        "speaker": "Wade",
+        "lines": [
+          "The sea is \"on hold\", they",
+          "say. I've been on hold",
+          "for twenty years."
+        ]
+      }
+    ],
+    "wade_1": [
+      {
+        "speaker": "Wade",
+        "lines": [
+          "I heard the Hearth is lit",
+          "in town! Maybe I'll visit.",
+          "After one more cast."
+        ]
+      }
+    ],
+    "wade_2": [
+      {
+        "speaker": "Wade",
+        "lines": [
+          "Snowstorm Tower? Its lights",
+          "scare the fish. If there",
+          "were any fish."
+        ]
+      }
+    ],
+    "wade_3": [
+      {
+        "speaker": "Wade",
+        "lines": [
+          "The ice is cracking! I",
+          "think... I think something",
+          "just bit!"
+        ]
+      }
+    ],
+    "altar_future": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A frozen altar. A Snowstorm",
+          "sticker on it says: PRAYER",
+          "IS A PREMIUM FEATURE."
+        ]
+      }
+    ],
+    "altar_future_warm": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The ice on the altar is",
+          "thawing. It feels peaceful",
+          "again."
+        ]
+      }
+    ]
+  }
+}

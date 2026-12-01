@@ -1,0 +1,238 @@
+{
+  "id": "frozen_town",
+  "name": "Frozen Town A",
+  "era": "future",
+  "song": "future",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LnnRRRRRRRnnRRRRRRRnnnRRRRRRRnnL",
+    "LnnRRRRRRRnnRRRRRRRnnnRRRRRRRnnL",
+    "LnnHHHDHHHnnHHHDHHHnnnHHHDHHHnnL",
+    "LnnnnnmnnnnnnnnmmnnnnnnnnmnnnnnL",
+    "LffnnnmnnnnnnnnmmnnnnnnnnmnnnffL",
+    "LffnnnmnnnnnnnnmmnnnnnnnnmnnnffL",
+    "LnnnnnmnnnnnnnnmmnnnnffnnmnnnnnL",
+    "LnnnnnmnnffnknnmmnnnnffnnmnnnnnL",
+    "LnnnnnmnnffnnnnmmnnnnnnnnmnnnnnL",
+    "LnnnnnmnnnnnnnnmmnnnnnnnnmnnnnnL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmXmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmnnnnnnnnnmmnnnnnnnnnnnnnnL",
+    "LnnnnnnnnnnnnnnmmnnnnnnnnnnnnffL",
+    "LffnnnnnnnnnnnnmmnnnnnnnnnnnnffL",
+    "LffnnnnnnnnnnnnmmnnknnnnnnnnnnnL",
+    "LnnRRRRRRRnnnnnmmnnnnnRRRRRRRnnL",
+    "LnnRRRRRRRnnnnnmmnnnnnRRRRRRRnnL",
+    "LnnHHHDHHHnnnnnmmnnnnnHHHDHHHnnL",
+    "LnnnnnnnnnnnnnnmmnIIIInnnnnnnnnL",
+    "LnnnnnnnnnnnnnnmmnIIIInnnnnknnnL",
+    "LnnnnnnnnnnnnnnmmnIIIInnnnnnnnnL",
+    "LffnnnnnnnnffnnmmnnnnnnnnnnnnnnL",
+    "LffnnnnnnnnffnnnnnnnnnnnnnnnnnnL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "frozen_town_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        188,
+        231
+      ]
+    },
+    {
+      "id": "warming_hut_door",
+      "kind": "transition",
+      "rect_tiles": [
+        24,
+        5,
+        3,
+        1
+      ],
+      "target": "warming_hut",
+      "spawn_px": [
+        116,
+        127
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "pipold",
+      "sprite": "pipold",
+      "tile": [
+        8,
+        6
+      ],
+      "solid": true,
+      "interaction": "future:pipold"
+    },
+    {
+      "id": "nell",
+      "sprite": "nell",
+      "tile": [
+        17,
+        6
+      ],
+      "solid": true,
+      "interaction": "future:nell"
+    },
+    {
+      "id": "brindleold",
+      "sprite": "brindleold",
+      "tile": [
+        10,
+        21
+      ],
+      "solid": true,
+      "interaction": "future:brindleold"
+    },
+    {
+      "id": "dot",
+      "sprite": "dot",
+      "tile": [
+        21,
+        15
+      ],
+      "solid": true,
+      "interaction": "future:dot"
+    },
+    {
+      "id": "gus",
+      "sprite": "gus",
+      "tile": [
+        27,
+        10
+      ],
+      "solid": true,
+      "interaction": "future:gus"
+    },
+    {
+      "id": "hearth",
+      "sprite": "hearth",
+      "tile": [
+        13,
+        15
+      ],
+      "solid": true,
+      "interaction": "future:hearth"
+    },
+    {
+      "id": "speaker",
+      "sprite": "speaker",
+      "tile": [
+        19,
+        10
+      ],
+      "solid": true,
+      "interaction": "future:speaker"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_18",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_18"
+    }
+  ],
+  "chests": [
+    {
+      "id": 15,
+      "tile": [
+        28,
+        24
+      ],
+      "kind": "item",
+      "item_id": 3,
+      "amount": 1
+    }
+  ],
+  "foes": [],
+  "doors": [
+    {
+      "tile": [
+        6,
+        4
+      ],
+      "action": "scene",
+      "scene": "door_hq"
+    },
+    {
+      "tile": [
+        15,
+        4
+      ],
+      "action": "scene",
+      "scene": "door_nell"
+    },
+    {
+      "tile": [
+        6,
+        20
+      ],
+      "action": "scene",
+      "scene": "door_forge"
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "future/door.png",
+      "foot_px": [
+        52,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/door.png",
+      "foot_px": [
+        124,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/door.png",
+      "foot_px": [
+        204,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/door.png",
+      "foot_px": [
+        52,
+        168
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/door.png",
+      "foot_px": [
+        204,
+        168
+      ],
+      "flag": ""
+    }
+  ]
+}

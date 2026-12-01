@@ -1,0 +1,260 @@
+{
+  "id": "deep_hollow",
+  "name": "Deep Hollow E",
+  "era": "past",
+  "song": "hollow",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO__z_OOO",
+    "OOOOOOOOOOOOOO________OOO____OOO",
+    "OOOOOOOOOOOOOO________OOO____OOO",
+    "OOOOOOOOOOOOOO________OOOOGGOOOO",
+    "OOOOOOOOOOOOOO_P____P_O_______OO",
+    "OOOOOOOOOOOOOO________O_______OO",
+    "OOOOOOOOOOOOOO________O_______OO",
+    "O_________OOOO________O_______OO",
+    "O_________OOOO________O_______OO",
+    "O_________OOOO_P____P_O_______OO",
+    "O_____________________E_______OO",
+    "O_X___________________E_______OO",
+    "O_____________________E_______OO",
+    "O_________OOOO________O_______OO",
+    "O_________OOOO_P____P_O_______OO",
+    "O_________OOOO________O_______OO",
+    "OOOOOOOOOOOOOO________O_______OO",
+    "OOOOOOOOOOOOOO________O_______OO",
+    "OOOOOOOOOOOOOO________O_______OO",
+    "OOOOOOOOOOOOOO_P____P_OOOOOOOOOO",
+    "OOOOOOOOOOOOOO________OOOOOOOOOO",
+    "OOOOOOOOOOOOOO________OOOOOOOOOO",
+    "OOOOOOOOOOOOOO________OOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "deep_hollow_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        404,
+        103
+      ]
+    },
+    {
+      "id": "hollow_down",
+      "kind": "ladder",
+      "label": "Stairs",
+      "rect_tiles": [
+        26,
+        1,
+        3,
+        3
+      ],
+      "target": "hollow_b2",
+      "spawn_px": [
+        124,
+        191
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "site0",
+      "sprite": "site0",
+      "tile": [
+        27,
+        13
+      ],
+      "solid": true,
+      "interaction": "past:site0"
+    },
+    {
+      "id": "crystal_hollow",
+      "sprite": "crystal",
+      "tile": [
+        5,
+        10
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "chests": [
+    {
+      "id": 36,
+      "tile": [
+        19,
+        4
+      ],
+      "kind": "item",
+      "item_id": 14,
+      "amount": 1
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_11",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_11"
+    }
+  ],
+  "foes": [
+    {
+      "slot": 12,
+      "tile": [
+        7,
+        11
+      ],
+      "enemy": "root_crawler",
+      "group": [
+        "root_crawler"
+      ]
+    },
+    {
+      "slot": 13,
+      "tile": [
+        18,
+        8
+      ],
+      "enemy": "root_crawler",
+      "group": [
+        "root_crawler",
+        "frost_seedling"
+      ]
+    },
+    {
+      "slot": 14,
+      "tile": [
+        18,
+        20
+      ],
+      "enemy": "frost_seedling",
+      "group": [
+        "frost_seedling",
+        "frost_seedling"
+      ]
+    },
+    {
+      "slot": 15,
+      "tile": [
+        26,
+        17
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel",
+        "root_crawler"
+      ]
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/stairs.png",
+      "foot_px": [
+        220,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/contract-door.png",
+      "foot_px": [
+        216,
+        48
+      ],
+      "flag": "CDOOR"
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        124,
+        56
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        56
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        124,
+        96
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        96
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/sealed-door.png",
+      "foot_px": [
+        180,
+        120
+      ],
+      "flag": "EXEC"
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        124,
+        136
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        136
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        124,
+        176
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        176
+      ],
+      "flag": ""
+    }
+  ]
+}

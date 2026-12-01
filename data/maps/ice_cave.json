@@ -1,0 +1,182 @@
+{
+  "id": "ice_cave",
+  "name": "Ice Cave D",
+  "era": "future",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOInnnnnnnnIOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnIInOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnIInOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnnInnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnnnnOOmmmmSSSOO",
+    "OOnInnIInnOOOOnnnOOOOOOmmmmmmmOO",
+    "OOnnnnnnnnOOOOnnnOOOOOOmmmmmmmOO",
+    "OOnnnnnnnnOOOOnnnOOOOOOmmmmmmSOO",
+    "OnnnnnnnnnnnnnnnnnnnnnnmmmmmmmOO",
+    "OnXnnnnnnnnnnnnnnnnnnnnmmmmmmmOO",
+    "OnnnnnnnnnnnnnnnnnnnnnnmmmmmmmOO",
+    "OOnnnnnnnnOOOOnnnOOOOOOmmmmmmSOO",
+    "OOnnnnnnnnOOOOnnnOOOOOOmmmmmmmOO",
+    "OOnnnnnnInOOOOnnnOOOOOOmmmmmmmOO",
+    "OOOOOOOOOOOOOOnnnOOOOOOmmmmSSSOO",
+    "OOOOOOOOOOOnnnnnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnInnOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnIInnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnIInnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOnnnnnnnnnnOOOOOOOOOOO",
+    "OOOOOOOOOOOInnnnnnnnIOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "ice_cave_exit",
+      "kind": "transition",
+      "label": "Future Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        108,
+        127
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "crystal_ice",
+      "sprite": "crystal",
+      "tile": [
+        8,
+        16
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_21",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_21"
+    }
+  ],
+  "chests": [
+    {
+      "id": 20,
+      "tile": [
+        12,
+        3
+      ],
+      "kind": "gear",
+      "gear_id": 14
+    },
+    {
+      "id": 21,
+      "tile": [
+        19,
+        24
+      ],
+      "kind": "item",
+      "item_id": 10,
+      "amount": 2
+    },
+    {
+      "id": 22,
+      "tile": [
+        3,
+        10
+      ],
+      "kind": "gold",
+      "gold": 50
+    }
+  ],
+  "foes": [
+    {
+      "slot": 41,
+      "tile": [
+        7,
+        10
+      ],
+      "enemy": "frost_mite",
+      "group": [
+        "frost_mite"
+      ]
+    },
+    {
+      "slot": 42,
+      "tile": [
+        16,
+        5
+      ],
+      "enemy": "frost_mite",
+      "group": [
+        "frost_mite",
+        "manager"
+      ]
+    },
+    {
+      "slot": 43,
+      "tile": [
+        16,
+        22
+      ],
+      "enemy": "manager",
+      "group": [
+        "manager"
+      ]
+    },
+    {
+      "slot": 44,
+      "tile": [
+        19,
+        13
+      ],
+      "enemy": "frost_mite",
+      "group": [
+        "frost_mite",
+        "frost_mite",
+        "drone"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "hrshade",
+      "enemy": "hr_shade",
+      "group": [
+        "hr_shade",
+        "manager"
+      ],
+      "tile": [
+        26,
+        13
+      ],
+      "radius": 26,
+      "flag": "HRSHADE",
+      "intro_scene": "hrshade_intro",
+      "after_scene": "hrshade_after",
+      "after_action": "hrshade_reward"
+    }
+  ],
+  "visual_props": []
+}

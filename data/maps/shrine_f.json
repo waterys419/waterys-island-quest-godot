@@ -1,0 +1,173 @@
+{
+  "id": "shrine_f",
+  "name": "Shrine F",
+  "subtitle": "Warm Shrine",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "O..............................O",
+    "O..............................O",
+    "O..............................O",
+    "O.......________________.......O",
+    "O......._P____________P_.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O......._______YY_______.......O",
+    "O......._______YY_______.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O_______________________.......O",
+    "O_X______P____________P_.......O",
+    "O_______________________.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O.......________________.......O",
+    "O......._P____________P_.......O",
+    "O.......________________.......O",
+    "O..............................O",
+    "O..............................O",
+    "O..............................O",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {
+    "west": {
+      "target": "ow_present",
+      "px": [
+        252,
+        79
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "shrine_exit_pad",
+      "kind": "transition",
+      "label": "Present Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        252,
+        79
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "akhir",
+      "sprite": "akhir",
+      "tall": true,
+      "tile": [
+        5,
+        9
+      ],
+      "solid": true,
+      "interaction": "akhir"
+    },
+    {
+      "id": "crystal_shrine",
+      "sprite": "crystal",
+      "tall": false,
+      "tile": [
+        5,
+        17
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_16",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_16"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 8,
+      "tile": [
+        21,
+        20
+      ],
+      "kind": "gear",
+      "gear_id": 5,
+      "amount": 1
+    },
+    {
+      "id": 9,
+      "tile": [
+        10,
+        6
+      ],
+      "kind": "item",
+      "item_id": 5,
+      "amount": 1
+    }
+  ],
+  "foes": [
+    {
+      "slot": 30,
+      "tile": [
+        12,
+        18
+      ],
+      "enemy": "shade",
+      "group": [
+        "shade"
+      ]
+    },
+    {
+      "slot": 31,
+      "tile": [
+        20,
+        18
+      ],
+      "enemy": "wisp",
+      "group": [
+        "wisp",
+        "shade"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "warden",
+      "enemy": "warden",
+      "group": [
+        "warden",
+        "wisp"
+      ],
+      "tile": [
+        16,
+        12
+      ],
+      "radius": 26,
+      "flag": "WARDEN",
+      "intro_scene": "warden_intro",
+      "after_scene": "warden_after",
+      "after_action": ""
+    }
+  ]
+}

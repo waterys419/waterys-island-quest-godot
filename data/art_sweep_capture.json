@@ -1,0 +1,615 @@
+{
+  "props": [
+    {
+      "file": "future/tree.png",
+      "state": 0
+    },
+    {
+      "file": "past/tree.png",
+      "state": 0
+    },
+    {
+      "file": "future/ice-block.png",
+      "state": 0
+    },
+    {
+      "file": "future/metal-block.png",
+      "state": 0
+    },
+    {
+      "file": "future/pillar.png",
+      "state": 0
+    },
+    {
+      "file": "past/pillar.png",
+      "state": 0
+    },
+    {
+      "file": "future/altar.png",
+      "state": 0
+    },
+    {
+      "file": "past/altar.png",
+      "state": 0
+    },
+    {
+      "file": "future/desk.png",
+      "state": 0
+    },
+    {
+      "file": "future/cabinet.png",
+      "state": 0
+    },
+    {
+      "file": "future/stairs.png",
+      "state": 0
+    },
+    {
+      "file": "past/stairs.png",
+      "state": 0
+    },
+    {
+      "file": "past/rail.png",
+      "state": 0
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "state": 0
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "state": 1
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "state": 2
+    },
+    {
+      "file": "future/door.png",
+      "state": 0
+    },
+    {
+      "file": "past/door.png",
+      "state": 0
+    },
+    {
+      "file": "future/speaker.png",
+      "state": 0
+    },
+    {
+      "file": "future/records.png",
+      "state": 0
+    },
+    {
+      "file": "future/deskbot.png",
+      "state": 0
+    },
+    {
+      "file": "future/note.png",
+      "state": 0
+    },
+    {
+      "file": "future/terminal.png",
+      "state": 0
+    },
+    {
+      "file": "past/mural.png",
+      "state": 0
+    },
+    {
+      "file": "past/statue.png",
+      "state": 0
+    },
+    {
+      "file": "past/paws.png",
+      "state": 0
+    },
+    {
+      "file": "past/stance.png",
+      "state": 0
+    },
+    {
+      "file": "past/shiplog.png",
+      "state": 0
+    },
+    {
+      "file": "past/riddle.png",
+      "state": 0
+    },
+    {
+      "file": "past/stone.png",
+      "state": 0
+    },
+    {
+      "file": "future/sign.png",
+      "state": 0
+    },
+    {
+      "file": "past/sign.png",
+      "state": 0
+    },
+    {
+      "file": "future/hearth.png",
+      "state": 0
+    },
+    {
+      "file": "future/hearth.png",
+      "state": 1
+    },
+    {
+      "file": "future/lever.png",
+      "state": 0
+    },
+    {
+      "file": "future/lever.png",
+      "state": 1
+    },
+    {
+      "file": "future/gate.png",
+      "state": 0
+    },
+    {
+      "file": "future/gate.png",
+      "state": 1
+    },
+    {
+      "file": "past/sealed-door.png",
+      "state": 0
+    },
+    {
+      "file": "past/sealed-door.png",
+      "state": 1
+    },
+    {
+      "file": "past/contract-door.png",
+      "state": 0
+    },
+    {
+      "file": "past/contract-door.png",
+      "state": 1
+    },
+    {
+      "file": "past/root-gate.png",
+      "state": 0
+    },
+    {
+      "file": "past/root-gate.png",
+      "state": 1
+    },
+    {
+      "file": "past/spring.png",
+      "state": 0
+    },
+    {
+      "file": "past/spring.png",
+      "state": 1
+    },
+    {
+      "file": "past/firepit.png",
+      "state": 0
+    },
+    {
+      "file": "past/firepit.png",
+      "state": 1
+    }
+  ],
+  "field": [
+    {
+      "file": "enemies/frost_overseer.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/frost_overseer.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/season_golem.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/season_golem.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/hr_shade.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/hr_shade.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/snowstorm_intern.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/snowstorm_intern.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/ice_wolf.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/ice_wolf.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/frost_mite.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/frost_mite.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/loot_box.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/loot_box.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/pop_up_ad.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/pop_up_ad.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/manager.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/manager.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/secbot.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/secbot.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/vp_frostbyte.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/vp_frostbyte.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/frostbyte_ex.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/frostbyte_ex.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/thornling.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/thornling.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/wild_boarlet.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/wild_boarlet.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/deckhand.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/deckhand.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/reef_crab.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/reef_crab.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/rimewisp.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/rimewisp.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/stone_sentinel.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/stone_sentinel.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/root_crawler.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/root_crawler.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/frost_seedling.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/frost_seedling.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/thornhorn.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/thornhorn.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/first_mate_grudge.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/first_mate_grudge.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/frost_wraith.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/frost_wraith.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/founder_frost.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/founder_frost.png",
+      "state": 1
+    },
+    {
+      "file": "enemies/the_winter_root.png",
+      "state": 0
+    },
+    {
+      "file": "enemies/the_winter_root.png",
+      "state": 1
+    }
+  ],
+  "icons": [
+    {
+      "file": "items/item-01.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-02.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-03.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-04.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-05.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-06.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-07.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-08.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-09.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-10.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-11.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-12.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-13.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-14.png",
+      "state": 0
+    },
+    {
+      "file": "items/item-15.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-000.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-001.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-002.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-003.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-004.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-005.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-006.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-007.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-008.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-009.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-010.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-011.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-012.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-013.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-014.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-015.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-016.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-017.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-018.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-019.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-020.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-021.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-022.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-023.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-100.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-101.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-102.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-103.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-104.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-105.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-106.png",
+      "state": 0
+    },
+    {
+      "file": "items/gear-107.png",
+      "state": 0
+    }
+  ],
+  "enemies": [
+    "frost_overseer",
+    "season_golem",
+    "hr_shade",
+    "snowstorm_intern",
+    "ice_wolf",
+    "frost_mite",
+    "loot_box",
+    "pop_up_ad",
+    "manager",
+    "secbot",
+    "vp_frostbyte",
+    "frostbyte_ex",
+    "thornling",
+    "wild_boarlet",
+    "deckhand",
+    "reef_crab",
+    "rimewisp",
+    "stone_sentinel",
+    "root_crawler",
+    "frost_seedling",
+    "thornhorn",
+    "first_mate_grudge",
+    "frost_wraith",
+    "founder_frost",
+    "the_winter_root"
+  ]
+}

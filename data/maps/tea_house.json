@@ -1,0 +1,96 @@
+{
+  "id": "tea_house",
+  "name": "Tea House",
+  "song": "town",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    116,
+    127
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOHHHHHHHHHHHHHHHHHHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwCCCCCCCCwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHHHHHHHHXXHHHHHHHHOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {},
+  "pads": [
+    {
+      "id": "tea_house_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        15,
+        18,
+        2,
+        2
+      ],
+      "target": "town_a",
+      "spawn_px": [
+        36,
+        31
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "mabel",
+      "sprite": "mabel",
+      "tile": [
+        16,
+        10
+      ],
+      "solid": true,
+      "interaction": "mabel"
+    },
+    {
+      "id": "crystal_tea",
+      "sprite": "crystal",
+      "tile": [
+        21,
+        15
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [
+    {
+      "id": "tea_sign",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_25"
+    }
+  ],
+  "chests": [],
+  "foes": []
+}

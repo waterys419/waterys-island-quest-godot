@@ -1,0 +1,122 @@
+{
+  "id": "past_cave",
+  "name": "Cave D",
+  "era": "past",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "O_____________________________OO",
+    "O_X___________________________OO",
+    "O_____________________________OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OOOOOOOOOOOOOOO___OOOOO_______OO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "past_cave_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        108,
+        127
+      ]
+    }
+  ],
+  "npcs": [],
+  "chests": [],
+  "signs": [
+    {
+      "id": "sign_10",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_10"
+    }
+  ],
+  "foes": [
+    {
+      "slot": 8,
+      "tile": [
+        5,
+        16
+      ],
+      "enemy": "wild_boarlet",
+      "group": [
+        "wild_boarlet"
+      ]
+    },
+    {
+      "slot": 9,
+      "tile": [
+        16,
+        6
+      ],
+      "enemy": "root_crawler",
+      "group": [
+        "root_crawler",
+        "wild_boarlet"
+      ]
+    },
+    {
+      "slot": 10,
+      "tile": [
+        16,
+        21
+      ],
+      "enemy": "root_crawler",
+      "group": [
+        "root_crawler"
+      ]
+    },
+    {
+      "slot": 11,
+      "tile": [
+        26,
+        14
+      ],
+      "enemy": "wild_boarlet",
+      "group": [
+        "wild_boarlet",
+        "root_crawler"
+      ]
+    }
+  ],
+  "visual_props": []
+}

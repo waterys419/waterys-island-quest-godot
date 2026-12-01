@@ -1,0 +1,225 @@
+{
+  "id": "town_a",
+  "name": "Town A",
+  "song": "town",
+  "width": 32,
+  "height": 28,
+  "border_tile": "T",
+  "spawn_px": [
+    120,
+    194
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T..............................T",
+    "T..RRRRRR...........RRRRRR.....T",
+    "T..RRRRRR...........RRRRRR.....T",
+    "T..HHDHHH...........HHDHHH.....T",
+    "T....=................=....,...T",
+    "T....=................=........T",
+    "T....==================........T",
+    "T..............=...............T",
+    "T...,..........=.........,.....T",
+    "T..............====............T",
+    "T....TT..........=.............T",
+    "T....TT..........=.........,...T",
+    "T................===============",
+    "T................=..............",
+    "T...,............=.............T",
+    "T................=.......TT....T",
+    "T..~~~~..........=.......TT....T",
+    "T..~~~~..........=.......,.....T",
+    "T..~~~~.......,..=.............T",
+    "T................=.............T",
+    "T.......,........===========Q..T",
+    "T..............................T",
+    "T.......................TT.....T",
+    "T..................,...........T",
+    "T..............................T",
+    "T.X............................T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "exits": {
+    "east": {
+      "target": "forest_b",
+      "px": [
+        8,
+        76
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "town_east_road",
+      "kind": "transition",
+      "label": "Forest B >",
+      "rect_tiles": [
+        30,
+        12,
+        2,
+        4
+      ],
+      "target": "forest_b",
+      "spawn_px": [
+        8,
+        76
+      ]
+    },
+    {
+      "id": "town_overworld_pad",
+      "kind": "transition",
+      "label": "Present Island",
+      "rect_tiles": [
+        1,
+        25,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        188,
+        231
+      ]
+    },
+    {
+      "id": "town_portal_pad",
+      "kind": "pad",
+      "label": "PORTAL",
+      "rect_tiles": [
+        27,
+        20,
+        3,
+        3
+      ],
+      "interaction": "portal_door",
+      "scene": "portal_closed"
+    },
+    {
+      "id": "tea_house_door",
+      "kind": "transition",
+      "rect_tiles": [
+        4,
+        5,
+        3,
+        1
+      ],
+      "target": "tea_house",
+      "spawn_px": [
+        116,
+        127
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "tile": [
+        5,
+        4
+      ],
+      "action": "rest_house",
+      "scene": "slice_house_wip"
+    },
+    {
+      "tile": [
+        22,
+        4
+      ],
+      "action": "scene",
+      "scene": "door_smithy"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "waterys",
+      "sprite": "waterys",
+      "tall": true,
+      "px": [
+        96,
+        64
+      ],
+      "solid": false,
+      "interaction": "waterys"
+    },
+    {
+      "id": "meril",
+      "sprite": "meril",
+      "tall": true,
+      "tile": [
+        9,
+        16
+      ],
+      "solid": true,
+      "interaction": "meril",
+      "scene": "meril_hello"
+    },
+    {
+      "id": "tuck",
+      "sprite": "tuck",
+      "tall": true,
+      "tile": [
+        20,
+        11
+      ],
+      "solid": true,
+      "interaction": "tuck",
+      "scene": "tuck_intro"
+    },
+    {
+      "id": "smith",
+      "sprite": "smith",
+      "tall": true,
+      "tile": [
+        16,
+        6
+      ],
+      "solid": true,
+      "interaction": "smith",
+      "scene": "smith_hello"
+    },
+    {
+      "id": "pip",
+      "sprite": "pip",
+      "tall": true,
+      "tile": [
+        11,
+        23
+      ],
+      "solid": true,
+      "interaction": "pip"
+    }
+  ],
+  "signs": [
+    {
+      "id": "hub_sign",
+      "px": [
+        216,
+        68
+      ],
+      "scene": "hub_sign2"
+    }
+  ],
+  "sparkles": [
+    {
+      "id": "waterys_hint",
+      "px": [
+        170,
+        90
+      ],
+      "show_when": "qstate==0"
+    }
+  ],
+  "chests": [
+    {
+      "id": 106,
+      "tile": [
+        25,
+        9
+      ],
+      "kind": "gear",
+      "gear_id": 106,
+      "amount": 1
+    }
+  ],
+  "foes": []
+}

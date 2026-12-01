@@ -1,0 +1,164 @@
+{
+  "id": "coast_g",
+  "name": "Coast G",
+  "subtitle": "Sunny Coast",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "T",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "Tsssssssssssssssssss~~~~~~~~~~~T",
+    "Tssssssssssssssssssss~~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tssssssssssssssssssss~~~~~~~~~~T",
+    "Tsssssssssssssssssss~~~~~~~~~~~T",
+    "Tsssssssssssssssssss~~~~~~~~~~~T",
+    "Tssssssssssssssssss~~~~~~~~~~~~T",
+    "Tsssssssssssssssss~~~~~~~~~~~~~T",
+    "TsXsssssssssssssss~~~~~~~~~~~~~T",
+    "Tsssssssssssssssss~~~~~~~~~~~~~T",
+    "Tsssssssssssssssss~~~~~~~~~~~~~T",
+    "Tsssssssssssssssss~~~~~~~~~~~~~T",
+    "Tssssssssssssssssss~~~~~~~~~~~~T",
+    "Tsssssssssssssssssss~~~~~~~~~~~T",
+    "Tsssssssssssssssssss~~~~~~~~~~~T",
+    "Tssssssssssssssssssss~~~~~~~~~~T",
+    "Tssssssssssssssssssss~~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "Tsssssssssssssssssssss~~~~~~~~~T",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "exits": {
+    "west": {
+      "target": "ow_present",
+      "px": [
+        124,
+        343
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "coast_exit_pad",
+      "kind": "transition",
+      "label": "Present Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        124,
+        343
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "gamersnacks",
+      "sprite": "gamer",
+      "tall": true,
+      "tile": [
+        12,
+        13
+      ],
+      "solid": true,
+      "interaction": "gamersnacks"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_17",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_17"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 3,
+      "tile": [
+        4,
+        24
+      ],
+      "kind": "item",
+      "item_id": 8,
+      "amount": 1
+    },
+    {
+      "id": 4,
+      "tile": [
+        8,
+        3
+      ],
+      "kind": "gold",
+      "amount": 15,
+      "gold": 15
+    }
+  ],
+  "foes": [
+    {
+      "slot": 32,
+      "tile": [
+        10,
+        8
+      ],
+      "enemy": "crab",
+      "group": [
+        "crab"
+      ]
+    },
+    {
+      "slot": 33,
+      "tile": [
+        12,
+        20
+      ],
+      "enemy": "gull",
+      "group": [
+        "gull",
+        "gull"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "gulls",
+      "flag": "GULLS",
+      "tile": [
+        15,
+        11
+      ],
+      "enemy": "captain",
+      "group": [
+        "captain",
+        "gull",
+        "gull"
+      ],
+      "radius": 26,
+      "big": true,
+      "intro_scene": "gulls_intro",
+      "after_scene": "gamer_join",
+      "after_action": "gamersnacks_joined"
+    }
+  ]
+}

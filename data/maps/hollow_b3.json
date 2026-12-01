@@ -1,0 +1,215 @@
+{
+  "id": "hollow_b3",
+  "name": "Hollow B3",
+  "era": "past",
+  "song": "hollow",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    124,
+    191
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO__P___P________P___P__OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO__P___P________P___P__OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOOOOOOOOOOOO__OOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOO__OOOOOOOOOOOOOOO",
+    "OO_______OOOOOO__OOOOOO_______OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO_______OOOOOO__OOOOOO_______OO",
+    "OO_______OOOOOO__OOOOOO_______OO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO__________OOOOOOOOOOO",
+    "OOOOOOOOOOO_____z____OOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "b3_up",
+      "kind": "ladder",
+      "label": "Stairs",
+      "rect_tiles": [
+        15,
+        24,
+        3,
+        3
+      ],
+      "target": "hollow_b2",
+      "spawn_px": [
+        124,
+        7
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "crystal_seed",
+      "sprite": "crystal",
+      "tile": [
+        13,
+        20
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "chests": [
+    {
+      "id": 40,
+      "tile": [
+        3,
+        15
+      ],
+      "kind": "item",
+      "item_id": 14,
+      "amount": 2
+    },
+    {
+      "id": 41,
+      "tile": [
+        28,
+        15
+      ],
+      "kind": "gear",
+      "gear_id": 23
+    }
+  ],
+  "signs": [],
+  "foes": [
+    {
+      "slot": 61,
+      "tile": [
+        5,
+        16
+      ],
+      "enemy": "frost_seedling",
+      "group": [
+        "frost_seedling",
+        "root_crawler"
+      ]
+    },
+    {
+      "slot": 62,
+      "tile": [
+        26,
+        16
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel",
+        "frost_seedling",
+        "root_crawler"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "founder",
+      "enemy": "founder_frost",
+      "group": [
+        "founder_frost",
+        "deckhand"
+      ],
+      "tile": [
+        16,
+        5
+      ],
+      "radius": 26,
+      "flag": "FOUNDER",
+      "intro_scene": "founder_intro",
+      "after_scene": "founder_after",
+      "after_action": "founder_after2"
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        60,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        92,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        196,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        60,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        92,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        196,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/stairs.png",
+      "foot_px": [
+        132,
+        208
+      ],
+      "flag": ""
+    }
+  ]
+}

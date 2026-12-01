@@ -1,0 +1,193 @@
+{
+  "id": "mine_e",
+  "name": "Mine E",
+  "subtitle": "Frozen Mine",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO____Z____OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OO________OOOOOWWWOOOOO_______OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "O_____________________________OO",
+    "O_X___________________________OO",
+    "O_____________________________OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OOOOOOOOOOOOOOO___OOOOO_______OO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {
+    "west": {
+      "target": "ow_present",
+      "px": [
+        404,
+        103
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "mine_exit_pad",
+      "kind": "transition",
+      "label": "Present Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        404,
+        103
+      ]
+    },
+    {
+      "id": "mine_depths_ladder",
+      "kind": "ladder",
+      "label": "Mine Depths",
+      "rect_tiles": [
+        15,
+        3,
+        3,
+        3
+      ],
+      "target": "mine_depths",
+      "spawn_px": [
+        12,
+        95
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "crystal_mine",
+      "sprite": "crystal",
+      "tall": false,
+      "tile": [
+        6,
+        11
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_15",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_15"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 10,
+      "tile": [
+        28,
+        11
+      ],
+      "kind": "item",
+      "item_id": 2,
+      "amount": 1
+    },
+    {
+      "id": 11,
+      "tile": [
+        13,
+        23
+      ],
+      "kind": "gear",
+      "gear_id": 4,
+      "amount": 1
+    },
+    {
+      "id": 12,
+      "tile": [
+        4,
+        16
+      ],
+      "kind": "item",
+      "item_id": 3,
+      "amount": 2
+    }
+  ],
+  "foes": [
+    {
+      "slot": 26,
+      "tile": [
+        7,
+        16
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ]
+    },
+    {
+      "slot": 27,
+      "tile": [
+        16,
+        6
+      ],
+      "enemy": "drone",
+      "group": [
+        "drone",
+        "mole"
+      ]
+    },
+    {
+      "slot": 28,
+      "tile": [
+        16,
+        21
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole",
+        "mole"
+      ]
+    },
+    {
+      "slot": 29,
+      "tile": [
+        26,
+        14
+      ],
+      "enemy": "drone",
+      "group": [
+        "drone"
+      ]
+    }
+  ],
+  "bosses": []
+}

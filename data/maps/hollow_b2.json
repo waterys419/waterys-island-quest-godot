@@ -1,0 +1,242 @@
+{
+  "id": "hollow_b2",
+  "name": "Hollow B2",
+  "era": "past",
+  "song": "hollow",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    124,
+    191
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOO____z___OOOOOOOOOOOO",
+    "OOOOOOOOOOOO________OOOOOOOOOOOO",
+    "OOOOOOOOOOOO________OOOOOOOOOOOO",
+    "OOOOOOOOOOOO___JJ___OOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOO__OOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOO__OOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOO__OOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOO__OOOOO________OO",
+    "OO________OOOOO__OOOOO_P____P_OO",
+    "OO________OOOOO__OOOOO________OO",
+    "OO________OOOOO__OOOOO________OO",
+    "OO________OOOOO__OOOOO________OO",
+    "OO___________________G________OO",
+    "OO___________________G________OO",
+    "OO________OOOOO__OOOOO________OO",
+    "OO________OOOOO__OOOOO________OO",
+    "OOOOOOOOOOOOOOO__OOOOOOOOOOOOOOO",
+    "OOOOOOOOOO____________OOOOOOOOOO",
+    "OOOOOOOOOO_P________P_OOOOOOOOOO",
+    "OOOOOOOOOO____________OOOOOOOOOO",
+    "OOOOOOOOOO____________OOOOOOOOOO",
+    "OOOOOOOOOO____________OOOOOOOOOO",
+    "OOOOOOOOOO_P________P_OOOOOOOOOO",
+    "OOOOOOOOOO______z_____OOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "b2_up",
+      "kind": "ladder",
+      "label": "Stairs",
+      "rect_tiles": [
+        15,
+        24,
+        3,
+        3
+      ],
+      "target": "deep_hollow",
+      "spawn_px": [
+        212,
+        7
+      ]
+    },
+    {
+      "id": "b2_down",
+      "kind": "ladder",
+      "label": "Stairs",
+      "rect_tiles": [
+        15,
+        1,
+        3,
+        3
+      ],
+      "target": "hollow_b3",
+      "spawn_px": [
+        124,
+        191
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "riddle",
+      "sprite": "riddle",
+      "tile": [
+        5,
+        11
+      ],
+      "solid": true,
+      "interaction": "past:riddle"
+    }
+  ],
+  "chests": [
+    {
+      "id": 37,
+      "tile": [
+        26,
+        11
+      ],
+      "kind": "flag",
+      "flag": "ROOTKEY",
+      "label": "Old Root Key"
+    },
+    {
+      "id": 38,
+      "tile": [
+        3,
+        17
+      ],
+      "kind": "item",
+      "item_id": 13,
+      "amount": 2
+    },
+    {
+      "id": 39,
+      "tile": [
+        28,
+        17
+      ],
+      "kind": "gear",
+      "gear_id": 22
+    }
+  ],
+  "signs": [],
+  "foes": [
+    {
+      "slot": 58,
+      "tile": [
+        12,
+        21
+      ],
+      "enemy": "root_crawler",
+      "group": [
+        "root_crawler",
+        "root_crawler"
+      ]
+    },
+    {
+      "slot": 59,
+      "tile": [
+        6,
+        14
+      ],
+      "enemy": "frost_seedling",
+      "group": [
+        "frost_seedling",
+        "stone_sentinel"
+      ]
+    },
+    {
+      "slot": 60,
+      "tile": [
+        25,
+        15
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel",
+        "root_crawler",
+        "frost_seedling"
+      ]
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/stairs.png",
+      "foot_px": [
+        132,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/root-gate.png",
+      "foot_px": [
+        128,
+        48
+      ],
+      "flag": "ROOTGATE"
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        188,
+        88
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        228,
+        88
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/root-gate.png",
+      "foot_px": [
+        172,
+        128
+      ],
+      "flag": "RIDDLE"
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        92,
+        168
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        168
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        92,
+        200
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        164,
+        200
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/stairs.png",
+      "foot_px": [
+        132,
+        208
+      ],
+      "flag": ""
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "snowstorm_tower",
+  "name": "Snowstorm Tower",
+  "era": "future",
+  "song": "tower",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LLLLLLLLLLmmmmmmmmmmmmLLLLLLLLLL",
+    "LLLLLLLLLLmKmmmmzmmmKmLLLLLLLLLL",
+    "LLLLLLLLLLmmmmmmmmmmmmLLLLLLLLLL",
+    "LLLLLLLLLLmmmmmmmmmmmmLLLLLLLLLL",
+    "LLLLLLLLLLLLLLLGGLLLLLLLLLLLLLLL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmKmmmmmmmmmmmmmmmmmmmmmmKmmmL",
+    "LmmmmmmCCCCCCCmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmXmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmddmmmmmmmmmmmmddmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmKmmmmmmmmmmmmmmmmmmmmmmKmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "tower_exit",
+      "kind": "transition",
+      "label": "Future Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        404,
+        103
+      ]
+    },
+    {
+      "id": "snowstorm_tower_up",
+      "kind": "ladder",
+      "label": "Up",
+      "rect_tiles": [
+        15,
+        1,
+        3,
+        3
+      ],
+      "target": "tower_2f",
+      "spawn_px": [
+        124,
+        191
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "deskbot",
+      "sprite": "deskbot",
+      "tile": [
+        10,
+        8
+      ],
+      "solid": true,
+      "interaction": "future:deskbot"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_22",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_22"
+    }
+  ],
+  "chests": [
+    {
+      "id": 25,
+      "tile": [
+        28,
+        25
+      ],
+      "kind": "gold",
+      "gold": 60
+    }
+  ],
+  "foes": [
+    {
+      "slot": 45,
+      "tile": [
+        10,
+        19
+      ],
+      "enemy": "secbot",
+      "group": [
+        "secbot"
+      ]
+    },
+    {
+      "slot": 46,
+      "tile": [
+        22,
+        14
+      ],
+      "enemy": "loot_box",
+      "group": [
+        "loot_box",
+        "secbot"
+      ]
+    },
+    {
+      "slot": 47,
+      "tile": [
+        18,
+        23
+      ],
+      "enemy": "pop_up_ad",
+      "group": [
+        "pop_up_ad",
+        "pop_up_ad"
+      ]
+    }
+  ],
+  "bosses": [],
+  "visual_props": [
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        92,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/stairs.png",
+      "foot_px": [
+        132,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        164,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/gate.png",
+      "foot_px": [
+        128,
+        48
+      ],
+      "flag": "GATE1"
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        36,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        220,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        36,
+        192
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        220,
+        192
+      ],
+      "flag": ""
+    }
+  ]
+}

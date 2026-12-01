@@ -1,0 +1,159 @@
+{
+  "id": "portal_hub",
+  "name": "Time Portal Hub",
+  "subtitle": "Between Eras",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O_______a_______b_______c______O",
+    "O______________________________O",
+    "O______________________________O",
+    "O_X____________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {
+    "west": {
+      "target": "town_a",
+      "px": [
+        224,
+        168
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "portal_exit_pad",
+      "kind": "transition",
+      "label": "< Town A",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "town_a",
+      "spawn_px": [
+        220,
+        159
+      ]
+    },
+    {
+      "id": "portal_pad_present",
+      "kind": "transition",
+      "label": "PRESENT",
+      "rect_tiles": [
+        15,
+        9,
+        3,
+        3
+      ],
+      "target": "town_a",
+      "spawn_px": [
+        220,
+        159
+      ]
+    },
+    {
+      "id": "portal_pad_past",
+      "kind": "transition",
+      "label": "PAST",
+      "rect_tiles": [
+        7,
+        9,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        268,
+        319
+      ]
+    },
+    {
+      "id": "portal_pad_future",
+      "kind": "transition",
+      "label": "FUTURE",
+      "rect_tiles": [
+        23,
+        9,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        268,
+        319
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [],
+  "signs": [
+    {
+      "id": "sign_pad_past",
+      "tile": [
+        8,
+        7
+      ],
+      "scene": "sign_pad_past"
+    },
+    {
+      "id": "sign_pad_present",
+      "tile": [
+        16,
+        7
+      ],
+      "scene": "sign_pad_present"
+    },
+    {
+      "id": "sign_pad_future",
+      "tile": [
+        24,
+        7
+      ],
+      "scene": "sign_pad_future"
+    },
+    {
+      "id": "sign_portal",
+      "tile": [
+        5,
+        10
+      ],
+      "scene": "sign_portal"
+    }
+  ],
+  "sparkles": [],
+  "chests": [],
+  "foes": [],
+  "bosses": []
+}

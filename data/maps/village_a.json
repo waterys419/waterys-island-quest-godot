@@ -1,0 +1,259 @@
+{
+  "id": "village_a",
+  "name": "Village A",
+  "song": "past",
+  "era": "past",
+  "width": 32,
+  "height": 28,
+  "border_tile": "p",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "pppppppppppppppppppppppppppppppp",
+    "p,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+    "p,,RRRRRRR,,RRRRRRR,,,RRRRRRR,,p",
+    "p,,RRRRRRR,,RRRRRRR,,,RRRRRRR,,p",
+    "p,,HHHDHHH,,HHHDHHH,,,HHHDHHH,,p",
+    "p,,,,,s,,,,,,,,ss,,,,,,,,s,,,,,p",
+    "p,,,,,s,,,,,,,,ss,,,,,,,,s,,,ppp",
+    "ppp,,,s,,,,,,,,ss,,,,,,,,s,,,ppp",
+    "ppp,,,s,,,pp,,,ss,,pp,,,,s,,,,,p",
+    "p,,,.,s,,,pp.,,ss,,pp,,,,s,.,,,p",
+    "p,,,,,s,,,,,,,,ss,,,,,,,,s,,,,,p",
+    "p,,,,,s,,,,,,,,ss,,,,,,,,s,,,,,p",
+    "pssssssssssssssssssssssssssssssp",
+    "psXssssssssssssssssssssssssssssp",
+    "psssss,,,,,,,,,ss,,,,,,,,,,,,,,p",
+    "p,,,,,,,,,,,,,,ss,,,,,,,,,,,,ppp",
+    "ppp,,,,,,,,,,.,ss,,,,CCC,,,,,ppp",
+    "ppp,,,,,,,,,,,,ss,,,,,,,,,,,,,,p",
+    "p,,,,,,,,,,,,,,ss,,.,,,,,,,,,,,p",
+    "p,,RRRRRRR,,,,,ss,,,,,RRRRRRR,,p",
+    "p,,RRRRRRR,,,,,ss,,,,,RRRRRRR,,p",
+    "p,,HHHDHHH,,,,,ss,,,,,HHHDHHH,,p",
+    "p,,,,,,,,,,~~~,ss,,,,,,,,,,,,,,p",
+    "p,,,,,,,,,,~~~,ss,,,,,,,,,,,,,,p",
+    "p,,,,,,,.,,,,,,ss,,,pp,,,,,,pp,p",
+    "p,,,,,,,,,,,,,,,,,,,pp,,,,,,pp,p",
+    "p,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,p",
+    "pppppppppppppppppppppppppppppppp"
+  ],
+  "pads": [
+    {
+      "id": "village_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        188,
+        231
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "rowan",
+      "sprite": "rowan",
+      "tile": [
+        8,
+        7
+      ],
+      "solid": true,
+      "interaction": "past:rowan"
+    },
+    {
+      "id": "fenna",
+      "sprite": "fenna",
+      "tile": [
+        22,
+        15
+      ],
+      "solid": true,
+      "interaction": "past:fenna"
+    },
+    {
+      "id": "moss",
+      "sprite": "moss",
+      "tile": [
+        5,
+        16
+      ],
+      "solid": true,
+      "interaction": "past:moss"
+    },
+    {
+      "id": "bram",
+      "sprite": "bram",
+      "tile": [
+        18,
+        6
+      ],
+      "solid": true,
+      "interaction": "past:bram"
+    },
+    {
+      "id": "wren",
+      "sprite": "wren",
+      "tile": [
+        18,
+        20
+      ],
+      "solid": true,
+      "interaction": "past:wren"
+    },
+    {
+      "id": "tamsin",
+      "sprite": "tamsin",
+      "tile": [
+        26,
+        15
+      ],
+      "solid": true,
+      "interaction": "past:tamsin"
+    },
+    {
+      "id": "statue",
+      "sprite": "statue",
+      "tile": [
+        28,
+        9
+      ],
+      "solid": true,
+      "interaction": "past:statue"
+    },
+    {
+      "id": "firepit",
+      "sprite": "firepit",
+      "tile": [
+        9,
+        16
+      ],
+      "solid": true,
+      "interaction": "past:firepit"
+    },
+    {
+      "id": "crystal_village",
+      "sprite": "crystal",
+      "tile": [
+        13,
+        17
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_7",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_7"
+    }
+  ],
+  "chests": [
+    {
+      "id": 14,
+      "tile": [
+        10,
+        22
+      ],
+      "kind": "gold",
+      "gold": 30
+    }
+  ],
+  "foes": [],
+  "doors": [
+    {
+      "tile": [
+        6,
+        4
+      ],
+      "action": "scene",
+      "scene": "door_rowan"
+    },
+    {
+      "tile": [
+        15,
+        4
+      ],
+      "action": "scene",
+      "scene": "door_bram"
+    },
+    {
+      "tile": [
+        25,
+        4
+      ],
+      "action": "scene",
+      "scene": "door_cottage"
+    },
+    {
+      "tile": [
+        6,
+        21
+      ],
+      "action": "scene",
+      "scene": "door_cottage"
+    },
+    {
+      "tile": [
+        25,
+        21
+      ],
+      "action": "scene",
+      "scene": "door_cottage"
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/door.png",
+      "foot_px": [
+        52,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/door.png",
+      "foot_px": [
+        124,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/door.png",
+      "foot_px": [
+        204,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/door.png",
+      "foot_px": [
+        52,
+        176
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/door.png",
+      "foot_px": [
+        204,
+        176
+      ],
+      "flag": ""
+    }
+  ]
+}

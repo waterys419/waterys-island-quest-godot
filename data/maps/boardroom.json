@@ -1,0 +1,143 @@
+{
+  "id": "boardroom",
+  "name": "Boardroom 4F",
+  "era": "future",
+  "song": "tower",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    124,
+    191
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LyyyyyyyyySSSSSSSSSSSSyyyyyyyyyL",
+    "LyyyyyyyyKyyyyyyyyyyyyKyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyKyyyyyyyyyyyyyyyyyyyyyyyyKyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyCCCCCCyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyKyyyyyyyyyyyyyyyyyyyyyyyyKyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyzyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "boardroom_down",
+      "kind": "ladder",
+      "label": "Down",
+      "rect_tiles": [
+        15,
+        24,
+        3,
+        3
+      ],
+      "target": "tower_3f",
+      "spawn_px": [
+        124,
+        7
+      ]
+    }
+  ],
+  "npcs": [],
+  "signs": [],
+  "chests": [],
+  "foes": [],
+  "bosses": [
+    {
+      "id": "exec",
+      "enemy": "vp_frostbyte",
+      "group": [
+        "vp_frostbyte",
+        "secbot",
+        "secbot"
+      ],
+      "tile": [
+        16,
+        6
+      ],
+      "radius": 26,
+      "flag": "EXEC",
+      "intro_scene": "exec_intro",
+      "after_scene": "exec_after",
+      "after_action": "exec_after2"
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        180,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        28,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        228,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        28,
+        192
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        228,
+        192
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/stairs.png",
+      "foot_px": [
+        132,
+        208
+      ],
+      "flag": ""
+    }
+  ]
+}

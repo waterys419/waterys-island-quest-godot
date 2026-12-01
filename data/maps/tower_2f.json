@@ -1,0 +1,219 @@
+{
+  "id": "tower_2f",
+  "name": "Tower 2F",
+  "era": "future",
+  "song": "tower",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    124,
+    191
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyKyyyyyyyyyyyyyzyyyyyyyyyyyyKyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyL",
+    "LLLLLLLLLLLLLLLJJLLLLLLLLLLLLLLL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyddddyyyddddyyydddyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyydddyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyddddyyyddddyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyGyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyGyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyddddyyyddddyyydddyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyydddyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyddddyyyddddyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyzyyyyyLyyyyyyyyL",
+    "LyyyyyyyyyyyyyyyyyyyyyLyyyyyyyyL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "tower_2f_up",
+      "kind": "ladder",
+      "label": "Up",
+      "rect_tiles": [
+        15,
+        1,
+        3,
+        3
+      ],
+      "target": "tower_3f",
+      "spawn_px": [
+        124,
+        191
+      ]
+    },
+    {
+      "id": "tower_2f_down",
+      "kind": "ladder",
+      "label": "Down",
+      "rect_tiles": [
+        15,
+        24,
+        3,
+        3
+      ],
+      "target": "snowstorm_tower",
+      "spawn_px": [
+        124,
+        7
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "switch_a",
+      "sprite": "switch_a",
+      "tile": [
+        3,
+        7
+      ],
+      "solid": true,
+      "interaction": "future:switch_a"
+    },
+    {
+      "id": "switch_b",
+      "sprite": "switch_b",
+      "tile": [
+        28,
+        8
+      ],
+      "solid": true,
+      "interaction": "future:switch_b"
+    },
+    {
+      "id": "note",
+      "sprite": "note",
+      "tile": [
+        9,
+        20
+      ],
+      "solid": true,
+      "interaction": "future:note"
+    }
+  ],
+  "signs": [],
+  "chests": [
+    {
+      "id": 26,
+      "tile": [
+        3,
+        24
+      ],
+      "kind": "item",
+      "item_id": 12,
+      "amount": 1
+    },
+    {
+      "id": 27,
+      "tile": [
+        29,
+        25
+      ],
+      "kind": "gear",
+      "gear_id": 12
+    }
+  ],
+  "foes": [
+    {
+      "slot": 52,
+      "tile": [
+        9,
+        16
+      ],
+      "enemy": "manager",
+      "group": [
+        "manager"
+      ]
+    },
+    {
+      "slot": 53,
+      "tile": [
+        7,
+        21
+      ],
+      "enemy": "pop_up_ad",
+      "group": [
+        "pop_up_ad",
+        "loot_box"
+      ]
+    },
+    {
+      "slot": 54,
+      "tile": [
+        27,
+        22
+      ],
+      "enemy": "manager",
+      "group": [
+        "manager",
+        "pop_up_ad"
+      ]
+    }
+  ],
+  "bosses": [],
+  "visual_props": [
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        20,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/stairs.png",
+      "foot_px": [
+        132,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        236,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/gate.png",
+      "foot_px": [
+        128,
+        48
+      ],
+      "flag": "SW_B"
+    },
+    {
+      "file": "future/gate.png",
+      "foot_px": [
+        180,
+        136
+      ],
+      "flag": "SW_A"
+    },
+    {
+      "file": "future/stairs.png",
+      "foot_px": [
+        132,
+        208
+      ],
+      "flag": ""
+    }
+  ]
+}

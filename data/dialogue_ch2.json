@@ -1,0 +1,885 @@
+{
+  "scenes": {
+    "tuck_intro": [
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "I'm Tuck, foreman of",
+          "Mine E. Last night the",
+          "whole mine froze over."
+        ]
+      },
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "Something is drilling",
+          "down there. Not my crew.",
+          "We all ran for it."
+        ]
+      },
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "It's pitch dark in there.",
+          "I dropped my lantern in",
+          "Cave D. The bats took it."
+        ]
+      },
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "And ice that thick needs",
+          "real fire. Shrine F keeps",
+          "the Warm Ember."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "New goal: the lantern",
+          "(Cave D) and the Warm",
+          "Ember (Shrine F)."
+        ]
+      }
+    ],
+    "tuck_wait": [
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "Lantern: Cave D, up north-",
+          "west. Ember: Shrine F, up",
+          "north. Mine E: north-east."
+        ]
+      }
+    ],
+    "tuck_ready": [
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "Lantern AND Ember! Mine E",
+          "is north-east. Follow the",
+          "drilling noise."
+        ]
+      }
+    ],
+    "tuck_done": [
+      {
+        "speaker": "Tuck",
+        "lines": [
+          "The drilling stopped!",
+          "You saved the mine. I owe",
+          "you one. Maybe several."
+        ]
+      }
+    ],
+    "smith_hello": [
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "Brindle's Smithy. Sharp",
+          "things, sturdy things.",
+          "Have a look."
+        ]
+      }
+    ],
+    "smith_bye": [
+      {
+        "speaker": "Brindle",
+        "lines": [
+          "Come back when your gear",
+          "gets bored."
+        ]
+      }
+    ],
+    "shop_poor": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Not enough gold."
+        ]
+      }
+    ],
+    "shop_have": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You already have that."
+        ]
+      }
+    ],
+    "shop_full": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Your bag can't hold more",
+          "of that (9 max)."
+        ]
+      }
+    ],
+    "shop_done": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Bought it!"
+        ]
+      }
+    ],
+    "door_smithy": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Brindle's Smithy.",
+          "The door is stuck.",
+          "Brindle is out front."
+        ]
+      }
+    ],
+    "crystal_saved": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A warm glow.",
+          "Game saved."
+        ]
+      }
+    ],
+    "mine_dark": [
+      {
+        "speaker": "System",
+        "lines": [
+          "It is pitch dark in here.",
+          "You can't see a thing.",
+          "(You need a lantern.)"
+        ]
+      }
+    ],
+    "mine_lit": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Tuck's lantern lights the",
+          "way. The air is freezing."
+        ]
+      }
+    ],
+    "look_icewall": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A wall of thick ice.",
+          "Something froze it from",
+          "below. It needs real fire."
+        ]
+      }
+    ],
+    "icewall_melt": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You hold up the Warm",
+          "Ember. The ice wall melts",
+          "away with a hiss!"
+        ]
+      }
+    ],
+    "altar_ember": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Warm Ember glows on",
+          "the altar. You take it.",
+          "It is very toasty."
+        ]
+      }
+    ],
+    "look_altar": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A stone altar. It feels",
+          "peaceful here."
+        ]
+      }
+    ],
+    "akhir_hello": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Come, sit a moment. There is",
+          "room here for you."
+        ]
+      }
+    ],
+    "akhir_mend": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Mend restores HP to one",
+          "ally. Start with a steady",
+          "breath."
+        ]
+      }
+    ],
+    "akhir_kind": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Kind Light heals the party.",
+          "A little care can reach far."
+        ]
+      }
+    ],
+    "akhir_who": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "This lesson is for Waterys",
+          "or a Priest. Bring either to",
+          "me."
+        ]
+      }
+    ],
+    "akhir_known": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "You know this lesson",
+          "already. Practice it with",
+          "kindness."
+        ]
+      }
+    ],
+    "kingbat_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A huge bat hangs over",
+          "the passage, hugging a",
+          "lantern. It won't share."
+        ]
+      }
+    ],
+    "kingbat_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The King Bat flaps away.",
+          "Tuck's lantern lies in",
+          "the chest up north."
+        ]
+      }
+    ],
+    "warden_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The candles go out.",
+          "A Shade Warden rises",
+          "in front of the altar!"
+        ]
+      }
+    ],
+    "warden_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The candles light up",
+          "again. The altar glows",
+          "warm."
+        ]
+      }
+    ],
+    "foreman_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A huge machine drills",
+          "into a glowing crystal.",
+          "It turns toward you."
+        ]
+      },
+      {
+        "speaker": "Drill Foreman",
+        "lines": [
+          "INTRUDERS DETECTED.",
+          "YOU ARE NOT ON THE",
+          "ACQUISITION PLAN."
+        ]
+      }
+    ],
+    "foreman_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Drill Foreman sputters",
+          "and tips over. A memo",
+          "flutters out of it."
+        ]
+      },
+      {
+        "speaker": "Memo",
+        "lines": [
+          "SNOWSTORM ENTERTAINMENT",
+          "Acquisitions Dept.",
+          "Target: this island."
+        ]
+      },
+      {
+        "speaker": "Memo",
+        "lines": [
+          "Step 1: drain the time",
+          "crystal. Step 2: freeze",
+          "everything. Step 3: profit."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The crystal hums with",
+          "time. Far away, a door",
+          "in Town A starts to glow."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got the Time Crystal!",
+          "The portal door in",
+          "Town A is open."
+        ]
+      }
+    ],
+    "portal_closed": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The door hums, but it is",
+          "shut tight. Something",
+          "drains its power."
+        ]
+      }
+    ],
+    "portal_open": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Time Crystal glows.",
+          "The door swings open",
+          "onto swirling light!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The Present is safe for",
+          "now. The Past and the",
+          "Future wait inside."
+        ]
+      }
+    ],
+    "portal_era_wip": [
+      {
+        "speaker": "System",
+        "lines": [
+          "This time pad shimmers.",
+          "Past and Future chapters",
+          "arrive in the next update!"
+        ]
+      }
+    ],
+    "sign_14": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cave D",
+          "Bring a torch. Confidence",
+          "alone is not luminous."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_15": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Mine E",
+          "No whistling at the bats.",
+          "They will take requests."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_16": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Shrine F",
+          "Rest your feet. The journey",
+          "can spare a minute."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_26": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Mine E Depths",
+          "(Present era)",
+          "[AUDREY NAMES IT]"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_portal": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Time Portal Hub",
+          "Past / Present / Future.",
+          "Check your pockets."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "TIME PORTAL HUB",
+          "[AUDREY NAMES IT]",
+          "X = back to Town A"
+        ]
+      }
+    ],
+    "sign_pad_past": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Step on the pad:",
+          "to the PAST."
+        ]
+      }
+    ],
+    "sign_pad_present": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Step on the pad:",
+          "to the PRESENT."
+        ]
+      }
+    ],
+    "sign_pad_future": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Step on the pad:",
+          "to the FUTURE."
+        ]
+      }
+    ],
+    "akhir_heal": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Let me heal the whole party.",
+          "No coins. No debt. Just",
+          "rest."
+        ]
+      }
+    ],
+    "akhir_healed": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Everyone is fully healed.",
+          "Take the road at your pace."
+        ]
+      }
+    ],
+    "akhir_wisdom": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Many traditions offer words",
+          "of care. Here are a few."
+        ]
+      }
+    ],
+    "akhir_w0": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"A friend loveth at all",
+          "times\"",
+          "(Proverbs 17:17)"
+        ]
+      }
+    ],
+    "akhir_w1": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"He healeth the broken in",
+          "heart\"",
+          "(Psalm 147:3)"
+        ]
+      }
+    ],
+    "akhir_w2": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"Blessed are the",
+          "peacemakers\"",
+          "(Matthew 5:9)"
+        ]
+      }
+    ],
+    "akhir_w3": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"love one another\"",
+          "(John 13:34)"
+        ]
+      }
+    ],
+    "akhir_w4": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"thou shalt love thy",
+          "neighbour as thyself\"",
+          "(Leviticus 19:18)"
+        ]
+      }
+    ],
+    "akhir_w5": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"seek peace, and pursue it.\"",
+          "(Psalms 34:15)"
+        ]
+      }
+    ],
+    "akhir_w6": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"So, surely with hardship",
+          "comes ease.\"",
+          "(Quran 94:5)"
+        ]
+      }
+    ],
+    "akhir_w7": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"Allah is truly with those",
+          "who are patient.\"",
+          "(Quran 2:153)"
+        ]
+      }
+    ],
+    "akhir_w8": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"charity suffereth long, and",
+          "is kind\"",
+          "(Moroni 7:45)"
+        ]
+      }
+    ],
+    "akhir_w9": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"all these things are done",
+          "in wisdom and order\"",
+          "(Mosiah 4:27)"
+        ]
+      }
+    ],
+    "akhir_w10": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"Elevate yourself through",
+          "the power of your mind\"",
+          "(Bhagavad Gita 6:5)"
+        ]
+      }
+    ],
+    "akhir_w11": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "\"contentment the greatest",
+          "wealth\"",
+          "(Dhammapada 204)"
+        ]
+      }
+    ],
+    "deified_hello": [
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Deified. Master warrior.",
+          "Relax. The scowl is",
+          "optional."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "A strong arm is useful.",
+          "Knowing when to use it is",
+          "better."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "I can teach you Sunder.",
+          "Plant your feet. Mean it."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Sunder makes one enemy",
+          "attack its user for 6 turns."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Each enemy turn counts down.",
+          "Keep the user standing."
+        ]
+      }
+    ],
+    "deified_learned": [
+      {
+        "speaker": "Deified",
+        "lines": [
+          "You have learned Sunder. Now",
+          "learn when to ask for help."
+        ]
+      }
+    ],
+    "deified_again": [
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Good. You came back alive.",
+          "That is the lesson I like",
+          "best."
+        ]
+      }
+    ],
+    "mabel_hello": [
+      {
+        "speaker": "Mabel",
+        "lines": [
+          "Welcome to the Tea House!",
+          "Rest is free. Sea Brews",
+          "are for sale."
+        ]
+      }
+    ],
+    "mabel_rest": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The party rests. HP and",
+          "EN are full.",
+          "Game saved."
+        ]
+      }
+    ],
+    "mabel_bye": [
+      {
+        "speaker": "Mabel",
+        "lines": [
+          "Come back soon, dear."
+        ]
+      }
+    ],
+    "sign_25": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Tea House",
+          "(Present era)",
+          "[AUDREY NAMES IT]"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "meril_hello": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Welcome, twavelew! Fwesh Sea",
+          "Shells! Come have a look."
+        ]
+      },
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Mewil Mogwagsmith, at youw",
+          "sewvice. Take youw time."
+        ]
+      },
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "One shell, one use. The",
+          "boost lasts 4 battle tuwns."
+        ]
+      }
+    ],
+    "meril_thanks": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "A fine choice! All packed",
+          "up. Safe twavels, sweet pea."
+        ]
+      }
+    ],
+    "meril_poor": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Not enough coins, love. I",
+          "can wait. No need to blush."
+        ]
+      }
+    ],
+    "meril_full": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Youw bag is full! Make a",
+          "little space and come back."
+        ]
+      }
+    ],
+    "meril_d0": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Intellect Shell: magic hits",
+          "a little hawdew. Lasts 4",
+          "tuwns."
+        ]
+      }
+    ],
+    "meril_d1": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Spiwit Shell: healing gives",
+          "a little mowe HP. Lasts 4",
+          "tuwns."
+        ]
+      }
+    ],
+    "meril_d2": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Attack Powew Shell: weapon",
+          "hits get a boost. Lasts 4",
+          "tuwns."
+        ]
+      }
+    ],
+    "meril_d3": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Stamina Shell: take a little",
+          "less damage. Lasts 4 tuwns."
+        ]
+      }
+    ],
+    "meril_d4": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Agility Shell: foes miss you",
+          "mowe often. Lasts 4 tuwns."
+        ]
+      }
+    ],
+    "meril_d5": [
+      {
+        "speaker": "Meril Mogwagsmith",
+        "lines": [
+          "Luck Shell: a bettew chance",
+          "of a mighty hit. Lasts 4",
+          "tuwns."
+        ]
+      }
+    ],
+    "mabel_gift": [
+      {
+        "speaker": "Mabel",
+        "lines": [
+          "Here are three Sea Brews,",
+          "on the house!"
+        ]
+      }
+    ],
+    "mabel_gift_full": [
+      {
+        "speaker": "Mabel",
+        "lines": [
+          "I have three free Sea Brews",
+          "for you. Make room in your",
+          "bag and come back!"
+        ]
+      }
+    ]
+  }
+}

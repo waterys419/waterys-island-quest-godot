@@ -1,0 +1,219 @@
+{
+  "id": "tower_3f",
+  "name": "Tower 3F",
+  "era": "future",
+  "song": "tower",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    124,
+    191
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmzmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LLLLLLLLLLLLLLLGGLLLLLLLLLLLLLLL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmSSSSSSSSmKmmmmmmKmSSSSSSSSmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmSSSSSSSSmmmmmmmmmmSSSSSSSSmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmSSSSSSSSmKmmmmmmKmSSSSSSSSmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmzmmmmmmmmmmmmmmL",
+    "LmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "tower_3f_up",
+      "kind": "ladder",
+      "label": "Up",
+      "rect_tiles": [
+        15,
+        1,
+        3,
+        3
+      ],
+      "target": "boardroom",
+      "spawn_px": [
+        124,
+        191
+      ]
+    },
+    {
+      "id": "tower_3f_down",
+      "kind": "ladder",
+      "label": "Down",
+      "rect_tiles": [
+        15,
+        24,
+        3,
+        3
+      ],
+      "target": "tower_2f",
+      "spawn_px": [
+        124,
+        7
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "terminal",
+      "sprite": "terminal",
+      "tile": [
+        13,
+        7
+      ],
+      "solid": true,
+      "interaction": "future:terminal"
+    },
+    {
+      "id": "crystal_tower",
+      "sprite": "crystal",
+      "tile": [
+        8,
+        3
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [],
+  "chests": [
+    {
+      "id": 28,
+      "tile": [
+        25,
+        3
+      ],
+      "kind": "gear",
+      "gear_id": 15
+    },
+    {
+      "id": 29,
+      "tile": [
+        3,
+        24
+      ],
+      "kind": "item",
+      "item_id": 11,
+      "amount": 2
+    }
+  ],
+  "foes": [
+    {
+      "slot": 55,
+      "tile": [
+        6,
+        11
+      ],
+      "enemy": "secbot",
+      "group": [
+        "secbot",
+        "drone"
+      ]
+    },
+    {
+      "slot": 56,
+      "tile": [
+        25,
+        16
+      ],
+      "enemy": "secbot",
+      "group": [
+        "secbot",
+        "secbot"
+      ]
+    },
+    {
+      "slot": 57,
+      "tile": [
+        9,
+        22
+      ],
+      "enemy": "drone",
+      "group": [
+        "drone",
+        "drone",
+        "pop_up_ad"
+      ]
+    }
+  ],
+  "bosses": [],
+  "visual_props": [
+    {
+      "file": "future/stairs.png",
+      "foot_px": [
+        132,
+        24
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/gate.png",
+      "foot_px": [
+        128,
+        48
+      ],
+      "flag": "PASSWORD"
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        100,
+        80
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        156,
+        80
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        100,
+        160
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        156,
+        160
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/stairs.png",
+      "foot_px": [
+        132,
+        208
+      ],
+      "flag": ""
+    }
+  ]
+}

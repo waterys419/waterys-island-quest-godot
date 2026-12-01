@@ -1,0 +1,172 @@
+{
+  "id": "ruins_c",
+  "name": "Ruins C",
+  "subtitle": "Sand Ruins",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    8,
+    76
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "Os_____________________________O",
+    "Os__P___P___P___P___P___P___P__O",
+    "Os_X___________________________O",
+    "Os_____________________________O",
+    "Os__P_______________________P__O",
+    "Os_____________________________O",
+    "Os_____________________________O",
+    "=s______ssssssssssssssss_______O",
+    "=s______ssssssssssssssss_______O",
+    "=sssssssssssssssssssssss________",
+    "=sssssssssssssssssssssss________",
+    "=s______ssssssssssssssss_______O",
+    "=s______ssssssssssssssss_______O",
+    "Os_____________________________O",
+    "Os_____________________________O",
+    "Os__P_______________________P__O",
+    "Os_____________________________O",
+    "Os_____________________________O",
+    "Os__P___P___P___P___P___P___P__O",
+    "Os_____________________________O",
+    "Os_____________________________O",
+    "Os_____________________________O",
+    "Os_____________________________O",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {
+    "west": {
+      "target": "forest_b",
+      "px": [
+        232,
+        76
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "ruins_west_road",
+      "kind": "transition",
+      "label": "< Forest B",
+      "rect_tiles": [
+        0,
+        8,
+        1,
+        6
+      ],
+      "target": "forest_b",
+      "spawn_px": [
+        232,
+        76
+      ]
+    },
+    {
+      "id": "ruins_arrival",
+      "kind": "pad",
+      "label": "Sand Ruins",
+      "rect_tiles": [
+        14,
+        8,
+        8,
+        6
+      ],
+      "scene": "ruins_arrive",
+      "when": "qstate==2",
+      "action": "ruins_arrival_done",
+      "if_not_flag": "RUINS_ARRIVAL"
+    },
+    {
+      "id": "ruins_finale",
+      "kind": "pad",
+      "label": "Coldmountain",
+      "rect_tiles": [
+        22,
+        8,
+        10,
+        6
+      ],
+      "scene": "finale",
+      "when": "qstate==2",
+      "action": "finale_done"
+    },
+    {
+      "id": "ruins_overworld_pad",
+      "kind": "transition",
+      "label": "Present Island",
+      "rect_tiles": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        364,
+        271
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "deified",
+      "sprite": "deified",
+      "tall": true,
+      "tile": [
+        10,
+        21
+      ],
+      "solid": true,
+      "scene": "deified_hello",
+      "interaction": "deified"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_ruins_c",
+      "tile": [
+        6,
+        5
+      ],
+      "scene": "sign_2"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 2,
+      "tile": [
+        28,
+        22
+      ],
+      "kind": "gold",
+      "amount": 25,
+      "gold": 25
+    }
+  ],
+  "foes": [
+    {
+      "slot": 0,
+      "tile": [
+        20,
+        6
+      ],
+      "enemy": "bat"
+    },
+    {
+      "slot": 1,
+      "tile": [
+        14,
+        21
+      ],
+      "enemy": "crab"
+    }
+  ]
+}

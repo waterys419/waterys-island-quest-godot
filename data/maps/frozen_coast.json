@@ -1,0 +1,120 @@
+{
+  "id": "frozen_coast",
+  "name": "Frozen Coast G",
+  "era": "future",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LnnnnnnnnnnnnnnnnnnnIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnIIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnIIIIIIIIIIIIIL",
+    "LnXnnnnnnnnnnnnnnnIIIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnIIIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnIIIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnIIIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnIIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnIIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnIIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LnnnnnnnnnnnnnnnnnnnnnIIIIIIIIIL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "frozen_coast_exit",
+      "kind": "transition",
+      "label": "Future Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        124,
+        343
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "wade",
+      "sprite": "wade",
+      "tile": [
+        14,
+        9
+      ],
+      "solid": true,
+      "interaction": "future:wade"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_24",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_24"
+    }
+  ],
+  "chests": [
+    {
+      "id": 23,
+      "tile": [
+        6,
+        24
+      ],
+      "kind": "gear",
+      "gear_id": 11
+    }
+  ],
+  "foes": [
+    {
+      "slot": 50,
+      "tile": [
+        10,
+        8
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf"
+      ]
+    },
+    {
+      "slot": 51,
+      "tile": [
+        12,
+        20
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf",
+        "drone"
+      ]
+    }
+  ],
+  "visual_props": []
+}

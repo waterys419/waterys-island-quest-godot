@@ -1,0 +1,2076 @@
+{
+  "q59000_offer": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "My friend Coldmountain",
+        "needs help!"
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He followed a promising",
+        "smell into four big",
+        "dungeons."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He came back with no",
+        "owner, no explanation,",
+        "and big expectations."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take this whistle. Show",
+        "him the four entrances.",
+        "Keep him with you."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Then bring him back to me."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "No fetching. Especially",
+        "anything on fire."
+      ]
+    }
+  ],
+  "q59000_turnin": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Four dungeons, and he",
+        "still can't find his own",
+        "front door."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "At least you brought",
+        "him back."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Pick a coat you can",
+        "find in a crowd."
+      ]
+    }
+  ],
+  "q59001_a": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Coldmountain left again."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Again?"
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Again."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I just brought him back."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I know."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "When did he leave?"
+      ]
+    }
+  ],
+  "q59001_b": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I don't know."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I was standing right here."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "So was I."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "How does he keep doing",
+        "this?"
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "If you figure it out,",
+        "let me know."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Where did he go this",
+        "time?"
+      ]
+    }
+  ],
+  "q59001_c": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The Emerald Grove.",
+        "He wants to see it."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "That's surprisingly",
+        "specific."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He left a note."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Of course he did."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take the whistle."
+      ]
+    }
+  ],
+  "grove_clue": [
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "The next line points to",
+        "the Sand Ruins, beyond",
+        "the Gates."
+      ]
+    }
+  ],
+  "finale": [
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "Tell Waterys I'll be",
+        "there in a little bit."
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Dude, are you sure?"
+      ]
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "Yeah. See? Draz is here."
+      ]
+    },
+    {
+      "speaker": "Drazkul",
+      "lines": [
+        "We're-"
+      ]
+    },
+    {
+      "speaker": "Drazkul",
+      "lines": [
+        "-here."
+      ]
+    }
+  ],
+  "q59001_turnin": [
+    {
+      "speaker": "You",
+      "lines": [
+        "Coldmountain said he'll",
+        "be back in a little bit."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "You left him there?"
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Draz is with him."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Which one?"
+      ]
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Both."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "...",
+        "Fine."
+      ]
+    }
+  ],
+  "hub_sign": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Waterys Island Square.",
+        "More quest chains:",
+        "coming soon!"
+      ]
+    }
+  ],
+  "hub_hint": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The whistle works best",
+        "outside town. East gate",
+        "is that way."
+      ]
+    }
+  ],
+  "hub_done": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Thank you. Truly.",
+        "Coldmountain will be back",
+        "in a little bit."
+      ]
+    }
+  ],
+  "gate_mage": [
+    {
+      "speaker": "You",
+      "lines": [
+        "A tiny spark. The vines",
+        "suddenly have places",
+        "to be."
+      ]
+    }
+  ],
+  "gate_warrior": [
+    {
+      "speaker": "You",
+      "lines": [
+        "You flex at the vines.",
+        "They think it over,",
+        "then move."
+      ]
+    }
+  ],
+  "gate_rogue": [
+    {
+      "speaker": "You",
+      "lines": [
+        "You spot the knot, pull",
+        "one thread, and the",
+        "vines unravel."
+      ]
+    }
+  ],
+  "gate_priest": [
+    {
+      "speaker": "You",
+      "lines": [
+        "You hum a blessing. The",
+        "vines nod off and",
+        "slide aside."
+      ]
+    }
+  ],
+  "gate_locked": [
+    {
+      "speaker": "You",
+      "lines": [
+        "Stubborn vines block",
+        "the way. Talk to",
+        "Waterys first?"
+      ]
+    }
+  ],
+  "stop_grove_obj": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Emerald Grove: 1/1",
+        "Sightseeing done!"
+      ]
+    }
+  ],
+  "ruins_arrive": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The Sand Gates.",
+        "Coldmountain tugs",
+        "the whistle. Gently."
+      ]
+    }
+  ],
+  "end_card": [
+    {
+      "speaker": "System",
+      "lines": [
+        "End of the demo.",
+        "More chains are",
+        "WIP. Thanks for playing!"
+      ]
+    }
+  ],
+  "tuck_intro": [
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "I'm Tuck, foreman of",
+        "Mine E. Last night the",
+        "whole mine froze over."
+      ]
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Something is drilling",
+        "down there. Not my crew.",
+        "We all ran for it."
+      ]
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "It's pitch dark in there.",
+        "I dropped my lantern in",
+        "Cave D. The bats took it."
+      ]
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "And ice that thick needs",
+        "real fire. Shrine F keeps",
+        "the Warm Ember."
+      ]
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: the lantern",
+        "(Cave D) and the Warm",
+        "Ember (Shrine F)."
+      ]
+    }
+  ],
+  "tuck_wait": [
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Lantern: Cave D, up north-",
+        "west. Ember: Shrine F, up",
+        "north. Mine E: north-east."
+      ]
+    }
+  ],
+  "tuck_ready": [
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Lantern AND Ember! Mine E",
+        "is north-east. Follow the",
+        "drilling noise."
+      ]
+    }
+  ],
+  "tuck_done": [
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "The drilling stopped!",
+        "You saved the mine. I owe",
+        "you one. Maybe several."
+      ]
+    }
+  ],
+  "pip_hello": [
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Psst! I know everything",
+        "that happens in town.",
+        "Want a hint? Here:"
+      ]
+    }
+  ],
+  "mabel_hello": [
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Welcome to the Tea House!",
+        "Rest is free. Sea Brews",
+        "are for sale."
+      ]
+    }
+  ],
+  "mabel_rest": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The party rests. HP and",
+        "EN are full.",
+        "Game saved."
+      ]
+    }
+  ],
+  "mabel_bye": [
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Come back soon, dear."
+      ]
+    }
+  ],
+  "smith_hello": [
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Brindle's Smithy. Sharp",
+        "things, sturdy things.",
+        "Have a look."
+      ]
+    }
+  ],
+  "smith_bye": [
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Come back when your gear",
+        "gets bored."
+      ]
+    }
+  ],
+  "shop_poor": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Not enough gold."
+      ]
+    }
+  ],
+  "shop_have": [
+    {
+      "speaker": "System",
+      "lines": [
+        "You already have that."
+      ]
+    }
+  ],
+  "shop_full": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Your bag can't hold more",
+        "of that (9 max)."
+      ]
+    }
+  ],
+  "shop_done": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Bought it!"
+      ]
+    }
+  ],
+  "crystal_saved": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A warm glow.",
+        "Game saved."
+      ]
+    }
+  ],
+  "door_smithy": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Brindle's Smithy.",
+        "The door is stuck.",
+        "Brindle is out front."
+      ]
+    }
+  ],
+  "mine_dark": [
+    {
+      "speaker": "System",
+      "lines": [
+        "It is pitch dark in here.",
+        "You can't see a thing.",
+        "(You need a lantern.)"
+      ]
+    }
+  ],
+  "mine_lit": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Tuck's lantern lights the",
+        "way. The air is freezing."
+      ]
+    }
+  ],
+  "look_icewall": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A wall of thick ice.",
+        "Something froze it from",
+        "below. It needs real fire."
+      ]
+    }
+  ],
+  "icewall_melt": [
+    {
+      "speaker": "System",
+      "lines": [
+        "You hold up the Warm",
+        "Ember. The ice wall melts",
+        "away with a hiss!"
+      ]
+    }
+  ],
+  "altar_ember": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The Warm Ember glows on",
+        "the altar. You take it.",
+        "It is very toasty."
+      ]
+    }
+  ],
+  "gulls_intro": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A flock of Sky Gulls dives",
+        "at the picnic! Their",
+        "captain wants the chips."
+      ]
+    }
+  ],
+  "kingbat_intro": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge bat hangs over",
+        "the passage, hugging a",
+        "lantern. It won't share."
+      ]
+    }
+  ],
+  "kingbat_after": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The King Bat flaps away.",
+        "Tuck's lantern lies in",
+        "the chest up north."
+      ]
+    }
+  ],
+  "warden_intro": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The candles go out.",
+        "A Shade Warden rises",
+        "in front of the altar!"
+      ]
+    }
+  ],
+  "warden_after": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The candles light up",
+        "again. The altar glows",
+        "warm."
+      ]
+    }
+  ],
+  "foreman_intro": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge machine drills",
+        "into a glowing crystal.",
+        "It turns toward you."
+      ]
+    },
+    {
+      "speaker": "Drill Foreman",
+      "lines": [
+        "INTRUDERS DETECTED.",
+        "YOU ARE NOT ON THE",
+        "ACQUISITION PLAN."
+      ]
+    }
+  ],
+  "foreman_after": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The Drill Foreman sputters",
+        "and tips over. A memo",
+        "flutters out of it."
+      ]
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "SNOWSTORM ENTERTAINMENT",
+        "Acquisitions Dept.",
+        "Target: this island."
+      ]
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "Step 1: drain the time",
+        "crystal. Step 2: freeze",
+        "everything. Step 3: profit."
+      ]
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The crystal hums with",
+        "time. Far away, a door",
+        "in Town A starts to glow."
+      ]
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the Time Crystal!",
+        "The portal door in",
+        "Town A is open."
+      ]
+    }
+  ],
+  "portal_closed": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The door hums, but it is",
+        "shut tight. Something",
+        "drains its power."
+      ]
+    }
+  ],
+  "portal_open": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The Time Crystal glows.",
+        "The door swings open",
+        "onto swirling light!"
+      ]
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Present is safe for",
+        "now. The Past and the",
+        "Future wait inside."
+      ]
+    }
+  ],
+  "game_saved": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Game saved."
+      ]
+    }
+  ],
+  "look_water": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The water is cool and",
+        "clear. A fish judges you."
+      ]
+    }
+  ],
+  "look_tree": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A sturdy tree. It has",
+        "seen a lot of heroes."
+      ]
+    }
+  ],
+  "look_pine": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A tall pine. Sticky sap",
+        "everywhere. Nope."
+      ]
+    }
+  ],
+  "look_frost": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The tree is frozen solid.",
+        "It looks annoyed."
+      ]
+    }
+  ],
+  "look_mountain": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Too steep to climb.",
+        "The view is free, though."
+      ]
+    }
+  ],
+  "look_house": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A cozy little house."
+      ]
+    }
+  ],
+  "look_door": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Locked. A note says:",
+        "\"Gone fishing.\""
+      ]
+    }
+  ],
+  "look_door_past": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Nobody home.",
+        "It smells like soup."
+      ]
+    }
+  ],
+  "look_door_future": [
+    {
+      "speaker": "System",
+      "lines": [
+        "LOCKED BY SNOWSTORM",
+        "ENTERTAINMENT. Please",
+        "enjoy the door."
+      ]
+    }
+  ],
+  "look_stone": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Old, cold stone."
+      ]
+    }
+  ],
+  "look_metal": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A Snowstorm fence.",
+        "It hums. Do not lick it."
+      ]
+    }
+  ],
+  "look_pillar": [
+    {
+      "speaker": "System",
+      "lines": [
+        "An old pillar. Still",
+        "holding things up."
+      ]
+    }
+  ],
+  "look_fence": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A wooden fence."
+      ]
+    }
+  ],
+  "look_counter": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A clean wooden counter."
+      ]
+    }
+  ],
+  "look_ice": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Solid ice. Very slippery.",
+        "Very cold."
+      ]
+    }
+  ],
+  "look_altar": [
+    {
+      "speaker": "System",
+      "lines": [
+        "A stone altar. It feels",
+        "peaceful here."
+      ]
+    }
+  ],
+  "grove_gate_open": [
+    {
+      "speaker": "System",
+      "lines": [
+        "The vines are open now."
+      ]
+    }
+  ],
+  "nothing": [
+    {
+      "speaker": "System",
+      "lines": [
+        "Nothing to talk about",
+        "right now."
+      ]
+    }
+  ],
+  "gamer_hello": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "[AUDREY WRITES THIS",
+        "LINE]"
+      ]
+    }
+  ],
+  "sign_1": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Forest B",
+        "Vines ahead. Bring patience",
+        "and your special talent."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_2": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Ruins C",
+        "Old stones. New footprints.",
+        "Please watch your step."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_pad_past": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the PAST."
+      ]
+    }
+  ],
+  "sign_pad_present": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the PRESENT."
+      ]
+    }
+  ],
+  "sign_pad_future": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the FUTURE."
+      ]
+    }
+  ],
+  "sign_portal": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Time Portal Hub",
+        "Past / Present / Future.",
+        "Check your pockets."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "TIME PORTAL HUB",
+        "[AUDREY NAMES IT]",
+        "X = back to Town A"
+      ]
+    }
+  ],
+  "sign_7": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Village A",
+        "Soup is shared here. Bring a",
+        "bowl. Or borrow one."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_8": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Forest B",
+        "Let saplings finish growing",
+        "before you climb them."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_9": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Temple C",
+        "Wipe your boots. The floor",
+        "is proud of itself."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_10": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Cave D",
+        "Mind your head. The ceiling",
+        "will not do it for you."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_11": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Hollow E",
+        "Echoes are free. Please take",
+        "only your own."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_12": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Shrine F",
+        "Leave a kind thought beside",
+        "the candles."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_13": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Cove G",
+        "The tide has no timetable.",
+        "We have asked politely."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_14": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Cave D",
+        "Bring a torch. Confidence",
+        "alone is not luminous."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_15": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Mine E",
+        "No whistling at the bats.",
+        "They will take requests."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_16": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Shrine F",
+        "Rest your feet. The journey",
+        "can spare a minute."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_17": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Coast G",
+        "Picnic spot. Guard your",
+        "chips from ambitious gulls."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_18": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Town A",
+        "Snow removal was removed",
+        "from the budget."
+      ]
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Snowstorm Entertainment owns",
+        "this island. Please enjoy",
+        "our winter."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_19": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Forest B",
+        "Trees may grow again after",
+        "management approval."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_20": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Buried Ruins C",
+        "History is closed. Enjoy the",
+        "approved summary."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_21": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Ice Cave D",
+        "Slippery floors: a feature.",
+        "Complaints slide downhill."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_22": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Snowstorm Tower",
+        "Visitors welcome. Departures",
+        "subject to review."
+      ]
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your town was charming. We",
+        "have corrected that expense."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_23": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Locked Shrine F",
+        "Quiet hours: forever.",
+        "Candles pending approval."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_24": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Coast G",
+        "The beach is open. The ocean",
+        "has been placed on hold."
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_25": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tea House",
+        "(Present era)",
+        "[AUDREY NAMES IT]"
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "sign_26": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Mine E Depths",
+        "(Present era)",
+        "[AUDREY NAMES IT]"
+      ]
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ]
+    }
+  ],
+  "waterys_join": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Higher Priestess Waterys,",
+        "ready to travel. Yes, I",
+        "packed the tea."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I will keep us patched up.",
+        "The darkness can wait its",
+        "turn."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Room for one purple robe?",
+        "Good. Let us bring everyone",
+        "home."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "There's a humming door in",
+        "the south-east of town.",
+        "It wasn't there yesterday."
+      ]
+    },
+    {
+      "speaker": "Party",
+      "lines": [
+        "Waterys joins the party!",
+        "(Healer)"
+      ]
+    }
+  ],
+  "gamer_join": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Gamersnacks. Sword, armor,",
+        "chip pouch. Packed for any",
+        "emergency."
+      ]
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "This is the Crunchblade.",
+        "Sturdy sword. Excellent",
+        "name."
+      ]
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "I hit hard and stay",
+        "standing. Room for me? I",
+        "brought extra chips."
+      ]
+    },
+    {
+      "speaker": "Party",
+      "lines": [
+        "Gamersnacks joins the",
+        "party! (Fighter)"
+      ]
+    }
+  ],
+  "waterys_party": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "One healing spell coming up.",
+        "Hold still. Heroically, if",
+        "needed."
+      ]
+    }
+  ],
+  "hub_sign2": [
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Town A",
+        "Welcome home. Even if you",
+        "have only just arrived."
+      ]
+    }
+  ],
+  "akhir_hello": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Come, sit a moment. There is",
+        "room here for you."
+      ]
+    }
+  ],
+  "akhir_heal": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Let me heal the whole party.",
+        "No coins. No debt. Just",
+        "rest."
+      ]
+    }
+  ],
+  "akhir_healed": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Everyone is fully healed.",
+        "Take the road at your pace."
+      ]
+    }
+  ],
+  "akhir_mend": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Mend restores HP to one",
+        "ally. Start with a steady",
+        "breath."
+      ]
+    }
+  ],
+  "akhir_kind": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Kind Light heals the party.",
+        "A little care can reach far."
+      ]
+    }
+  ],
+  "akhir_who": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "This lesson is for Waterys",
+        "or a Priest. Bring either to",
+        "me."
+      ]
+    }
+  ],
+  "akhir_known": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "You know this lesson",
+        "already. Practice it with",
+        "kindness."
+      ]
+    }
+  ],
+  "akhir_wisdom": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Many traditions offer words",
+        "of care. Here are a few."
+      ]
+    }
+  ],
+  "akhir_w0": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"A friend loveth at all",
+        "times\"",
+        "(Proverbs 17:17)"
+      ]
+    }
+  ],
+  "akhir_w1": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"He healeth the broken in",
+        "heart\"",
+        "(Psalm 147:3)"
+      ]
+    }
+  ],
+  "akhir_w2": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Blessed are the",
+        "peacemakers\"",
+        "(Matthew 5:9)"
+      ]
+    }
+  ],
+  "akhir_w3": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"love one another\"",
+        "(John 13:34)"
+      ]
+    }
+  ],
+  "akhir_w4": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"thou shalt love thy",
+        "neighbour as thyself\"",
+        "(Leviticus 19:18)"
+      ]
+    }
+  ],
+  "akhir_w5": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"seek peace, and pursue it.\"",
+        "(Psalms 34:15)"
+      ]
+    }
+  ],
+  "akhir_w6": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"So, surely with hardship",
+        "comes ease.\"",
+        "(Quran 94:5)"
+      ]
+    }
+  ],
+  "akhir_w7": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Allah is truly with those",
+        "who are patient.\"",
+        "(Quran 2:153)"
+      ]
+    }
+  ],
+  "akhir_w8": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"charity suffereth long, and",
+        "is kind\"",
+        "(Moroni 7:45)"
+      ]
+    }
+  ],
+  "akhir_w9": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"all these things are done",
+        "in wisdom and order\"",
+        "(Mosiah 4:27)"
+      ]
+    }
+  ],
+  "akhir_w10": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Elevate yourself through",
+        "the power of your mind\"",
+        "(Bhagavad Gita 6:5)"
+      ]
+    }
+  ],
+  "akhir_w11": [
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"contentment the greatest",
+        "wealth\"",
+        "(Dhammapada 204)"
+      ]
+    }
+  ],
+  "deified_hello": [
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Deified. Master warrior.",
+        "Relax. The scowl is",
+        "optional."
+      ]
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "A strong arm is useful.",
+        "Knowing when to use it is",
+        "better."
+      ]
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "I can teach you Sunder.",
+        "Plant your feet. Mean it."
+      ]
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Sunder makes one enemy",
+        "attack its user for 6 turns."
+      ]
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Each enemy turn counts down.",
+        "Keep the user standing."
+      ]
+    }
+  ],
+  "deified_learned": [
+    {
+      "speaker": "Deified",
+      "lines": [
+        "You have learned Sunder. Now",
+        "learn when to ask for help."
+      ]
+    }
+  ],
+  "deified_again": [
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Good. You came back alive.",
+        "That is the lesson I like",
+        "best."
+      ]
+    }
+  ],
+  "meril_hello": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Welcome, twavelew! Fwesh Sea",
+        "Shells! Come have a look."
+      ]
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Mewil Mogwagsmith, at youw",
+        "sewvice. Take youw time."
+      ]
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "One shell, one use. The",
+        "boost lasts 4 battle tuwns."
+      ]
+    }
+  ],
+  "meril_thanks": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "A fine choice! All packed",
+        "up. Safe twavels, sweet pea."
+      ]
+    }
+  ],
+  "meril_poor": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Not enough coins, love. I",
+        "can wait. No need to blush."
+      ]
+    }
+  ],
+  "meril_full": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Youw bag is full! Make a",
+        "little space and come back."
+      ]
+    }
+  ],
+  "meril_d0": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Intellect Shell: magic hits",
+        "a little hawdew. Lasts 4",
+        "tuwns."
+      ]
+    }
+  ],
+  "meril_d1": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Spiwit Shell: healing gives",
+        "a little mowe HP. Lasts 4",
+        "tuwns."
+      ]
+    }
+  ],
+  "meril_d2": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Attack Powew Shell: weapon",
+        "hits get a boost. Lasts 4",
+        "tuwns."
+      ]
+    }
+  ],
+  "meril_d3": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Stamina Shell: take a little",
+        "less damage. Lasts 4 tuwns."
+      ]
+    }
+  ],
+  "meril_d4": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Agility Shell: foes miss you",
+        "mowe often. Lasts 4 tuwns."
+      ]
+    }
+  ],
+  "meril_d5": [
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Luck Shell: a bettew chance",
+        "of a mighty hit. Lasts 4",
+        "tuwns."
+      ]
+    }
+  ],
+  "wban_0": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "One healing spell coming up.",
+        "Hold still. Heroically, if",
+        "needed."
+      ]
+    }
+  ],
+  "wban_1": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "That cloud looks ominous. I",
+        "refuse to let it set the",
+        "mood."
+      ]
+    }
+  ],
+  "wban_2": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "You may rest. Being brave",
+        "does not require sore feet."
+      ]
+    }
+  ],
+  "wban_3": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I have enough light for",
+        "this. You do not have to go",
+        "alone."
+      ]
+    }
+  ],
+  "wban_4": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The dog knows a shortcut.",
+        "The dog also thinks ponds",
+        "are roads."
+      ]
+    }
+  ],
+  "wban_5": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "When we get home, I am",
+        "making enough tea for the",
+        "entire town."
+      ]
+    }
+  ],
+  "gban_0": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Snack Break. I patch myself",
+        "up, then get back to",
+        "swinging."
+      ]
+    }
+  ],
+  "gban_1": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "My headband is tactical. It",
+        "keeps the crumbs out of my",
+        "eyes."
+      ]
+    }
+  ],
+  "gban_2": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "This armor has one weakness.",
+        "Getting comfortable in a",
+        "chair."
+      ]
+    }
+  ],
+  "gban_3": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "The Crunchblade is sharp.",
+        "The chips are merely",
+        "enthusiastic."
+      ]
+    }
+  ],
+  "gban_4": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "I can take a hit. I would",
+        "still prefer to give one."
+      ]
+    }
+  ],
+  "gban_5": [
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Frozen future, warm chip",
+        "pouch. We take our victories",
+        "where we can."
+      ]
+    }
+  ],
+  "duo_talk": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Is that chip pouch",
+        "enchanted, or have you just",
+        "packed too much?"
+      ]
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Both. I believe in being",
+        "thoroughly prepared."
+      ]
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Good. Then I shall heal us,",
+        "and you can handle the",
+        "crunch."
+      ]
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "At last. A plan with a",
+        "proper snack division."
+      ]
+    }
+  ],
+  "speaker_0": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Snowstorm Entertainment owns",
+        "this island. Please enjoy",
+        "our winter."
+      ]
+    }
+  ],
+  "speaker_1": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your town was charming. We",
+        "have corrected that expense."
+      ]
+    }
+  ],
+  "speaker_2": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Warmth is now a premium",
+        "feature. Shivering remains",
+        "free."
+      ]
+    }
+  ],
+  "speaker_3": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "We value your feedback. The",
+        "furnace values it even more."
+      ]
+    }
+  ],
+  "speaker_4": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "All roads lead to our tower.",
+        "All other roads are",
+        "discontinued."
+      ]
+    }
+  ],
+  "speaker_5": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "The sea is frozen for your",
+        "safety. Your boats were not",
+        "consulted."
+      ]
+    }
+  ],
+  "speaker_6": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your future is important to",
+        "us. That is why we locked it",
+        "away."
+      ]
+    }
+  ],
+  "speaker_7": [
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "You call it a home. We call",
+        "it an underperforming asset."
+      ]
+    }
+  ],
+  "mabel_gift": [
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Here are three Sea Brews,",
+        "on the house!"
+      ]
+    }
+  ],
+  "mabel_gift_full": [
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "I have three free Sea Brews",
+        "for you. Make room in your",
+        "bag and come back!"
+      ]
+    }
+  ]
+}

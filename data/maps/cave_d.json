@@ -1,0 +1,183 @@
+{
+  "id": "cave_d",
+  "name": "Cave D",
+  "subtitle": "Echo Cavern",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "O_____________________________OO",
+    "O_X___________________________OO",
+    "O_____________________________OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OO________OOOOO___OOOOO_______OO",
+    "OOOOOOOOOOOOOOO___OOOOO_______OO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOO_________OOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {
+    "west": {
+      "target": "ow_present",
+      "px": [
+        108,
+        127
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "cave_exit_pad",
+      "kind": "transition",
+      "label": "Present Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        108,
+        127
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [],
+  "signs": [
+    {
+      "id": "sign_14",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_14"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 5,
+      "tile": [
+        16,
+        4
+      ],
+      "kind": "flag",
+      "flag": "LANTERN",
+      "label": "Tuck's Lantern"
+    },
+    {
+      "id": 6,
+      "tile": [
+        13,
+        23
+      ],
+      "kind": "item",
+      "item_id": 2,
+      "amount": 1
+    },
+    {
+      "id": 7,
+      "tile": [
+        28,
+        16
+      ],
+      "kind": "gear",
+      "gear_id": 6,
+      "amount": 1
+    }
+  ],
+  "foes": [
+    {
+      "slot": 22,
+      "tile": [
+        5,
+        16
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat",
+        "bat"
+      ]
+    },
+    {
+      "slot": 23,
+      "tile": [
+        16,
+        6
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ]
+    },
+    {
+      "slot": 24,
+      "tile": [
+        16,
+        21
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat"
+      ]
+    },
+    {
+      "slot": 25,
+      "tile": [
+        26,
+        14
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat",
+        "mole"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "kingbat",
+      "enemy": "kingbat",
+      "group": [
+        "kingbat",
+        "bat"
+      ],
+      "tile": [
+        16,
+        10
+      ],
+      "radius": 26,
+      "flag": "KINGBAT",
+      "intro_scene": "kingbat_intro",
+      "after_scene": "kingbat_after",
+      "after_action": ""
+    }
+  ]
+}

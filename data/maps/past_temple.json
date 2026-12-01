@@ -1,0 +1,329 @@
+{
+  "id": "past_temple",
+  "name": "Temple C",
+  "era": "past",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "O______________________________O",
+    "O______________YY______________O",
+    "O______________YY______________O",
+    "O____P___P____________P___P____O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O____P___P____________P___P____O",
+    "O______________________________O",
+    "O______________________________O",
+    "OOOOOOOOOOOOOO____OOOOOOOOOOOOOO",
+    "O______________________________O",
+    "O_X____________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O___P___P______________P___P___O",
+    "O______________________________O",
+    "O______________________________O",
+    "OOOOOO____________________OOOOOO",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "O___P___P______________P___P___O",
+    "O______________________________O",
+    "O______________________________O",
+    "O______________________________O",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "past_temple_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        364,
+        271
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "ysolde",
+      "sprite": "ysolde",
+      "tile": [
+        16,
+        14
+      ],
+      "solid": true,
+      "interaction": "past:ysolde"
+    },
+    {
+      "id": "stance",
+      "sprite": "stance",
+      "tile": [
+        3,
+        21
+      ],
+      "solid": true,
+      "interaction": "past:stance"
+    },
+    {
+      "id": "crystal_temple",
+      "sprite": "crystal",
+      "tile": [
+        28,
+        14
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "chests": [
+    {
+      "id": 32,
+      "tile": [
+        28,
+        25
+      ],
+      "kind": "gear",
+      "gear_id": 19
+    },
+    {
+      "id": 33,
+      "tile": [
+        11,
+        25
+      ],
+      "kind": "item",
+      "item_id": 15,
+      "amount": 2
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_9",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_9"
+    }
+  ],
+  "foes": [
+    {
+      "slot": 4,
+      "tile": [
+        10,
+        19
+      ],
+      "enemy": "rimewisp",
+      "group": [
+        "rimewisp"
+      ]
+    },
+    {
+      "slot": 5,
+      "tile": [
+        21,
+        21
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel"
+      ]
+    },
+    {
+      "slot": 6,
+      "tile": [
+        8,
+        14
+      ],
+      "enemy": "rimewisp",
+      "group": [
+        "rimewisp",
+        "stone_sentinel"
+      ]
+    },
+    {
+      "slot": 7,
+      "tile": [
+        24,
+        15
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel",
+        "rimewisp"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "wraith",
+      "enemy": "frost_wraith",
+      "group": [
+        "frost_wraith",
+        "rimewisp"
+      ],
+      "tile": [
+        16,
+        6
+      ],
+      "radius": 26,
+      "flag": "WRAITH",
+      "intro_scene": "wraith_intro",
+      "after_scene": "wraith_after",
+      "after_action": "wraith_reward"
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/altar.png",
+      "foot_px": [
+        128,
+        32
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        44,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        76,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        180,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        212,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        44,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        76,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        180,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        212,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        36,
+        136
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        68,
+        136
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        188,
+        136
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        220,
+        136
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        36,
+        192
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        68,
+        192
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        188,
+        192
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        220,
+        192
+      ],
+      "flag": ""
+    }
+  ]
+}

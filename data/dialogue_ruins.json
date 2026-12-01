@@ -1,0 +1,442 @@
+{
+  "scenes": {
+    "q59000_offer": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "My friend Coldmountain",
+          "needs help!"
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "He followed a promising",
+          "smell into four big",
+          "dungeons."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "He came back with no",
+          "owner, no explanation,",
+          "and big expectations."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Take this whistle. Show",
+          "him the four entrances.",
+          "Keep him with you."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Then bring him back to me."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "No fetching. Especially",
+          "anything on fire."
+        ]
+      }
+    ],
+    "q59000_turnin": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Four dungeons, and he",
+          "still can't find his own",
+          "front door."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "At least you brought",
+          "him back."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Pick a coat you can",
+          "find in a crowd."
+        ]
+      }
+    ],
+    "q59001_a": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Coldmountain left again."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Again?"
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Again."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "I just brought him back."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "I know."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "When did he leave?"
+        ]
+      }
+    ],
+    "q59001_b": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "I don't know."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "I was standing right here."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "So was I."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "How does he keep doing",
+          "this?"
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "If you figure it out,",
+          "let me know."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Where did he go this",
+          "time?"
+        ]
+      }
+    ],
+    "q59001_c": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "The Emerald Grove.",
+          "He wants to see it."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "That's surprisingly",
+          "specific."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "He left a note."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Of course he did."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Take the whistle."
+        ]
+      }
+    ],
+    "grove_clue": [
+      {
+        "speaker": "Coldmountain",
+        "lines": [
+          "The next line points to",
+          "the Sand Ruins, beyond",
+          "the Gates."
+        ]
+      }
+    ],
+    "stop_grove_obj": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Emerald Grove: 1/1",
+          "Sightseeing done!"
+        ]
+      }
+    ],
+    "finale": [
+      {
+        "speaker": "Coldmountain",
+        "lines": [
+          "Tell Waterys I'll be",
+          "there in a little bit."
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Dude, are you sure?"
+        ]
+      },
+      {
+        "speaker": "Coldmountain",
+        "lines": [
+          "Yeah. See? Draz is here."
+        ]
+      },
+      {
+        "speaker": "Drazkul",
+        "lines": [
+          "We're-"
+        ]
+      },
+      {
+        "speaker": "Drazkul",
+        "lines": [
+          "-here."
+        ]
+      }
+    ],
+    "q59001_turnin": [
+      {
+        "speaker": "You",
+        "lines": [
+          "Coldmountain said he'll",
+          "be back in a little bit."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "You left him there?"
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Draz is with him."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Which one?"
+        ]
+      },
+      {
+        "speaker": "You",
+        "lines": [
+          "Both."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "...",
+          "Fine."
+        ]
+      }
+    ],
+    "ruins_arrive": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Sand Gates.",
+          "Coldmountain tugs",
+          "the whistle. Gently."
+        ]
+      }
+    ],
+    "end_card": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Coldmountain left again",
+          "and is now in good hands."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Quest done! Waterys",
+          "wants a word in town."
+        ]
+      }
+    ],
+    "waterys_join": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Higher Priestess Waterys,",
+          "ready to travel. Yes, I",
+          "packed the tea."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "I will keep us patched up.",
+          "The darkness can wait its",
+          "turn."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Room for one purple robe?",
+          "Good. Let us bring everyone",
+          "home."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "There's a humming door in",
+          "the south-east of town.",
+          "It wasn't there yesterday."
+        ]
+      },
+      {
+        "speaker": "Party",
+        "lines": [
+          "Waterys joins the party!",
+          "(Healer)"
+        ]
+      }
+    ],
+    "waterys_party": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "One healing spell coming up.",
+          "Hold still. Heroically, if",
+          "needed."
+        ]
+      }
+    ],
+    "hub_done": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Thank you. Truly.",
+          "Coldmountain will be back",
+          "in a little bit."
+        ]
+      }
+    ],
+    "deified_hello": [
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Deified. Master warrior.",
+          "Relax. The scowl is",
+          "optional."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "A strong arm is useful.",
+          "Knowing when to use it is",
+          "better."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "I can teach you Sunder.",
+          "Plant your feet. Mean it."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Sunder makes one enemy",
+          "attack its user for 6 turns."
+        ]
+      },
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Each enemy turn counts down.",
+          "Keep the user standing."
+        ]
+      }
+    ],
+    "deified_learned": [
+      {
+        "speaker": "Deified",
+        "lines": [
+          "You have learned Sunder. Now",
+          "learn when to ask for help."
+        ]
+      }
+    ],
+    "deified_again": [
+      {
+        "speaker": "Deified",
+        "lines": [
+          "Good. You came back alive.",
+          "That is the lesson I like",
+          "best."
+        ]
+      }
+    ],
+    "sign_2": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Ruins C",
+          "Old stones. New footprints.",
+          "Please watch your step."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ]
+  }
+}

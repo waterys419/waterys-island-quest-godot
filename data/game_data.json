@@ -1,0 +1,576 @@
+{
+  "equipment_slots": [
+    {
+      "key": "helmet",
+      "label": "Helmet",
+      "accepts": [
+        "helmet"
+      ]
+    },
+    {
+      "key": "robes",
+      "label": "Robes",
+      "accepts": [
+        "robes"
+      ]
+    },
+    {
+      "key": "shoes",
+      "label": "Shoes",
+      "accepts": [
+        "shoes"
+      ]
+    },
+    {
+      "key": "weapon",
+      "label": "Weapon",
+      "accepts": [
+        "weapon"
+      ]
+    },
+    {
+      "key": "offhand",
+      "label": "Off-hand",
+      "accepts": [
+        "offhand",
+        "shield"
+      ]
+    },
+    {
+      "key": "trinket_1",
+      "label": "Trinket 1",
+      "accepts": [
+        "trinket"
+      ]
+    },
+    {
+      "key": "trinket_2",
+      "label": "Trinket 2",
+      "accepts": [
+        "trinket"
+      ]
+    },
+    {
+      "key": "ring_1",
+      "label": "Ring 1",
+      "accepts": [
+        "ring"
+      ]
+    },
+    {
+      "key": "ring_2",
+      "label": "Ring 2",
+      "accepts": [
+        "ring"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": 0,
+      "key": "mage",
+      "name": "MAGE",
+      "desc": "Sparks, tea and big fizz.",
+      "base_hp": 23,
+      "base_en": 12,
+      "base_atk": 3,
+      "base_def": 1,
+      "gr_hp": 7,
+      "gr_en": 4,
+      "gr_atk": 3,
+      "gr_def": 1,
+      "skills": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "gate_scene": "gate_mage"
+    },
+    {
+      "id": 1,
+      "key": "warrior",
+      "name": "WARRIOR",
+      "desc": "Hits hard. Snacks often.",
+      "base_hp": 30,
+      "base_en": 6,
+      "base_atk": 5,
+      "base_def": 2,
+      "gr_hp": 10,
+      "gr_en": 2,
+      "gr_atk": 3,
+      "gr_def": 2,
+      "skills": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "gate_scene": "gate_warrior"
+    },
+    {
+      "id": 2,
+      "key": "rogue",
+      "name": "ROGUE",
+      "desc": "Sneaky and very fast.",
+      "base_hp": 25,
+      "base_en": 8,
+      "base_atk": 4,
+      "base_def": 1,
+      "gr_hp": 8,
+      "gr_en": 3,
+      "gr_atk": 3,
+      "gr_def": 1,
+      "skills": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "gate_scene": "gate_rogue"
+    },
+    {
+      "id": 3,
+      "key": "priest",
+      "name": "PRIEST",
+      "desc": "Glows. Mends. Bonks.",
+      "base_hp": 25,
+      "base_en": 12,
+      "base_atk": 3,
+      "base_def": 1,
+      "gr_hp": 8,
+      "gr_en": 4,
+      "gr_atk": 3,
+      "gr_def": 1,
+      "skills": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "gate_scene": "gate_priest"
+    }
+  ],
+  "skills": [
+    {
+      "id": 0,
+      "name": "Spark",
+      "kind": 0,
+      "pow": 6,
+      "cost": 0,
+      "magic": true,
+      "field": false,
+      "desc": "Magic hit (one foe)."
+    },
+    {
+      "id": 1,
+      "name": "Frost Nip",
+      "kind": 3,
+      "pow": 4,
+      "cost": 2,
+      "magic": true,
+      "field": false,
+      "desc": "Magic hit + weaken (2 turns)."
+    },
+    {
+      "id": 2,
+      "name": "Warm Tea",
+      "kind": 1,
+      "pow": 12,
+      "cost": 3,
+      "magic": false,
+      "field": true,
+      "desc": "Heals one ally."
+    },
+    {
+      "id": 3,
+      "name": "Big Fizz",
+      "kind": 7,
+      "pow": 7,
+      "cost": 5,
+      "magic": true,
+      "field": false,
+      "desc": "Magic hit (all foes)."
+    },
+    {
+      "id": 4,
+      "name": "Slam",
+      "kind": 0,
+      "pow": 7,
+      "cost": 0,
+      "magic": false,
+      "field": false,
+      "desc": "Weapon hit (one foe)."
+    },
+    {
+      "id": 5,
+      "name": "Shield Up",
+      "kind": 2,
+      "pow": 1,
+      "cost": 1,
+      "magic": false,
+      "field": false,
+      "desc": "Braces for half damage."
+    },
+    {
+      "id": 6,
+      "name": "Battle Cry",
+      "kind": 3,
+      "pow": 5,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Hit + weaken foe (2 turns)."
+    },
+    {
+      "id": 7,
+      "name": "Second Wind",
+      "kind": 8,
+      "pow": 12,
+      "cost": 2,
+      "magic": false,
+      "field": true,
+      "desc": "Heals self."
+    },
+    {
+      "id": 8,
+      "name": "Poke Poke",
+      "kind": 0,
+      "pow": 7,
+      "cost": 0,
+      "magic": false,
+      "field": false,
+      "desc": "Quick hit (one foe)."
+    },
+    {
+      "id": 9,
+      "name": "Sneaky Stab",
+      "kind": 0,
+      "pow": 12,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Strong hit (one foe)."
+    },
+    {
+      "id": 10,
+      "name": "Smoke Puff",
+      "kind": 2,
+      "pow": 2,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Dodge the next hit."
+    },
+    {
+      "id": 11,
+      "name": "Pocket Pie",
+      "kind": 8,
+      "pow": 10,
+      "cost": 2,
+      "magic": false,
+      "field": true,
+      "desc": "Heals self."
+    },
+    {
+      "id": 12,
+      "name": "Glow",
+      "kind": 0,
+      "pow": 5,
+      "cost": 0,
+      "magic": true,
+      "field": false,
+      "desc": "Magic hit (one foe)."
+    },
+    {
+      "id": 13,
+      "name": "Mend",
+      "kind": 1,
+      "pow": 14,
+      "cost": 3,
+      "magic": false,
+      "field": true,
+      "desc": "Heals one ally."
+    },
+    {
+      "id": 14,
+      "name": "Pep Talk",
+      "kind": 4,
+      "pow": 0,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Ally next hit x1.5."
+    },
+    {
+      "id": 15,
+      "name": "Halo Bonk",
+      "kind": 0,
+      "pow": 10,
+      "cost": 3,
+      "magic": true,
+      "field": false,
+      "desc": "Magic hit (one foe)."
+    },
+    {
+      "id": 23,
+      "name": "Guard",
+      "kind": 9,
+      "pow": 0,
+      "cost": 0,
+      "magic": false,
+      "field": false,
+      "desc": "Half damage this turn."
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "name": "Sea Brew",
+      "price": 6,
+      "kind": 1,
+      "amt": 25,
+      "desc": "Heals 25 HP (one ally)."
+    },
+    {
+      "id": 2,
+      "name": "Picnic Basket",
+      "price": 18,
+      "kind": 2,
+      "amt": 20,
+      "desc": "Heals 20 HP (everyone)."
+    },
+    {
+      "id": 3,
+      "name": "Fizzy Pop",
+      "price": 10,
+      "kind": 3,
+      "amt": 10,
+      "desc": "Restores 10 EN (one ally)."
+    },
+    {
+      "id": 4,
+      "name": "Intellect Shell",
+      "price": 12,
+      "kind": 4,
+      "amt": 0,
+      "desc": "Magic hits +4 (4 turns)."
+    },
+    {
+      "id": 5,
+      "name": "Spirit Shell",
+      "price": 12,
+      "kind": 4,
+      "amt": 0,
+      "desc": "Heals +6 HP (4 turns)."
+    },
+    {
+      "id": 6,
+      "name": "Attack Power Shell",
+      "price": 12,
+      "kind": 4,
+      "amt": 0,
+      "desc": "Weapon hits +4 (4 turns)."
+    },
+    {
+      "id": 7,
+      "name": "Stamina Shell",
+      "price": 12,
+      "kind": 4,
+      "amt": 0,
+      "desc": "Take 3 less damage (4 t)."
+    },
+    {
+      "id": 8,
+      "name": "Agility Shell",
+      "price": 12,
+      "kind": 4,
+      "amt": 0,
+      "desc": "Foes miss more (4 turns)."
+    },
+    {
+      "id": 9,
+      "name": "Luck Shell",
+      "price": 12,
+      "kind": 4,
+      "amt": 0,
+      "desc": "More mighty hits (4 t)."
+    },
+    {
+      "id": 10,
+      "name": "Hot Cocoa",
+      "price": 20,
+      "kind": 1,
+      "amt": 45,
+      "desc": "Heals 45 HP (one ally)."
+    },
+    {
+      "id": 11,
+      "name": "Thermos Soup",
+      "price": 45,
+      "kind": 2,
+      "amt": 35,
+      "desc": "Heals 35 HP (everyone)."
+    },
+    {
+      "id": 12,
+      "name": "Reboot Kit",
+      "price": 40,
+      "kind": 5,
+      "amt": 30,
+      "desc": "Wakes a fallen ally: 30 HP."
+    },
+    {
+      "id": 13,
+      "name": "Honey Cake",
+      "price": 32,
+      "kind": 1,
+      "amt": 70,
+      "desc": "Heals 70 HP (one ally)."
+    },
+    {
+      "id": 14,
+      "name": "Sunberry Jam",
+      "price": 75,
+      "kind": 2,
+      "amt": 50,
+      "desc": "Heals 50 HP (everyone)."
+    },
+    {
+      "id": 15,
+      "name": "Spring Water",
+      "price": 28,
+      "kind": 3,
+      "amt": 15,
+      "desc": "Restores 15 EN (one ally)."
+    }
+  ],
+  "gear": [
+    {
+      "id": 0,
+      "name": "Trusty Blade",
+      "member": 0,
+      "slot": "weapon",
+      "stat": 0,
+      "amt": 2,
+      "price": 30,
+      "desc": "Your attack +2."
+    },
+    {
+      "id": 1,
+      "name": "Tin Vest",
+      "member": 0,
+      "slot": "robes",
+      "stat": 1,
+      "amt": 2,
+      "price": 30,
+      "desc": "Your defense +2."
+    },
+    {
+      "id": 2,
+      "name": "Purple Shawl",
+      "member": 1,
+      "slot": "robes",
+      "stat": 1,
+      "amt": 2,
+      "price": 30,
+      "desc": "Waterys defense +2."
+    },
+    {
+      "id": 3,
+      "name": "Crunch Polish",
+      "member": 2,
+      "slot": "weapon",
+      "stat": 0,
+      "amt": 2,
+      "price": 30,
+      "desc": "Gamersnacks attack +2."
+    },
+    {
+      "id": 4,
+      "name": "Miner's Helm",
+      "member": 2,
+      "slot": "helmet",
+      "stat": 1,
+      "amt": 2,
+      "price": 0,
+      "desc": "Gamersnacks defense +2."
+    },
+    {
+      "id": 5,
+      "name": "Moon Charm",
+      "member": 1,
+      "slot": "trinket",
+      "stat": 0,
+      "amt": 2,
+      "price": 0,
+      "desc": "Waterys attack +2."
+    },
+    {
+      "id": 6,
+      "name": "Old Hero Sword",
+      "member": 0,
+      "slot": "weapon",
+      "stat": 0,
+      "amt": 3,
+      "price": 0,
+      "desc": "Your attack +3."
+    },
+    {
+      "id": 7,
+      "name": "Sturdy Boots",
+      "member": 0,
+      "slot": "shoes",
+      "stat": 1,
+      "amt": 1,
+      "price": 0,
+      "desc": "Your defense +1."
+    }
+  ],
+  "enemies": {
+    "mossling": {
+      "id": "mossling",
+      "name": "Soggy Mossling",
+      "sprite": "mossling",
+      "hp": 14,
+      "atk": 4,
+      "def": 0,
+      "xp": 5,
+      "gold": 3,
+      "drop_item": 1,
+      "drop_gear": 102,
+      "drop_pct": 20,
+      "behaviour": 0
+    },
+    "sprout": {
+      "id": "sprout",
+      "name": "Thorn Sprout",
+      "sprite": "sprout",
+      "hp": 12,
+      "atk": 5,
+      "def": 0,
+      "xp": 5,
+      "gold": 3,
+      "drop_item": 0,
+      "drop_pct": 0,
+      "behaviour": 0
+    }
+  },
+  "goals": [
+    {
+      "qstate": 0,
+      "line1": "Talk to Waterys in",
+      "line2": "the middle of Town A."
+    },
+    {
+      "qstate": 1,
+      "line1": "Find Coldmountain in",
+      "line2": "Forest B (east exit)."
+    },
+    {
+      "qstate": 2,
+      "line1": "Follow the clue to",
+      "line2": "Ruins C (east of B)."
+    }
+  ]
+}

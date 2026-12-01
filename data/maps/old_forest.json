@@ -1,0 +1,183 @@
+{
+  "id": "old_forest",
+  "name": "Old Forest B",
+  "era": "past",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "T",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T,,,,TTTTTTTT,,TTTTTTTTTTTT,,TTT",
+    "T,,,,TTTTTTTT,,TTTTTTTTTTTT,,TTT",
+    "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+    "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+    "TTT,,TT,,TT,,,,TTT.........TT,,T",
+    "TTT,,TT,,TT,,,,TTT....~~~~.TT,,T",
+    "TTT,,TT,,TT,,,,,,,....~~~~...TTT",
+    "TTT,,TT,,TT,,,,,,,...........TTT",
+    "TTT,,TTTT,,,,,,TTT...........TTT",
+    "TTT,,TTTT,,,,,,TTT...........TTT",
+    "T,,,,TTTTTT,,TTTTT.TT........TTT",
+    "T,,,,,,,,,,,,,,,,,.TT........,,T",
+    "T,X,,,,,,,,,,,,,,,...........,,T",
+    "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,T",
+    "TTT,,TT,,,,,,TT,,TTTTTT,,,,,,TTT",
+    "TTT,,TT,,,,,,TT,,TTTTTT,,,,,,TTT",
+    "TTT,,,,TT,,,,,,TTTTTTTTTTTT,,TTT",
+    "TTT,,,,TT,,,,,,TTTTTTTTTTTT,,TTT",
+    "T,,,,,,TTTT,,TTTT,,TT,,TT,,,,TTT",
+    "T,,,,,,TTTT,,TTTT,,TT,,TT,,,,TTT",
+    "T,,,,TTTTTT,,,,,,,,,,TTTTTT,,TTT",
+    "T,,,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+    "TTT,,,,,,,,,,,,,,,,,,,,,,,,,,TTT",
+    "TTTTTTTTTTTTTTT,,TTTT,,,,TT,,TTT",
+    "TTTTT,,TTTTTT,,TTTTTTTTTTTTTTTTT",
+    "TTTTT,,TTTTTT,,TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "pads": [
+    {
+      "id": "old_forest_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        332,
+        167
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "paws",
+      "sprite": "paws",
+      "tile": [
+        7,
+        22
+      ],
+      "solid": true,
+      "interaction": "past:paws"
+    },
+    {
+      "id": "spring",
+      "sprite": "spring",
+      "tile": [
+        24,
+        8
+      ],
+      "solid": true,
+      "interaction": "past:spring"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_8",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_8"
+    }
+  ],
+  "chests": [
+    {
+      "id": 30,
+      "tile": [
+        28,
+        22
+      ],
+      "kind": "item",
+      "item_id": 13,
+      "amount": 2
+    },
+    {
+      "id": 31,
+      "tile": [
+        4,
+        4
+      ],
+      "kind": "gear",
+      "gear_id": 21
+    }
+  ],
+  "foes": [
+    {
+      "slot": 0,
+      "tile": [
+        20,
+        3
+      ],
+      "enemy": "wild_boarlet",
+      "group": [
+        "wild_boarlet"
+      ]
+    },
+    {
+      "slot": 1,
+      "tile": [
+        20,
+        22
+      ],
+      "enemy": "thornling",
+      "group": [
+        "thornling",
+        "thornling"
+      ]
+    },
+    {
+      "slot": 2,
+      "tile": [
+        8,
+        13
+      ],
+      "enemy": "wild_boarlet",
+      "group": [
+        "wild_boarlet",
+        "thornling"
+      ]
+    },
+    {
+      "slot": 3,
+      "tile": [
+        12,
+        8
+      ],
+      "enemy": "wild_boarlet",
+      "group": [
+        "wild_boarlet",
+        "wild_boarlet"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "thornhorn",
+      "enemy": "thornhorn",
+      "group": [
+        "thornhorn",
+        "thornling"
+      ],
+      "tile": [
+        22,
+        11
+      ],
+      "radius": 26,
+      "flag": "THORNHORN",
+      "intro_scene": "thornhorn_intro",
+      "after_scene": "thornhorn_after",
+      "after_action": "thornhorn_reward"
+    }
+  ],
+  "visual_props": []
+}

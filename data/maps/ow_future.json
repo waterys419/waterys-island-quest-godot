@@ -1,0 +1,213 @@
+{
+  "id": "ow_future",
+  "name": "Future Island",
+  "song": "future",
+  "era": "future",
+  "width": 64,
+  "height": 56,
+  "border_tile": "I",
+  "spawn_px": [
+    268,
+    319
+  ],
+  "rows": [
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIInnnnnnnnnnnnnIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIInnnnnnknkknnknnnnnnIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIInknnnknknnknnnnknnnkknIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIMMMMMMnnknknnnnknnnnnknnnnnIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIInMMMMMMkkkknnnnnkkknknnnnnnnnIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIInMMMMMMMMMMnnnnnnnnnnknknnnnnnLLLLLLmLLLLLLIIIIII",
+    "IIIIIIIIIIIIInnkMMMMMMMMMMknnnnnnnnnnnnnknknnLnnkIIIIIIIILIIIIII",
+    "IIIIIIIIIIIIMMMMMMknMMMMMMnnnnnnknnnknknknnnnLnnnnIIIIIIILIIIIII",
+    "IIIIIIIIIIInMMMMMMnnMMMMMMknnnnn5knknnnnnnnnkLknkkmIIIIIILIIIIII",
+    "IIIIIIIIIInkMMMMMMMMMMnkMMnnkknmmmnnnnnnnknknLnnnnmmIIIIILIIIIII",
+    "IIIIIIIIInnnMMMMMMMMMMnnMMknnknmmmnnnnnknnnnnLnnnnmmmIIIILIIIIII",
+    "IIIIIIIIMMMMkknnMMMMMMMMknnnnnnmmmnnnknnnnkknLnnnnm8mnIIILIIIIII",
+    "IIIIIIInMMMMnnnnMMMMMMMMknnnnnnmmmnnnnnnnnnknLnknnmmmnkIILIIIIII",
+    "IIIIIIInMMMMknnnknnnknnnnnnnnnkmmmnnnnffnnnnfLffnnmmmnknILIIIIII",
+    "IIIIIInnMMMMnn2nkknnnnnnnnnnnnnmmmknknffknnnfLffnkmmmnnnkLIIIIII",
+    "IIIIIIMMnknknmmmnnnnnnnnnnnnnnnmmmnnnnffffffnLffnnmmmnnnnLIIIIII",
+    "IIIIIIMMnnnkkmmmkknnnknnknnnknnmmmnnnnffffffnnffknmmmnnnnnnIIIII",
+    "IIIIInMMMMnnnmmmnnknknnnnknnnnnmmmnnffffffknnkffffmmmnnnnnnIIIII",
+    "IIIIInMMMMnnkmmmnnknnnnnnnnknnnmmmknffffnnnnnnffffmmmnknkknnIIII",
+    "IIIIIkMMMMMMnmmmnnkkknnnknnnnnkmmmnnffnnnn3nnfffffmmmnnnknnnIIII",
+    "IIIIIkMMMMMMkmmmknnnnnnnnnnnkkkmmmnnffnknmmmmfffffmmmnnnnnnnnIII",
+    "IIIIIkkIIIIInmmmnnnnnnnnnnnknnnmmmnnknffnmmmnnnkffmmmnnnnnnnnIII",
+    "IIIIInIIIIIIImmmkknnnnnknnnknkkmmmnkknffnmmmnnknffmmmnnnnnnknIII",
+    "IIIIInIIIIIIImmmnnnnnknnnnnnnnnmmmnnnkfffmmmffffnnmmmnnnnknknnII",
+    "IIIIInIIIIIIImmmnnnnnnnnknnnknnmmmnIIIIIImmmffffnnmmmnnnnnnnnnII",
+    "IIIIInIIIIIIImmmnknkknknnnknnnnmmmIIIIIIImmmnnnnnnmmmknnnknnnnII",
+    "IIIIInIIIIIIImmmnnkknnknnnknnnnmmmIIIIIIImmmnnnnknmmmnnnnknnnnII",
+    "IIIIInnIIIIIkmmmnnnnnnnn1nknnnkmmmIIIIIIImmmnnkknkmmmnnkkknnnIII",
+    "IIIIInnnkknnnmmmnnnnnnnmmmnnnnkmmmIIIIIIImmmnnnknnmmmnnnnnnnnIII",
+    "IIIIInnnnnknnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnnnknIII",
+    "IIIIInnnnnnnkmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmnnnnnknnIII",
+    "IIIIInnnknknnnnmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmnkkknkkkkIIII",
+    "IIIIInnknkknnnnmmmknknnnnnnnnnnnkmmmnnnnnnnkkm4mnnnnnnnnnknkIIII",
+    "IIIIInnknknnknnmmmnknnnknnnnnknnnmmmnnknnnknnmmmkknnnknnnnnIIIII",
+    "IIIIIknnnnknnnnmmmnnnnnnnnnnnkknnmmmnnnnnnnnkmmmnnnnnnknnknIIIII",
+    "IIIIIIknkknnnnnmmmnknnnnnknknnknnmmmnnnnknnknmmmnnnnknffnnIIIIII",
+    "IIIIIInnknnnnknmmmnnnnnnnnnnnnnnnmmmknnnnknnnnnnnnnnknffkIIIIIII",
+    "IIIIIInnnnnkknkmmmnnnnnknnnnnkkknmmmnnnnnnnnnnnnnnnknknnIIIIIIII",
+    "IIIIIIIknnnnnnnmmmnnnnnnkknnnnnnkm7mnnnnnnnnnnknnknnnnnnIIIIIIII",
+    "IIIIIIInnnnkknnmmmnnnknnnknnnnnknmmmnknnnkknknknnkffnnnIIIIIIIII",
+    "IIIIIIIInnnknnnmmmnnnnknnnnnnnnnnmmmnknknnnnnknnnnffnnIIIIIIIIII",
+    "IIIIIIIIInnnnnnm6mnnnnnknkffknnnnmmmnnnnnnknnnnnnnnnnIIIIIIIIIII",
+    "IIIIIIIIIInknnnmmmnnknnnnnffnkkknnnnnknnnnknknnnnknnIIIIIIIIIIII",
+    "IIIIIIIIIIIknnnmmmnnnkffffffknffnnnknnnnnnnknnnknnnIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIknmmmknnnffffffnnffnnnknnnnknnnnnnnkIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIknnknnnnnnknnnnnnnffffnkkkknknnknkIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIInnnnnknnnnknnknffffnnnnnnnnknIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIInnnknnnnnnnnnnnnknnnnnIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIInnnnnnnkIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII"
+  ],
+  "pads": [
+    {
+      "id": "future_icon_0",
+      "kind": "transition",
+      "label": "Frozen Town A",
+      "rect_tiles": [
+        23,
+        29,
+        3,
+        3
+      ],
+      "icon": 0,
+      "target": "frozen_town",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_1",
+      "kind": "transition",
+      "label": "Frozen Forest B",
+      "rect_tiles": [
+        41,
+        21,
+        3,
+        3
+      ],
+      "icon": 1,
+      "target": "frozen_forest",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_2",
+      "kind": "transition",
+      "label": "Buried Ruins C",
+      "rect_tiles": [
+        45,
+        34,
+        3,
+        3
+      ],
+      "icon": 2,
+      "target": "buried_ruins",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_3",
+      "kind": "transition",
+      "label": "Ice Cave D",
+      "rect_tiles": [
+        13,
+        16,
+        3,
+        3
+      ],
+      "icon": 3,
+      "target": "ice_cave",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_4",
+      "kind": "transition",
+      "label": "Snowstorm Tower",
+      "rect_tiles": [
+        50,
+        13,
+        3,
+        3
+      ],
+      "icon": 4,
+      "target": "snowstorm_tower",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_5",
+      "kind": "transition",
+      "label": "Locked Shrine F",
+      "rect_tiles": [
+        31,
+        10,
+        3,
+        3
+      ],
+      "icon": 5,
+      "target": "locked_shrine",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_6",
+      "kind": "transition",
+      "label": "Frozen Coast G",
+      "rect_tiles": [
+        15,
+        43,
+        3,
+        3
+      ],
+      "icon": 6,
+      "target": "frozen_coast",
+      "spawn_px": [
+        28,
+        95
+      ]
+    },
+    {
+      "id": "future_icon_7",
+      "kind": "transition",
+      "label": "Time Portal Hub",
+      "rect_tiles": [
+        33,
+        40,
+        3,
+        3
+      ],
+      "icon": 7,
+      "target": "portal_hub",
+      "spawn_px": [
+        28,
+        95
+      ]
+    }
+  ],
+  "npcs": [],
+  "signs": [],
+  "chests": [],
+  "foes": []
+}

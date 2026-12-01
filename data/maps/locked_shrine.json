@@ -1,0 +1,168 @@
+{
+  "id": "locked_shrine",
+  "name": "Locked Shrine F",
+  "era": "future",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "L",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LnnnnnnnLLLLLLL__LLLLLLLnnnnnnnL",
+    "Lnnnnnnn_K____________K_nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn_______YY_______nnnnnnnL",
+    "Lnnnnnnn_______YY_______nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "L_______________________nnnnnnnL",
+    "L_X______K____________K_nnnnnnnL",
+    "L_______________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "Lnnnnnnn_K____________K_nnnnnnnL",
+    "Lnnnnnnn________________nnnnnnnL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
+    "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+  ],
+  "pads": [
+    {
+      "id": "locked_shrine_exit",
+      "kind": "transition",
+      "label": "Future Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        252,
+        79
+      ]
+    }
+  ],
+  "npcs": [],
+  "signs": [
+    {
+      "id": "sign_23",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_23"
+    }
+  ],
+  "chests": [
+    {
+      "id": 24,
+      "tile": [
+        12,
+        20
+      ],
+      "kind": "item",
+      "item_id": 9,
+      "amount": 2
+    }
+  ],
+  "foes": [
+    {
+      "slot": 48,
+      "tile": [
+        12,
+        18
+      ],
+      "enemy": "shade",
+      "group": [
+        "shade",
+        "frost_mite"
+      ]
+    },
+    {
+      "slot": 49,
+      "tile": [
+        20,
+        18
+      ],
+      "enemy": "frost_mite",
+      "group": [
+        "frost_mite",
+        "drone"
+      ]
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        48
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        180,
+        48
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/altar.png",
+      "foot_px": [
+        128,
+        80
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        112
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        180,
+        112
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        184
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        180,
+        184
+      ],
+      "flag": ""
+    }
+  ]
+}

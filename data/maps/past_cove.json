@@ -1,0 +1,217 @@
+{
+  "id": "past_cove",
+  "name": "Cove G",
+  "era": "past",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "p",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "pppppppppppppppppppppppppppppppp",
+    "pssssppssssssppssss~~~~~~~~~~~~p",
+    "pssssppssssssppsssss~~~~~~~~~~~p",
+    "pppsssssssssssssssss~~~~~~~~~~~p",
+    "pppsssssssssssssssss~~~~~~~~~~~p",
+    "psssssssssssssssssss~~~FFFFFFF~p",
+    "psssssssssssssssssss~~~FwwwwwwFp",
+    "pssssssssssssssssss~~~~FwwwwwwFp",
+    "pssssssssssssssssss~~~~FwwwwwwFp",
+    "pssssssssssssssssss~~~~FwwwwwwFp",
+    "psssssssssssssssss~~~~~FwwPwwwFp",
+    "psssssssssssssssss~~~~~FwwwwwwFp",
+    "psssssssssssssswwwwwwwwwwwwwwwFp",
+    "psXsssssssssssswwwwwwwwwwwwwwwFp",
+    "psssssssssssssssss~~~~~FwwwwwwFp",
+    "pssssssssssssssssss~~~~FwwwwwwFp",
+    "pssssssssssssssssss~~~~FwwwwwwFp",
+    "pssssssssssssssssss~~~~FwwwwwwFp",
+    "psssssssssssssssssss~~~FwwwwwwFp",
+    "psssssssssssssssssss~~~FwwwwwwFp",
+    "pppsssssssssssssssss~~~FwwwwwwFp",
+    "pppsssssssssssssssss~~~FFFFFFF~p",
+    "psssssssssssssssssss~~~~~~~~~~~p",
+    "pssssssssssssssssss~~~~~~~~~~~~p",
+    "pssppssssssssssssss~~~~~~~~~~~~p",
+    "pssppssssppsssssss~~~~~~~~~~~~~p",
+    "pssssssssppsssssss~~~~~~~~~~~~~p",
+    "pppppppppppppppppppppppppppppppp"
+  ],
+  "pads": [
+    {
+      "id": "past_cove_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        124,
+        343
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "shiplog",
+      "sprite": "shiplog",
+      "tile": [
+        28,
+        9
+      ],
+      "solid": true,
+      "interaction": "past:shiplog"
+    }
+  ],
+  "chests": [
+    {
+      "id": 34,
+      "tile": [
+        4,
+        4
+      ],
+      "kind": "gold",
+      "gold": 60
+    },
+    {
+      "id": 35,
+      "tile": [
+        28,
+        18
+      ],
+      "kind": "gear",
+      "gear_id": 20
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_13",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_13"
+    }
+  ],
+  "foes": [
+    {
+      "slot": 18,
+      "tile": [
+        10,
+        8
+      ],
+      "enemy": "deckhand",
+      "group": [
+        "deckhand"
+      ]
+    },
+    {
+      "slot": 19,
+      "tile": [
+        12,
+        20
+      ],
+      "enemy": "deckhand",
+      "group": [
+        "deckhand",
+        "reef_crab"
+      ]
+    },
+    {
+      "slot": 20,
+      "tile": [
+        16,
+        16
+      ],
+      "enemy": "reef_crab",
+      "group": [
+        "reef_crab",
+        "reef_crab"
+      ]
+    },
+    {
+      "slot": 21,
+      "tile": [
+        7,
+        21
+      ],
+      "enemy": "deckhand",
+      "group": [
+        "deckhand",
+        "deckhand"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "grudge",
+      "enemy": "first_mate_grudge",
+      "group": [
+        "first_mate_grudge",
+        "deckhand"
+      ],
+      "tile": [
+        27,
+        15
+      ],
+      "radius": 26,
+      "flag": "GRUDGE",
+      "intro_scene": "grudge_intro",
+      "after_scene": "grudge_after",
+      "after_action": "past_shards"
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        212,
+        88
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "foot_px": [
+        176,
+        176
+      ],
+      "flag": "",
+      "state": 0
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "foot_px": [
+        192,
+        176
+      ],
+      "flag": "",
+      "state": 1
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "foot_px": [
+        208,
+        176
+      ],
+      "flag": "",
+      "state": 1
+    },
+    {
+      "file": "past/white-ship-side.png",
+      "foot_px": [
+        224,
+        176
+      ],
+      "flag": "",
+      "state": 2
+    }
+  ]
+}

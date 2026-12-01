@@ -1,0 +1,1244 @@
+{
+  "scenes": {
+    "past_arrive": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Warm wind. Birdsong. Tall",
+          "pines everywhere. No roads,",
+          "no fences, no snow at all."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "This is the island long,",
+          "long ago: the Past.",
+          "Somewhere here, a seed..."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "...the seed Snowstorm",
+          "\"planted\" for its Future.",
+          "Village A is north-west."
+        ]
+      }
+    ],
+    "rowan_early": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Welcome to Village A,",
+          "travelers. You look like",
+          "you came a long way."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "A stranger came from the",
+          "sea last month. He talks",
+          "about a place: \"SITE 0\"."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "I don't know what it means.",
+          "If you ever find out,",
+          "please come and tell me."
+        ]
+      }
+    ],
+    "rowan_intro": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "You saw the carving under",
+          "the hill? \"SITE 0. ACQUIRE",
+          "IN 1000 YEARS.\""
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Then it's true. Oh dear.",
+          "I must tell you something.",
+          "Please, sit with me."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Last month a man came on a",
+          "big white ship. A fine fur",
+          "coat. A golden pen."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "He called himself Mister",
+          "Frost. He had a DEAL: \"Sign",
+          "and never be cold again.\""
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Our winters are so hard.",
+          "So I... I signed it. For",
+          "the whole village."
+        ]
+      }
+    ],
+    "rowan_intro2": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "I gave him the land under",
+          "the hill, Deep Hollow, for",
+          "a thousand years."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Since then: ice thorns in",
+          "the old forest, his crew at",
+          "the cove, and the temple..."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "...its sun flame is going",
+          "out. The deal is hurting",
+          "everything it touches."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "He split the contract into",
+          "three Pact Shards and gave",
+          "them to his three guards."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Bring me all three. With the",
+          "whole contract, we can open",
+          "his door under the hill."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Find the 3 Pact Shards:",
+          "Old Forest B, Cove G and",
+          "Temple C. Any order."
+        ]
+      }
+    ],
+    "rowan_wait": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "The shards: Old Forest B,",
+          "Cove G, and Temple C.",
+          "Please be careful."
+        ]
+      }
+    ],
+    "rowan_contract": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "All three shards! Let me",
+          "put them together..."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The shards click into one",
+          "icy sheet: THE FIRST",
+          "CONTRACT. Signed: Rowan."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "My own name. It's frozen",
+          "too hard to tear. But it",
+          "will open his door."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Past the carving under the",
+          "hill there is a door of ice.",
+          "Show it the contract."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Then... stop him. Please."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got the First Contract!",
+          "(The key to the door in",
+          "Deep Hollow E.)"
+        ]
+      }
+    ],
+    "rowan_go": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Deep Hollow E: go past the",
+          "carving and show the ice",
+          "door the contract."
+        ]
+      }
+    ],
+    "rowan_end": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Back in Village A, the sun",
+          "is coming up. The pines",
+          "sway. Wren is laughing."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "The contract melted in my",
+          "hands, all at once. The deal",
+          "is broken!"
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "But he said \"the Present\"?",
+          "That's your own time, isn't",
+          "it? He went there first."
+        ]
+      },
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "Then go. All three times",
+          "need you now: the Past, the",
+          "Future... and the Present."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Far away, in the Present,",
+          "the portal door of Town A",
+          "hums. Loud. And cold."
+        ]
+      }
+    ],
+    "rowan_after": [
+      {
+        "speaker": "Elder Rowan",
+        "lines": [
+          "The pines whisper again.",
+          "Thank you. Go home, and be",
+          "careful: he is there."
+        ]
+      }
+    ],
+    "fenna_hello": [
+      {
+        "speaker": "Fenna",
+        "lines": [
+          "Fenna's Stall! Blades from",
+          "the smith up the hill and",
+          "snacks from my own oven."
+        ]
+      },
+      {
+        "speaker": "Fenna",
+        "lines": [
+          "That stranger wanted to buy",
+          "my whole stall. For a",
+          "\"loyalty program\". Ha! No."
+        ]
+      }
+    ],
+    "fenna_bye": [
+      {
+        "speaker": "Fenna",
+        "lines": [
+          "Come back soon! Bring your",
+          "appetite."
+        ]
+      }
+    ],
+    "moss_hello": [
+      {
+        "speaker": "Moss",
+        "lines": [
+          "Sit by my fire, little ones.",
+          "It has burned here longer",
+          "than I have lived."
+        ]
+      }
+    ],
+    "moss_rest": [
+      {
+        "speaker": "Moss",
+        "lines": [
+          "There. Warm hands, warm",
+          "heart. (Everyone is healed.",
+          "Your journey is saved.)"
+        ]
+      }
+    ],
+    "moss_bye": [
+      {
+        "speaker": "Moss",
+        "lines": [
+          "The fire will wait for you."
+        ]
+      }
+    ],
+    "firepit": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Moss's fire. It crackles",
+          "and pops. Your hands get",
+          "nice and warm."
+        ]
+      }
+    ],
+    "bram_0": [
+      {
+        "speaker": "Bram",
+        "lines": [
+          "I'm Bram, the cook. Can't",
+          "cook a thing lately. The",
+          "forest is full of thorns!"
+        ]
+      },
+      {
+        "speaker": "Bram",
+        "lines": [
+          "No berries, no honey. And",
+          "the big boar in there went",
+          "wild. Ice on its back!"
+        ]
+      }
+    ],
+    "bram_teach": [
+      {
+        "speaker": "Bram",
+        "lines": [
+          "You calmed the forest! The",
+          "berries are back. Let me",
+          "cook for your big friend."
+        ]
+      },
+      {
+        "speaker": "Bram",
+        "lines": [
+          "My best trick: a feast for",
+          "the whole party. Watch",
+          "closely now..."
+        ]
+      }
+    ],
+    "bram_after": [
+      {
+        "speaker": "Bram",
+        "lines": [
+          "Eat well, fight well. That's",
+          "the whole secret."
+        ]
+      }
+    ],
+    "wren_0": [
+      {
+        "speaker": "Wren",
+        "lines": [
+          "The stranger gave me a shiny",
+          "coin. It's cold. Like, ICE",
+          "cold. Weird, right?"
+        ]
+      }
+    ],
+    "wren_1": [
+      {
+        "speaker": "Wren",
+        "lines": [
+          "Grandpa Rowan says you're",
+          "helping us. Are you heroes?",
+          "Real ones?"
+        ]
+      }
+    ],
+    "wren_2": [
+      {
+        "speaker": "Wren",
+        "lines": [
+          "The cold coin melted! Now",
+          "it's just a puddle. Best",
+          "day ever."
+        ]
+      }
+    ],
+    "tamsin_0": [
+      {
+        "speaker": "Tamsin",
+        "lines": [
+          "That white ship at Cove G",
+          "is no fishing boat. Its crew",
+          "counts EVERYTHING."
+        ]
+      },
+      {
+        "speaker": "Tamsin",
+        "lines": [
+          "Their boss is a walrus they",
+          "call First Mate Grudge.",
+          "Watch out for his anchor."
+        ]
+      }
+    ],
+    "tamsin_1": [
+      {
+        "speaker": "Tamsin",
+        "lines": [
+          "The white ship is still",
+          "there, but nobody's counting",
+          "anymore. Nice and quiet."
+        ]
+      }
+    ],
+    "statue": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A stone dog with a happy",
+          "face. The plaque says:",
+          "THE WANDERER."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "ALWAYS LEAVES. ALWAYS COMES",
+          "BACK. (It looks a lot like",
+          "Coldmountain...)"
+        ]
+      }
+    ],
+    "door_rowan": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Elder Rowan's house. It",
+          "smells of pine smoke."
+        ]
+      }
+    ],
+    "door_bram": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Bram's kitchen. Empty pots.",
+          "Somebody is hungry."
+        ]
+      }
+    ],
+    "door_cottage": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A cozy cottage. Someone is",
+          "snoring inside."
+        ]
+      }
+    ],
+    "sign_7": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Village A",
+          "Soup is shared here. Bring a",
+          "bowl. Or borrow one."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "past_chunk_pending": [
+      {
+        "speaker": "System",
+        "lines": [
+          "This area is not available",
+          "in this build yet."
+        ]
+      }
+    ],
+    "paws": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Pawprints in the mud. They",
+          "look a lot like",
+          "Coldmountain's..."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "That can't be. Can it?"
+        ]
+      }
+    ],
+    "spring_frozen": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A spring, frozen solid.",
+          "Thorns of ice grow all",
+          "around it."
+        ]
+      }
+    ],
+    "spring_flow": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The spring bubbles again.",
+          "The water is sweet and warm."
+        ]
+      }
+    ],
+    "thornhorn_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A huge boar paws the",
+          "ground. Its back is covered",
+          "in ICE THORNS."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Its eyes glow cold blue. It",
+          "does not want to be friends."
+        ]
+      }
+    ],
+    "thornhorn_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The ice thorns crack and",
+          "fall off. The boar shakes,",
+          "snorts... and trots away."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Something was stuck in its",
+          "thorns: a PACT SHARD!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Gamersnacks copies the",
+          "boar's big headbutt. He",
+          "learned BOULDER BASH!"
+        ]
+      }
+    ],
+    "grudge_intro": [
+      {
+        "speaker": "First Mate Grudge",
+        "lines": [
+          "HALT! This beach is company",
+          "property. Visitors pay a",
+          "fee. Per step."
+        ]
+      },
+      {
+        "speaker": "First Mate Grudge",
+        "lines": [
+          "You owe... let me count...",
+          "EVERYTHING. Plus tax. Pay",
+          "up, or get AUDITED!"
+        ]
+      }
+    ],
+    "grudge_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Grudge drops his ledger. A",
+          "PACT SHARD falls out of",
+          "its cover!"
+        ]
+      },
+      {
+        "speaker": "First Mate Grudge",
+        "lines": [
+          "My numbers! Mister Frost",
+          "will take my tusks for",
+          "this! (He runs off.)"
+        ]
+      }
+    ],
+    "shiplog_locked": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A big logbook, chained to",
+          "the deck. A grumpy walrus",
+          "is sitting next to it."
+        ]
+      }
+    ],
+    "shiplog": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The ship's log. On the first",
+          "page: a snowflake. SNOWSTORM",
+          "ENTERTAINMENT."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "DAY 1: Founded the company.",
+          "First asset: one island.",
+          "First deal: signed."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "DAY 2: The time door works.",
+          "The Founder says: plant the",
+          "seed in the PAST."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "In 1000 years the seed owns",
+          "the weather, the land, and",
+          "everyone's future."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "At the bottom, a note:",
+          "\"Mister Frost = our Founder.",
+          "Keep it a secret.\""
+        ]
+      }
+    ],
+    "shiplog_again": [
+      {
+        "speaker": "System",
+        "lines": [
+          "DAY 1: Founded the company.",
+          "(Snowstorm began right",
+          "here, in the Past.)"
+        ]
+      }
+    ],
+    "ysolde_hello": [
+      {
+        "speaker": "Keeper Ysolde",
+        "lines": [
+          "Welcome to the Sun Temple.",
+          "I am Ysolde, keeper of the",
+          "flame."
+        ]
+      },
+      {
+        "speaker": "Keeper Ysolde",
+        "lines": [
+          "We are the first priestesses",
+          "of this island. We keep the",
+          "sun flame and the old songs."
+        ]
+      },
+      {
+        "speaker": "Keeper Ysolde",
+        "lines": [
+          "But a cold shadow sits on",
+          "our altar and drinks the",
+          "flame. We can't get near it."
+        ]
+      },
+      {
+        "speaker": "Keeper Ysolde",
+        "lines": [
+          "It wears a Pact Shard like a",
+          "crown. If the flame goes",
+          "out, winter wins forever."
+        ]
+      }
+    ],
+    "ysolde_wait": [
+      {
+        "speaker": "Keeper Ysolde",
+        "lines": [
+          "The altar is through the",
+          "big doors, to the north.",
+          "Mind the cold."
+        ]
+      }
+    ],
+    "ysolde_after": [
+      {
+        "speaker": "Keeper Ysolde",
+        "lines": [
+          "The flame burns again! I",
+          "have a feeling our order",
+          "will last a long, long time."
+        ]
+      }
+    ],
+    "wraith_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Over the altar floats a cold",
+          "shadow with a crown of",
+          "icicles. The flame shrinks."
+        ]
+      },
+      {
+        "speaker": "Frost Wraith",
+        "lines": [
+          "...warm... give me your",
+          "warm... the Founder",
+          "promised me ALL of it..."
+        ]
+      }
+    ],
+    "wraith_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The wraith melts into mist.",
+          "The sun flame jumps up,",
+          "bright and gold!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Its crown of icicles falls",
+          "to the floor: a PACT SHARD!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Waterys reads the old prayer",
+          "carved on the altar. She",
+          "learned SANCTUARY!"
+        ]
+      }
+    ],
+    "altar_dim": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The altar's flame is tiny",
+          "and blue. Something cold is",
+          "drinking it."
+        ]
+      }
+    ],
+    "altar_lit": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The sun flame burns on the",
+          "altar. It is warm, and it",
+          "sings, very softly."
+        ]
+      }
+    ],
+    "stance": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An old carving: a fighter",
+          "in a wide, low stance, the",
+          "sword held high."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "It's the stance Deified",
+          "taught you for Sunder...",
+          "with a sunrise behind it."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "You copy the stance and",
+          "swing at the light. You",
+          "learned DAWN STRIKE!"
+        ]
+      }
+    ],
+    "stance_no": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An old carving of a fighting",
+          "stance. You can't quite",
+          "get it. Not yet."
+        ]
+      }
+    ],
+    "stance_again": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The old stance. Feet wide,",
+          "sword high, like a sunrise."
+        ]
+      }
+    ],
+    "shrine_stone": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A brand-new shrine, still",
+          "being built. Fresh stone,",
+          "fresh paint."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "In your own time, this is",
+          "where Akhir heals and",
+          "teaches. It's so new here!"
+        ]
+      }
+    ],
+    "past_learn_later": [
+      {
+        "speaker": "System",
+        "lines": [
+          "(Once your friend joins the",
+          "party, they will know it",
+          "too.)"
+        ]
+      }
+    ],
+    "sign_8": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Forest B",
+          "Let saplings finish growing",
+          "before you climb them."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_9": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Temple C",
+          "Wipe your boots. The floor",
+          "is proud of itself."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_13": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cove G",
+          "The tide has no timetable.",
+          "We have asked politely."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_10": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cave D",
+          "Mind your head. The ceiling",
+          "will not do it for you."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_11": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Hollow E",
+          "Echoes are free. Please take",
+          "only your own."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "sign_12": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Shrine F",
+          "Leave a kind thought beside",
+          "the candles."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Past era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "cdoor_locked": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A door of solid ice. Its",
+          "keyhole is shaped like a",
+          "sheet of paper."
+        ]
+      }
+    ],
+    "cdoor_open": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You hold up the First",
+          "Contract. The keyhole glows.",
+          "CLICK!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The ice door slides away.",
+          "Stairs lead down, into the",
+          "cold dark."
+        ]
+      }
+    ],
+    "look_roots": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Frozen roots, thick as arms,",
+          "block the way. Somebody",
+          "must ask them nicely."
+        ]
+      }
+    ],
+    "riddle_hello": [
+      {
+        "speaker": "Riddle Stone",
+        "lines": [
+          "WHO WALKS HERE? ANSWER ME",
+          "AND THE ROOTS WILL PART."
+        ]
+      },
+      {
+        "speaker": "Riddle Stone",
+        "lines": [
+          "I WAS PLANTED FOR PROFIT.",
+          "I GROW IN THE DARK. IN 1000",
+          "YEARS I FREEZE THE SEA."
+        ]
+      }
+    ],
+    "riddle_ok": [
+      {
+        "speaker": "Riddle Stone",
+        "lines": [
+          "CORRECT. THE ROOTS REMEMBER",
+          "THE SEED. THEY WILL LET",
+          "YOU PASS."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The frozen roots to the",
+          "east pull back."
+        ]
+      }
+    ],
+    "riddle_wrong": [
+      {
+        "speaker": "Riddle Stone",
+        "lines": [
+          "WRONG. THE ROOTS DO NOT",
+          "LAUGH. TRY AGAIN."
+        ]
+      }
+    ],
+    "riddle_done": [
+      {
+        "speaker": "Riddle Stone",
+        "lines": [
+          "GO. THE SEED IS BELOW. WE",
+          "ARE ITS ROOTS, AND WE ARE",
+          "TIRED OF BEING COLD."
+        ]
+      }
+    ],
+    "rootgate_locked": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A wall of frozen roots. In",
+          "the middle: an old keyhole",
+          "made of bark."
+        ]
+      }
+    ],
+    "rootgate_open": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Old Root Key fits! The",
+          "roots creak and curl away.",
+          "Stairs lead down."
+        ]
+      }
+    ],
+    "founder_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A great cave. In the middle,",
+          "a huge icy root beats like",
+          "a heart. Blue light."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "In front of it stands a man",
+          "in a white fur coat, writing",
+          "with a golden pen."
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "Visitors! Do you have an",
+          "appointment? No? Nobody",
+          "ever does."
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "I am the Founder of",
+          "Snowstorm Entertainment.",
+          "And this is our first asset."
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "Plant one seed today, own",
+          "the whole island tomorrow.",
+          "Now, about your exit..."
+        ]
+      }
+    ],
+    "founder_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Winter Root cracks. Blue",
+          "light pours out... and",
+          "fades. It's just old wood."
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "My seed! My first asset! Do",
+          "you know what that cost? A",
+          "thousand years!"
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "Yes, I'm from the FUTURE. I",
+          "founded Snowstorm there.",
+          "Then I came back here..."
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "...to plant that seed. In",
+          "1000 years it would freeze",
+          "the island. All ours."
+        ]
+      }
+    ],
+    "founder_after2": [
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "But you can't stop a",
+          "company. We're in every",
+          "era. The Past, the Future..."
+        ]
+      },
+      {
+        "speaker": "Founder Frost",
+        "lines": [
+          "...and the PRESENT. That's",
+          "where we close the deal.",
+          "See you there, \"heroes\"."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "He opens a door of cold",
+          "light in the air, steps",
+          "through, and is gone."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The cave shakes. The roots",
+          "crack. Time to go!"
+        ]
+      }
+    ],
+    "look_seal": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A stone door, sealed tight.",
+          "A snowflake is carved on",
+          "it. It feels very cold."
+        ]
+      }
+    ],
+    "site0": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A small stone room. On the",
+          "wall, an old carving of a",
+          "snowflake, and words:"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "SITE 0.",
+          "ACQUIRE IN 1000 YEARS."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "So this is where it",
+          "started...",
+          "(To be continued.)"
+        ]
+      }
+    ],
+    "site0_again": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "SITE 0.",
+          "ACQUIRE IN 1000 YEARS."
+        ]
+      }
+    ]
+  }
+}

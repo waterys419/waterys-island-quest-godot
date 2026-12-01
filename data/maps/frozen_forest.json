@@ -1,0 +1,162 @@
+{
+  "id": "frozen_forest",
+  "name": "Frozen Forest B",
+  "era": "future",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "f",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "ffffffffffffffffffffffffffffffff",
+    "fnnffffnnnnffffffnnnnnnffnnfffff",
+    "fnnffffnnnnffffffnnnnnnffnnfffff",
+    "fffnnnnnnnnnnnnnnnnnnnnnnnnnnfff",
+    "fffnnnnnnnnnnnnnnnnnnnnnnnnnnfff",
+    "fnnnnffffffnnnnnnffffffnnffnnfff",
+    "fnnnnffffffnnnnnnffffffnnffnnfff",
+    "fffnnnnffffnnffffnkkkkkkkkkkknnf",
+    "fffnnnnffffnnffffnkffIIIkkkkknnf",
+    "fffnnffffffnnnnnnnkffIIIkkkkkfff",
+    "fffnnffffffnnnnnnnkkkkkkkkkkkfff",
+    "fffnnffnnnnnnnnfffkkkkkkkkkkknnf",
+    "fnnnnnnnnnnnnnnnnnkkkkkkkkkkknnf",
+    "fnXnnnnnnnnnnnnnnnkkkkkkkkkkknnf",
+    "fnnnnnnnnnnnnnnnnnkkkkkkkkkkknnf",
+    "fffnnffnnffnnfffffkkkkkkkkkkkfff",
+    "fffnnffnnffnnfffffkkkkkkkkkkkfff",
+    "fffnnnnffffnnffffnkkkkkkkIIkkfff",
+    "fffnnnnffffnnffffnkkkkkkkIIfffff",
+    "fffnnnnnnffnnffnnfkkkkkkkkkfffff",
+    "fffnnnnnnffnnffnnffffnnnnnnnnfff",
+    "fffnnffnnnnnnffffffffffffnnnnfff",
+    "fffnnnnnnnnnnnnnnnnnnnnnnnnnnfff",
+    "fffnnnnnnnnnnnnnnnnnnnnnnnnnnnnf",
+    "fffffnnffnnffffffffffffnnffffnnf",
+    "fffnnffnnnnnnnnffffnnffffffnnfff",
+    "fffnnffnnnnnnnnffffnnffffffnnfff",
+    "ffffffffffffffffffffffffffffffff"
+  ],
+  "pads": [
+    {
+      "id": "frozen_forest_exit",
+      "kind": "transition",
+      "label": "Future Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        332,
+        167
+      ]
+    }
+  ],
+  "npcs": [],
+  "signs": [
+    {
+      "id": "sign_19",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_19"
+    }
+  ],
+  "chests": [
+    {
+      "id": 16,
+      "tile": [
+        28,
+        22
+      ],
+      "kind": "item",
+      "item_id": 10,
+      "amount": 2
+    },
+    {
+      "id": 17,
+      "tile": [
+        28,
+        4
+      ],
+      "kind": "gold",
+      "gold": 40
+    }
+  ],
+  "foes": [
+    {
+      "slot": 34,
+      "tile": [
+        10,
+        4
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf"
+      ]
+    },
+    {
+      "slot": 35,
+      "tile": [
+        14,
+        23
+      ],
+      "enemy": "drone",
+      "group": [
+        "drone",
+        "drone"
+      ]
+    },
+    {
+      "slot": 36,
+      "tile": [
+        12,
+        13
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf",
+        "drone"
+      ]
+    },
+    {
+      "slot": 37,
+      "tile": [
+        21,
+        17
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf",
+        "ice_wolf"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "overseer",
+      "enemy": "frost_overseer",
+      "group": [
+        "frost_overseer",
+        "drone"
+      ],
+      "tile": [
+        24,
+        13
+      ],
+      "radius": 26,
+      "flag": "OVERSEER",
+      "intro_scene": "overseer_intro",
+      "after_scene": "overseer_after",
+      "after_action": "overseer_reward"
+    }
+  ],
+  "visual_props": []
+}

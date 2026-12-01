@@ -1,0 +1,109 @@
+{
+  "scenes": {
+    "q59001_a": [
+      {"speaker": "Waterys", "lines": ["Coldmountain left again."]},
+      {"speaker": "You", "lines": ["Again?"]},
+      {"speaker": "Waterys", "lines": ["Again."]},
+      {"speaker": "You", "lines": ["I just brought him back."]},
+      {"speaker": "Waterys", "lines": ["I know."]},
+      {"speaker": "You", "lines": ["When did he leave?"]}
+    ],
+    "q59001_b": [
+      {"speaker": "Waterys", "lines": ["I don't know."]},
+      {"speaker": "You", "lines": ["I was standing right here."]},
+      {"speaker": "Waterys", "lines": ["So was I."]},
+      {"speaker": "You", "lines": ["How does he keep doing", "this?"]},
+      {"speaker": "Waterys", "lines": ["If you figure it out,", "let me know."]},
+      {"speaker": "You", "lines": ["Where did he go this", "time?"]}
+    ],
+    "q59001_c": [
+      {"speaker": "Waterys", "lines": ["The Emerald Grove.", "He wants to see it."]},
+      {"speaker": "You", "lines": ["That's surprisingly", "specific."]},
+      {"speaker": "Waterys", "lines": ["He left a note."]},
+      {"speaker": "You", "lines": ["Of course he did."]},
+      {"speaker": "Waterys", "lines": ["Take the whistle."]}
+    ],
+    "grove_clue": [
+      {"speaker": "Coldmountain", "lines": ["The next line points to", "the Sand Ruins, beyond", "the Gates."]}
+    ],
+    "stop_grove_obj": [
+      {"speaker": "System", "lines": ["Emerald Grove: 1/1", "Sightseeing done!"]}
+    ],
+    "hub_hint": [
+      {"speaker": "Waterys", "lines": ["The whistle works best", "outside town. East gate", "is that way."]}
+    ],
+    "hub_sign2": [
+      {"speaker": "Sign", "lines": ["Town A", "Welcome home. Even if you", "have only just arrived."]}
+    ],
+    "sign_1": [
+      {"speaker": "Sign", "lines": ["Forest B", "Vines ahead. Bring patience", "and your special talent."]},
+      {"speaker": "Sign", "lines": ["Present era.", "Place name: placeholder.", "[AUDREY NAMES IT]"]}
+    ],
+    "gate_mage": [
+      {"speaker": "You", "lines": ["A tiny spark. The vines", "suddenly have places", "to be."]}
+    ],
+    "gate_warrior": [
+      {"speaker": "You", "lines": ["You flex at the vines.", "They think it over,", "then move."]}
+    ],
+    "gate_rogue": [
+      {"speaker": "You", "lines": ["You spot the knot, pull", "one thread, and the", "vines unravel."]}
+    ],
+    "gate_priest": [
+      {"speaker": "You", "lines": ["You hum a blessing. The", "vines nod off and", "slide aside."]}
+    ],
+    "gate_locked": [
+      {"speaker": "You", "lines": ["Stubborn vines block", "the way. Talk to", "Waterys first?"]}
+    ],
+    "grove_gate_open": [
+      {"speaker": "System", "lines": ["The vines are open now."]}
+    ],
+    "game_saved": [
+      {"speaker": "System", "lines": ["Game saved."]}
+    ],
+    "nothing": [
+      {"speaker": "System", "lines": ["Nothing to talk about", "right now."]}
+    ],
+    "meril_hello": [
+      {"speaker": "Meril Mogwagsmith", "lines": ["Welcome, twavelew! Fwesh Sea", "Shells! Come have a look."]},
+      {"speaker": "Meril Mogwagsmith", "lines": ["Mewil Mogwagsmith, at youw", "sewvice. Take youw time."]},
+      {"speaker": "Meril Mogwagsmith", "lines": ["One shell, one use. The", "boost lasts 4 battle tuwns."]}
+    ],
+    "tuck_intro": [
+      {"speaker": "Tuck", "lines": ["I'm Tuck, foreman of", "Mine E. Last night the", "whole mine froze over."]},
+      {"speaker": "Tuck", "lines": ["Something is drilling", "down there. Not my crew.", "We all ran for it."]}
+    ],
+    "smith_hello": [
+      {"speaker": "Brindle", "lines": ["Brindle's Smithy. Sharp", "things, sturdy things.", "Have a look."]}
+    ],
+    "pip_hello": [
+      {"speaker": "Pip", "lines": ["Psst! I know everything", "that happens in town.", "Want a hint? Here:"]}
+    ],
+    "door_smithy": [
+      {"speaker": "Sign", "lines": ["Brindle's Smithy.", "The door is stuck.", "Brindle is out front."]}
+    ],
+    "portal_closed": [
+      {"speaker": "System", "lines": ["The door hums, but it is", "shut tight. Something", "drains its power."]}
+    ],
+    "slice_ruins_wip": [
+      {"speaker": "System", "lines": ["Sand Ruins lies ahead!", "The stone gate is sealed", "for now."]}
+    ],
+    "slice_overworld_wip": [
+      {"speaker": "System", "lines": ["The island road stretches", "far ahead. More lands", "will open soon!"]}
+    ],
+    "slice_house_wip": [
+      {"speaker": "Mabel", "lines": ["Welcome to the Tea House!", "Rest is free. HP and EN", "are full!"]}
+    ],
+    "look_water": [
+      {"speaker": "System", "lines": ["The water is cool and", "clear. A fish judges you."]}
+    ],
+    "look_tree": [
+      {"speaker": "System", "lines": ["A sturdy tree. It has", "seen a lot of heroes."]}
+    ],
+    "look_house": [
+      {"speaker": "System", "lines": ["A cozy little house."]}
+    ],
+    "look_door": [
+      {"speaker": "System", "lines": ["Locked. A note says:", "\"Gone fishing.\""]}
+    ]
+  }
+}

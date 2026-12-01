@@ -1,0 +1,283 @@
+{
+  "id": "buried_ruins",
+  "name": "Buried Ruins C",
+  "era": "future",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnkkkKkkkKkkkKkkkKkkkkkkkkkkkknO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnkkkkkkkkkkkkkkkkkkkOOOOOOOOOOO",
+    "OnkkkkkkkkkkkkkkkkkkkO________nO",
+    "OnkkkkkkkkkkkkkkkkkkkO_K______nO",
+    "OnkkkkkkkKkkkkkkkkkkkO________nO",
+    "OnkkkkkkkkkkkkkkKkkkkO________nO",
+    "OnkkkkkkkkkkkkkkkkkkkO________nO",
+    "OkkkkkkkkkkkkkkkkkkkkG________nO",
+    "OkXkkkkkkkkkkkkkkkkkkG________nO",
+    "OkkkkkkkkkkkkkkkkkkkkG________nO",
+    "OnkkkkkkkkkkkkkkkkkkkO________nO",
+    "OnkkkkkkkkkkkkkkkkkkkO________nO",
+    "OnkkkkKkkkkkkKkkkkkkkO________nO",
+    "OnkkkkkkkkkkkkkkkkkkkO_K______nO",
+    "OnkkkkkkkkkkkkkkkkkkkO________nO",
+    "OnkkkkkkkkkkkkkkkkkkkOOOOOOOOOOO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnkkkKkkkKkkkKkkkKkkkkkkkkkkkknO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnkkkkkkkkkkkkkkkkkkkkkkkkkkkknO",
+    "OnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "buried_ruins_exit",
+      "kind": "transition",
+      "label": "Future Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_future",
+      "spawn_px": [
+        364,
+        271
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "records",
+      "sprite": "records",
+      "tile": [
+        27,
+        13
+      ],
+      "solid": true,
+      "interaction": "future:records"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_20",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_20"
+    }
+  ],
+  "chests": [
+    {
+      "id": 18,
+      "tile": [
+        28,
+        8
+      ],
+      "kind": "item",
+      "item_id": 11,
+      "amount": 1
+    },
+    {
+      "id": 19,
+      "tile": [
+        28,
+        18
+      ],
+      "kind": "item",
+      "item_id": 12,
+      "amount": 1
+    }
+  ],
+  "foes": [
+    {
+      "slot": 38,
+      "tile": [
+        10,
+        7
+      ],
+      "enemy": "loot_box",
+      "group": [
+        "loot_box"
+      ]
+    },
+    {
+      "slot": 39,
+      "tile": [
+        14,
+        19
+      ],
+      "enemy": "pop_up_ad",
+      "group": [
+        "pop_up_ad",
+        "loot_box"
+      ]
+    },
+    {
+      "slot": 40,
+      "tile": [
+        9,
+        13
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf",
+        "pop_up_ad"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "golem",
+      "enemy": "season_golem",
+      "group": [
+        "season_golem",
+        "pop_up_ad"
+      ],
+      "tile": [
+        18,
+        13
+      ],
+      "radius": 26,
+      "flag": "GOLEM",
+      "intro_scene": "golem_intro",
+      "after_scene": "golem_after",
+      "after_action": ""
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        44,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        108,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        140,
+        40
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        188,
+        72
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        80
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        132,
+        88
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/gate.png",
+      "foot_px": [
+        172,
+        120
+      ],
+      "flag": "GOLEM"
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        52,
+        144
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        108,
+        144
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        188,
+        152
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        44,
+        184
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        76,
+        184
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        108,
+        184
+      ],
+      "flag": ""
+    },
+    {
+      "file": "future/pillar.png",
+      "foot_px": [
+        140,
+        184
+      ],
+      "flag": ""
+    }
+  ]
+}

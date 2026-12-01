@@ -1,0 +1,223 @@
+{
+  "id": "forest_b",
+  "name": "Forest B",
+  "subtitle": "Emerald Grove",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "T",
+  "spawn_px": [
+    8,
+    76
+  ],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTT..TT...TTT..TTTTT...TT..TTTTT",
+    "TT.......,....TTT....,...TTTTTTT",
+    "T..TT.........TTT.....,....TTTTT",
+    "T..TT..,...TT..TT...TT.......TTT",
+    "T........,TT...TT,..TT....,...TT",
+    "T.X............TT..............T",
+    "T....,...TTT...TT..TT...TT.....T",
+    "T........TTT...TT..TT...TT.....T",
+    "=..............TT..............=",
+    "===============VV===============",
+    "===============VV===============",
+    "=..............TT..............=",
+    "T.....,........TT........,.....T",
+    "T..TT..........TT..TT..........T",
+    "T..TT....,.....TT....TT....,...T",
+    "T..............TT..............T",
+    "T......TT.....,TT..............T",
+    "TT.....TT......TT..,.........TTT",
+    "TTT..,.........TT...........TTTT",
+    "TTTT.........,.TT...TT......TTTT",
+    "TTTTT...TT.....TT..TT.....TTTTTT",
+    "TTTTTT..TT..,..TT......TTTTTTTTT",
+    "TTTTTTT......,.TT...TTTTTTTTTTTT",
+    "TTTTTTTTT......TT.TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTT...TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "exits": {
+    "west": {
+      "target": "town_a",
+      "px": [
+        232,
+        100
+      ]
+    },
+    "east": {
+      "target": "ruins_c",
+      "px": [
+        8,
+        76
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "forest_west_road",
+      "kind": "transition",
+      "label": "< Town A",
+      "rect_tiles": [
+        0,
+        9,
+        2,
+        4
+      ],
+      "target": "town_a",
+      "spawn_px": [
+        232,
+        100
+      ]
+    },
+    {
+      "id": "forest_east_road",
+      "kind": "transition",
+      "label": "Ruins C >",
+      "rect_tiles": [
+        30,
+        9,
+        2,
+        4
+      ],
+      "target": "ruins_c",
+      "spawn_px": [
+        8,
+        76
+      ],
+      "when": "qstate>=2",
+      "locked_scene": "slice_ruins_wip"
+    },
+    {
+      "id": "forest_overworld_pad",
+      "kind": "transition",
+      "label": "EXIT",
+      "rect_tiles": [
+        1,
+        5,
+        3,
+        3
+      ],
+      "target": "ow_present",
+      "spawn_px": [
+        332,
+        167
+      ]
+    }
+  ],
+  "vine_gate": {
+    "center_px": [
+      120,
+      76
+    ],
+    "radius": 30,
+    "tiles": [
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        10
+      ],
+      [
+        15,
+        11
+      ],
+      [
+        16,
+        11
+      ]
+    ]
+  },
+  "quest_foe": {
+    "id": "quest_mossling",
+    "enemy": "mossling",
+    "px": [
+      190,
+      100
+    ],
+    "radius": 16
+  },
+  "clue_sparkle": {
+    "px": [
+      224,
+      72
+    ],
+    "trigger_x_gt": 200,
+    "trigger_y_lt": 100
+  },
+  "doors": [],
+  "npcs": [],
+  "signs": [
+    {
+      "id": "sign_forest_b",
+      "tile": [
+        4,
+        4
+      ],
+      "scene": "sign_1"
+    }
+  ],
+  "chests": [
+    {
+      "id": 0,
+      "tile": [
+        5,
+        17
+      ],
+      "kind": "item",
+      "item_id": 1,
+      "amount": 2
+    },
+    {
+      "id": 1,
+      "tile": [
+        28,
+        16
+      ],
+      "kind": "gear",
+      "gear_id": 7,
+      "amount": 1
+    },
+    {
+      "id": 103,
+      "tile": [
+        12,
+        15
+      ],
+      "kind": "gear",
+      "gear_id": 103,
+      "amount": 1
+    }
+  ],
+  "foes": [
+    {
+      "slot": 0,
+      "tile": [
+        8,
+        17
+      ],
+      "enemy": "mossling"
+    },
+    {
+      "slot": 1,
+      "tile": [
+        25,
+        4
+      ],
+      "enemy": "sprout"
+    },
+    {
+      "slot": 2,
+      "tile": [
+        23,
+        20
+      ],
+      "enemy": "sprout"
+    }
+  ]
+}

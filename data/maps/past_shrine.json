@@ -1,0 +1,167 @@
+{
+  "id": "past_shrine",
+  "name": "Shrine F",
+  "era": "past",
+  "song": "field",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "O,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O",
+    "O,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O",
+    "O,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,_P____________P_,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,_______YY_______,,,,,,,O",
+    "O,,,,,,,_______YY_______,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O_______________________,,,,,,,O",
+    "O_X______P____________P_,,,,,,,O",
+    "O_______________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,_P____________P_,,,,,,,O",
+    "O,,,,,,,________________,,,,,,,O",
+    "O,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O",
+    "O,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O",
+    "O,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,O",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "past_shrine_exit",
+      "kind": "transition",
+      "label": "Past Island",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "ow_past",
+      "spawn_px": [
+        252,
+        79
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "shrine_stone",
+      "sprite": "shrine_stone",
+      "tile": [
+        16,
+        11
+      ],
+      "solid": true,
+      "interaction": "past:shrine_stone"
+    }
+  ],
+  "chests": [],
+  "signs": [
+    {
+      "id": "sign_12",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_12"
+    }
+  ],
+  "foes": [
+    {
+      "slot": 16,
+      "tile": [
+        12,
+        18
+      ],
+      "enemy": "rimewisp",
+      "group": [
+        "rimewisp",
+        "stone_sentinel"
+      ]
+    },
+    {
+      "slot": 17,
+      "tile": [
+        20,
+        18
+      ],
+      "enemy": "rimewisp",
+      "group": [
+        "rimewisp"
+      ]
+    }
+  ],
+  "visual_props": [
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        76,
+        48
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        180,
+        48
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/altar.png",
+      "foot_px": [
+        128,
+        80
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        76,
+        112
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        180,
+        112
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        76,
+        184
+      ],
+      "flag": ""
+    },
+    {
+      "file": "past/pillar.png",
+      "foot_px": [
+        180,
+        184
+      ],
+      "flag": ""
+    }
+  ]
+}

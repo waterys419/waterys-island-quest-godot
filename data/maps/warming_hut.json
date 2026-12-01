@@ -1,0 +1,87 @@
+{
+  "id": "warming_hut",
+  "name": "Warming Hut",
+  "era": "future",
+  "song": "future",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    116,
+    127
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOHHHHHHHHHHHHHHHHHHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwCCCCCCCCwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+    "OOOOOOOHHHHHHHHXXHHHHHHHHOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "warming_hut_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        15,
+        18,
+        2,
+        2
+      ],
+      "target": "frozen_town",
+      "spawn_px": [
+        196,
+        31
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tilly",
+      "sprite": "tilly",
+      "tile": [
+        16,
+        10
+      ],
+      "solid": true,
+      "interaction": "future:tilly"
+    },
+    {
+      "id": "crystal_hut",
+      "sprite": "crystal",
+      "tile": [
+        21,
+        15
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [],
+  "chests": [],
+  "foes": [],
+  "doors": [],
+  "visual_props": []
+}

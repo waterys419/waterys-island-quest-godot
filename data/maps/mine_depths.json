@@ -1,0 +1,127 @@
+{
+  "id": "mine_depths",
+  "name": "Mine E Depths",
+  "subtitle": "Crystal Cavern",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    28,
+    95
+  ],
+  "spawn_face": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO____________________OOOOOO",
+    "OOO__________________________OOO",
+    "OOO_______________________LL_OOO",
+    "OO________________________LL__OO",
+    "OO______P______________P______OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OOZ___________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO____________________________OO",
+    "OO______P______________P______OO",
+    "OO________________________LL__OO",
+    "OO________________________LL__OO",
+    "OOO__________________________OOO",
+    "OOO__________________________OOO",
+    "OOOOOO____________________OOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {
+    "west": {
+      "target": "mine_e",
+      "px": [
+        124,
+        32
+      ]
+    }
+  },
+  "pads": [
+    {
+      "id": "depths_exit_ladder",
+      "kind": "ladder",
+      "label": "< Mine E",
+      "rect_tiles": [
+        1,
+        12,
+        3,
+        3
+      ],
+      "target": "mine_e",
+      "spawn_px": [
+        124,
+        23
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "crystal_depths",
+      "sprite": "crystal",
+      "tall": false,
+      "tile": [
+        5,
+        8
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_26",
+      "tile": [
+        6,
+        11
+      ],
+      "scene": "sign_26"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 13,
+      "tile": [
+        26,
+        7
+      ],
+      "kind": "gold",
+      "amount": 80,
+      "gold": 80
+    }
+  ],
+  "foes": [],
+  "bosses": [
+    {
+      "id": "foreman",
+      "enemy": "foreman",
+      "group": [
+        "foreman"
+      ],
+      "tile": [
+        20,
+        14
+      ],
+      "radius": 34,
+      "flag": "FOREMAN",
+      "intro_scene": "foreman_intro",
+      "after_scene": "foreman_after",
+      "after_action": ""
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "scenes": {
+    "sign_17": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Coast G",
+          "Picnic spot. Guard your",
+          "chips from ambitious gulls."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Present era.",
+          "Place name: placeholder.",
+          "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "gulls_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A flock of Sky Gulls dives",
+          "at the picnic! Their",
+          "captain wants the chips."
+        ]
+      }
+    ],
+    "gamer_join": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "Gamersnacks. Sword, armor,",
+          "chip pouch. Packed for any",
+          "emergency."
+        ]
+      },
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "This is the Crunchblade.",
+          "Sturdy sword. Excellent",
+          "name."
+        ]
+      },
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "I hit hard and stay",
+          "standing. Room for me? I",
+          "brought extra chips."
+        ]
+      },
+      {
+        "speaker": "Party",
+        "lines": [
+          "Gamersnacks joins the",
+          "party! (Fighter)"
+        ]
+      }
+    ],
+    "wban_0": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "One healing spell coming up.",
+          "Hold still. Heroically, if",
+          "needed."
+        ]
+      }
+    ],
+    "wban_1": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "That cloud looks ominous. I",
+          "refuse to let it set the",
+          "mood."
+        ]
+      }
+    ],
+    "wban_2": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "You may rest. Being brave",
+          "does not require sore feet."
+        ]
+      }
+    ],
+    "wban_3": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "I have enough light for",
+          "this. You do not have to go",
+          "alone."
+        ]
+      }
+    ],
+    "wban_4": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "The dog knows a shortcut.",
+          "The dog also thinks ponds",
+          "are roads."
+        ]
+      }
+    ],
+    "wban_5": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "When we get home, I am",
+          "making enough tea for the",
+          "entire town."
+        ]
+      }
+    ],
+    "gban_0": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "Snack Break. I patch myself",
+          "up, then get back to",
+          "swinging."
+        ]
+      }
+    ],
+    "gban_1": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "My headband is tactical. It",
+          "keeps the crumbs out of my",
+          "eyes."
+        ]
+      }
+    ],
+    "gban_2": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "This armor has one weakness.",
+          "Getting comfortable in a",
+          "chair."
+        ]
+      }
+    ],
+    "gban_3": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "The Crunchblade is sharp.",
+          "The chips are merely",
+          "enthusiastic."
+        ]
+      }
+    ],
+    "gban_4": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "I can take a hit. I would",
+          "still prefer to give one."
+        ]
+      }
+    ],
+    "gban_5": [
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "Frozen future, warm chip",
+          "pouch. We take our victories",
+          "where we can."
+        ]
+      }
+    ],
+    "duo_talk": [
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Is that chip pouch",
+          "enchanted, or have you just",
+          "packed too much?"
+        ]
+      },
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "Both. I believe in being",
+          "thoroughly prepared."
+        ]
+      },
+      {
+        "speaker": "Waterys",
+        "lines": [
+          "Good. Then I shall heal us,",
+          "and you can handle the",
+          "crunch."
+        ]
+      },
+      {
+        "speaker": "Gamersnacks",
+        "lines": [
+          "At last. A plan with a",
+          "proper snack division."
+        ]
+      }
+    ]
+  }
+}
