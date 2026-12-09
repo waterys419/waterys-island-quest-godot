@@ -179,11 +179,12 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 			var idx := int(seen.get(ks, 0))
 			seen[ks] = idx + 1
 			label += " " + char(65 + idx)
+		var starting_hp := EnemyHealth.starting_hp(edata)
 		foes.append({
 			"key": ks,
 			"name": label,
-			"hp": int(edata.get("hp", 14)),
-			"max_hp": int(edata.get("hp", 14)),
+			"hp": starting_hp,
+			"max_hp": starting_hp,
 			"atk": int(edata.get("atk", 4)),
 			"def": int(edata.get("def", 0)),
 			"xp": int(edata.get("xp", 5)),
@@ -728,6 +729,7 @@ func _damage_foe(fi: int, spow: int, magic: bool) -> Dictionary:
 	if mighty:
 		dmg += dmg / 2
 	dmg = maxi(1, dmg - int(f.get("def", 0)))
+	dmg *= GameState.debug_damage
 	dmg = mini(dmg, int(f.get("hp", 0)))
 	f["hp"] = int(f.get("hp", 0)) - dmg
 	f["flash"] = 0.25
@@ -842,11 +844,12 @@ func _summon_foe(ekey: String) -> bool:
 	var edata := DataStore.get_enemy(ekey)
 	if edata.is_empty():
 		return false
+	var starting_hp := EnemyHealth.starting_hp(edata, 12)
 	var entry := {
 		"key": ekey,
 		"name": str(edata.get("name", "Foe")),
-		"hp": int(edata.get("hp", 12)),
-		"max_hp": int(edata.get("hp", 12)),
+		"hp": starting_hp,
+		"max_hp": starting_hp,
 		"atk": int(edata.get("atk", 4)),
 		"def": int(edata.get("def", 0)),
 		"xp": int(edata.get("xp", 5)),
@@ -894,6 +897,28 @@ func _enemy_act() -> void:
 	var fname := str(f.get("name", "Foe"))
 	if _pattern_enemy_act(f, beh):
 		return
+	if str(f.get("key","")) == "kingbat":
+		var phase := b_turn % 4
+		if phase == 1:
+			_show_msg("King Bat draws a deep breath!", "Sonic Shriek next turn — Guard!", "next_enemy")
+			return
+		if phase == 2:
+			var total := 0
+			for mid in party_ids:
+				if GameState.member_alive(mid):
+					var braced := int(guard_by.get(mid,0)) == 1 or sanctuary_turns > 0
+					total += maxi(0,_hurt_member(f,mid,-2 if braced else 10))
+			AudioManager.play_sfx("hit")
+			_show_msg("King Bat unleashes Sonic Shriek!", "%d party damage. Guard muffles the blast." % total, "next_enemy")
+			return
+		if phase == 3:
+			var helpers := 0
+			for helper in foes:
+				if str(helper.get("key",""))=="bat" and int(helper.get("hp",0))>0: helpers+=1
+			if helpers<2 and _summon_foe("bat"):
+				AudioManager.play_sfx("move")
+				_show_msg("King Bat calls the roost!", "A Grumpy Bat joins the fight.", "next_enemy")
+				return
 	# Exact SNES main.c:800: Gull Captain (beh 4) whistles for another Sky Gull every 3rd turn when a slot is free!
 	if beh == 4 and (b_turn % 3) == 2 and _summon_foe("gull"):
 		AudioManager.play_sfx("move")
@@ -1078,6 +1103,9 @@ func _advance_win() -> void:
 		GameState.foe_down = true
 	else:
 		GameState.foes_dead[enemy_slot] = true
+		for foe in DataStore.get_map(GameState.map_id).get("foes",[]):
+			if int(foe.get("slot",-1))==enemy_slot and foe.has("guard_flag"):
+				GameState.flags[str(foe.guard_flag)] = true
 	GameState.save_game()
 	active = false
 	visible = false

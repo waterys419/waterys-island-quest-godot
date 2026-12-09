@@ -18,7 +18,7 @@ const SONG_FILES := {
 	"past": "res://assets/audio/past.wav",
 	"tower": "res://assets/audio/tower.wav",
 	"future": "res://assets/audio/future.wav",
-	"title": "res://assets/audio/title.wav",
+	"title": "res://assets/audio/title.mp3",
 	"town": "res://assets/audio/town.wav",
 	"field": "res://assets/audio/forest.wav",
 	"forest": "res://assets/audio/forest.wav",

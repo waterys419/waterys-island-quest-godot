@@ -1,16 +1,16 @@
 class_name TravelMenu
 extends Control
-## Present Island waystone travel picker opened from Town A's carved stone X pad once Coast/Tuck paths unlock.
+## Present Island waystone travel picker opened from Turtle Town's carved stone X pad once Coast/Tuck paths unlock.
 
 signal destination_chosen(map_id: String, spawn_px: Vector2)
 signal cancelled
 
 const DESTS := [
-	{"id": "coast_g",  "label": "Coast G (South-West)", "spawn": Vector2(16, 96)},
-	{"id": "cave_d",   "label": "Cave D (North-West)",  "spawn": Vector2(32, 96)},
-	{"id": "shrine_f", "label": "Shrine F (North)",     "spawn": Vector2(32, 96)},
-	{"id": "mine_e",   "label": "Mine E (North-East)",  "spawn": Vector2(32, 96)},
-	{"id": "",         "label": "Stay in Town A",       "spawn": Vector2(-1, -1)},
+	{"id": "coast_g",  "label": "Snackwreck Beach (South-West)", "spawn": Vector2(16, 96)},
+	{"id": "cave_d",   "label": "King Bat's Grotto (North-West)",  "spawn": Vector2(32, 96)},
+	{"id": "shrine_f", "label": "Tortuga Temple (North)",     "spawn": Vector2(32, 96)},
+	{"id": "mine_e",   "label": "Frostcopper Mine (North-East)",  "spawn": Vector2(32, 96)},
+	{"id": "",         "label": "Stay in Turtle Town",       "spawn": Vector2(-1, -1)},
 ]
 
 var active: bool = false
@@ -28,8 +28,8 @@ func _ready() -> void:
 	add_child(dim)
 
 	var panel := Panel.new()
-	panel.position = Vector2(64, 34)
-	panel.size = Vector2(256, 146)
+	panel.position = Vector2(36, 34)
+	panel.size = Vector2(312, 146)
 	panel.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
 	add_child(panel)
 
@@ -39,14 +39,14 @@ func _ready() -> void:
 
 	var sep := ColorRect.new()
 	sep.position = Vector2(10, 24)
-	sep.size = Vector2(236, 1)
+	sep.size = Vector2(292, 1)
 	sep.color = Color("#8fb0f0", 0.55)
 	panel.add_child(sep)
 
 	for i in range(DESTS.size()):
 		var lbl := UiTheme.make_label("", 8, UiTheme.COL_TEXT)
 		lbl.position = Vector2(14, 30 + i * 18)
-		lbl.size = Vector2(228, 14)
+		lbl.size = Vector2(284, 14)
 		panel.add_child(lbl)
 		_row_lbls.append(lbl)
 
@@ -60,11 +60,11 @@ func open_travel() -> void:
 	# Pre-highlight the current objective destination for smooth play!
 	if GameState.gamersnacks_joined:
 		if not GameState.flags.has("LANTERN"):
-			sel = 1 # Cave D
+			sel = 1 # King Bat's Grotto
 		elif not GameState.flags.has("EMBER"):
-			sel = 2 # Shrine F
+			sel = 2 # Tortuga Temple
 		elif not GameState.flags.has("FOREMAN"):
-			sel = 3 # Mine E
+			sel = 3 # Frostcopper Mine
 	active = true
 	visible = true
 	AudioManager.play_sfx("confirm")

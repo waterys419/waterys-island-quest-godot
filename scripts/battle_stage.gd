@@ -1,8 +1,8 @@
 class_name BattleStage
 extends Node2D
-## Layered 1:1 art-v2 Emerald Grove Battle Stage (renders on layer 0 under HD2DLightingLayer & UILayer).
+## Layered 1:1 art-v2 Mossback Woods Battle Stage (renders on layer 0 under HD2DLightingLayer & UILayer).
 ## Auto-uses Besty's battle/grove-bg.png when present; otherwise composes a crisp multi-depth
-## Emerald Grove clearing using art-v2 grass variants, pebble path, layered trees, bushes,
+## Mossback Woods clearing using art-v2 grass variants, pebble path, layered trees, bushes,
 ## flowers, rocks, directional shadows, Hero (class sprite!), Coldmountain, and enemy.
 
 const ALLY_FEET: Array[Vector2] = [Vector2(228.0, 212.0), Vector2(310.0, 222.0), Vector2(160.0, 222.0)]
@@ -51,17 +51,18 @@ func _draw() -> void:
 
 	# 1. Dedicated battle background if Besty delivered battle/grove-bg.png, else layered art-v2 grove!
 	var ext_bg := AssetStore.get_v2_battle_bg_tex(GameState.map_id)
+	var dungeon_family := AssetStore.get_battle_dungeon_family(GameState.map_id)
 	if ext_bg != null:
 		draw_texture_rect(ext_bg, Rect2(0, 0, 768, 432), false)
 	else:
-		# Deep lush Emerald Grove canopy backdrop at top (no hard flat edge!)
+		# Deep lush Mossback Woods canopy backdrop at top (no hard flat edge!)
 		draw_rect(Rect2(0, 0, 768, 96), Color("#0d2219"))
 		var canopy_tex := AssetStore.get_v2_tex("forest/canopy-fill.png")
 		if canopy_tex != null:
 			for gy in range(0, 4):
 				for gx in range(0, 24):
 					draw_texture_rect(canopy_tex, Rect2(float(gx * 32), float(gy * 32), 32.0, 32.0), false, Color(0.58, 0.72, 0.64, 1.0))
-		# 6-variant seamless 32x32 Emerald Grove floor filling the battle clearing
+		# 6-variant seamless 32x32 Mossback Woods floor filling the battle clearing
 		for gy in range(3, 14):
 			for gx in range(0, 24):
 				var vidx := posmod(gx * 7 + gy * 13, 6)
@@ -75,7 +76,7 @@ func _draw() -> void:
 			for gx in range(0, 24):
 				draw_texture_rect(path_h, Rect2(float(gx * 32), 188.0, 32.0, 32.0), false)
 
-		# Deep rear canopy treeline + foreground Emerald Grove treeline (exact 1:1 manifest sizes!)
+		# Deep rear canopy treeline + foreground Mossback Woods treeline (exact 1:1 manifest sizes!)
 		var t_oak := AssetStore.get_v2_tex("objects/tree-oak.png")
 		var t_tall := AssetStore.get_v2_tex("objects/tree-tall.png")
 		var t_gold := AssetStore.get_v2_tex("objects/tree-golden.png")
@@ -132,7 +133,7 @@ func _draw() -> void:
 			for tp in [Vector2(272, 226), Vector2(376, 166), Vector2(582, 162)]:
 				draw_texture_rect(tuft, Rect2(tp, Vector2(24, 24)), false)
 
-	# 2. Coast G & Ruins C placeholder arenas (until dedicated art-v2 battle backgrounds land)
+	# 2. Snackwreck Beach & Shellstone Ruins placeholder arenas (until dedicated art-v2 battle backgrounds land)
 	if GameState.map_id == "coast_g" and ext_bg == null:
 		# Bright sunny coastal sky + animated sparkling turquoise sea + rippled golden sand beach!
 		draw_rect(Rect2(0, 0, 768, 92), Color("#6ec8f5"))
@@ -158,7 +159,7 @@ func _draw() -> void:
 		var ptex := AssetStore.get_v2_coast_picnic_tex()
 		if ptex != null:
 			draw_texture_rect(ptex, Rect2(22.0, 178.0, 64.0, 48.0), false)
-	elif GameState.map_id == "cave_d" and ext_bg == null:
+	elif dungeon_family == "cave" and ext_bg == null:
 		draw_rect(Rect2(0, 0, 768, 432), Color("#262230"))
 		draw_rect(Rect2(0, 0, 768, 120), Color("#171421"))
 		for gy in range(4, 14):
@@ -166,7 +167,7 @@ func _draw() -> void:
 				var ft := AssetStore.get_v2_ruins_tile_variant("floor", posmod(gx * 5 + gy * 7, 3))
 				if ft != null:
 					draw_texture_rect(ft, Rect2(float(gx * 32), float(gy * 32), 32.0, 32.0), false, Color(0.58, 0.56, 0.68, 1.0))
-	elif (GameState.map_id == "mine_e" or GameState.map_id == "mine_depths") and ext_bg == null:
+	elif dungeon_family == "mine" and ext_bg == null:
 		draw_rect(Rect2(0, 0, 768, 432), Color("#1d2a3d"))
 		draw_rect(Rect2(0, 0, 768, 120), Color("#111b29"))
 		for gy in range(4, 14):
@@ -174,7 +175,7 @@ func _draw() -> void:
 				var ft := AssetStore.get_v2_ruins_tile_variant("floor", posmod(gx * 5 + gy * 7, 3))
 				if ft != null:
 					draw_texture_rect(ft, Rect2(float(gx * 32), float(gy * 32), 32.0, 32.0), false, Color(0.54, 0.68, 0.84, 1.0))
-	elif GameState.map_id == "shrine_f" and ext_bg == null:
+	elif dungeon_family == "shrine" and ext_bg == null:
 		draw_rect(Rect2(0, 0, 768, 432), Color("#383440"))
 		draw_rect(Rect2(0, 0, 768, 110), Color("#231f2e"))
 		for gy in range(3, 14):

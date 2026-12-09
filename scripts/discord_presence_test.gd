@@ -17,7 +17,7 @@ func run() -> void:
 	assert(adapter.client._ready_received)
 	adapter.client._handle_frame(2, {})
 	assert(not adapter.client._ready_received)
-	adapter.client.set_activity(adapter.activity_for_map("Town A"))
+	adapter.client.set_activity(adapter.activity_for_map("Turtle Town"))
 	assert(adapter.client._activity_dirty)
 	print("DISCORD_ADAPTER_OK: app ID, all map names, stable timestamp, headless no-op, READY/CLOSE/reconnect state")
 	quit()

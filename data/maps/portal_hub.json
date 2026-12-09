@@ -54,7 +54,7 @@
     {
       "id": "portal_exit_pad",
       "kind": "transition",
-      "label": "< Town A",
+      "label": "< Turtle Town",
       "rect_tiles": [
         1,
         12,

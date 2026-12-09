@@ -4,7 +4,7 @@ extends Node
 ##
 ## Member 0 keeps the original hero fields (lv/xp/hp/en) so existing menu/smoke callers stay
 ## source-compatible. Waterys is member 1 and lives in `member_state`; every stat helper takes
-## an optional member id. Ruins C extras are bootstrapped here because this job's allowed edit
+## an optional member id. Shellstone Ruins extras are bootstrapped here because this job's allowed edit
 ## list deliberately leaves DataStore untouched.
 
 const DEFAULT_SAVE_PATH := "user://waterys_quest_save.json"
@@ -12,9 +12,57 @@ const WATERYS_MEMBER := 1
 const GAMER_MEMBER := 2
 const COAT_NAMES := ["Brown", "Snowy White", "Sunset Gold"]
 
+var god_mode := false # Any debug option active; normal saves stay paused.
+var debug_invincible := false
+var debug_damage := 1
+var debug_infinite_en := false
+var _debug_snapshot: Dictionary = {}
+var _debug_foes: Dictionary = {}
+
+func debug_label() -> String:
+	var options: Array[String] = []
+	if debug_invincible: options.append("Invincible")
+	if debug_damage != 1: options.append("Damage %dx" % debug_damage)
+	if debug_infinite_en: options.append("Infinite EN")
+	return "DEBUG: " + " / ".join(options) + " · saves paused"
+
+func set_debug_option(key: String, value: Variant) -> void:
+	match key:
+		"invincible": debug_invincible = bool(value)
+		"damage": debug_damage = int(value) if int(value) in [1,2,5,10] else 1
+		"infinite_en": debug_infinite_en = bool(value)
+	set_god_mode(debug_invincible or debug_damage != 1 or debug_infinite_en)
+
+func set_god_mode(enabled: bool) -> void:
+	if enabled == god_mode: return
+	if enabled:
+		_debug_snapshot = _save_payload().duplicate(true)
+		_debug_foes = foes_dead.duplicate(true)
+		god_mode = true
+	else:
+		god_mode = false
+		debug_invincible = false
+		debug_damage = 1
+		debug_infinite_en = false
+		if not _debug_snapshot.is_empty():
+			_apply_save_payload(_debug_snapshot)
+			foes_dead = _debug_foes.duplicate(true)
+		_debug_snapshot.clear()
+		_debug_foes.clear()
+
 var save_path: String = DEFAULT_SAVE_PATH
 
 var hero_class: int = 0
+var custom_hero_name: String = ""
+const HERO_NAME_LIMIT := 7
+
+func clean_hero_name(value: String) -> String:
+	var cleaned := ""
+	for character in value.strip_edges():
+		if character in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '-":
+			cleaned += character
+	return cleaned.left(HERO_NAME_LIMIT).strip_edges()
+
 var qstate: int = 0            # 0=start, 1=talked to Waterys, 2=Ruins clue, 3=finale seen, 4=coat picked + Waterys joined
 var gate_open: bool = false
 var foe_down: bool = false     # Quest Mossling defeated
@@ -80,7 +128,7 @@ func _bootstrap_ruins_data() -> void:
 					break
 			if not exists:
 				DataStore.goals.append(g)
-	for extra_map in ["ruins_c", "coast_g", "cave_d", "shrine_f", "mine_e", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"]:
+	for extra_map in ["ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"]:
 		var md := _read_json_dict("res://data/maps/%s.json" % extra_map)
 		if not md.is_empty():
 			DataStore.maps[extra_map] = md
@@ -128,6 +176,7 @@ func _ensure_member_slots(member_id: int) -> void:
 
 func new_game(cls_id: int) -> void:
 	hero_class = clampi(cls_id, 0, 3)
+	custom_hero_name = ""
 	qstate = 0
 	gate_open = false
 	foe_down = false
@@ -184,6 +233,8 @@ func active_party_ids() -> Array[int]:
 
 
 func hero_name() -> String:
+	if not custom_hero_name.is_empty():
+		return custom_hero_name
 	return str(DataStore.get_class_data(hero_class).get("name", "HERO"))
 
 
@@ -266,6 +317,7 @@ func member_hp(member_id: int) -> int:
 
 
 func member_en(member_id: int) -> int:
+	if debug_infinite_en: return member_max_en(member_id)
 	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
 		_ensure_member_state(member_id)
 		return clampi(int(member_state[member_id].get("en", 0)), 0, member_max_en(member_id))
@@ -541,6 +593,7 @@ func cast_field_skill(caster_id: int, skill_id: int, target_id: int) -> Dictiona
 
 
 func damage_member(member_id: int, amount: int) -> int:
+	if debug_invincible: return 0
 	var before := member_hp(member_id)
 	member_set_hp(member_id, before - maxi(0, amount))
 	return before - member_hp(member_id)
@@ -679,42 +732,42 @@ func dog_shown() -> bool:
 
 
 func get_current_goal() -> Dictionary:
-	## Exact SNES main.c:378-390 goal progression (Town A -> Forest B -> Ruins C -> Waterys -> Coast G -> Tuck -> Lantern -> Ember -> Foreman -> Portal).
+	## Exact SNES main.c:378-390 goal progression (Turtle Town -> Mossback Woods -> Shellstone Ruins -> Waterys -> Snackwreck Beach -> Tuck -> Lantern -> Ember -> Foreman -> Portal).
 	if qstate == 0:
-		return {"line1": "Talk to Waterys in", "line2": "the middle of Town A."}
+		return {"line1": "Talk to Waterys in", "line2": "the middle of Turtle Town."}
 	if qstate == 1:
-		return {"line1": "Find Coldmountain in", "line2": "Forest B (east exit)."}
+		return {"line1": "Find Coldmountain in", "line2": "Mossback Woods (east exit)."}
 	if qstate == 2:
-		return {"line1": "Follow the clue to", "line2": "Ruins C (east of B)."}
+		return {"line1": "Follow the clue to", "line2": "Shellstone Ruins (east of Mossback Woods)."}
 	if qstate == 3:
-		return {"line1": "Tell Waterys what", "line2": "happened (Town A)."}
+		return {"line1": "Tell Waterys what", "line2": "happened (Turtle Town)."}
 	if not waterys_joined:
-		return {"line1": "Talk to Waterys in", "line2": "Town A."}
+		return {"line1": "Talk to Waterys in", "line2": "Turtle Town."}
 	if not gamersnacks_joined:
-		return {"line1": "A picnic at Coast G", "line2": "(south-west) needs help!"}
+		return {"line1": "A picnic at Snackwreck Beach", "line2": "(south-west) needs help!"}
 	if not flags.has("TUCK"):
-		return {"line1": "Talk to Foreman Tuck", "line2": "in Town A."}
+		return {"line1": "Talk to Foreman Tuck", "line2": "in Turtle Town."}
 	if not flags.has("LANTERN"):
-		return {"line1": "Get Tuck's lantern in", "line2": "Cave D (north-west)."}
+		return {"line1": "Get Tuck's lantern in", "line2": "King Bat's Grotto (north-west)."}
 	if not flags.has("EMBER"):
-		return {"line1": "Get the Warm Ember in", "line2": "Shrine F (north)."}
+		return {"line1": "Get the Warm Ember in", "line2": "Tortuga Temple (north)."}
 	if not flags.has("FOREMAN"):
-		return {"line1": "Stop the drilling in", "line2": "Mine E (north-east)."}
+		return {"line1": "Stop the drilling in", "line2": "Frostcopper Mine (north-east)."}
 	if not flags.has("PORTAL"):
-		return {"line1": "The portal door in", "line2": "Town A is open!"}
+		return {"line1": "The portal door in", "line2": "Turtle Town is open!"}
 	if flags.has("FUT_ARRIVED"):
 		if not flags.has("PIP_MET"):
-			return {"line1": "Find people in Frozen", "line2": "Town A (Future, north-west)."}
+			return {"line1": "Find people in Frozen", "line2": "Turtle Town (Future, north-west)."}
 		if not flags.has("OVERSEER"):
-			return {"line1": "Get the Heat Coil in", "line2": "Frozen Forest B (north-east)"}
+			return {"line1": "Get the Heat Coil in", "line2": "Frozen Mossback Woods (north-east)"}
 		if not flags.has("HEARTH"):
-			return {"line1": "Put the Heat Coil in the", "line2": "Hearth (Frozen Town A)."}
+			return {"line1": "Put the Heat Coil in the", "line2": "Hearth (Frozen Turtle Town)."}
 		if not flags.has("RECORDS") and not flags.has("HRSHADE"):
-			return {"line1": "Search the records in", "line2": "Buried Ruins C (south-east)."}
+			return {"line1": "Search the records in", "line2": "Buried Shellstone Ruins (south-east)."}
 		if not flags.has("HRSHADE"):
-			return {"line1": "Get the keycard from HR in", "line2": "Ice Cave D (north-west)."}
+			return {"line1": "Get the keycard from HR in", "line2": "Ice Grotto (north-west)."}
 		if not flags.has("PIP_CARD"):
-			return {"line1": "Show Pip the keycard", "line2": "(Frozen Town A)."}
+			return {"line1": "Show Pip the keycard", "line2": "(Frozen Turtle Town)."}
 		if not flags.has("GATE1"):
 			return {"line1": "Swipe the keycard at", "line2": "Snowstorm Tower, north-east."}
 		if not flags.has("SW_B"):
@@ -724,21 +777,21 @@ func get_current_goal() -> Dictionary:
 		if not flags.has("EXEC"):
 			return {"line1": "Stop VP Frostbyte at the", "line2": "top of Snowstorm Tower!"}
 		if not flags.has("SITE0"):
-			return {"line1": "Go to the Past: the door", "line2": "in Deep Hollow E is open."}
+			return {"line1": "Go to the Past: the door", "line2": "in Frostroot Cavern is open."}
 		if not flags.has("ROWAN_MET"):
-			return {"line1": "Ask about SITE 0 in", "line2": "Village A (Past)."}
+			return {"line1": "Ask about SITE 0 in", "line2": "Turtleberry Hollow (Past)."}
 		if not flags.has("THORNHORN"):
-			return {"line1": "Calm the wild boar in", "line2": "Old Forest B (north-east)."}
+			return {"line1": "Calm the wild boar in", "line2": "Old Mossback Woods (north-east)."}
 		if not flags.has("GRUDGE"):
-			return {"line1": "Find the white ship at", "line2": "Cove G (south-west)."}
+			return {"line1": "Find the white ship at", "line2": "Pearlscale Inlet (south-west)."}
 		if not flags.has("WRAITH"):
-			return {"line1": "Save the sun flame in", "line2": "Temple C (south-east)."}
+			return {"line1": "Save the sun flame in", "line2": "Shellspire Temple (south-east)."}
 		if not flags.has("CONTRACT"):
 			return {"line1": "Bring the 3 Pact Shards", "line2": "to Elder Rowan."}
 		if not flags.has("CDOOR"):
-			return {"line1": "Open the Contract Door", "line2": "in Deep Hollow E."}
+			return {"line1": "Open the Contract Door", "line2": "in Frostroot Cavern."}
 		if not flags.has("FOUNDER"):
-			return {"line1": "Find the Frost Seed, deep", "line2": "under Deep Hollow E."}
+			return {"line1": "Find the Frost Seed, deep", "line2": "under Frostroot Cavern."}
 		return {"line1": "To be continued: the", "line2": "final act! (next update)"}
 	return {"line1": "Explore the Past and", "line2": "the Future (portal)."}
 
@@ -747,7 +800,7 @@ func has_save() -> bool:
 	return FileAccess.file_exists(save_path)
 
 
-func save_game() -> bool:
+func _save_payload() -> Dictionary:
 	var inv_str: Dictionary = {}
 	for k in inv.keys():
 		inv_str[str(k)] = int(inv[k])
@@ -768,6 +821,7 @@ func save_game() -> bool:
 	var payload := {
 		"version": 4,
 		"hero_class": hero_class,
+		"hero_name": custom_hero_name,
 		"qstate": qstate,
 		"gate_open": gate_open,
 		"foe_down": foe_down,
@@ -791,6 +845,12 @@ func save_game() -> bool:
 		"flags": flags,
 		"members": members_out
 	}
+	return payload
+
+
+func save_game() -> bool:
+	if god_mode: return true # Testing never writes normal progression.
+	var payload := _save_payload()
 	var f := FileAccess.open(save_path, FileAccess.WRITE)
 	if f == null:
 		push_error("GameState: could not write save file %s" % save_path)
@@ -807,8 +867,12 @@ func load_game() -> bool:
 	var parsed: Variant = JSON.parse_string(raw)
 	if typeof(parsed) != TYPE_DICTIONARY:
 		return false
-	var d: Dictionary = parsed
+	return _apply_save_payload(parsed)
+
+
+func _apply_save_payload(d: Dictionary) -> bool:
 	hero_class = clampi(int(d.get("hero_class", 0)), 0, 3)
+	custom_hero_name = clean_hero_name(str(d.get("hero_name", ""))) if d.get("hero_name", "") is String else ""
 	qstate = int(d.get("qstate", 0))
 	gate_open = bool(d.get("gate_open", false))
 	foe_down = bool(d.get("foe_down", false))

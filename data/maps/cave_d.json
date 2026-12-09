@@ -1,55 +1,82 @@
 {
   "id": "cave_d",
-  "name": "Cave D",
-  "subtitle": "Echo Cavern",
+  "name": "King Bat's Grotto",
+  "subtitle": "Echo Cavern \u00b7 Floor 1 of 4",
+  "era": "present",
   "song": "dungeon",
-  "width": 32,
-  "height": 28,
+  "width": 72,
+  "height": 56,
   "border_tile": "O",
   "spawn_px": [
     28,
     95
   ],
   "spawn_face": 3,
-  "rows": [
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OO________OOOOO___OOOOO_______OO",
-    "OO________OOOOO___OOOOO_______OO",
-    "O_____________________________OO",
-    "O_X___________________________OO",
-    "O_____________________________OO",
-    "OO________OOOOO___OOOOO_______OO",
-    "OO________OOOOO___OOOOO_______OO",
-    "OOOOOOOOOOOOOOO___OOOOO_______OO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOO_________OOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  "dungeon_family": "cave_d",
+  "cave_floor": 0,
+  "visual_palette": [
+    "#c2a481",
+    "#75624f",
+    "#e9bd73"
   ],
-  "exits": {
-    "west": {
-      "target": "ow_present",
-      "px": [
-        108,
-        127
-      ]
-    }
-  },
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO_________OOOOOOOOO_________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO_________OOO_______________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOO_______________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOO_______________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOO______________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO_____________________OOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO________________OOOOOOOOOOOOOO_________OOOOOOOOOOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________OO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________OOOOOOO_________OOOOOOO",
+    "OOOOOOOOOO_________OOOOOOOOOOOOOOOOO_____________OOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO_________OOOOOOOOOOOOOOOOO__________________OOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO____________________________________________OOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO____________________________________________OOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO____________________________________________OOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO____________________________________________OOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO___________________________________OOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO_________OOOOOOOOOOOOOOOOO_________OOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOO_________OOOOOOOOOOOOOOOOO_________OOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
   "pads": [
     {
       "id": "cave_exit_pad",
@@ -66,6 +93,23 @@
         108,
         127
       ]
+    },
+    {
+      "id": "cave_0_down",
+      "kind": "ladder",
+      "label": "DOWN",
+      "rect_tiles": [
+        13,
+        48,
+        3,
+        3
+      ],
+      "target": "cave_d_b2",
+      "spawn_px": [
+        88,
+        51
+      ],
+      "guard_slot": 250
     }
   ],
   "doors": [],
@@ -83,54 +127,33 @@
   "sparkles": [],
   "chests": [
     {
-      "id": 5,
+      "id": 2000,
       "tile": [
-        16,
-        4
-      ],
-      "kind": "flag",
-      "flag": "LANTERN",
-      "label": "Tuck's Lantern"
-    },
-    {
-      "id": 6,
-      "tile": [
-        13,
-        23
+        54,
+        47
       ],
       "kind": "item",
-      "item_id": 2,
-      "amount": 1
-    },
-    {
-      "id": 7,
-      "tile": [
-        28,
-        16
-      ],
-      "kind": "gear",
-      "gear_id": 6,
-      "amount": 1
+      "item_id": 1,
+      "amount": 2
     }
   ],
   "foes": [
     {
       "slot": 22,
       "tile": [
-        5,
-        16
+        18,
+        6
       ],
       "enemy": "bat",
       "group": [
-        "bat",
         "bat"
       ]
     },
     {
       "slot": 23,
       "tile": [
-        16,
-        6
+        36,
+        22
       ],
       "enemy": "mole",
       "group": [
@@ -140,44 +163,38 @@
     {
       "slot": 24,
       "tile": [
-        16,
-        21
-      ],
-      "enemy": "bat",
-      "group": [
-        "bat"
-      ]
-    },
-    {
-      "slot": 25,
-      "tile": [
-        26,
-        14
+        60,
+        40
       ],
       "enemy": "bat",
       "group": [
         "bat",
         "mole"
       ]
+    },
+    {
+      "slot": 250,
+      "tile": [
+        14,
+        49
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat",
+        "mole"
+      ],
+      "stationary": true,
+      "guard_flag": "CAVE_GUARD_0"
     }
   ],
-  "bosses": [
-    {
-      "id": "kingbat",
-      "enemy": "kingbat",
-      "group": [
-        "kingbat",
-        "bat"
-      ],
-      "tile": [
-        16,
-        10
-      ],
-      "radius": 26,
-      "flag": "KINGBAT",
-      "intro_scene": "kingbat_intro",
-      "after_scene": "kingbat_after",
-      "after_action": ""
+  "bosses": [],
+  "exits": {
+    "west": {
+      "target": "ow_present",
+      "px": [
+        108,
+        127
+      ]
     }
-  ]
+  }
 }

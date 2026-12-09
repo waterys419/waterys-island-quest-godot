@@ -118,10 +118,10 @@
       "id": "kingbat",
       "name": "King Bat",
       "sprite": "kingbat",
-      "hp": 70,
-      "atk": 7,
-      "def": 1,
-      "xp": 30,
+      "hp": 100,
+      "atk": 8,
+      "def": 2,
+      "xp": 40,
       "gold": 25,
       "drop_item": 1,
       "drop_gear": -1,
@@ -820,7 +820,7 @@
     {
       "qstate": 3,
       "line1": "Tell Waterys",
-      "line2": "back in Town A."
+      "line2": "back in Turtle Town."
     },
     {
       "qstate": 4,

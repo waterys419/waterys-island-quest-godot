@@ -17,7 +17,7 @@
       {"speaker": "You", "lines": ["Where did he go this", "time?"]}
     ],
     "q59001_c": [
-      {"speaker": "Waterys", "lines": ["The Emerald Grove.", "He wants to see it."]},
+      {"speaker": "Waterys", "lines": ["The Mossback Woods.", "He wants to see it."]},
       {"speaker": "You", "lines": ["That's surprisingly", "specific."]},
       {"speaker": "Waterys", "lines": ["He left a note."]},
       {"speaker": "You", "lines": ["Of course he did."]},
@@ -27,16 +27,16 @@
       {"speaker": "Coldmountain", "lines": ["The next line points to", "the Sand Ruins, beyond", "the Gates."]}
     ],
     "stop_grove_obj": [
-      {"speaker": "System", "lines": ["Emerald Grove: 1/1", "Sightseeing done!"]}
+      {"speaker": "System", "lines": ["Mossback Woods: 1/1", "Sightseeing done!"]}
     ],
     "hub_hint": [
       {"speaker": "Waterys", "lines": ["The whistle works best", "outside town. East gate", "is that way."]}
     ],
     "hub_sign2": [
-      {"speaker": "Sign", "lines": ["Town A", "Welcome home. Even if you", "have only just arrived."]}
+      {"speaker": "Sign", "lines": ["Turtle Town", "Welcome home. Even if you", "have only just arrived."]}
     ],
     "sign_1": [
-      {"speaker": "Sign", "lines": ["Forest B", "Vines ahead. Bring patience", "and your special talent."]},
+      {"speaker": "Sign", "lines": ["Mossback Woods", "Vines ahead. Bring patience", "and your special talent."]},
       {"speaker": "Sign", "lines": ["Present era.", "Place name: placeholder.", "[AUDREY NAMES IT]"]}
     ],
     "gate_mage": [
@@ -69,7 +69,7 @@
       {"speaker": "Meril Mogwagsmith", "lines": ["One shell, one use. The", "boost lasts 4 battle tuwns."]}
     ],
     "tuck_intro": [
-      {"speaker": "Tuck", "lines": ["I'm Tuck, foreman of", "Mine E. Last night the", "whole mine froze over."]},
+      {"speaker": "Tuck", "lines": ["I'm Tuck, foreman of", "Frostcopper Mine. Last night the", "whole mine froze over."]},
       {"speaker": "Tuck", "lines": ["Something is drilling", "down there. Not my crew.", "We all ran for it."]}
     ],
     "smith_hello": [

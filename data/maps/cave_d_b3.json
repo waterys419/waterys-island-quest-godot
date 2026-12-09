@@ -1,0 +1,192 @@
+{
+  "id": "cave_d_b3",
+  "name": "King Bat's Grotto \u2014 Crystal Passages",
+  "subtitle": "Crystal Passages \u00b7 Floor 3 of 4",
+  "era": "present",
+  "song": "dungeon",
+  "width": 72,
+  "height": 56,
+  "border_tile": "O",
+  "spawn_px": [
+    440,
+    67
+  ],
+  "spawn_face": 3,
+  "dungeon_family": "cave_d",
+  "cave_floor": 2,
+  "visual_palette": [
+    "#b3a3d6",
+    "#62567c",
+    "#ba9cff"
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO______________OOOOOOOOOOOOOOOOOOOO_________OOOOOOO_________OOOOOOO",
+    "OOOOOO______________OOOOOO_______________________OOOOOOO_________OOOOOOO",
+    "OOO_________________OOOOOO_______________________________________OOOOOOO",
+    "OOO_________________OOOOOO_______________________________________OOOOOOO",
+    "OOO_________________OOOOOO_______________________________________OOOOOOO",
+    "OOO_________________OOOOOO_______________________________________OOOOOOO",
+    "OOO_________________OOOOOO_______________________________________OOOOOOO",
+    "OOO_________________OOOOOO______OOOOOOOO_________OOOOOOO_________OOOOOOO",
+    "OOO_________________OOOOOO______OOOOOOOO_________OOOOOOO_________OOOOOOO",
+    "OOO_________________OOOOOO______OOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOO_________________OOOOOO______OOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO______________OOOOOO______OOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO______________OOOOOO______OOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOO_____________________OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOO_____________________OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOO_____________________OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOO_____________________OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOO_____________________OOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOO_______________________OOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOO_________OOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOO_________________________OOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOO_________________________OOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOO_________________________OOOOOOO",
+    "OOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOO_________________________OOOOOOO",
+    "OOOOOOOOOOO_________OOOOOOOOOO_________O_________________________OOOOOOO",
+    "OOOOOOOOOOO_________OOOOOOOOOO_________O_________OOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOO____________________________O_________OOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOO____________________________OOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOO____________________________OOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOO____________________________OOOOOOOOOOOOOOOOOOO_____OOOOOOOOO",
+    "OOOOOOOOOOO____________________________OOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOO_________OOOOOOOOOO_________OOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOO_________OOOOOOOOOO_________OOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOO______________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_________OOOOOOOOOOOOOOOOO_________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "cave_2_up",
+      "kind": "ladder",
+      "label": "UP",
+      "rect_tiles": [
+        59,
+        9,
+        3,
+        3
+      ],
+      "target": "cave_d_b2",
+      "spawn_px": [
+        472,
+        107
+      ]
+    },
+    {
+      "id": "cave_2_down",
+      "kind": "ladder",
+      "label": "DOWN",
+      "rect_tiles": [
+        6,
+        11,
+        3,
+        3
+      ],
+      "target": "cave_d_b4",
+      "spawn_px": [
+        88,
+        355
+      ],
+      "guard_slot": 252
+    }
+  ],
+  "doors": [],
+  "npcs": [],
+  "signs": [],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 7,
+      "tile": [
+        28,
+        9
+      ],
+      "kind": "gear",
+      "gear_id": 6,
+      "amount": 1
+    },
+    {
+      "id": 2002,
+      "tile": [
+        56,
+        39
+      ],
+      "kind": "item",
+      "item_id": 1,
+      "amount": 2
+    }
+  ],
+  "foes": [
+    {
+      "slot": 230,
+      "tile": [
+        44,
+        28
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat"
+      ]
+    },
+    {
+      "slot": 231,
+      "tile": [
+        60,
+        46
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ]
+    },
+    {
+      "slot": 232,
+      "tile": [
+        34,
+        34
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat",
+        "mole"
+      ]
+    },
+    {
+      "slot": 252,
+      "tile": [
+        7,
+        12
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat",
+        "mole"
+      ],
+      "stationary": true,
+      "guard_flag": "CAVE_GUARD_2"
+    }
+  ],
+  "bosses": []
+}

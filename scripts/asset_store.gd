@@ -131,7 +131,7 @@ func get_v2_pond_frame(frame: int) -> Texture2D:
 
 func get_v2_pond_lilies_tex() -> Texture2D:
 	## 64x64 transparent overlay of crisp art-v2 pixel lily pads (one with a pink water-lily blossom)
-	## floating cleanly inside the Town A stone-rimmed pond.
+	## floating cleanly inside the Turtle Town stone-rimmed pond.
 	var key := "v2_custom:pond_lilies"
 	if _cache.has(key):
 		return _cache[key]
@@ -400,6 +400,12 @@ func get_v2_ch2_tile_variant(zone: String, kind: String, idx: int) -> Dictionary
 	match zone:
 		"cave_d":
 			candidates = ["cave/%s-variants.png" % kind]
+		"cave_d_b2":
+			candidates = ["past/cave/%s-variants.png" % kind]
+		"cave_d_b3":
+			candidates = ["future/cave/%s-variants.png" % kind]
+		"cave_d_b4":
+			candidates = ["past/hollow/%s-variants.png" % kind]
 		"mine_e":
 			candidates = ["mine/%s-variants.png" % kind]
 		"mine_depths":
@@ -419,7 +425,7 @@ func get_v2_ch2_tile_variant(zone: String, kind: String, idx: int) -> Dictionary
 
 
 func get_v2_mine_metal_block_tex() -> Texture2D:
-	## Optional 32x32 industrial hazard/metal block for Mine E Depths 'L' tiles (drop-in mine/metal-block.png).
+	## Optional 32x32 industrial hazard/metal block for Frostcopper Depths 'L' tiles (drop-in mine/metal-block.png).
 	var ext := get_v2_tex("mine/metal-block.png")
 	if ext != null and ext.get_width() >= 32 and ext.get_height() >= 32:
 		return ext
@@ -599,7 +605,21 @@ func get_v2_battle_foe_frame(enemy_key: String, is_hit: bool = false) -> Texture
 	return get_v2_foe_frame(enemy_key, 1 if is_hit else 0)
 
 
+func get_battle_dungeon_family(map_id: String) -> String:
+	# Expanded floors share their dungeon's indoor art and missing-art fallback.
+	if map_id == "cave_d" or map_id.begins_with("cave_d_"):
+		return "cave"
+	if map_id == "shrine_f" or map_id.begins_with("shrine_f_"):
+		return "shrine"
+	if map_id == "mine_e" or map_id == "mine_depths" or map_id.begins_with("mine_b"):
+		return "mine"
+	return ""
+
+
 func get_v2_battle_bg_tex(map_id: String = "") -> Texture2D:
+	var dungeon_family := get_battle_dungeon_family(map_id)
+	if not dungeon_family.is_empty():
+		return get_v2_tex("battle/" + dungeon_family + "-background.png")
 	if map_id=="locked_shrine":
 		return get_v2_tex("battle/future-shrine-background.png")
 	if map_id=="frozen_coast":
@@ -621,12 +641,6 @@ func get_v2_battle_bg_tex(map_id: String = "") -> Texture2D:
 		return get_v2_tex("battle/future-forest-background.png")
 	if map_id == "coast_g":
 		return get_v2_tex("battle/coast-background.png")
-	if map_id == "cave_d":
-		return get_v2_tex("battle/cave-background.png")
-	if map_id == "shrine_f":
-		return get_v2_tex("battle/shrine-background.png")
-	if map_id == "mine_e" or map_id == "mine_depths":
-		return get_v2_tex("battle/mine-background.png")
 	if map_id == "portal_hub":
 		return get_v2_tex("battle/hub-background.png")
 	var rels: Array[String] = []
@@ -646,7 +660,7 @@ func get_v2_battle_bg_tex(map_id: String = "") -> Texture2D:
 
 
 func get_v2_ice_wall_tex() -> Texture2D:
-	## 48x48 glittering ice wall barrier for Mine E (drop-in hook dungeon/ice-wall.png).
+	## 48x48 glittering ice wall barrier for Frostcopper Mine (drop-in hook dungeon/ice-wall.png).
 	var key := "v2_ice_wall"
 	if _cache.has(key):
 		return _cache[key]
@@ -668,7 +682,7 @@ func get_v2_ice_wall_tex() -> Texture2D:
 
 
 func get_v2_ladder_tex() -> Texture2D:
-	## 32x32 cavern wooden ladder for Mine E <-> Mine E Depths (drop-in hook dungeon/ladder.png).
+	## 32x32 cavern wooden ladder for Frostcopper Mine <-> Frostcopper Depths (drop-in hook dungeon/ladder.png).
 	var key := "v2_ladder"
 	if _cache.has(key):
 		return _cache[key]
@@ -742,7 +756,7 @@ func _get_placeholder_v2_akhir() -> Texture2D:
 
 func _get_placeholder_v2_dungeon_foe(ekey: String, sz: int, alt_frame: bool) -> Texture2D:
 	_record_art_fallback("_get_placeholder_v2_dungeon_foe")
-	## Clear Style-2 pixel placeholders for Cave D / Shrine F / Mine E foes & bosses until Besty art lands.
+	## Clear Style-2 pixel placeholders for King Bat's Grotto / Tortuga Temple / Frostcopper Mine foes & bosses until Besty art lands.
 	var key := "v2_ph_dfoe:%s:%d:%d" % [ekey, sz, 1 if alt_frame else 0]
 	if _cache.has(key):
 		return _cache[key]
@@ -1312,7 +1326,7 @@ func get_v2_stone_x_pad_tex() -> Texture2D:
 	# Center diamond highlight
 	_fill_rect(img, 23, 23, 2, 2, c_x_hi)
 
-	# Mossy stone corner tufts tying it organically into the Town A grass
+	# Mossy stone corner tufts tying it organically into the Turtle Town grass
 	for mp in [Vector2i(7, 8), Vector2i(8, 7), Vector2i(9, 8), Vector2i(37, 36), Vector2i(38, 37), Vector2i(36, 38)]:
 		img.set_pixel(mp.x, mp.y, c_moss_hi)
 		img.set_pixel(mp.x, mp.y + 1, c_moss_dk)
@@ -1596,7 +1610,7 @@ func get_classic_dog_sprite(frame: int = 0, coat_override: int = -1) -> Texture2
 
 
 func get_classic_drazkul_sprite(frame: int = 0) -> Texture2D:
-	## Crisp 32x40 classic pixel-art two-headed Drazkul for Ruins C finale in Classic mode.
+	## Crisp 32x40 classic pixel-art two-headed Drazkul for Shellstone Ruins finale in Classic mode.
 	var f := posmod(frame, 2)
 	var key := "classic_drazkul:%d" % f
 	if _cache.has(key):
@@ -1913,7 +1927,7 @@ func get_tile(ch: String, anim_frame: int = 0, map_id: String = "") -> Texture2D
 	var key := "tile:%s:%d:%s" % [ch, anim_frame, map_id]
 	if _cache.has(key):
 		return _cache[key]
-	# Ruins C uses DeepSeek's exported 8x8 placeholder tiles when present.
+	# Shellstone Ruins uses DeepSeek's exported 8x8 placeholder tiles when present.
 	if map_id == "ruins_c":
 		var slug := ""
 		match ch:

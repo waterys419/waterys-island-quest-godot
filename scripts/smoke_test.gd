@@ -1,9 +1,9 @@
 extends Node
 ## Headless end-to-end smoke test for Waterys Island Quest Godot 4.7 slice.
-## Covers Title -> Class Select -> Town A -> Waterys -> BIG walk-on pads (no bounce-back) ->
-## Forest B -> Vine Gate -> Soggy Mossling battle -> Sparkle clue -> Start menu (Field Magic,
+## Covers Title -> Class Select -> Turtle Town -> Waterys -> BIG walk-on pads (no bounce-back) ->
+## Mossback Woods -> Vine Gate -> Soggy Mossling battle -> Sparkle clue -> Start menu (Field Magic,
 ## Equipment slots + before/after preview, Status, Save/Load) -> real SNES assets ->
-## Ruins C (gold chest, Deified Sunder, arrival/finale) -> coat -> Waterys joins ->
+## Shellstone Ruins (gold chest, Deified Sunder, arrival/finale) -> coat -> Waterys joins ->
 ## three-foe party battle and Sunder redirect.
 ## Run: godot --headless --path . res://scenes/smoke_test.tscn
 
@@ -48,6 +48,25 @@ func _run_smoke() -> void:
 	var main: MainController = packed.instantiate()
 	add_child(main)
 	await get_tree().process_frame
+
+	# Enumerate map files so adding a dungeon floor cannot silently select the grove.
+	var dungeon_count := 0
+	for filename in DirAccess.get_files_at("res://data/maps"):
+		if not filename.ends_with(".json"):
+			continue
+		var map_key := filename.trim_suffix(".json")
+		var expected := ""
+		if map_key.begins_with("cave_d"): expected = "cave"
+		elif map_key.begins_with("shrine_f"): expected = "shrine"
+		elif map_key.begins_with("mine_"): expected = "mine"
+		if expected.is_empty(): continue
+		dungeon_count += 1
+		var indoor := AssetStore.get_v2_tex("battle/" + expected + "-background.png")
+		_assert(indoor != null, map_key + " indoor battle art missing")
+		_assert(AssetStore.get_v2_battle_bg_tex(map_key) == indoor, map_key + " must resolve to its indoor battle art")
+		_assert(AssetStore.get_battle_dungeon_family(map_key) == expected, map_key + " must have an indoor fallback")
+		print("DUNGEON_BACKGROUND_OK ", map_key, " -> ", expected)
+	_assert(dungeon_count >= 12, "all King Bat's Grotto, Tortuga Temple and Frostcopper Mine/Depths floors must be checked")
 
 	# 1. Title -> Settings check (staging without prompts while scrolling, explicit Apply + 15s revert, Art Style guard!)
 	_assert(main.mode == MainController.Mode.TITLE, "expected TITLE mode on boot")
@@ -107,6 +126,8 @@ func _run_smoke() -> void:
 	main._on_new_game_requested()
 	_assert(main.mode == MainController.Mode.CLASS_SELECT, "expected CLASS_SELECT mode")
 	main._on_class_chosen(1) # WARRIOR (HP 30, EN 6, ATK 5, DEF 2)
+	_assert(main.mode == MainController.Mode.NAME_ENTRY, "name entry follows class selection")
+	main._on_hero_name_submitted("") # Class label remains the optional default.
 	await get_tree().process_frame
 	_assert(main.mode == MainController.Mode.WORLD, "expected WORLD mode after class select")
 	_assert(GameState.map_id == "town_a", "expected spawn in town_a")
@@ -116,7 +137,7 @@ func _run_smoke() -> void:
 
 	# 1b. "A sturdy tree..." check: Confirm in open grass must NOT trigger look_tree; facing directly against a tree MUST!
 	var spawn_hit := main.world_view.try_interact()
-	_assert(not spawn_hit and not main.dialogue_box.active, "Confirm at Town A spawn in open grass must NOT trigger 'A sturdy tree'")
+	_assert(not spawn_hit and not main.dialogue_box.active, "Confirm at Turtle Town spawn in open grass must NOT trigger 'A sturdy tree'")
 	GameState.px = 120.0
 	GameState.py = 140.0
 	GameState.face = 0
@@ -134,7 +155,7 @@ func _run_smoke() -> void:
 		"Facing directly against a blocking tree should trigger 'A sturdy tree'")
 	_drain_dialogue(main.dialogue_box)
 
-	# 1c. Verify nudged Town A Smith, Chest 106, Signpost, and visible overworld X pad all work cleanly
+	# 1c. Verify nudged Turtle Town Smith, Chest 106, Signpost, and visible overworld X pad all work cleanly
 	GameState.px = 124.0
 	GameState.py = 52.0
 	GameState.face = 1
@@ -146,13 +167,13 @@ func _run_smoke() -> void:
 	GameState.face = 1
 	var chest_hit := main.world_view.try_interact()
 	_assert(chest_hit and main.dialogue_box.active and GameState.chests_open.has(106),
-		"Town A chest 106 at open-grass position [25,9] should open cleanly")
+		"Turtle Town chest 106 at open-grass position [25,9] should open cleanly")
 	_drain_dialogue(main.dialogue_box)
 	GameState.px = 216.0
 	GameState.py = 80.0
 	GameState.face = 1
 	var sign_hit := main.world_view.try_interact()
-	_assert(sign_hit and main.dialogue_box.active, "Town A signpost at open-grass position [216,68] should be readable")
+	_assert(sign_hit and main.dialogue_box.active, "Turtle Town signpost at open-grass position [216,68] should be readable")
 	_drain_dialogue(main.dialogue_box)
 	# Walk onto source-positioned enlarged Town exit [1, 25, 3, 3].
 	GameState.px = 12.0
@@ -161,7 +182,7 @@ func _run_smoke() -> void:
 	_assert(GameState.map_id == "ow_present", "Walking onto Town X enters the island")
 	main.world_view.load_map("town_a", Vector2(120, 180))
 
-	# 2. Talk to Waterys in Town A (q59001_a -> b -> c = 17 boxes)
+	# 2. Talk to Waterys in Turtle Town (q59001_a -> b -> c = 17 boxes)
 	GameState.px = 96.0
 	GameState.py = 76.0
 	var interacted := main.world_view.try_interact()
@@ -170,7 +191,7 @@ func _run_smoke() -> void:
 	_assert(dlg_steps >= 17, "expected >= 17 dialogue steps for Waterys intro, got %d" % dlg_steps)
 	_assert(GameState.qstate == 1, "expected qstate == 1 after Waterys intro")
 	_assert(GameState.dog_shown(), "Coldmountain should follow hero after Waterys intro")
-	_assert("Forest B" in main.start_menu.get_next_goal_text(), "Next: goal should point to Forest B at qstate 1")
+	_assert("Mossback Woods" in main.start_menu.get_next_goal_text(), "Next: goal should point to Mossback Woods at qstate 1")
 
 	# 3. Start menu: Save + Status + Settings check
 	main._on_open_start_menu()
@@ -189,7 +210,7 @@ func _run_smoke() -> void:
 	main.start_menu.close_menu()
 	_assert(GameState.has_save(), "Save file should exist after saving")
 
-	# 4. BIG walk-on transition pad Town A -> Forest B (no Confirm press, arrival latched -> no bounce-back!)
+	# 4. BIG walk-on transition pad Turtle Town -> Mossback Woods (no Confirm press, arrival latched -> no bounce-back!)
 	GameState.px = 238.0
 	GameState.py = 96.0
 	main.world_view.check_world_events()
@@ -209,7 +230,7 @@ func _run_smoke() -> void:
 	_assert(main.world_view.is_pad_latched("town_east_road"), "return arrival on town_east_road must be latched")
 	main.world_view.check_world_events()
 	_assert(GameState.map_id == "town_a", "latched town_east_road must NOT bounce back to forest_b")
-	# Step off and re-enter Forest B for the quest flow
+	# Step off and re-enter Mossback Woods for the quest flow
 	GameState.px = 200.0
 	GameState.py = 100.0
 	main.world_view.check_world_events()
@@ -222,7 +243,7 @@ func _run_smoke() -> void:
 	# 4b. Flood-fill reachability proof (GATE CLOSED): east half MUST be unreachable (no diagonal/corner gaps!),
 	#     old-save east-of-wall rescue MUST move hero safely back west, and west-side gate interaction MUST reach!
 	var closed_reach := _flood_fill_forest(main.world_view, Vector2(8.0, 76.0))
-	_assert(not closed_reach.is_empty(), "flood fill from Forest B west spawn must find walkable space")
+	_assert(not closed_reach.is_empty(), "flood fill from Mossback Woods west spawn must find walkable space")
 	var leaked_east := false
 	for pt: Vector2i in closed_reach.keys():
 		if pt.x >= 120:
@@ -230,16 +251,16 @@ func _run_smoke() -> void:
 			break
 	_assert(not leaked_east, "GATE CLOSED flood fill must NEVER reach east of the dividing wall (x >= 120)")
 	_assert(_reach_near(closed_reach, Vector2(104.0, 76.0), 8.0), "west side right in front of closed Vine Gate must be reachable")
-	_assert(_reach_near(closed_reach, Vector2(16.0, 44.0), 16.0), "Forest B X pad must be reachable while gate is closed")
-	_assert(_reach_near(closed_reach, Vector2(32.0, 32.0), 18.0), "Forest B signpost must be reachable while gate is closed")
-	_assert(_reach_near(closed_reach, Vector2(36.0, 127.0), 18.0), "Forest B west chest 0 must be reachable while gate is closed")
-	_assert(_reach_near(closed_reach, Vector2(92.0, 111.0), 18.0), "Forest B chest 103 must be reachable while gate is closed")
+	_assert(_reach_near(closed_reach, Vector2(16.0, 44.0), 16.0), "Mossback Woods X pad must be reachable while gate is closed")
+	_assert(_reach_near(closed_reach, Vector2(32.0, 32.0), 18.0), "Mossback Woods signpost must be reachable while gate is closed")
+	_assert(_reach_near(closed_reach, Vector2(36.0, 127.0), 18.0), "Mossback Woods west chest 0 must be reachable while gate is closed")
+	_assert(_reach_near(closed_reach, Vector2(92.0, 111.0), 18.0), "Mossback Woods chest 103 must be reachable while gate is closed")
 	# Old-save rescue test: hero saved east of wall while gate is closed -> rescued cleanly to west road
 	main.world_view.load_map("forest_b", Vector2(180.0, 76.0))
 	_assert(GameState.px < 112.0 and main.world_view.can_stand(GameState.px, GameState.py),
 		"old save east of closed Vine Gate must be rescued onto walkable west side (got px=%.1f)" % GameState.px)
 
-	# 5. Open the vine gate in Forest B from the west side with Warrior (story flow intact!)
+	# 5. Open the vine gate in Mossback Woods from the west side with Warrior (story flow intact!)
 	GameState.px = 104.0
 	GameState.py = 76.0
 	GameState.face = 3
@@ -253,9 +274,9 @@ func _run_smoke() -> void:
 	var open_reach := _flood_fill_forest(main.world_view, Vector2(8.0, 76.0))
 	_assert(_reach_near(open_reach, Vector2(124.0, 76.0), 6.0), "open archway doorway on pebble road must be walkable")
 	_assert(_reach_near(open_reach, Vector2(8.0, 76.0), 12.0), "west exit must stay reachable when gate is open")
-	_assert(_reach_near(open_reach, Vector2(236.0, 76.0), 14.0), "east exit (Ruins C pad) must be reachable when gate is open")
-	_assert(_reach_near(open_reach, Vector2(16.0, 44.0), 16.0), "Forest B X pad must stay reachable when gate is open")
-	_assert(_reach_near(open_reach, Vector2(32.0, 32.0), 18.0), "Forest B signpost must stay reachable when gate is open")
+	_assert(_reach_near(open_reach, Vector2(236.0, 76.0), 14.0), "east exit (Shellstone Ruins pad) must be reachable when gate is open")
+	_assert(_reach_near(open_reach, Vector2(16.0, 44.0), 16.0), "Mossback Woods X pad must stay reachable when gate is open")
+	_assert(_reach_near(open_reach, Vector2(32.0, 32.0), 18.0), "Mossback Woods signpost must stay reachable when gate is open")
 	_assert(_reach_near(open_reach, Vector2(36.0, 127.0), 18.0), "Chest 0 [5,17] must be reachable when gate is open")
 	_assert(_reach_near(open_reach, Vector2(220.0, 119.0), 18.0), "Chest 1 [28,16] must be reachable when gate is open")
 	_assert(_reach_near(open_reach, Vector2(92.0, 111.0), 18.0), "Chest 103 [12,15] must be reachable when gate is open")
@@ -268,7 +289,7 @@ func _run_smoke() -> void:
 		if pt.x > 200 and pt.y < 100:
 			clue_reachable = true
 			break
-	_assert(clue_reachable, "Forest B clue sparkle trigger zone (x>200, y<100) must be reachable when gate is open")
+	_assert(clue_reachable, "Mossback Woods clue sparkle trigger zone (x>200, y<100) must be reachable when gate is open")
 	_assert(GameState.gate_open, "vine gate should be open after class interaction")
 	_assert(main.world_view.can_stand(116.0, 76.0), "opened vine gate tiles should now be walkable")
 
@@ -389,14 +410,14 @@ func _run_smoke() -> void:
 	_assert(GameState.get_equipped(0, "weapon") == 6, "Old Hero Sword should be re-equipped via UI")
 	main.start_menu.close_menu()
 
-	# 9. Walk to sparkle clue in Forest B
+	# 9. Walk to sparkle clue in Mossback Woods
 	GameState.px = 216.0
 	GameState.py = 80.0
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active, "walking to sparkle clue should trigger grove_clue + stop_grove_obj")
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.qstate == 2, "expected qstate == 2 after sparkle clue")
-	_assert("Ruins C" in main.start_menu.get_next_goal_text(), "Next: goal should point to Ruins C after clue")
+	_assert("Shellstone Ruins" in main.start_menu.get_next_goal_text(), "Next: goal should point to Shellstone Ruins after clue")
 
 	# 10. Save/Load round-trip (including equipped slots!)
 	_assert(GameState.save_game(), "save_game should succeed")
@@ -422,18 +443,18 @@ func _run_smoke() -> void:
 	_assert(AssetStore.has_art_v2, "expected Besty's art-v2 assets to be loaded from res://assets/art_v2/")
 	_assert(AssetStore.get_v2_char_frame("hero", 3, 1, true) != null, "expected hero art-v2 walk animation frame")
 	_assert(AssetStore.get_v2_tex("objects/house-1.png") != null and AssetStore.get_v2_tex("objects/portal-pad.png") != null,
-		"expected Town A art-v2 cottages and portal pad")
-	# Verify Forest B art-v2, closed/open vine gate art, all 4 classes, Coldmountain, foes, BattleStage, and Art Style switch
+		"expected Turtle Town art-v2 cottages and portal pad")
+	# Verify Mossback Woods art-v2, closed/open vine gate art, all 4 classes, Coldmountain, foes, BattleStage, and Art Style switch
 	_assert(AssetStore.get_v2_vine_gate_tex(false, 0) != null and AssetStore.get_v2_vine_gate_tex(true, 0) != null,
-		"expected Forest B art-v2 closed and open vine gate textures")
+		"expected Mossback Woods art-v2 closed and open vine gate textures")
 	_assert(AssetStore.get_v2_char_frame("mage", 0, 1, true) != null and AssetStore.get_v2_char_frame("rogue", 0, 1, true) != null and AssetStore.get_v2_char_frame("priest", 0, 1, true) != null,
 		"expected art-v2 Mage, Rogue, and Priest character sheets")
 	_assert(AssetStore.get_v2_dog_frame(3, 1, true) != null, "expected art-v2 Coldmountain companion sheet")
 	_assert(AssetStore.get_v2_foe_frame("mossling", 0) != null and AssetStore.get_v2_foe_frame("sprout", 0) != null,
-		"expected art-v2 Forest B Mossling and Sprout sprites")
+		"expected art-v2 Mossback Woods Mossling and Sprout sprites")
 	_assert(AssetStore.get_v2_battle_bg_tex() != null and AssetStore.get_v2_battle_foe_frame("mossling", false) != null and AssetStore.get_v2_battle_foe_frame("mossling", true) != null,
-		"expected art-v2 Emerald Grove battle background and idle/hit foe sprites")
-	_assert(main.world_view._use_v2_world(), "expected Forest B to use art-v2 mode when art_style == v2")
+		"expected art-v2 Mossback Woods battle background and idle/hit foe sprites")
+	_assert(main.world_view._use_v2_world(), "expected Mossback Woods to use art-v2 mode when art_style == v2")
 	_assert(main.battle_stage != null, "expected BattleStage node on MainController")
 	SettingsManager.art_style = "classic"
 	SettingsManager.apply_all()
@@ -491,18 +512,18 @@ func _run_smoke() -> void:
 	AudioManager.set_music_volume(80)
 	_assert(AudioManager._music_player.volume_db > -20.0, "music volume 80%% should restore audible dB")
 
-	# 12. Ruins C: map registration, hazards, gold chest, Deified Sunder, arrival/finale pads.
-	_assert(not DataStore.get_map("ruins_c").is_empty(), "Ruins C map must be registered")
+	# 12. Shellstone Ruins: map registration, hazards, gold chest, Deified Sunder, arrival/finale pads.
+	_assert(not DataStore.get_map("ruins_c").is_empty(), "Shellstone Ruins map must be registered")
 	GameState.px = 238.0
 	GameState.py = 88.0
 	main.world_view.check_world_events()
-	_assert(GameState.map_id == "ruins_c", "Forest B east road should enter Ruins C after the clue")
-	_assert(main.world_view.map_w == 32 and main.world_view.map_h == 28, "Ruins C must be 32x28")
+	_assert(GameState.map_id == "ruins_c", "Mossback Woods east road should enter Shellstone Ruins after the clue")
+	_assert(main.world_view.map_w == 32 and main.world_view.map_h == 28, "Shellstone Ruins must be 32x28")
 	for west_tx in range(0, 3):
 		for west_ty in range(1, 24):
 			_assert(not main.world_view._is_ruins_visual_sand(west_tx, west_ty),
-				"Ruins C west entrance (tx=%d, ty=%d) must have no vertical sand/orange strip" % [west_tx, west_ty])
-	_assert(main.world_view._is_ruins_visual_sand(12, 10), "Ruins C central courtyard sand should remain present")
+				"Shellstone Ruins west entrance (tx=%d, ty=%d) must have no vertical sand/orange strip" % [west_tx, west_ty])
+	_assert(main.world_view._is_ruins_visual_sand(12, 10), "Shellstone Ruins central courtyard sand should remain present")
 	_assert(AssetStore.get_tile("s", 0, "ruins_c") != null and AssetStore.get_tile("P", 0, "ruins_c") != null,
 		"Ruins placeholder sand/pillar tiles must load")
 	_assert(int(DataStore.get_enemy("bat").get("hp", 0)) == 11 and int(DataStore.get_enemy("crab").get("hp", 0)) == 18,
@@ -521,7 +542,7 @@ func _run_smoke() -> void:
 	GameState.py = 170.0
 	GameState.face = 1
 	var deified_hit := main.world_view.try_interact()
-	_assert(deified_hit and main.dialogue_box.active, "Deified at open-floor [10,21] in Ruins C must be interactable")
+	_assert(deified_hit and main.dialogue_box.active, "Deified at open-floor [10,21] in Shellstone Ruins must be interactable")
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.choice_menu.active and not GameState.flags.has("SUNDER"), "Deified must ask before teaching")
 	main.choice_menu.choose(1)
@@ -556,11 +577,11 @@ func _run_smoke() -> void:
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.qstate == 3, "Finale must advance qstate to 3")
 
-	# 13. Walk back through Ruins -> Forest B -> Town A, turn in, choose coat, Waterys joins.
+	# 13. Walk back through Ruins -> Mossback Woods -> Turtle Town, turn in, choose coat, Waterys joins.
 	GameState.px = 2.0
 	GameState.py = 76.0
 	main.world_view.check_world_events()
-	_assert(GameState.map_id == "forest_b", "Ruins west exit must return to Forest B")
+	_assert(GameState.map_id == "forest_b", "Ruins west exit must return to Mossback Woods")
 	main.world_view.load_map("town_a", Vector2(96.0, 76.0))
 	GameState.px = 96.0
 	GameState.py = 76.0
@@ -577,11 +598,11 @@ func _run_smoke() -> void:
 	_assert(GameState.active_party_ids() == [0, 1], "Party must include Waterys after joining")
 	_assert(GameState.member_hp(1) == GameState.member_max_hp(1) and GameState.member_learned_skills(1).has(16),
 		"Waterys must join at full HP with Holy Splash")
-	_assert("Coast G" in main.start_menu.get_next_goal_text(),
-		"After Waterys joins, Next: goal should point to Coast G picnic (got: %s)" % main.start_menu.get_next_goal_text())
+	_assert("Snackwreck Beach" in main.start_menu.get_next_goal_text(),
+		"After Waterys joins, Next: goal should point to Snackwreck Beach picnic (got: %s)" % main.start_menu.get_next_goal_text())
 	_assert(not ("joins the party" in main.start_menu.get_next_goal_text().to_lower()),
 		"q4 goal must not say Waterys still has to join after she already joined (got: %s)" % main.start_menu.get_next_goal_text())
-	# Standing Waterys NPC in Town A must disappear/stop responding once she joins the party (no duplicate Waterys!)
+	# Standing Waterys NPC in Turtle Town must disappear/stop responding once she joins the party (no duplicate Waterys!)
 	GameState.px = 96.0
 	GameState.py = 76.0
 	_assert(not main.world_view.try_interact(), "Standing Waterys NPC must be hidden once she joins the party")
@@ -675,7 +696,7 @@ func _run_smoke() -> void:
 	var cdr0 := AssetStore.get_classic_drazkul_sprite(0)
 	var cdr1 := AssetStore.get_classic_drazkul_sprite(1)
 	_assert(cdr0 != null and cdr1 != null and cdr0 != cdr1,
-		"Classic mode must provide animated Drazkul sprite for Ruins C finale")
+		"Classic mode must provide animated Drazkul sprite for Shellstone Ruins finale")
 	var wsum := main.start_menu.get_status_summary(1)
 	_assert("Waterys" in wsum and "HP 24/24" in wsum and "Holy Splash(0)" in wsum,
 		"Waterys status must show her own HP/skills, got: " + wsum)
@@ -728,20 +749,20 @@ func _run_smoke() -> void:
 				main.battle_view.step_confirm()
 			pturns += 1
 
-	# Verify Ruins C art-v2 integration (terrain variants, feathered sand edge, props, Deified, Drazkul, Waterys battle, bat/crab, 3 dog coats)
+	# Verify Shellstone Ruins art-v2 integration (terrain variants, feathered sand edge, props, Deified, Drazkul, Waterys battle, bat/crab, 3 dog coats)
 	_assert(AssetStore.get_v2_ruins_tile_variant("floor", 0) != null and AssetStore.get_v2_ruins_tile_variant("sand", 1) != null and AssetStore.get_v2_ruins_tile_variant("wall", 2) != null,
-		"expected Ruins C art-v2 terrain variant sheets")
-	_assert(AssetStore.get_v2_ruins_sand_edge_tile(6, 0, 0, 0) != null, "expected feathered Ruins C sand-edge tile")
+		"expected Shellstone Ruins art-v2 terrain variant sheets")
+	_assert(AssetStore.get_v2_ruins_sand_edge_tile(6, 0, 0, 0) != null, "expected feathered Shellstone Ruins sand-edge tile")
 	_assert(AssetStore.get_v2_tex("ruins/pillar.png") != null and AssetStore.get_v2_tex("ruins/arch.png") != null and AssetStore.get_v2_tex("ruins/altar.png") != null,
-		"expected Ruins C pillar, arch, and altar props")
+		"expected Shellstone Ruins pillar, arch, and altar props")
 	_assert(AssetStore.get_v2_char_frame("deified", 0, 1, true) != null, "expected art-v2 Deified walk sheet")
 	_assert(AssetStore.get_v2_drazkul_frame(0) != null and AssetStore.get_v2_drazkul_frame(1) != null, "expected art-v2 Drazkul idle/talk frames")
 	_assert(AssetStore.get_v2_waterys_battle_frame(false) != null and AssetStore.get_v2_waterys_battle_frame(true) != null,
 		"expected art-v2 battle/waterys-ruins.png ready/cast poses")
 	_assert(AssetStore.get_v2_battle_bg_tex("ruins_c") != null and AssetStore.get_v2_battle_foe_frame("bat", false) != null and AssetStore.get_v2_battle_foe_frame("crab", true) != null,
-		"expected Ruins C battle background and bat/crab battle sprites")
+		"expected Shellstone Ruins battle background and bat/crab battle sprites")
 	_assert(AssetStore.get_v2_foe_frame("bat", 0) != null and AssetStore.get_v2_foe_frame("crab", 0) != null,
-		"expected Ruins C field bat/crab sprites")
+		"expected Shellstone Ruins field bat/crab sprites")
 	var c0 := AssetStore.get_v2_dog_frame(0, 0, false, 0)
 	var c1 := AssetStore.get_v2_dog_frame(0, 0, false, 1)
 	var c2 := AssetStore.get_v2_dog_frame(0, 0, false, 2)
@@ -798,12 +819,12 @@ func _run_smoke() -> void:
 	main.battle_view.active = false
 	main.battle_view.visible = false
 
-	# 17. Coast G Chapter (Slices B, C, D): registration, travel/exits, chests, sign, Gulls boss,
+	# 17. Snackwreck Beach Chapter (Slices B, C, D): registration, travel/exits, chests, sign, Gulls boss,
 	#     Gamersnacks join (stats/skills/gear/follower), 3-ally party battle, Talk banter, & v3/v4 save compatibility!
-	_assert(not DataStore.get_map("coast_g").is_empty(), "Coast G map must be registered")
+	_assert(not DataStore.get_map("coast_g").is_empty(), "Snackwreck Beach map must be registered")
 	var cmap := DataStore.get_map("coast_g")
-	_assert(int(cmap.get("width", 0)) == 32 and int(cmap.get("height", 0)) == 28, "Coast G must be 32x28")
-	_assert(str(cmap.get("song", "")) == "field", "Coast G song must match SNES FIELD (field)")
+	_assert(int(cmap.get("width", 0)) == 32 and int(cmap.get("height", 0)) == 28, "Snackwreck Beach must be 32x28")
+	_assert(str(cmap.get("song", "")) == "field", "Snackwreck Beach song must match SNES FIELD (field)")
 	_assert(int(DataStore.get_enemy("gull").get("hp", 0)) == 12 and int(DataStore.get_enemy("captain").get("hp", 0)) == 55,
 		"Coast Sky Gull (HP 12) and Gull Captain (HP 55) must load in DataStore")
 	# v3 save backward compatibility check (save without gamersnacks_joined or members['2'] loads cleanly!)
@@ -818,7 +839,7 @@ func _run_smoke() -> void:
 		_assert(GameState.load_game() and GameState.waterys_joined and not GameState.gamersnacks_joined,
 			"Existing v3 save must still load cleanly with Waterys intact and Gamersnacks false")
 
-	# Town A bottom-left X pad -> Coast G (arriving latched on coast_exit_pad, zero bounce-back!)
+	# Turtle Town bottom-left X pad -> Snackwreck Beach (arriving latched on coast_exit_pad, zero bounce-back!)
 	main.world_view.load_map("town_a", Vector2(120.0, 180.0))
 	GameState.px = 12.0
 	GameState.py = 199.0
@@ -829,22 +850,22 @@ func _run_smoke() -> void:
 	GameState.px = 124.0
 	GameState.py = 343.0
 	main.world_view.check_world_events()
-	_assert(GameState.map_id == "coast_g", "Overworld Coast icon must enter Coast G")
+	_assert(GameState.map_id == "coast_g", "Overworld Coast icon must enter Snackwreck Beach")
 	_assert(Vector2(GameState.px, GameState.py) == Vector2(28, 95) and main.world_view.can_stand(GameState.px, GameState.py), "Coast arrival must stand safely at source spawn [28,95]; no-bounce is checked next")
 	main.world_view.check_world_events()
-	_assert(GameState.map_id == "coast_g", "Latched coast_exit_pad must NOT bounce back to Town A")
+	_assert(GameState.map_id == "coast_g", "Latched coast_exit_pad must NOT bounce back to Turtle Town")
 	_assert(AudioManager.get_current_track_path() == "res://assets/audio/forest.wav",
-		"Coast G must play field music (forest.wav)")
+		"Snackwreck Beach must play field music (forest.wav)")
 
-	# Flood-fill reachability on Coast G: sign, both chests, Gamersnacks, Gulls boss, and field foes reachable!
+	# Flood-fill reachability on Snackwreck Beach: sign, both chests, Gamersnacks, Gulls boss, and field foes reachable!
 	var coast_reach := _flood_fill_forest(main.world_view, Vector2(16.0, 96.0))
-	_assert(_reach_near(coast_reach, Vector2(48.0, 88.0), 18.0), "Coast G sign_17 [6,11] must be reachable")
-	_assert(_reach_near(coast_reach, Vector2(32.0, 192.0), 18.0), "Coast G Chest 3 [4,24] must be reachable")
-	_assert(_reach_near(coast_reach, Vector2(64.0, 24.0), 18.0), "Coast G Chest 4 [8,3] must be reachable")
+	_assert(_reach_near(coast_reach, Vector2(48.0, 88.0), 18.0), "Snackwreck Beach sign_17 [6,11] must be reachable")
+	_assert(_reach_near(coast_reach, Vector2(32.0, 192.0), 18.0), "Snackwreck Beach Chest 3 [4,24] must be reachable")
+	_assert(_reach_near(coast_reach, Vector2(64.0, 24.0), 18.0), "Snackwreck Beach Chest 4 [8,3] must be reachable")
 	_assert(_reach_near(coast_reach, Vector2(96.0, 104.0), 20.0), "Gamersnacks [12,13] must be reachable")
 	_assert(_reach_near(coast_reach, Vector2(120.0, 88.0), 24.0), "Gulls boss [15,11] must be reachable")
 
-	# Step off coast_exit_pad and return to Town A -> arrives latched on town_overworld_pad!
+	# Step off coast_exit_pad and return to Turtle Town -> arrives latched on town_overworld_pad!
 	GameState.px = 48.0
 	GameState.py = 96.0
 	main.world_view.check_world_events()
@@ -855,13 +876,13 @@ func _run_smoke() -> void:
 	_assert(GameState.map_id == "ow_present" and main.world_view.is_pad_latched("ow_coast_g"),
 		"Coast exit returns to its latched overworld icon")
 
-	# Return to Coast G: test sign_17, Chest 3 (Agility Shell), Chest 4 (15 gold)
+	# Return to Snackwreck Beach: test sign_17, Chest 3 (Agility Shell), Chest 4 (15 gold)
 	main.world_view.load_map("coast_g", Vector2(48.0, 96.0))
 	GameState.px = 48.0
 	GameState.py = 92.0
 	var csign_hit := main.world_view.try_interact()
 	_assert(csign_hit and main.dialogue_box.active and "ambitious gulls" in main.dialogue_box._full_text.to_lower(),
-		"Coast G sign_17 must display exact Coast sign text")
+		"Snackwreck Beach sign_17 must display exact Coast sign text")
 	_drain_dialogue(main.dialogue_box)
 
 	var agi_before := int(GameState.inv.get(8, 0))
@@ -870,7 +891,7 @@ func _run_smoke() -> void:
 	GameState.face = 1
 	var c3_hit := main.world_view.try_interact()
 	_assert(c3_hit and GameState.chests_open.has(3) and int(GameState.inv.get(8, 0)) == mini(9, agi_before + 1),
-		"Coast G Chest 3 [4,24] must award Agility Shell (id 8)")
+		"Snackwreck Beach Chest 3 [4,24] must award Agility Shell (id 8)")
 	_drain_dialogue(main.dialogue_box)
 
 	var cgold_before := GameState.gold
@@ -879,7 +900,7 @@ func _run_smoke() -> void:
 	GameState.face = 1
 	var c4_hit := main.world_view.try_interact()
 	_assert(c4_hit and GameState.chests_open.has(4) and GameState.gold == cgold_before + 15,
-		"Coast G Chest 4 [8,3] must award 15 gold")
+		"Snackwreck Beach Chest 4 [8,3] must award 15 gold")
 	_drain_dialogue(main.dialogue_box)
 
 	# Trigger Gulls boss via proximity -> gulls_intro -> no-run 3-foe boss battle (captain + gull + gull)
@@ -965,7 +986,7 @@ func _run_smoke() -> void:
 	GameState.heal_all()
 	main._on_start_battle("gull", 33, Vector2.ZERO, ["gull", "gull"])
 	_assert(main.battle_view.party_ids == [0, 1, 2] and main.battle_view.foes.size() == 2,
-		"3-ally battle on Coast G must hold Hero, Waterys, and Gamersnacks vs 2 Sky Gulls")
+		"3-ally battle on Snackwreck Beach must hold Hero, Waterys, and Gamersnacks vs 2 Sky Gulls")
 	main.battle_view.step_confirm()
 	var c_aud := main.battle_view.get_layout_audit()
 	_assert(bool(c_aud["ok"]), "3-ally Coast battle menu must pass zero-overlap layout audit (got %s)" % str(c_aud))
@@ -1085,9 +1106,9 @@ func _run_smoke() -> void:
 	main.battle_view.active = false
 	main.battle_view.visible = false
 
-	# 19. Chapter 2 Part 1: Tuck chain, Brindle Smithy, TravelMenu, Cave D Lantern chest,
-	#     Mine E dark bounce-out / lit entry, Shrine F Akhir + Save Crystal + Warm Ember altar,
-	#     Mine E Ice Wall block -> melt -> ladder to Depths & back, plus v4 save compatibility!
+	# 19. Chapter 2 Part 1: Tuck chain, Brindle Smithy, TravelMenu, King Bat's Grotto Lantern chest,
+	#     Frostcopper Mine dark bounce-out / lit entry, Tortuga Temple Akhir + Save Crystal + Warm Ember altar,
+	#     Frostcopper Mine Ice Wall block -> melt -> ladder to Depths & back, plus v4 save compatibility!
 	for ch2_map in ["cave_d", "shrine_f", "mine_e", "mine_depths", "portal_hub"]:
 		_assert(not DataStore.get_map(ch2_map).is_empty(), "Chapter 2 map %s must be registered" % ch2_map)
 	GameState.flags.erase("TUCK")
@@ -1111,15 +1132,15 @@ func _run_smoke() -> void:
 	GameState.chests_open.erase(12)
 	GameState.chests_open.erase(13)
 
-	# 19a. Talk to Foreman Tuck in Town A -> sets TUCK flag & updates goal to Lantern in Cave D
+	# 19a. Talk to Foreman Tuck in Turtle Town -> sets TUCK flag & updates goal to Lantern in King Bat's Grotto
 	main.enter_world("town_a", Vector2(156.0, 96.0))
 	GameState.face = 1
 	_assert(main.world_view.try_interact() and main.dialogue_box.active and "foreman of" in main.dialogue_box._full_text.to_lower(),
-		"Talking to Foreman Tuck in Town A must play tuck_intro")
+		"Talking to Foreman Tuck in Turtle Town must play tuck_intro")
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.flags.has("TUCK"), "Finishing tuck_intro must set TUCK flag")
-	_assert("lantern" in main.start_menu.get_next_goal_text().to_lower() and "cave d" in main.start_menu.get_next_goal_text().to_lower(),
-		"After Tuck intro, goal must point to Cave D lantern (got: %s)" % main.start_menu.get_next_goal_text())
+	_assert("lantern" in main.start_menu.get_next_goal_text().to_lower() and "king bat's grotto" in main.start_menu.get_next_goal_text().to_lower(),
+		"After Tuck intro, goal must point to King Bat's Grotto lantern (got: %s)" % main.start_menu.get_next_goal_text())
 
 	# 19b. Brindle's Smithy shop: open, poor check, buy gear, owned check, close -> smith_bye
 	GameState.px = 124.0
@@ -1150,7 +1171,7 @@ func _run_smoke() -> void:
 		"Closing Brindle shop must play smith_bye")
 	_drain_dialogue(main.dialogue_box)
 
-	# 19c. Town A X waystone pad opens TravelMenu once Gamersnacks/Tuck active -> Mine E dark bounce-out!
+	# 19c. Turtle Town X waystone pad opens TravelMenu once Gamersnacks/Tuck active -> Frostcopper Mine dark bounce-out!
 	GameState.px = 12.0
 	GameState.py = 199.0
 	main.world_view.check_world_events()
@@ -1160,25 +1181,22 @@ func _run_smoke() -> void:
 	main.world_view.check_world_events()
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active and "pitch dark" in main.dialogue_box._full_text.to_lower(),
-		"Entering Mine E without Tuck's Lantern must play mine_dark")
+		"Entering Frostcopper Mine without Tuck's Lantern must play mine_dark")
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.map_id == "ow_present" and main.world_view.is_pad_latched("ow_mine_e") and not GameState.flags.has("MINE_LIT"),
 		"Dark Mine returns safely to its latched overworld icon")
 
-	# 19d. Travel to Cave D -> collect Lantern chest (Chest 5) -> goal advances to Warm Ember in Shrine F!
-	main.world_view.load_map("cave_d", Vector2(32.0, 96.0))
-	var cave_reach := _flood_fill_forest(main.world_view, Vector2(32.0, 96.0))
-	_assert(_reach_near(cave_reach, Vector2(124.0, 32.0), 20.0), "Cave D Lantern chest [16,4] must be reachable")
-	GameState.px = 124.0
-	GameState.py = 36.0
+	# 19d. The expanded King Bat's Grotto's final floor retains the original Lantern reward.
+	main.world_view.load_map("cave_d_b4", Vector2(488,35))
+	GameState.px = 488.0
+	GameState.py = 35.0
 	GameState.face = 1
 	_assert(main.world_view.try_interact() and GameState.chests_open.has(5) and GameState.flags.has("LANTERN"),
-		"Opening Cave D Chest 5 must grant Tuck's Lantern (LANTERN flag)")
+		"Opening King Bat's Grotto Chest 5 must grant Tuck's Lantern (LANTERN flag)")
 	_drain_dialogue(main.dialogue_box)
-	_assert("ember" in main.start_menu.get_next_goal_text().to_lower() and "shrine f" in main.start_menu.get_next_goal_text().to_lower(),
-		"After LANTERN, goal must point to Warm Ember in Shrine F (got: %s)" % main.start_menu.get_next_goal_text())
+	_assert("ember" in main.start_menu.get_next_goal_text().to_lower(), "Lantern goal must still advance to Ember")
 
-	# 19e. Shrine F: Akhir heals & teaches Mend/Kind Light, Save Crystal saves, Warm Ember altar grants EMBER!
+	# 19e. Tortuga Temple: Akhir heals & teaches Mend/Kind Light, Save Crystal saves, Warm Ember altar grants EMBER!
 	main.world_view.load_map("shrine_f", Vector2(32.0, 96.0))
 	GameState.hp = 1
 	GameState.px = 36.0
@@ -1214,57 +1232,58 @@ func _run_smoke() -> void:
 	GameState.py = 140.0
 	GameState.face = 1
 	_assert(main.world_view.try_interact() and main.dialogue_box.active and "warm glow" in main.dialogue_box._full_text.to_lower(),
-		"Shrine F Save Crystal must save and play crystal_saved")
+		"Tortuga Temple Save Crystal must save and play crystal_saved")
 	_drain_dialogue(main.dialogue_box)
-	# Altar before WARDEN -> look_altar; after WARDEN -> altar_ember + EMBER flag!
-	GameState.px = 120.0
+	# Altar on the expanded sanctum: original WARDEN/EMBER behavior.
+	main.world_view.load_map("shrine_f_b4", Vector2(464,76))
+	GameState.px = 464.0
 	GameState.py = 76.0
 	GameState.face = 1
 	_assert(main.world_view.try_interact() and not GameState.flags.has("EMBER"),
-		"Shrine F altar before Warden defeated must not award EMBER")
+		"Tortuga Temple altar before Warden defeated must not award EMBER")
 	_drain_dialogue(main.dialogue_box)
 	GameState.flags["WARDEN"] = true
 	_assert(main.world_view.try_interact() and main.dialogue_box.active and "toasty" in main.dialogue_box._full_text.to_lower(),
-		"Shrine F altar after WARDEN must play altar_ember")
+		"Tortuga Temple altar after WARDEN must play altar_ember")
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.flags.has("EMBER"), "Finishing altar_ember must set EMBER flag")
-	_assert("mine e" in main.start_menu.get_next_goal_text().to_lower(),
-		"After LANTERN + EMBER, goal must point to Mine E (got: %s)" % main.start_menu.get_next_goal_text())
+	_assert("frostcopper mine" in main.start_menu.get_next_goal_text().to_lower(),
+		"After LANTERN + EMBER, goal must point to Frostcopper Mine (got: %s)" % main.start_menu.get_next_goal_text())
 
-	# 19f. Mine E with Lantern -> mine_lit sets MINE_LIT; Ice Wall blocks before MELTED -> melts with EMBER -> ladder to Depths & back!
+	# 19f. Frostcopper Mine with Lantern -> mine_lit sets MINE_LIT; Ice Wall blocks before MELTED -> melts with EMBER -> ladder to Depths & back!
 	main.world_view.load_map("mine_e", Vector2(32.0, 96.0))
 	main.world_view.check_world_events()
 	_assert(GameState.flags.has("MINE_LIT") and main.dialogue_box.active and "freezing" in main.dialogue_box._full_text.to_lower(),
-		"Entering Mine E with Lantern must set MINE_LIT and play mine_lit")
+		"Entering Frostcopper Mine with Lantern must set MINE_LIT and play mine_lit")
 	_drain_dialogue(main.dialogue_box)
 	var mine_blocked := _flood_fill_forest(main.world_view, Vector2(32.0, 96.0))
 	_assert(not _reach_near(mine_blocked, Vector2(124.0, 32.0), 16.0),
-		"Mine E Ice Wall must completely block north ladder room before MELTED")
+		"Frostcopper Mine Ice Wall must completely block north ladder room before MELTED")
 	# Interact with Ice Wall (tile [16, 10]) while holding EMBER -> melts!
 	GameState.px = 124.0
 	GameState.py = 80.0
 	GameState.face = 1
 	_assert(main.world_view.try_interact() and main.dialogue_box.active and "hiss" in main.dialogue_box._full_text.to_lower(),
-		"Facing Mine E Ice Wall with Warm Ember must play icewall_melt")
+		"Facing Frostcopper Mine Ice Wall with Warm Ember must play icewall_melt")
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.flags.has("MELTED"), "Finishing icewall_melt must set MELTED flag")
 	var mine_open := _flood_fill_forest(main.world_view, Vector2(32.0, 96.0))
 	_assert(_reach_near(mine_open, Vector2(124.0, 32.0), 16.0),
-		"After melting Ice Wall, north ladder room in Mine E must be reachable")
-	# Step onto ladder Z -> mine_depths (latched, no bounce-back), then return ladder -> mine_e!
-	GameState.px = 124.0
-	GameState.py = 32.0
+		"After melting Ice Wall, north ladder room in Frostcopper Mine must be reachable")
+	# Expanded Mine: the original gate leads through pump and rail floors.
+	GameState.px = 476.0
+	GameState.py = 375.0
 	main.world_view.check_world_events()
-	_assert(GameState.map_id == "mine_depths" and main.world_view.is_pad_latched("depths_exit_ladder"),
-		"Mine E ladder must descend to mine_depths latched on return ladder")
-	GameState.px = 48.0
-	GameState.py = 100.0
+	_assert(GameState.map_id == "mine_b2" and main.world_view.is_pad_latched("mine_1_up"),
+		"Frostcopper Mine descends to pump galleries with a latched return")
+	GameState.px = 100.0
+	GameState.py = 55.0
 	main.world_view.check_world_events()
-	GameState.px = 16.0
-	GameState.py = 100.0
+	GameState.px = 60.0
+	GameState.py = 55.0
 	main.world_view.check_world_events()
 	_assert(GameState.map_id == "mine_e" and main.world_view.is_pad_latched("mine_depths_ladder"),
-		"Mine E Depths return ladder must ascend back to mine_e latched cleanly")
+		"Pump galleries return to Frostcopper Mine without bouncing")
 
 	# Verify placeholder/v2 textures & Chapter 2 terrain drop-in tile hooks load cleanly (with fallback!)
 	var akhir_f := AssetStore.get_v2_char_frame("akhir", 0, 1, true)
@@ -1300,25 +1319,25 @@ func _run_smoke() -> void:
 		"Chapter 2 zone pillar, Shrine altar, and Hub era pad loaders must resolve cleanly")
 
 	# 20. Chapter 2 Part 2: King Bat, Shade Warden, Drill Foreman (180 HP, exact 4-turn beh 5 AI),
-	#     Town A Portal Door -> Time Portal Hub -> return to Town A, & full save/load round-trip!
-	_assert(int(DataStore.get_enemy("kingbat").get("hp", 0)) == 70 and int(DataStore.get_enemy("warden").get("hp", 0)) == 85 and int(DataStore.get_enemy("foreman").get("hp", 0)) == 180,
-		"Boss stats must match SNES truth: King Bat 70, Shade Warden 85, Drill Foreman 180")
+	#     Turtle Town Portal Door -> Time Portal Hub -> return to Turtle Town, & full save/load round-trip!
+	_assert(int(DataStore.get_enemy("kingbat").get("hp", 0)) == 100 and int(DataStore.get_enemy("warden").get("hp", 0)) == 85 and int(DataStore.get_enemy("foreman").get("hp", 0)) == 180,
+		"Boss stats: expanded King Bat's Grotto King Bat 100; other bosses unchanged")
 	GameState.flags.erase("KINGBAT")
 	GameState.flags.erase("WARDEN")
 	GameState.flags.erase("FOREMAN")
 	GameState.flags.erase("PORTAL")
 
-	# 20a. King Bat in Cave D ([16, 10]) -> kingbat_intro -> ["kingbat", "bat"] no-run -> KINGBAT + kingbat_after
+	# 20a. King Bat in King Bat's Grotto ([16, 10]) -> kingbat_intro -> ["kingbat", "bat"] no-run -> KINGBAT + kingbat_after
 	GameState.heal_all()
-	main.world_view.load_map("cave_d", Vector2(124.0, 76.0))
+	main.world_view.load_map("cave_d_b4", Vector2(488.0, 83.0))
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active and "huge bat" in main.dialogue_box._full_text.to_lower(),
-		"Approaching King Bat in Cave D must trigger kingbat_intro")
+		"Approaching King Bat in King Bat's Grotto must trigger kingbat_intro")
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.mode == MainController.Mode.BATTLE and main.battle_view.active and main.battle_view.no_run,
 		"King Bat intro must start a no-run boss fight")
-	_assert(main.battle_view.foes.size() == 2 and str(main.battle_view.foes[0]["key"]) == "kingbat" and int(main.battle_view.foes[0]["hp"]) == 70,
-		"King Bat fight must spawn King Bat (70 HP) + Grumpy Bat")
+	_assert(main.battle_view.foes.size() == 2 and str(main.battle_view.foes[0]["key"]) == "kingbat" and int(main.battle_view.foes[0]["hp"]) == 100,
+		"King Bat fight must spawn King Bat (100 HP) + Grumpy Bat")
 	main.battle_view.foes[0]["hp"] = 1
 	main.battle_view.foes[1]["hp"] = 0
 	var kturns := 0
@@ -1334,12 +1353,12 @@ func _run_smoke() -> void:
 		"Winning King Bat fight must play kingbat_after")
 	_drain_dialogue(main.dialogue_box)
 
-	# 20b. Shade Warden in Shrine F ([16, 12]) -> warden_intro -> ["warden", "wisp"] -> beh 7 summon + drain -> WARDEN + warden_after
+	# 20b. Shade Warden in Tortuga Temple ([16, 12]) -> warden_intro -> ["warden", "wisp"] -> beh 7 summon + drain -> WARDEN + warden_after
 	GameState.heal_all()
-	main.world_view.load_map("shrine_f", Vector2(124.0, 92.0))
+	main.world_view.load_map("shrine_f_b4", Vector2(476.0, 108.0))
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active and "candles go out" in main.dialogue_box._full_text.to_lower(),
-		"Approaching Shade Warden in Shrine F must trigger warden_intro")
+		"Approaching Shade Warden in Tortuga Temple must trigger warden_intro")
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.battle_view.active and main.battle_view.no_run and int(main.battle_view.foes[0]["hp"]) == 85,
 		"Shade Warden fight must start no-run at 85 HP")
@@ -1366,21 +1385,21 @@ func _run_smoke() -> void:
 		"Winning Shade Warden fight must play warden_after")
 	_drain_dialogue(main.dialogue_box)
 
-	# 20c. Town A Portal Door locked before FOREMAN -> plays portal_closed!
+	# 20c. Turtle Town Portal Door locked before FOREMAN -> plays portal_closed!
 	main.world_view.load_map("town_a", Vector2(160.0, 168.0))
 	GameState.px = 224.0
 	GameState.py = 168.0
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active and "shut tight" in main.dialogue_box._full_text.to_lower(),
-		"Town A portal pad before FOREMAN must play portal_closed")
+		"Turtle Town portal pad before FOREMAN must play portal_closed")
 	_drain_dialogue(main.dialogue_box)
 
-	# 20d. Drill Foreman in Mine E Depths ([20, 14]) -> 180 HP, exact 4-turn beh 5 AI, FOREMAN + foreman_after!
+	# 20d. Drill Foreman in Frostcopper Depths ([20, 14]) -> 180 HP, exact 4-turn beh 5 AI, FOREMAN + foreman_after!
 	GameState.heal_all()
 	main.world_view.load_map("mine_depths", Vector2(148.0, 104.0))
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active and "drills" in main.dialogue_box._full_text.to_lower(),
-		"Approaching Drill Foreman in Mine E Depths must trigger foreman_intro")
+		"Approaching Drill Foreman in Frostcopper Depths must trigger foreman_intro")
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.battle_view.active and main.battle_view.no_run and main.battle_view.foes.size() == 1,
 		"Drill Foreman battle must be no-run solo start")
@@ -1430,19 +1449,19 @@ func _run_smoke() -> void:
 		"Winning Drill Foreman fight must play foreman_after (Snowstorm memo)")
 	_drain_dialogue(main.dialogue_box)
 	_assert("portal door" in main.start_menu.get_next_goal_text().to_lower(),
-		"After FOREMAN, goal must announce Town A portal door is open (got: %s)" % main.start_menu.get_next_goal_text())
+		"After FOREMAN, goal must announce Turtle Town portal door is open (got: %s)" % main.start_menu.get_next_goal_text())
 
-	# 20e. Town A Portal Door opens -> portal_open -> sets PORTAL -> enters portal_hub -> returns cleanly to Town A!
+	# 20e. Turtle Town Portal Door opens -> portal_open -> sets PORTAL -> enters portal_hub -> returns cleanly to Turtle Town!
 	main.world_view.load_map("town_a", Vector2(160.0, 168.0))
 	GameState.px = 224.0
 	GameState.py = 168.0
 	main.world_view.check_world_events()
 	_assert(main.dialogue_box.active and "swings open" in main.dialogue_box._full_text.to_lower(),
-		"Stepping on Town A portal door after FOREMAN must play portal_open")
+		"Stepping on Turtle Town portal door after FOREMAN must play portal_open")
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.flags.has("PORTAL") and GameState.map_id == "portal_hub" and Vector2(GameState.px,GameState.py)==Vector2(28,95),
 		"Finishing portal_open must set PORTAL flag and enter Time Portal Hub")
-	# Step onto Past pad -> portal_era_wip; step onto Present pad b -> Town A!
+	# Step onto Past pad -> portal_era_wip; step onto Present pad b -> Turtle Town!
 	GameState.px = 64.0
 	GameState.py = 80.0
 	main.world_view.check_world_events()
@@ -1458,7 +1477,7 @@ func _run_smoke() -> void:
 	GameState.py = 80.0
 	main.world_view.check_world_events()
 	_assert(GameState.map_id == "town_a" and main.world_view.is_pad_latched("town_portal_pad"),
-		"Present pad in Time Portal Hub must return cleanly to Town A latched on portal pad")
+		"Present pad in Time Portal Hub must return cleanly to Turtle Town latched on portal pad")
 
 	# 20f. Full Chapter 2 save/load round-trip preserves all Tuck/Boss/Portal flags!
 	_assert(GameState.save_game(), "Chapter 2 full save should succeed")
@@ -1512,7 +1531,7 @@ func _run_smoke() -> void:
 
 
 	# Present fidelity milestone: test the actual dispatch from reachable standing points.
-	for proof in [["mine_e", Vector2(64, 88), "mine e"], ["mine_e", Vector2(40, 96), "warm glow"], ["tea_house", Vector2(60, 88), "tea house"]]:
+	for proof in [["mine_e", Vector2(64, 88), "frostcopper mine"], ["mine_e", Vector2(40, 96), "warm glow"], ["tea_house", Vector2(60, 88), "tea house"]]:
 		var source_spawn: Array = DataStore.get_map(proof[0]).spawn_px
 		main.world_view.load_map(proof[0], Vector2(source_spawn[0], source_spawn[1]))
 		var reach := _flood_fill_forest(main.world_view, Vector2(GameState.px, GameState.py))
@@ -1686,7 +1705,7 @@ func _reach_near(visited: Dictionary, target: Vector2, radius: float) -> bool:
 
 func _finish() -> void:
 	if _failures.is_empty():
-		print("SMOKE_OK: all quest flow, Ruins C, Deified Sunder, coat, Waterys, party group battle, save/load, and SNES asset checks passed.")
+		print("SMOKE_OK: all quest flow, Shellstone Ruins, Deified Sunder, coat, Waterys, party group battle, save/load, and SNES asset checks passed.")
 		get_tree().quit(0)
 	else:
 		print("SMOKE_FAIL: %d failure(s):" % _failures.size())

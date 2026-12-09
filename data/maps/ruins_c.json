@@ -1,6 +1,6 @@
 {
   "id": "ruins_c",
-  "name": "Ruins C",
+  "name": "Shellstone Ruins",
   "subtitle": "Sand Ruins",
   "song": "field",
   "width": 32,
@@ -54,7 +54,7 @@
     {
       "id": "ruins_west_road",
       "kind": "transition",
-      "label": "< Forest B",
+      "label": "< Mossback Woods",
       "rect_tiles": [
         0,
         8,

@@ -1,5 +1,5 @@
 {
-  "status": "complete: 89 runtime assets, Town A / Forest B / Ruins C; offline QA and visual review passed",
+  "status": "complete: 89 runtime assets, Turtle Town / Mossback Woods / Shellstone Ruins; offline QA and visual review passed",
   "style": "Rich pixel base art; engine supplies dynamic lighting, shadows, blur, particles and glow.",
   "recommended_viewport": [
     768,
@@ -1047,7 +1047,7 @@
         32,
         32
       ],
-      "layout": "horizontal grass variants, same 32px scale as Town A"
+      "layout": "horizontal grass variants, same 32px scale as Turtle Town"
     },
     {
       "file": "forest/grove-path.png",

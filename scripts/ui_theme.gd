@@ -15,6 +15,25 @@ static var _pixel_font: FontFile = null
 static var _panel_tex: ImageTexture = null
 
 
+static func wrap_display_lines(lines: Array, width: float) -> Array[String]:
+	var font: Font = get_pixel_font()
+	if font == null:
+		font = ThemeDB.fallback_font
+	var result: Array[String] = []
+	for original in lines:
+		for paragraph in str(original).split("\n"):
+			var line := ""
+			for word in paragraph.split(" ", false):
+				var candidate := word if line.is_empty() else line + " " + word
+				if not line.is_empty() and font.get_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x > width:
+					result.append(line)
+					line = word
+				else:
+					line = candidate
+			result.append(line)
+	return result
+
+
 static func get_pixel_font() -> FontFile:
 	if _pixel_font != null:
 		return _pixel_font

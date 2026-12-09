@@ -5,7 +5,7 @@
         "speaker": "Tuck",
         "lines": [
           "I'm Tuck, foreman of",
-          "Mine E. Last night the",
+          "Frostcopper Mine. Last night the",
           "whole mine froze over."
         ]
       },
@@ -22,14 +22,14 @@
         "lines": [
           "It's pitch dark in there.",
           "I dropped my lantern in",
-          "Cave D. The bats took it."
+          "King Bat's Grotto. The bats took it."
         ]
       },
       {
         "speaker": "Tuck",
         "lines": [
           "And ice that thick needs",
-          "real fire. Shrine F keeps",
+          "real fire. Tortuga Temple keeps",
           "the Warm Ember."
         ]
       },
@@ -37,8 +37,8 @@
         "speaker": "System",
         "lines": [
           "New goal: the lantern",
-          "(Cave D) and the Warm",
-          "Ember (Shrine F)."
+          "(King Bat's Grotto) and the Warm",
+          "Ember (Tortuga Temple)."
         ]
       }
     ],
@@ -46,9 +46,9 @@
       {
         "speaker": "Tuck",
         "lines": [
-          "Lantern: Cave D, up north-",
-          "west. Ember: Shrine F, up",
-          "north. Mine E: north-east."
+          "Lantern: King Bat's Grotto, up north-",
+          "west. Ember: Tortuga Temple, up",
+          "north. Frostcopper Mine: north-east."
         ]
       }
     ],
@@ -56,7 +56,7 @@
       {
         "speaker": "Tuck",
         "lines": [
-          "Lantern AND Ember! Mine E",
+          "Lantern AND Ember! Frostcopper Mine",
           "is north-east. Follow the",
           "drilling noise."
         ]
@@ -337,7 +337,7 @@
         "lines": [
           "The crystal hums with",
           "time. Far away, a door",
-          "in Town A starts to glow."
+          "in Turtle Town starts to glow."
         ]
       },
       {
@@ -345,7 +345,7 @@
         "lines": [
           "Got the Time Crystal!",
           "The portal door in",
-          "Town A is open."
+          "Turtle Town is open."
         ]
       }
     ],
@@ -391,7 +391,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Cave D",
+          "King Bat's Grotto",
           "Bring a torch. Confidence",
           "alone is not luminous."
         ]
@@ -409,7 +409,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Mine E",
+          "Frostcopper Mine",
           "No whistling at the bats.",
           "They will take requests."
         ]
@@ -427,7 +427,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Shrine F",
+          "Tortuga Temple",
           "Rest your feet. The journey",
           "can spare a minute."
         ]
@@ -445,7 +445,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Mine E Depths",
+          "Frostcopper Depths",
           "(Present era)",
           "[AUDREY NAMES IT]"
         ]
@@ -473,7 +473,7 @@
         "lines": [
           "TIME PORTAL HUB",
           "[AUDREY NAMES IT]",
-          "X = back to Town A"
+          "X = back to Turtle Town"
         ]
       }
     ],

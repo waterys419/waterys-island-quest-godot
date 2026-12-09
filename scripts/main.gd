@@ -3,7 +3,7 @@ extends Node
 ## Top-level game controller: routes Title -> Class Select -> World <-> Battle / Menu / Dialogue,
 ## plus global F11 fullscreen toggle.
 
-enum Mode { TITLE, CLASS_SELECT, WORLD, BATTLE }
+enum Mode { TITLE, CLASS_SELECT, WORLD, BATTLE, NAME_ENTRY }
 
 var mode: Mode = Mode.TITLE
 var _reopen_menu_after_dialogue: bool = false
@@ -16,6 +16,10 @@ var lighting_layer: HD2DLightingLayer
 var ui_layer: CanvasLayer
 var title_screen: TitleScreen
 var class_select: ClassSelect
+var hero_name_entry: HeroNameEntry
+var _pending_class := 0
+var _renaming_hero := false
+var _name_input_cooldown := false
 var battle_view: BattleView
 var start_menu: StartMenu
 var settings_menu: SettingsMenu
@@ -31,6 +35,15 @@ var _coat_sel: int = 0
 var _coat_labels: Array[Label] = []
 var _coat_preview: TextureRect
 
+
+var god_tag: Label
+func _on_god_mode_changed(enabled: bool) -> void:
+	god_tag.text = GameState.debug_label()
+	god_tag.visible = enabled
+	if not enabled:
+		var cleared := GameState.foes_dead.duplicate()
+		world_view.load_map(GameState.map_id,Vector2(GameState.px,GameState.py))
+		GameState.foes_dead = cleared
 
 func _ready() -> void:
 	# Optional, source-only integration: absent addon is a supported configuration.
@@ -63,6 +76,10 @@ func _ready() -> void:
 	class_select = ClassSelect.new()
 	class_select.name = "ClassSelect"
 	ui_layer.add_child(class_select)
+	hero_name_entry = HeroNameEntry.new()
+	ui_layer.add_child(hero_name_entry)
+	hero_name_entry.submitted.connect(_on_hero_name_submitted)
+	hero_name_entry.cancelled.connect(_on_hero_name_cancelled)
 
 	battle_view = BattleView.new()
 	battle_view.name = "BattleView"
@@ -108,12 +125,26 @@ func _ready() -> void:
 	world_view.open_travel_menu.connect(_on_open_travel_menu)
 
 	battle_view.battle_ended.connect(_on_battle_ended)
+	settings_menu.god_mode_changed.connect(_on_god_mode_changed)
+	var debug_layer := CanvasLayer.new()
+	debug_layer.layer = 100
+	add_child(debug_layer)
+	god_tag = Label.new()
+	god_tag.text = "GOD MODE · saves paused · OFF restores progress"
+	god_tag.position = Vector2(14,8)
+	god_tag.add_theme_color_override("font_color",Color("#ffe06a"))
+	god_tag.add_theme_color_override("font_outline_color",Color.BLACK)
+	god_tag.add_theme_constant_override("outline_size",6)
+	god_tag.add_theme_font_size_override("font_size",16)
+	god_tag.visible = GameState.god_mode
+	debug_layer.add_child(god_tag)
 	dialogue_box.finished.connect(_on_dialogue_finished)
 
 	start_menu.closed.connect(_on_menu_closed)
 	start_menu.request_dialogue.connect(_on_menu_dialogue)
 	start_menu.request_scene.connect(_on_menu_scene)
 	start_menu.request_settings.connect(_on_menu_settings_requested)
+	start_menu.request_rename.connect(_on_rename_hero)
 	settings_menu.closed.connect(_on_settings_closed)
 	shop_menu.closed.connect(_on_shop_closed)
 	shop_menu.buy_requested.connect(func(): choice_menu.open_choice("Buy this?", ["Yes", "No"], "shop_buy"))
@@ -126,6 +157,7 @@ func _ready() -> void:
 
 
 func _show_title() -> void:
+	hero_name_entry.visible = false
 	finale_card.visible=false
 	mode = Mode.TITLE
 	world_view.visible = false
@@ -162,8 +194,42 @@ func _on_continue_requested() -> void:
 
 
 func _on_class_chosen(cls_id: int) -> void:
-	GameState.new_game(cls_id)
-	enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
+	_pending_class = cls_id
+	_renaming_hero = false
+	mode = Mode.NAME_ENTRY
+	class_select.visible = false
+	hero_name_entry.open_name("", str(DataStore.get_class_data(cls_id).get("name", "HERO")))
+
+
+func _on_rename_hero() -> void:
+	_renaming_hero = true
+	world_view.paused = true
+	hero_name_entry.open_name(GameState.custom_hero_name, str(DataStore.get_class_data(GameState.hero_class).get("name", "HERO")))
+
+
+func _on_hero_name_submitted(value: String) -> void:
+	_name_input_cooldown = true
+	if not _renaming_hero:
+		GameState.new_game(_pending_class)
+	GameState.custom_hero_name = GameState.clean_hero_name(value)
+	GameState.save_game()
+	hero_name_entry.visible = false
+	hero_name_entry.entry.release_focus()
+	if _renaming_hero:
+		start_menu.open_menu()
+	else:
+		enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
+
+
+func _on_hero_name_cancelled() -> void:
+	_name_input_cooldown = true
+	hero_name_entry.visible = false
+	hero_name_entry.entry.release_focus()
+	if _renaming_hero:
+		start_menu.open_menu()
+	else:
+		mode = Mode.CLASS_SELECT
+		class_select.visible = true
 
 
 func enter_world(map_id: String, spawn_px: Vector2) -> void:
@@ -423,7 +489,7 @@ func _on_dialogue_finished(action_tag: String) -> void:
 			world_view.paused=false
 		"past_shards":
 			var shards := int(GameState.flags.has("THORNHORN"))+int(GameState.flags.has("GRUDGE"))+int(GameState.flags.has("WRAITH"))
-			dialogue_box.start_dynamic("",["Pact Shards: %d of 3" % shards,"Bring them to Elder Rowan." if shards==3 else "(Elder Rowan, Village A)"],"")
+			dialogue_box.start_dynamic("",["Pact Shards: %d of 3" % shards,"Bring them to Elder Rowan." if shards==3 else "(Elder Rowan, Turtleberry Hollow)"],"")
 			return
 		"fenna_main":
 			choice_menu.open_choice("What do you need?",["Gear","Supplies","Leave"],"fenna")
@@ -637,11 +703,13 @@ func _on_battle_ended(outcome: String, _slot: int) -> void:
 
 
 func _on_title_settings_requested() -> void:
+	settings_menu.debug_allowed = false
 	_settings_return = "title"
 	settings_menu.open_settings()
 
 
 func _on_menu_settings_requested() -> void:
+	settings_menu.debug_allowed = true
 	_settings_return = "start_menu"
 	settings_menu.open_settings()
 
@@ -760,6 +828,11 @@ func toggle_fullscreen() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_fullscreen"):
 		toggle_fullscreen()
+	if hero_name_entry.visible:
+		return
+	if _name_input_cooldown:
+		_name_input_cooldown = false
+		return
 
 	if finale_card.visible:
 		if Input.is_action_just_pressed("confirm") or Input.is_action_just_pressed("menu"):
@@ -774,7 +847,7 @@ func _process(delta: float) -> void:
 	var focus_pos := Vector2.ZERO
 	if show_battle_stage and SettingsManager.high_quality():
 		use_hd_light = true
-		if GameState.map_id in ["ruins_c", "cave_d", "mine_e", "mine_depths", "portal_hub"]:
+		if GameState.map_id in ["ruins_c", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4"]:
 			mood = "ruins_battle"
 		elif GameState.map_id in ["coast_g", "shrine_f"]:
 			mood = "town"
@@ -785,10 +858,20 @@ func _process(delta: float) -> void:
 		use_hd_light = true
 		if GameState.map_id == "forest_b":
 			mood = "grove"
-		elif GameState.map_id in ["ruins_c", "cave_d", "mine_e", "mine_depths", "portal_hub"]:
+		elif GameState.map_id in ["ruins_c", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4"]:
 			mood = "ruins"
 		else:
 			mood = "town"
+		# Era-only atmosphere; Present and battle lighting retain their existing policy.
+		if str(world_view.map_data.get("era", "")) in ["past", "future"]:
+			if GameState.map_id in ["past_cave", "deep_hollow", "hollow_b2", "hollow_b3", "ice_cave"]:
+				mood = "era_cavern"
+			elif str(world_view.map_data.get("era", "")) == "future" and GameState.map_id != "warming_hut":
+				mood = "era_snow"
+			elif GameState.map_id == "old_forest":
+				mood = "grove"
+			elif GameState.map_id in ["past_temple", "past_shrine"]:
+				mood = "ruins"
 		focus_pos = world_view.last_portal_screen_pos
 	lighting_layer.update_state(use_hd_light, delta, focus_pos, mood)
 

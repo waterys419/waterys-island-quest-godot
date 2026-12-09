@@ -1,0 +1,198 @@
+{
+  "id": "mine_b3",
+  "name": "Frostcopper Mine - Copper Galleries",
+  "spawn_face": 3,
+  "exits": {},
+  "npcs": [],
+  "chests": [
+    {
+      "id": 3120,
+      "tile": [
+        8,
+        43
+      ],
+      "kind": "gold",
+      "amount": 35
+    },
+    {
+      "id": 3121,
+      "tile": [
+        61,
+        10
+      ],
+      "kind": "gold",
+      "amount": 35
+    }
+  ],
+  "foes": [
+    {
+      "tile": [
+        29,
+        28
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ],
+      "radius": 22,
+      "slot": 3220
+    },
+    {
+      "tile": [
+        48,
+        31
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ],
+      "radius": 22,
+      "slot": 3221
+    }
+  ],
+  "bosses": [],
+  "pads": [
+    {
+      "id": "mine_2_up",
+      "kind": "ladder",
+      "label": "UP",
+      "target": "mine_b2",
+      "spawn_px": [
+        484,
+        375
+      ],
+      "rect_tiles": [
+        7,
+        7,
+        3,
+        3
+      ]
+    },
+    {
+      "id": "mine_2_down",
+      "kind": "ladder",
+      "label": "DOWN",
+      "target": "mine_depths",
+      "spawn_px": [
+        492,
+        375
+      ],
+      "rect_tiles": [
+        39,
+        47,
+        3,
+        3
+      ]
+    }
+  ],
+  "width": 72,
+  "height": 56,
+  "border_tile": "O",
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOO_______OOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO__________________________OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO__________________________OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO__________________________OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO__________________________OOOOOOOOOOOOOO_____________________OOOOO",
+    "OOOOOO__________________________OOOOOOOOOOOOOO_____________________OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
+    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "mine_floor": 2,
+  "subtitle": "Frostcopper Mine / 3 - Copper rail galleries",
+  "spawn_px": [
+    60,
+    55
+  ],
+  "visual_palette": [
+    "#dbb17c",
+    "#8c725b"
+  ],
+  "song": "dungeon",
+  "rail_route": [
+    [
+      8,
+      8
+    ],
+    [
+      8,
+      28
+    ],
+    [
+      29,
+      28
+    ],
+    [
+      29,
+      10
+    ],
+    [
+      48,
+      10
+    ],
+    [
+      48,
+      31
+    ],
+    [
+      64,
+      31
+    ],
+    [
+      64,
+      48
+    ],
+    [
+      40,
+      48
+    ]
+  ]
+}

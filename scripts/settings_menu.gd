@@ -7,7 +7,9 @@ extends Control
 ## - Art Style is explicitly guarded: Left/Right stages it, Confirm opens a confirmation prompt
 ##   so players can never accidentally switch to Classic.
 
+signal god_mode_changed(enabled: bool)
 signal closed
+var debug_allowed := false
 
 var active: bool = false
 var _sel: int = 0
@@ -39,6 +41,10 @@ const ROW_KEYS: Array[String] = [
 	"sfx_vol",
 	"quality",
 	"art_style",
+	"debug_options",
+	"invincible",
+	"damage",
+	"infinite_en",
 	"reset",
 	"back",
 ]
@@ -168,6 +174,10 @@ func _row_name(key: String) -> String:
 		"sfx_vol": return "Sound Volume"
 		"quality": return "Graphics FX"
 		"art_style": return "Art Style"
+		"debug_options": return "Debug options"
+		"invincible": return "Invincible"
+		"damage": return "Damage multiplier"
+		"infinite_en": return "Infinite MP / EN"
 		"reset": return "Reset Defaults"
 		"back": return "Back"
 	return key
@@ -212,6 +222,10 @@ func _row_value(key: String) -> String:
 		"art_style":
 			var lbl := "Modern Pixel" if _pend_art_style == "v2" else "Classic"
 			return "< %s >*" % lbl if has_pending_art() else "< %s >" % lbl
+		"debug_options": return ""
+		"invincible": return ("ON" if GameState.debug_invincible else "OFF") if debug_allowed else "Load a game first"
+		"damage": return ("< %dx >" % GameState.debug_damage) if debug_allowed else "Load a game first"
+		"infinite_en": return ("ON" if GameState.debug_infinite_en else "OFF") if debug_allowed else "Load a game first"
 		"reset":
 			return "[Confirm]"
 		"back":
@@ -220,6 +234,7 @@ func _row_value(key: String) -> String:
 
 
 func _refresh() -> void:
+	_footer_lbl.text = "All OFF / 1x restores pre-test progress." if ROW_KEYS[_sel] in ["invincible","damage","infinite_en"] else "Left/Right: pick  Z: apply  X/Esc: back"
 	var top := maxi(0, _sel - (VISIBLE_ROWS - 1))
 	for i in range(VISIBLE_ROWS):
 		var idx := top + i
@@ -271,7 +286,21 @@ func _apply_pending_display() -> void:
 	_refresh()
 
 
+func _adjust_debug(key: String, dir: int) -> void:
+	if not debug_allowed: return
+	match key:
+		"invincible": GameState.set_debug_option(key, not GameState.debug_invincible)
+		"infinite_en": GameState.set_debug_option(key, not GameState.debug_infinite_en)
+		"damage":
+			var values := [1,2,5,10]
+			GameState.set_debug_option(key, values[posmod(values.find(GameState.debug_damage)+dir,4)])
+	god_mode_changed.emit(GameState.god_mode)
+	_refresh()
+
 func _adjust_selected(dir: int) -> void:
+	if ROW_KEYS[_sel] in ["invincible","damage","infinite_en"]:
+		_adjust_debug(ROW_KEYS[_sel],dir)
+		return
 	var key := ROW_KEYS[_sel]
 	match key:
 		"window_mode":
@@ -392,6 +421,8 @@ func step_confirm() -> void:
 				_confirm_art = true
 				AudioManager.play_sfx("confirm")
 				_refresh()
+		"invincible", "damage", "infinite_en":
+			_adjust_debug(ROW_KEYS[_sel],1)
 		"reset":
 			SettingsManager.reset_defaults()
 			_sync_pending_from_manager()

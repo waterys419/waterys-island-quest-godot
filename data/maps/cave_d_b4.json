@@ -1,0 +1,185 @@
+{
+  "id": "cave_d_b4",
+  "name": "King Bat's Grotto \u2014 King Bat\u2019s Roost",
+  "subtitle": "King Bat\u2019s Roost \u00b7 Floor 4 of 4",
+  "era": "present",
+  "song": "dungeon",
+  "width": 72,
+  "height": 56,
+  "border_tile": "O",
+  "spawn_px": [
+    88,
+    355
+  ],
+  "spawn_face": 3,
+  "dungeon_family": "cave_d",
+  "cave_floor": 3,
+  "visual_palette": [
+    "#c89a91",
+    "#70504f",
+    "#edab79"
+  ],
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOO________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOO________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOO________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO__________________________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO__________________________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO__________________________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO__________________________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO__________________________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOO________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOO________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOO_______________OOO________________OOOOOOOOOOOOOOO_______________OOOO",
+    "OOOOOOOO_____OOOOOOOOO________________OOOOOO________________________OOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO_________OOOOOOOOO________________________OOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO___________________________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO___________________________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO___________________________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO___________________________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO___________________________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO_________OOOOOOOOO_________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOO_________OOOOOOOOO_________OOOOOOO_____OOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________OOOOOOO_________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________OOOOOOO_________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________________________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________________________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________________________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________________________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________________________OOOOOOOOOOOOOOO_____OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________OOOOOOO_________OOOOOO______________OOOOOOOOO_____OOOOOOO",
+    "OOOOOO_________OOOOOOO_________OOOOOO________________OOOOO_________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO________________OOOOO_________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO______________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO______________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO______________________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO______________________________OOOOO",
+    "OOOO_________OOOOOOOOO_________OOOOOO______________________________OOOOO",
+    "OOOO_________OOOOOOOOO_________OOOOOO________________OOOOO_________OOOOO",
+    "OOOO___________________________OOOOOO________________OOOOO_________OOOOO",
+    "OOOO___________________________OOOOOO_____________OOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________________________OOOOOO_____________OOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO_________OOOOOOOOO_________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO_________OOOOOOOOO_________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "cave_3_up",
+      "kind": "ladder",
+      "label": "UP",
+      "rect_tiles": [
+        7,
+        45,
+        3,
+        3
+      ],
+      "target": "cave_d_b3",
+      "spawn_px": [
+        48,
+        83
+      ]
+    },
+    {
+      "id": "cave_roost_return",
+      "kind": "ladder",
+      "label": "EXIT",
+      "rect_tiles": [
+        64,
+        5,
+        3,
+        3
+      ],
+      "target": "cave_d",
+      "spawn_px": [
+        28,
+        95
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [],
+  "signs": [],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 5,
+      "tile": [
+        62,
+        5
+      ],
+      "kind": "flag",
+      "flag": "LANTERN",
+      "label": "Tuck's Lantern"
+    }
+  ],
+  "foes": [
+    {
+      "slot": 240,
+      "tile": [
+        26,
+        32
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat"
+      ]
+    },
+    {
+      "slot": 241,
+      "tile": [
+        10,
+        12
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ]
+    },
+    {
+      "slot": 242,
+      "tile": [
+        30,
+        22
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat",
+        "mole"
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "kingbat",
+      "enemy": "kingbat",
+      "group": [
+        "kingbat",
+        "bat"
+      ],
+      "tile": [
+        62,
+        12
+      ],
+      "radius": 26,
+      "flag": "KINGBAT",
+      "intro_scene": "kingbat_intro",
+      "after_scene": "kingbat_after",
+      "after_action": ""
+    }
+  ]
+}

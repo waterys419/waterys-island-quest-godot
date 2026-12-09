@@ -1,6 +1,6 @@
 class_name HD2DLightingLayer
 extends CanvasLayer
-## Modern HD-2D lighting & post-processing layer for Town A, Forest B (Emerald Grove), and Battle.
+## Modern HD-2D lighting & post-processing layer for Turtle Town, Mossback Woods (Mossback Woods), and Battle.
 ## Runs on CanvasLayer 1 (above WorldView / BattleStage, below UILayer on layer 2) so UI & text stay razor sharp.
 ## Supports two moods:
 ## - "town"  (grove_mix = 0.0): Warm golden-hour sunlight from upper-left, 38-deg god rays, golden motes, purple portal bloom
@@ -14,8 +14,8 @@ uniform float time_sec = 0.0;
 uniform vec2 portal_uv = vec2(0.76, 0.77);
 uniform float portal_active = 1.0;
 uniform vec3 portal_tint = vec3(0.62, 0.22, 1.0);
-uniform float grove_mix = 0.0; // 0.0 = warm Town A, 1.0 = cooler dappled Emerald Grove
-uniform float ruins_mix = 0.0; // 1.0 = sunlit old stone Ruins C (warm torch/sun contrast vs cool slate shadows)
+uniform float grove_mix = 0.0; // 0.0 = warm Turtle Town, 1.0 = cooler dappled Mossback Woods
+uniform float ruins_mix = 0.0; // 1.0 = sunlit old stone Shellstone Ruins (warm torch/sun contrast vs cool slate shadows)
 uniform float sun_strength = 1.0;
 uniform float bloom_strength = 0.24;
 uniform float dof_strength = 1.0;
@@ -76,7 +76,7 @@ void fragment() {
 	}
 	bloom /= 12.0;
 
-	// 3. Mood-aware warm/cool HD-2D color grading (Town A = lush golden-hour olive-gold matching mockup-2; Forest B = cooler dappled emerald grove; Ruins C = sunlit sandstone)
+	// 3. Mood-aware warm/cool HD-2D color grading (Turtle Town = lush golden-hour olive-gold matching mockup-2; Mossback Woods = cooler dappled emerald grove; Shellstone Ruins = sunlit sandstone)
 	float town_mix = clamp((1.0 - grove_mix) * (1.0 - ruins_mix), 0.0, 1.0);
 	float luma = dot(col, vec3(0.299, 0.587, 0.114));
 	vec2 sun_origin = mix(vec2(-0.04, -0.06), vec2(0.12, -0.08), grove_mix);
@@ -105,7 +105,7 @@ void fragment() {
 	spatial_warm = mix(spatial_warm, vec3(1.12, 1.01, 0.84), ruins_mix);
 	graded *= mix(spatial_cool, spatial_warm, diag * mix(0.88, 0.92, town_mix));
 
-	// Soft dappled canopy leaf-light pools in Forest B (keeps characters crisp & readable)
+	// Soft dappled canopy leaf-light pools in Mossback Woods (keeps characters crisp & readable)
 	if (grove_mix > 0.01) {
 		float dap1 = sin(uv.x * 18.0 + uv.y * 9.0 + time_sec * 0.25) * cos(uv.y * 15.0 - uv.x * 7.0);
 		float dap2 = sin(uv.x * 11.0 - uv.y * 12.0) * 0.5 + 0.5;
@@ -117,7 +117,7 @@ void fragment() {
 	float gluma = dot(graded, vec3(0.299, 0.587, 0.114));
 	graded = mix(vec3(gluma), graded, 1.12);
 
-	// 4. Volumetric diagonal god rays (warm honey-amber in Town A matching mockup-2; dappled pale jade-gold shafts in Forest B)
+	// 4. Volumetric diagonal god rays (warm honey-amber in Turtle Town matching mockup-2; dappled pale jade-gold shafts in Mossback Woods)
 	vec2 uv_ar = vec2((uv.x + 0.04) * 1.777, uv.y + 0.04);
 	vec2 ray_dir = normalize(mix(vec2(1.0, 0.74), vec2(0.75, 0.92), grove_mix));
 	vec2 ray_perp = vec2(-ray_dir.y, ray_dir.x);
@@ -148,7 +148,7 @@ void fragment() {
 	bloom_col = mix(bloom_col, vec3(1.10, 0.92, 0.68), ruins_mix);
 	graded += bloom * bloom_col * bloom_strength * (0.25 + 0.75 * portal_mask);
 
-	// 5. Local radiant focus glow (Town A purple portal, Forest B vine gate/clue, OR Ruins C warm torch/brazier!)
+	// 5. Local radiant focus glow (Turtle Town purple portal, Mossback Woods vine gate/clue, OR Shellstone Ruins warm torch/brazier!)
 	if (portal_active > 0.5) {
 		float pd = portal_dist_raw;
 		float flicker = 0.90 + 0.10 * sin(time_sec * (ruins_mix > 0.5 ? 6.2 : 3.4));
@@ -160,7 +160,7 @@ void fragment() {
 		graded += portal_tint * p_halo + mix(portal_tint, vec3(1.0, 0.94, 0.78), 0.45) * p_core;
 	}
 
-	// 6. Darkened atmospheric edge vignette (richer warm forest-moss rim framing Town A like mockup-2!)
+	// 6. Darkened atmospheric edge vignette (richer warm forest-moss rim framing Turtle Town like mockup-2!)
 	vec2 cv = (uv - 0.5) * vec2(1.14, 1.07);
 	float corner_d = length(cv);
 	float vig = smoothstep(mix(0.47, 0.45, town_mix), 0.82, corner_d);
@@ -195,9 +195,9 @@ class _AdditiveParticlesNode extends Node2D:
 		material = mat
 
 	func _draw() -> void:
-		if not active_fx:
+		if not active_fx or GameState.map_id in ["cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4"]:
 			return
-		# 42 drifting light motes (warm golden pollen in Town A; emerald-gold fireflies in Forest B; warm amber dust/embers in Ruins C)
+		# 42 drifting light motes (warm golden pollen in Turtle Town; emerald-gold fireflies in Mossback Woods; warm amber dust/embers in Shellstone Ruins)
 		for i in range(42):
 			var sx := float(posmod(i * 97 + 19, 768))
 			var sy := float(posmod(i * 59 + 13, 432))
@@ -225,7 +225,7 @@ class _AdditiveParticlesNode extends Node2D:
 				draw_circle(Vector2(mx, my), tr * 2.3, Color(1.0, 0.56, 0.10, a * 0.32))
 				draw_circle(Vector2(mx, my), tr, Color(1.0, 0.88, 0.46, a * 0.94))
 
-		# Rising sparkles over portal (Town A), vine gate/clue (Forest B), or warm brazier embers (Ruins C)
+		# Rising sparkles over portal (Turtle Town), vine gate/clue (Mossback Woods), or warm brazier embers (Shellstone Ruins)
 		if portal_pos != Vector2.ZERO:
 			var count := 14 if is_ruins else (12 if is_grove else 18)
 			for p in range(count):
@@ -263,8 +263,10 @@ func _ready() -> void:
 
 func set_mood(mood: String) -> void:
 	_mood = mood
-	var is_r := (mood == "ruins" or mood == "ruins_battle")
-	var is_g := (mood == "grove" or mood == "battle")
+	var is_r := mood in ["ruins", "ruins_battle", "era_cavern"]
+	var is_g := mood in ["grove", "battle", "era_snow"]
+	_mat.set_shader_parameter("sun_strength", 0.08 if mood == "era_cavern" else (0.35 if mood == "era_snow" else 1.0))
+	_mat.set_shader_parameter("bloom_strength", 0.12 if mood in ["era_cavern", "era_snow"] else 0.24)
 	_mat.set_shader_parameter("grove_mix", 1.0 if is_g else 0.0)
 	_mat.set_shader_parameter("ruins_mix", 1.0 if is_r else 0.0)
 	var ptint := Vector3(1.0, 0.58, 0.18) if is_r else (Vector3(0.65, 0.96, 0.52) if is_g else Vector3(0.62, 0.22, 1.0))

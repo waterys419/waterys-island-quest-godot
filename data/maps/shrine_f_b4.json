@@ -1,0 +1,189 @@
+{
+  "id": "shrine_f_b4",
+  "name": "Tortuga Temple — Ember Sanctum",
+  "subtitle": "Ember Sanctum · Floor 4 of 4",
+  "song": "dungeon",
+  "width": 72,
+  "height": 56,
+  "border_tile": "O",
+  "spawn_px": [
+    64,
+    323
+  ],
+  "spawn_face": 3,
+  "dungeon_family": "shrine_f",
+  "shrine_floor": 3,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO_P_______P_OOOOOOOOOOOOO___________OOOOOOOO_____________________OOOO",
+    "OOOO___________________________________OOOOOOOO___________YY________OOOO",
+    "OOOO___________________________________OOOOOOOO___________YY________OOOO",
+    "OOOO___________________________________OOOOOOOO_____________________OOOO",
+    "OOOO___________________________________OOOOOOOO_____________________OOOO",
+    "OOOO___________________________________OOOOOOOO_____________________OOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOO_____________________OOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOO_____________________OOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOO__________P__________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOO_____________________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOO_____________________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOO_____________________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOO_____________________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOO_____________________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOO_____________________OOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOO________________OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOO_____OOOOOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO_______________________________________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO_______________________________________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO_______________________________________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO_______________________________________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO_______________________________________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOO___________OOOOOOOOOOOOO___________OOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOO___________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "shrine_3_up",
+      "kind": "ladder",
+      "label": "UP",
+      "rect_tiles": [
+        8,
+        44,
+        3,
+        3
+      ],
+      "target": "shrine_f_b3",
+      "spawn_px": [
+        448,
+        355
+      ]
+    },
+    {
+      "id": "shrine_sanctum_return",
+      "kind": "ladder",
+      "label": "EXIT",
+      "rect_tiles": [
+        63,
+        6,
+        3,
+        3
+      ],
+      "target": "shrine_f",
+      "spawn_px": [
+        32,
+        99
+      ]
+    }
+  ],
+  "exits": {},
+  "doors": [],
+  "npcs": [],
+  "signs": [],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 7103,
+      "tile": [
+        24,
+        30
+      ],
+      "kind": "item",
+      "item_id": 1,
+      "amount": 2,
+      "gold": 0
+    }
+  ],
+  "foes": [
+    {
+      "slot": 761,
+      "tile": [
+        10,
+        11
+      ],
+      "enemy": "shade",
+      "group": [
+        "shade"
+      ],
+      "stationary": true
+    },
+    {
+      "slot": 762,
+      "tile": [
+        34,
+        11
+      ],
+      "enemy": "wisp",
+      "group": [
+        "wisp",
+        "shade"
+      ],
+      "stationary": true
+    },
+    {
+      "slot": 763,
+      "tile": [
+        62,
+        45
+      ],
+      "enemy": "shade",
+      "group": [
+        "wisp",
+        "shade"
+      ],
+      "stationary": true
+    }
+  ],
+  "bosses": [
+    {
+      "id": "warden",
+      "enemy": "warden",
+      "group": [
+        "warden",
+        "wisp"
+      ],
+      "tile": [
+        60,
+        14
+      ],
+      "radius": 26,
+      "flag": "WARDEN",
+      "intro_scene": "warden_intro",
+      "after_scene": "warden_after",
+      "after_action": ""
+    }
+  ],
+  "altar_tile": [
+    58,
+    8
+  ]
+}

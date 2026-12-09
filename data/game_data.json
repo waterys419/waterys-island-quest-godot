@@ -560,17 +560,17 @@
     {
       "qstate": 0,
       "line1": "Talk to Waterys in",
-      "line2": "the middle of Town A."
+      "line2": "the middle of Turtle Town."
     },
     {
       "qstate": 1,
       "line1": "Find Coldmountain in",
-      "line2": "Forest B (east exit)."
+      "line2": "Mossback Woods (east exit)."
     },
     {
       "qstate": 2,
       "line1": "Follow the clue to",
-      "line2": "Ruins C (east of B)."
+      "line2": "Shellstone Ruins (east of Mossback Woods)."
     }
   ]
 }

@@ -22,7 +22,7 @@
         "lines": [
           "...the seed Snowstorm",
           "\"planted\" for its Future.",
-          "Village A is north-west."
+          "Turtleberry Hollow is north-west."
         ]
       }
     ],
@@ -30,7 +30,7 @@
       {
         "speaker": "Elder Rowan",
         "lines": [
-          "Welcome to Village A,",
+          "Welcome to Turtleberry Hollow,",
           "travelers. You look like",
           "you came a long way."
         ]
@@ -139,8 +139,8 @@
         "speaker": "System",
         "lines": [
           "Find the 3 Pact Shards:",
-          "Old Forest B, Cove G and",
-          "Temple C. Any order."
+          "Old Mossback Woods, Pearlscale Inlet and",
+          "Shellspire Temple. Any order."
         ]
       }
     ],
@@ -148,8 +148,8 @@
       {
         "speaker": "Elder Rowan",
         "lines": [
-          "The shards: Old Forest B,",
-          "Cove G, and Temple C.",
+          "The shards: Old Mossback Woods,",
+          "Pearlscale Inlet, and Shellspire Temple.",
           "Please be careful."
         ]
       }
@@ -197,7 +197,7 @@
         "lines": [
           "Got the First Contract!",
           "(The key to the door in",
-          "Deep Hollow E.)"
+          "Frostroot Cavern.)"
         ]
       }
     ],
@@ -205,7 +205,7 @@
       {
         "speaker": "Elder Rowan",
         "lines": [
-          "Deep Hollow E: go past the",
+          "Frostroot Cavern: go past the",
           "carving and show the ice",
           "door the contract."
         ]
@@ -215,7 +215,7 @@
       {
         "speaker": "System",
         "lines": [
-          "Back in Village A, the sun",
+          "Back in Turtleberry Hollow, the sun",
           "is coming up. The pines",
           "sway. Wren is laughing."
         ]
@@ -248,7 +248,7 @@
         "speaker": "System",
         "lines": [
           "Far away, in the Present,",
-          "the portal door of Town A",
+          "the portal door of Turtle Town",
           "hums. Loud. And cold."
         ]
       }
@@ -407,7 +407,7 @@
       {
         "speaker": "Tamsin",
         "lines": [
-          "That white ship at Cove G",
+          "That white ship at Pearlscale Inlet",
           "is no fishing boat. Its crew",
           "counts EVERYTHING."
         ]
@@ -480,7 +480,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Village A",
+          "Turtleberry Hollow",
           "Soup is shared here. Bring a",
           "bowl. Or borrow one."
         ]
@@ -872,7 +872,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Forest B",
+          "Mossback Woods",
           "Let saplings finish growing",
           "before you climb them."
         ]
@@ -890,7 +890,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Temple C",
+          "Shellspire Temple",
           "Wipe your boots. The floor",
           "is proud of itself."
         ]
@@ -908,7 +908,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Cove G",
+          "Pearlscale Inlet",
           "The tide has no timetable.",
           "We have asked politely."
         ]
@@ -926,7 +926,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Cave D",
+          "King Bat's Grotto",
           "Mind your head. The ceiling",
           "will not do it for you."
         ]
@@ -962,7 +962,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Shrine F",
+          "Tortuga Temple",
           "Leave a kind thought beside",
           "the candles."
         ]

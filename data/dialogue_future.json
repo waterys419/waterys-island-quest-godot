@@ -44,7 +44,7 @@
         "speaker": "Pip",
         "lines": [
           "It's me, Pip! The kid from",
-          "Town A. I grew up. Then I",
+          "Turtle Town. I grew up. Then I",
           "grew old. You were late."
         ]
       },
@@ -101,7 +101,7 @@
         "speaker": "Pip",
         "lines": [
           "A drone boss took it to",
-          "Frozen Forest B, north-",
+          "Frozen Mossback Woods, north-",
           "east of town."
         ]
       },
@@ -110,7 +110,7 @@
         "lines": [
           "New goal: get the Heat",
           "Coil back from Frozen",
-          "Forest B (north-east)."
+          "Mossback Woods (north-east)."
         ]
       }
     ],
@@ -119,7 +119,7 @@
         "speaker": "Pip",
         "lines": [
           "The Heat Coil is in Frozen",
-          "Forest B, north-east. A",
+          "Mossback Woods, north-east. A",
           "big drone guards it."
         ]
       },
@@ -161,7 +161,7 @@
         "speaker": "Pip",
         "lines": [
           "The records are in Buried",
-          "Ruins C, south-east. They",
+          "Shellstone Ruins, south-east. They",
           "put a paywall on history."
         ]
       },
@@ -169,7 +169,7 @@
         "speaker": "System",
         "lines": [
           "New goal: search the",
-          "records in Buried Ruins C",
+          "records in Buried Shellstone Ruins",
           "(south-east)."
         ]
       }
@@ -179,14 +179,14 @@
         "speaker": "Pip",
         "lines": [
           "HR has the keycard? In",
-          "Ice Cave D? Of course.",
+          "Ice Grotto? Of course.",
           "They love cold storage."
         ]
       },
       {
         "speaker": "Pip",
         "lines": [
-          "Ice Cave D is far to the",
+          "Ice Grotto is far to the",
           "north-west. Bring cocoa.",
           "Bring a lot of cocoa."
         ]
@@ -289,7 +289,7 @@
         "speaker": "Brindle",
         "lines": [
           "Brindle. I was the smith",
-          "of Town A, long ago.",
+          "of Turtle Town, long ago.",
           "My forge went cold."
         ]
       },
@@ -582,7 +582,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Frozen Town A",
+          "Frozen Turtle Town",
           "Snow removal was removed",
           "from the budget."
         ]
@@ -722,7 +722,7 @@
         "lines": [
           "Got the Heat Coil! It is",
           "still warm. The Hearth in",
-          "Frozen Town A needs it."
+          "Frozen Turtle Town needs it."
         ]
       },
       {
@@ -754,7 +754,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Frozen Forest B",
+          "Frozen Mossback Woods",
           "Trees may grow again after",
           "management approval."
         ]
@@ -858,7 +858,7 @@
         "speaker": "System",
         "lines": [
           "New goal: get the keycard",
-          "from HR in Ice Cave D",
+          "from HR in Ice Grotto",
           "(north-west)."
         ]
       }
@@ -938,7 +938,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Buried Ruins C",
+          "Buried Shellstone Ruins",
           "History is closed. Enjoy the",
           "approved summary."
         ]
@@ -956,7 +956,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Ice Cave D",
+          "Ice Grotto",
           "Slippery floors: a feature.",
           "Complaints slide downhill."
         ]
@@ -1248,7 +1248,7 @@
         "speaker": "System",
         "lines": [
           "You hurry back to Frozen",
-          "Town A. Everyone is out in",
+          "Turtle Town. Everyone is out in",
           "the sun!"
         ]
       },
@@ -1340,7 +1340,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Locked Shrine F",
+          "Locked Tortuga Temple",
           "Quiet hours: forever.",
           "Candles pending approval."
         ]
@@ -1358,7 +1358,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Frozen Coast G",
+          "Frozen Snackwreck Beach",
           "The beach is open. The ocean",
           "has been placed on hold."
         ]

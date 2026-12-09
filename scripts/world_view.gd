@@ -1,6 +1,6 @@
 class_name WorldView
 extends Node2D
-## Renders Town A and Forest B (Emerald Grove) with seamless 16:9 widescreen framing,
+## Renders Turtle Town and Mossback Woods (Mossback Woods) with seamless 16:9 widescreen framing,
 ## SNES-faithful pixel movement/corner-sliding, Coldmountain follower, NPCs, vine gate,
 ## quest Mossling, chests, signs, sparkle clue, and data-driven map transitions.
 
@@ -10,10 +10,13 @@ signal start_battle(enemy_key: String, slot: int, enemy_pos: Vector2, group_keys
 signal open_start_menu
 signal open_travel_menu
 
+const ERA_SCENERY = preload("res://scripts/era_scenery.gd")
+
 const VIEW_W := 384.0
 const VIEW_H := 216.0
 const WALK_SPEED := 112.0 # ~2 px per SNES 60Hz frame, crisp and responsive
 
+var cave_water: Sprite2D
 var map_data: Dictionary = {}
 var asset_map: Dictionary = {}
 var asset_tiles: Array = []
@@ -46,7 +49,7 @@ func _ready() -> void:
 
 
 func _use_v2_world() -> bool:
-	return GameState.map_id in ["town_a", "forest_b", "ruins_c", "coast_g", "cave_d", "shrine_f", "mine_e", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"] and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
+	return GameState.map_id in ["town_a", "forest_b", "ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"] and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
 
 
 func _use_v2_town() -> bool:
@@ -66,8 +69,14 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 	map_h = int(map_data.get("height", 28))
 	border_tile = str(map_data.get("border_tile", "T"))
 
+	if is_instance_valid(cave_water):
+		cave_water.free()
+	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor")) and "~" in "".join(rows):
+		cave_water = load("res://scripts/cave_water.gd").new()
+		add_child(cave_water)
+		cave_water.configure(rows, map_w, map_h)
 	# Bind exported SNES tile sheet & tile indices from assets/maps.json if present
-	asset_map = DataStore.get_asset_map(new_map_id)
+	asset_map = {} if map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor") else DataStore.get_asset_map(new_map_id)
 	asset_tiles = asset_map.get("tiles", [])
 	asset_sheet = str(asset_map.get("sheet", ""))
 	asset_cols = int(asset_map.get("sheet_columns", 16))
@@ -92,6 +101,12 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 	if GameState.map_id == "mine_e" and not can_stand(GameState.px, GameState.py):
 		GameState.px = 28.0
 		GameState.py = 95.0
+	# The expanded cave retains its old map ID. Move only invalid old-save
+	# positions to this floor's safe arrival; retain quest/inventory flags.
+	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor")) and not can_stand(GameState.px, GameState.py):
+		var safe: Array = map_data["spawn_px"]
+		GameState.px = float(safe[0])
+		GameState.py = float(safe[1])
 	_rescue_if_trapped_in_forest()
 	GameState.reset_trail()
 	_latch_overlapping_pads()
@@ -101,7 +116,7 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 
 
 func _rescue_if_trapped_in_forest() -> void:
-	## Old-save safety: if hero loads east of the Forest B dividing wall while the vine gate
+	## Old-save safety: if hero loads east of the Mossback Woods dividing wall while the vine gate
 	## is still closed (or inside a newly walled tile), place them cleanly on the west road.
 	if GameState.map_id != "forest_b":
 		return
@@ -346,7 +361,7 @@ func check_world_events() -> void:
 			return
 		GameState.flags["FUT_ARRIVED"] = true
 		GameState.save_game()
-	# Mine E arrival guard: pitch dark without Tuck's Lantern -> bounce out; first lit entry sets MINE_LIT (SNES main.c:1508-1509)
+	# Frostcopper Mine arrival guard: pitch dark without Tuck's Lantern -> bounce out; first lit entry sets MINE_LIT (SNES main.c:1508-1509)
 	if GameState.map_id == "mine_e" and not _mine_checked:
 		_mine_checked = true
 		if not GameState.flags.has("LANTERN"):
@@ -392,6 +407,13 @@ func check_world_events() -> void:
 			return
 		var kind := str(pad.get("kind", "pad"))
 		if kind == "transition" or kind == "ladder":
+			if pad.has("guard_slot"):
+				for foe in map_data.get("foes",[]):
+					if int(foe.slot)==int(pad.guard_slot) and not _cave_foe_cleared(foe):
+						_latched_pads.erase(pid)
+						if run_cool > 0: return
+						start_battle.emit(str(foe.enemy),int(foe.slot),_entity_px(foe),foe.group)
+						return
 			var target_map := str(pad.get("target", ""))
 			var sp: Array = pad.get("spawn_px", [8, 76])
 			AudioManager.play_sfx("door")
@@ -406,7 +428,7 @@ func check_world_events() -> void:
 	if run_cool <= 0.0:
 		for foe in map_data.get("foes", []):
 			var slot := int(foe.get("slot", 0))
-			if GameState.foes_dead.has(slot):
+			if _cave_foe_cleared(foe):
 				continue
 			var fp := _foe_patrol_pos(foe)
 			if _near(fp, 12.0):
@@ -433,7 +455,7 @@ func check_world_events() -> void:
 					start_battle.emit(str(boss.get("enemy", "captain")), 254, bpos, bgroup)
 				return
 
-	# Forest B quest triggers (exact SNES coordinates)
+	# Mossback Woods quest triggers (exact SNES coordinates)
 	if GameState.map_id == "forest_b":
 		var qfoe: Dictionary = map_data.get("quest_foe", {})
 		if not qfoe.is_empty() and GameState.gate_open and not GameState.foe_down:
@@ -558,7 +580,7 @@ func try_interact() -> bool:
 		trigger_scenes.emit(["look_paywall"], "")
 		return true
 
-	# 4. Vine gate in Forest B
+	# 4. Vine gate in Mossback Woods
 	if GameState.map_id == "forest_b" and not GameState.gate_open and map_data.has("vine_gate"):
 		var vg: Dictionary = map_data["vine_gate"]
 		var vpos := Vector2(float(vg["center_px"][0]), float(vg["center_px"][1]))
@@ -619,7 +641,7 @@ func try_interact() -> bool:
 		else:
 			trigger_scenes.emit(["look_icewall"], "")
 		return true
-	if GameState.map_id == "shrine_f" and ch == "Y":
+	if str(map_data.get("dungeon_family", GameState.map_id)) == "shrine_f" and ch == "Y":
 		if GameState.flags.has("WARDEN") and not GameState.flags.has("EMBER"):
 			AudioManager.play_sfx("chest")
 			trigger_scenes.emit(["altar_ember"], "got_ember")
@@ -689,7 +711,13 @@ func _open_chest(chest: Dictionary) -> void:
 	trigger_dynamic.emit("", lines, "")
 
 
+func _cave_foe_cleared(foe: Dictionary) -> bool:
+	return GameState.foes_dead.has(int(foe.get("slot",0))) or (foe.has("guard_flag") and (GameState.flags.has(str(foe.guard_flag)) or GameState.flags.has(str(foe.get("guard_clear_boss","KINGBAT")))))
+
+
 func _foe_patrol_pos(foe: Dictionary) -> Vector2:
+	if bool(foe.get("stationary",false)):
+		return _entity_px(foe)
 	var t: Array = foe.get("tile", [0, 0])
 	var slot := int(foe.get("slot", 0))
 	var phase := fmod(anim_t * 15.0 + float(slot * 7), 32.0)
@@ -760,7 +788,9 @@ func _draw() -> void:
 		return
 	if _use_v2_world():
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		if GameState.map_id in ["ow_present", "ow_future", "ow_past"]:
+		if map_data.has("mine_floor"):
+			preload("res://scripts/mine_expansion.gd").draw(self)
+		elif GameState.map_id in ["ow_present", "ow_future", "ow_past"]:
 			_draw_overworld_v2()
 		elif GameState.map_id in ["hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"]:
 			_draw_era_local_v2()
@@ -772,11 +802,13 @@ func _draw() -> void:
 			_draw_ruins_c_v2()
 		elif GameState.map_id == "coast_g":
 			_draw_coast_g_v2()
+		elif map_data.has("shrine_floor"):
+			load("res://scripts/shrine_expansion_draw.gd").draw_world(self)
 		elif GameState.map_id == "shrine_f":
 			_draw_shrine_f_v2()
 		elif GameState.map_id == "portal_hub":
 			_draw_portal_hub_v2()
-		elif GameState.map_id in ["cave_d", "mine_e", "mine_depths"]:
+		elif GameState.map_id in ["cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths"]:
 			_draw_dungeon_v2()
 		else:
 			_draw_town_a_v2()
@@ -920,12 +952,12 @@ func _draw_town_a_v2() -> void:
 		var anchor2 := Vector2(22.5 * 16.0 + ox, 116.0 + oy)
 		drawables.append({"y": 102.0 + oy, "pos": anchor2 - Vector2(88.0, 124.0), "size": Vector2(176.0, 128.0), "tex": h2_tex, "shadow": Rect2(anchor2.x - 64.0, anchor2.y - 16.0, 192.0, 40.0)})
 
-	# In-world wooden east trailhead signpost pointing along the east road to Forest B
+	# In-world wooden east trailhead signpost pointing along the east road to Mossback Woods
 	if east_sign_pos != Vector2.ZERO:
 		var etex := AssetStore.get_v2_east_signpost_tex()
 		drawables.append({"y": east_sign_pos.y, "pos": east_sign_pos - Vector2(20.0, 44.0), "size": Vector2(40.0, 48.0), "tex": etex, "shadow": Rect2(east_sign_pos.x - 4.0, east_sign_pos.y - 4.0, 36.0, 15.0)})
 
-	# Interior flowering / berry bush clusters at EXACT 1:1 48x40 manifest size on Town A TT spots
+	# Interior flowering / berry bush clusters at EXACT 1:1 48x40 manifest size on Turtle Town TT spots
 	var b_fl := AssetStore.get_v2_tex("objects/bush-flowers.png")
 	var b_br := AssetStore.get_v2_tex("objects/bush-berries.png")
 	var bush_spots := [
@@ -970,7 +1002,7 @@ func _draw_town_a_v2() -> void:
 			"tex": tt,
 			"shadow": Rect2(foot.x - 16.0, foot.y - 10.0, tw * 0.85, 28.0)
 		})
-	# Thicker, lush multi-layered forest ring framing Town A toward mockup-2-pixel-modern.png (exact 1:1!)
+	# Thicker, lush multi-layered forest ring framing Turtle Town toward mockup-2-pixel-modern.png (exact 1:1!)
 	var t_oak_m := AssetStore.get_v2_tex("objects/tree-oak.png")
 	var t_tall_m := AssetStore.get_v2_tex("objects/tree-tall.png")
 	var t_gold_m := AssetStore.get_v2_tex("objects/tree-golden.png")
@@ -1147,7 +1179,7 @@ func _draw_forest_b_v2() -> void:
 	var shadow_tex := AssetStore.get_soft_shadow_texture()
 	var sparkle_f := int(anim_t * 4.0) % 2
 
-	# 1. Six seamless shaded 32x32 Emerald Grove grass variants (Besty's forest/grove-floor.png)
+	# 1. Six seamless shaded 32x32 Mossback Woods grass variants (Besty's forest/grove-floor.png)
 	for gy in range(-1, 15):
 		for gx in range(0, 24):
 			var vidx := posmod(gx * 5 + gy * 11 + (gx ^ gy), 6)
@@ -1204,7 +1236,7 @@ func _draw_forest_b_v2() -> void:
 	# 5. Depth-sorted world objects at EXACT 1:1 sizes
 	var drawables: Array = []
 
-	# In-world wooden west & east trailhead signposts beside the open road exits (matching Town A's signpost!)
+	# In-world wooden west & east trailhead signposts beside the open road exits (matching Turtle Town's signpost!)
 	if west_sign_pos != Vector2.ZERO:
 		var wtex := AssetStore.get_v2_west_signpost_tex()
 		drawables.append({"y": west_sign_pos.y, "pos": west_sign_pos - Vector2(20.0, 44.0), "size": Vector2(40.0, 48.0), "tex": wtex, "shadow": Rect2(west_sign_pos.x - 6.0, west_sign_pos.y - 5.0, 32.0, 14.0)})
@@ -1212,7 +1244,7 @@ func _draw_forest_b_v2() -> void:
 		var etex := AssetStore.get_v2_east_signpost_tex()
 		drawables.append({"y": east_sign_pos.y, "pos": east_sign_pos - Vector2(20.0, 44.0), "size": Vector2(40.0, 48.0), "tex": etex, "shadow": Rect2(east_sign_pos.x - 6.0, east_sign_pos.y - 5.0, 32.0, 14.0)})
 
-	# Lush outer Emerald Grove canopy & 16:9 forest wings (exact 1:1 tree-oak / tree-tall / tree-golden!)
+	# Lush outer Mossback Woods canopy & 16:9 forest wings (exact 1:1 tree-oak / tree-tall / tree-golden!)
 	var t_oak := AssetStore.get_v2_tex("objects/tree-oak.png")
 	var t_tall := AssetStore.get_v2_tex("objects/tree-tall.png")
 	var t_gold := AssetStore.get_v2_tex("objects/tree-golden.png")
@@ -1246,7 +1278,7 @@ func _draw_forest_b_v2() -> void:
 				var fp := Vector2(float(tx) * 16.0 + ox, float(ty) * 16.0 + oy)
 				drawables.append({"y": fp.y, "pos": fp - td["anc"], "size": td["sz"], "tex": td["tex"], "shadow": Rect2(fp.x - 16.0, fp.y - 10.0, td["sz"].x * 0.85, 26.0)})
 
-	# Interior glade flowering & berry bushes matching Forest B's interior TT collision clusters (zero overlap with sign/foes!)
+	# Interior glade flowering & berry bushes matching Mossback Woods's interior TT collision clusters (zero overlap with sign/foes!)
 	var b_fl := AssetStore.get_v2_tex("objects/bush-flowers.png")
 	var b_br := AssetStore.get_v2_tex("objects/bush-berries.png")
 	var glade_bushes := [
@@ -1326,7 +1358,7 @@ func _draw_forest_b_v2() -> void:
 		var vg_pos := Vector2(vg_center.x - float(vg_tex.get_width()) * 0.5, 116.0 + oy)
 		drawables.append({"y": 14.9 * 16.0 + oy if not GameState.gate_open else 9.1 * 16.0 + oy, "pos": vg_pos, "size": Vector2(float(vg_tex.get_width()), float(vg_tex.get_height())), "tex": vg_tex})
 
-	# Forest B signpost (exact 1:1 40x48)
+	# Mossback Woods signpost (exact 1:1 40x48)
 	var sign_v2 := AssetStore.get_v2_tex("objects/signpost.png")
 	for sign_obj in map_data.get("signs", []):
 		var sp := Vector2(float(sign_obj["px"][0]), float(sign_obj["px"][1])) * S + Vector2(ox, oy) if sign_obj.has("px") else Vector2(float(sign_obj["tile"][0]) * 16.0 + ox, float(sign_obj["tile"][1]) * 16.0 + oy)
@@ -1334,7 +1366,7 @@ func _draw_forest_b_v2() -> void:
 		var stex := sign_v2 if sign_v2 != null else AssetStore.get_prop_sprite("sign", 0)
 		drawables.append({"y": foot.y, "pos": foot - Vector2(20.0, 44.0), "size": Vector2(40.0, 48.0), "tex": stex, "shadow": Rect2(foot.x - 6.0, foot.y - 5.0, 32.0, 14.0)})
 
-	# Forest B 3 Chests (exact 1:1 40x48)
+	# Mossback Woods 3 Chests (exact 1:1 40x48)
 	var ch_open := AssetStore.get_v2_tex("objects/chest-open.png")
 	var ch_closed := AssetStore.get_v2_tex("objects/chest-closed.png")
 	for chest in map_data.get("chests", []):
@@ -1375,7 +1407,7 @@ func _draw_forest_b_v2() -> void:
 	if not in_battle:
 		for foe in map_data.get("foes", []):
 			var slot := int(foe.get("slot", 0))
-			if GameState.foes_dead.has(slot):
+			if _cave_foe_cleared(foe):
 				continue
 			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
 				continue
@@ -1399,7 +1431,7 @@ func _draw_forest_b_v2() -> void:
 
 
 func _is_ruins_visual_sand(tx: int, ty: int) -> bool:
-	## Organic irregular visual sand mask over Ruins C's stone courtyard (breaks up the strict rectangle
+	## Organic irregular visual sand mask over Shellstone Ruins's stone courtyard (breaks up the strict rectangle
 	## & removes the vertical west-entrance sand strip so the entrance stays clean weathered stone; zero collision change!).
 	if tx <= 2 or ty < 1 or tx >= map_w - 1 or ty >= 24:
 		return false
@@ -1498,7 +1530,7 @@ func _draw_ruins_c_v2() -> void:
 	# 5. Depth-sorted 1:1 Ruins props, NPCs, foes, and party (with soft directional cast shadows!)
 	var drawables: Array = []
 
-	# West exit wooden trailhead signpost pointing back toward Forest B (open archway gap on rows 8..13)
+	# West exit wooden trailhead signpost pointing back toward Mossback Woods (open archway gap on rows 8..13)
 	var west_sign := Vector2(1.4 * 16.0 + ox, 7.6 * 16.0 + oy)
 	var wsign_tex := AssetStore.get_v2_west_signpost_tex()
 	if wsign_tex != null:
@@ -1594,7 +1626,7 @@ func _draw_ruins_c_v2() -> void:
 	if not in_battle:
 		for foe in map_data.get("foes", []):
 			var slot := int(foe.get("slot", 0))
-			if GameState.foes_dead.has(slot):
+			if _cave_foe_cleared(foe):
 				continue
 			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
 				continue
@@ -1619,7 +1651,7 @@ func _draw_ruins_c_v2() -> void:
 
 
 func _draw_coast_g_v2() -> void:
-	## Sunny Coast G (Present map 17): Style-2 golden beach sand, animated turquoise shoreline,
+	## Sunny Snackwreck Beach (Present map 17): Style-2 golden beach sand, animated turquoise shoreline,
 	## sunlit coastal forest ring, checkered picnic spot, Gamersnacks, Gull Captain boss & coast foes!
 	const S := 2.0
 	var ox := -cam_offset.x * S
@@ -1671,7 +1703,7 @@ func _draw_coast_g_v2() -> void:
 		var p_center := Vector2(13.6 * 16.0 + ox, 13.4 * 16.0 + oy)
 		draw_texture_rect(picnic_tex, Rect2(p_center - Vector2(32.0, 24.0), Vector2(64.0, 48.0)), false)
 
-	# 4. Carved mossy stone X exit pad back to Town A (on [1, 12, 3, 3]!)
+	# 4. Carved mossy stone X exit pad back to Turtle Town (on [1, 12, 3, 3]!)
 	for pad in map_data.get("pads", []):
 		var pr := _pad_rect_px(pad)
 		var center := (pr.position + pr.size * 0.5) * S + Vector2(ox, oy)
@@ -1760,7 +1792,7 @@ func _draw_coast_g_v2() -> void:
 	if not in_battle:
 		for foe in map_data.get("foes", []):
 			var slot := int(foe.get("slot", 0))
-			if GameState.foes_dead.has(slot):
+			if _cave_foe_cleared(foe):
 				continue
 			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
 				continue
@@ -1842,7 +1874,7 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 
 		for foe in map_data.get("foes", []):
 			var slot := int(foe.get("slot", 0))
-			if GameState.foes_dead.has(slot):
+			if _cave_foe_cleared(foe):
 				continue
 			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
 				continue
@@ -1858,7 +1890,7 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 
 
 func _draw_dungeon_v2() -> void:
-	## Style-2 cavern renderer for Cave D (warm slate), Mine E (frozen crystal blue), and Mine E Depths (iron boss hall).
+	## Style-2 cavern renderer for King Bat's Grotto (warm slate), Frostcopper Mine (frozen crystal blue), and Frostcopper Depths (iron boss hall).
 	const S := 2.0
 	var ox := -cam_offset.x * S
 	var oy := -cam_offset.y * S
@@ -1876,7 +1908,19 @@ func _draw_dungeon_v2() -> void:
 		wall_tint = Color("#3f3c54")
 		bg_col = Color("#12111f")
 
-	draw_rect(Rect2(0.0, 0.0, 768.0, 432.0), bg_col)
+	var expanded := map_data.has("cave_floor")
+	if expanded:
+		floor_tint = Color(str(map_data["visual_palette"][0]))
+		if int(map_data.cave_floor) == 3: floor_tint = Color("#efd2bd")
+		wall_tint = Color(str(map_data["visual_palette"][1]))
+		bg_col = wall_tint.darkened(0.78)
+		wall_tint = [Color("#b09a83"), Color("#968b7b"), Color("#555a85"), Color("#92796a")][int(map_data["cave_floor"])]
+	if not expanded:
+		draw_rect(Rect2(0.0, 0.0, 768.0, 432.0), bg_col)
+	if is_instance_valid(cave_water):
+		cave_water.visible = true
+		cave_water.position = Vector2(ox, oy)
+		cave_water.material.set_shader_parameter("water_time", anim_t)
 	var min_tx := int(floorf(cam_offset.x / 8.0)) - 2
 	var max_tx := int(ceilf((cam_offset.x + VIEW_W) / 8.0)) + 2
 	var metal_tex := AssetStore.get_v2_mine_metal_block_tex()
@@ -1888,18 +1932,25 @@ func _draw_dungeon_v2() -> void:
 			var wx := float(tx) * 16.0 + ox
 			var wy := float(ty) * 16.0 + oy
 			var src_rect := Rect2(float(posmod(tx, 2) * 16), float(posmod(ty, 2) * 16), 16.0, 16.0)
+			if expanded and ch == "~": continue
 			if ch == "O":
+				if expanded:
+					_draw_cave_wall(tx, ty, Vector2(wx, wy), wall_tint)
+					continue
 				var winfo := AssetStore.get_v2_ch2_tile_variant(GameState.map_id, "wall", posmod(gx * 3 + gy * 7, 3))
 				var wtex: Texture2D = winfo["tex"]
 				if wtex != null:
-					draw_texture_rect_region(wtex, Rect2(wx, wy, 16.0, 16.0), src_rect, Color.WHITE if bool(winfo["is_custom"]) else wall_tint)
+					draw_texture_rect_region(wtex, Rect2(wx, wy, 16.0, 16.0), src_rect, wall_tint if expanded or not bool(winfo["is_custom"]) else Color.WHITE)
 				else:
 					draw_rect(Rect2(wx, wy, 16.0, 16.0), wall_tint)
 			else:
+				if expanded and int(map_data.cave_floor) == 1:
+					_draw_cave_dock(tx,ty,Vector2(wx,wy))
+					continue
 				var finfo := AssetStore.get_v2_ch2_tile_variant(GameState.map_id, "floor", posmod(gx * 5 + gy * 11 + (gx ^ gy), 3))
 				var ftex: Texture2D = finfo["tex"]
 				if ftex != null:
-					draw_texture_rect_region(ftex, Rect2(wx, wy, 16.0, 16.0), src_rect, Color.WHITE if bool(finfo["is_custom"]) else floor_tint)
+					draw_texture_rect_region(ftex, Rect2(wx, wy, 16.0, 16.0), src_rect, floor_tint if expanded or not bool(finfo["is_custom"]) else Color.WHITE)
 				else:
 					draw_rect(Rect2(wx, wy, 16.0, 16.0), floor_tint)
 				if ch == "L":
@@ -1909,6 +1960,9 @@ func _draw_dungeon_v2() -> void:
 						draw_rect(Rect2(wx + 1.0, wy + 1.0, 14.0, 14.0), Color("#364559"))
 						draw_rect(Rect2(wx + 2.0, wy + 2.0, 12.0, 5.0), Color("#637d99"))
 						draw_rect(Rect2(wx + 3.0, wy + 11.0, 10.0, 2.0), Color("#e6b830"))
+
+	if expanded:
+		_draw_cave_details(ox, oy)
 
 	# Carved stone X pads & wooden cave ladders
 	var xtex := AssetStore.get_v2_stone_x_pad_tex()
@@ -1921,8 +1975,18 @@ func _draw_dungeon_v2() -> void:
 		elif xtex != null:
 			draw_texture_rect(xtex, Rect2(center - Vector2(24.0, 24.0), Vector2(48.0, 48.0)), false)
 
+	if expanded:
+		for pad in map_data.get("pads", []):
+			if str(pad.get("kind", "")) != "ladder": continue
+			var pr := _pad_rect_px(pad)
+			var center := (pr.position + pr.size * 0.5) * S + Vector2(ox, oy)
+			draw_rect(Rect2(center + Vector2(-23, 18), Vector2(46, 17)), Color("#131823"))
+			draw_string(ThemeDB.fallback_font, center + Vector2(-20, 31), str(pad.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f7e2b0"))
+			if pad.has("guard_slot") and not GameState.flags.has("CAVE_GUARD_"+str(int(map_data.cave_floor))) and not GameState.flags.has("KINGBAT"):
+				draw_rect(Rect2(center+Vector2(-55,-39),Vector2(110,18)),Color("#241b29"))
+				draw_string(ThemeDB.fallback_font,center+Vector2(-50,-26),"Guarded descent",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#ffd093"))
 	var drawables: Array = []
-	# Mine E Ice Wall across [15..17, 10] while not MELTED
+	# Frostcopper Mine Ice Wall across [15..17, 10] while not MELTED
 	if GameState.map_id == "mine_e" and not GameState.flags.has("MELTED"):
 		var ice_tex := AssetStore.get_v2_ice_wall_tex()
 		var icenter := Vector2(16.5 * 16.0 + ox, 10.8 * 16.0 + oy)
@@ -1931,7 +1995,7 @@ func _draw_dungeon_v2() -> void:
 			draw_texture_rect(iglow, Rect2(icenter - Vector2(44.0, 48.0), Vector2(88.0, 88.0)), false)
 		drawables.append({"y": icenter.y, "pos": icenter - Vector2(24.0, 40.0), "size": Vector2(48.0, 48.0), "tex": ice_tex, "shadow": Rect2(icenter.x - 22.0, icenter.y - 6.0, 48.0, 14.0)})
 
-	# Stone/industrial pillars in Mine E Depths
+	# Stone/industrial pillars in Frostcopper Depths
 	var pil_tex := AssetStore.get_v2_zone_pillar_tex(GameState.map_id)
 	if pil_tex != null:
 		for ty in range(map_h):
@@ -1950,9 +2014,103 @@ func _draw_dungeon_v2() -> void:
 			draw_texture_rect(shadow_tex, d["shadow"], false)
 		draw_texture_rect(d["tex"], Rect2(d["pos"], d["size"]), false)
 
+	if expanded:
+		_draw_cave_map_panel()
+
+
+func _draw_dark_cave_wall(x: int, y: int, pos: Vector2) -> void:
+	var neutral := int(map_data.cave_floor) == 0
+	var info := AssetStore.get_v2_ch2_tile_variant("mine_e","wall",posmod(x/2+y/2,3))
+	var tex: Texture2D = info["tex"]
+	draw_rect(Rect2(pos,Vector2(16,16)),(Color("#101010") if neutral else Color("#090d17")))
+	if tex != null:
+		draw_texture_rect_region(tex,Rect2(pos,Vector2(16,16)),Rect2(posmod(x,2)*16,posmod(y,2)*16,16,16),(Color(0.23,0.17,0.12) if neutral else Color(0.12,0.13,0.17)))
+	if _tile_char(x,y+1) != "O":
+		draw_rect(Rect2(pos+Vector2(0,5),Vector2(16,11)),(Color("#191919") if neutral else Color("#111723")))
+		draw_line(pos+Vector2(0,5),pos+Vector2(16,5),(Color("#555555") if neutral else Color("#47515d")),2)
+		draw_rect(Rect2(pos+Vector2(0,13),Vector2(16,3)),(Color("#090909") if neutral else Color("#060912")))
+	if _tile_char(x,y-1) != "O": draw_line(pos,pos+Vector2(16,0),(Color("#404040") if neutral else Color("#333d49")),2)
+	if _tile_char(x-1,y) != "O": draw_rect(Rect2(pos,Vector2(2,16)),(Color("#3b3b3b") if neutral else Color("#303946")))
+	if _tile_char(x+1,y) != "O": draw_rect(Rect2(pos+Vector2(14,0),Vector2(2,16)),(Color("#0d0d0d") if neutral else Color("#080d17")))
+
+
+func _draw_cave_dock(x: int, y: int, pos: Vector2) -> void:
+	for board in range(2):
+		var tone := Color("#92724d") if posmod(y*2+board,3)==0 else Color("#806346")
+		draw_rect(Rect2(pos+Vector2(0,board*8),Vector2(16,8)),tone)
+		draw_line(pos+Vector2(0,board*8),pos+Vector2(16,board*8),Color("#b39467"),1)
+		draw_line(pos+Vector2(0,board*8+7),pos+Vector2(16,board*8+7),Color("#493c33"),1)
+		draw_line(pos+Vector2(0,board*8+3),pos+Vector2(16,board*8+3),Color(0.25,0.18,0.12,0.22),1)
+		if posmod(x+y*2+board*2,4)==0: draw_line(pos+Vector2(1,board*8),pos+Vector2(1,board*8+7),Color("#514133"),1)
+	for side in [Vector2i(0,-1),Vector2i(0,1),Vector2i(-1,0),Vector2i(1,0)]:
+		if _tile_char(x+side.x,y+side.y) != "~": continue
+		var a := pos+Vector2(0 if side.x<=0 else 13,0 if side.y<=0 else 12)
+		var size := Vector2(16,4) if side.x==0 else Vector2(3,16)
+		draw_rect(Rect2(a,size),Color("#45382c"))
+		draw_line(a,a+Vector2(size.x,0),Color("#c0a275"),1)
+		if posmod(x+y,4)==0:
+			var post := a+Vector2(4,0) if side.x==0 else a+Vector2(0,4)
+			draw_rect(Rect2(post+Vector2(-1,-3),Vector2(5,8)),Color("#392d25"))
+			draw_rect(Rect2(post+Vector2(-1,-3),Vector2(5,3)),Color("#ba9a68"))
+
+
+func _draw_cave_wall(x: int, y: int, pos: Vector2, tint: Color) -> void:
+	if int(map_data.cave_floor) in [0,3]:
+		_draw_dark_cave_wall(x,y,pos)
+		return
+	# Solid rock has broad strata, a lit cap and a continuous vertical face.
+	var info := AssetStore.get_v2_ch2_tile_variant("mine_e" if int(map_data.cave_floor) == 2 else "cave_d_b2", "wall", posmod(x / 2 + y / 2, 3))
+	var tex: Texture2D = info["tex"]
+	draw_rect(Rect2(pos, Vector2(16,16)), tint.darkened(0.25))
+	if tex != null:
+		draw_texture_rect_region(tex, Rect2(pos, Vector2(16,16)), Rect2(posmod(x,2)*16,posmod(y,2)*16,16,16),tint.lightened(0.15))
+	if _tile_char(x,y+1) != "O":
+		draw_rect(Rect2(pos+Vector2(0,5),Vector2(16,11)),tint.darkened(0.38))
+		draw_line(pos+Vector2(0,5),pos+Vector2(16,5),tint.lightened(0.26),2)
+		draw_rect(Rect2(pos+Vector2(0,13),Vector2(16,3)),tint.darkened(0.65))
+		for i in range(4):
+			draw_rect(Rect2(pos+Vector2(0,16+i*2),Vector2(16,2)),Color(0.02,0.03,0.06,0.20-float(i)*0.04))
+	if _tile_char(x,y-1) != "O":
+		draw_line(pos,pos+Vector2(16,0),tint.lightened(0.2),2)
+	if _tile_char(x-1,y) != "O":
+		draw_rect(Rect2(pos,Vector2(2,16)),tint.lightened(0.12))
+	if _tile_char(x+1,y) != "O":
+		draw_rect(Rect2(pos+Vector2(14,0),Vector2(2,16)),tint.darkened(0.55))
+
+
+func _draw_cave_details(ox: float, oy: float) -> void:
+	for y in range(maxi(0, int(cam_offset.y / 8) - 2), mini(map_h, int((cam_offset.y + VIEW_H) / 8) + 3)):
+		for x in range(maxi(0, int(cam_offset.x / 8) - 2), mini(map_w, int((cam_offset.x + VIEW_W) / 8) + 3)):
+			if _tile_char(x,y) != "O" and _tile_char(x,y) != "~" and _tile_char(x,y-1) == "O":
+				for i in range(4):
+					draw_rect(Rect2(Vector2(x*16+ox,y*16+oy+i*2),Vector2(16,2)),Color(0.02,0.03,0.06,0.26-float(i)*0.05))
+			if int(map_data.cave_floor) == 1: continue
+			if _tile_char(x,y) != "=": continue
+			var pos := Vector2(x * 16 + ox, y * 16 + oy)
+			draw_rect(Rect2(pos,Vector2(16,16)),Color("#8a7757"))
+			for k in [2,7,12]: draw_line(pos+Vector2(1,k),pos+Vector2(15,k),Color("#4b4c47"),1)
+			draw_line(pos+Vector2(1,0),pos+Vector2(1,16),Color("#c0b18a"),2)
+
+
+func _draw_cave_map_panel() -> void:
+	# A readable whole-floor map makes the longer routes navigable, while
+	# leaving the main viewport at its existing pixel scale.
+	var origin := Vector2(612, 299)
+	draw_rect(Rect2(origin-Vector2(7,7), Vector2(154,129)), Color(0.04,0.06,0.10,0.92))
+	for y in range(map_h):
+		for x in range(map_w):
+			var tile := _tile_char(x,y)
+			if tile == "O": continue
+			draw_rect(Rect2(origin+Vector2(x*2,y*2),Vector2(2,2)),Color("#244555") if tile == "~" else Color("#9eabb3"))
+	for pad in map_data.get("pads", []):
+		var r := _pad_rect_px(pad)
+		draw_rect(Rect2(origin+(r.position+r.size*0.5)*0.25-Vector2(2,2),Vector2(4,4)),Color("#f2ca79"))
+	draw_circle(origin+Vector2(GameState.px+8,GameState.py+13)*0.25,3,Color("#fff7df"))
+	draw_rect(Rect2(12,40,410,27),Color(0.04,0.06,0.10,0.88))
+	draw_string(ThemeDB.fallback_font,Vector2(22,59),str(map_data["subtitle"]),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#ead9ba"))
 
 func _draw_shrine_f_v2() -> void:
-	## Style-2 sanctuary for Shrine F: emerald meadow perimeter, weathered stone sanctuary floor,
+	## Style-2 sanctuary for Tortuga Temple: emerald meadow perimeter, weathered stone sanctuary floor,
 	## 6 pillars, glowing Warm Ember 2x2 altar, Akhir, Save Crystal, Shade Warden boss & foes.
 	const S := 2.0
 	var ox := -cam_offset.x * S
@@ -2030,7 +2188,7 @@ func _draw_shrine_f_v2() -> void:
 
 
 func _draw_portal_hub_v2() -> void:
-	## Cosmic Time Portal Hub with 3 glowing Past/Present/Future era pads and Town A return waystone.
+	## Cosmic Time Portal Hub with 3 glowing Past/Present/Future era pads and Turtle Town return waystone.
 	const S := 2.0
 	var ox := -cam_offset.x * S
 	var oy := -cam_offset.y * S
@@ -2144,7 +2302,7 @@ func _draw_classic() -> void:
 			var ptex := AssetStore.get_pad_art(art_kind, pad_f)
 			draw_texture_rect(ptex, Rect2(center.x - 10.0, center.y - 10.0, 20, 20), false)
 
-	# Forest B unmistakable pixel-art Vine Gate (mossy stone posts + thick braided vines/blossoms)
+	# Mossback Woods unmistakable pixel-art Vine Gate (mossy stone posts + thick braided vines/blossoms)
 	if GameState.map_id == "forest_b":
 		var vg_tex := AssetStore.get_vine_gate_texture(GameState.gate_open, sparkle_f)
 		draw_texture_rect(vg_tex, Rect2(Vector2(112.0, 68.0) - cam_offset, Vector2(24, 56)), false)
@@ -2155,7 +2313,7 @@ func _draw_classic() -> void:
 		var sp := Vector2(float(sign_obj["px"][0]), float(sign_obj["px"][1])) if sign_obj.has("px") else Vector2(float(sign_obj["tile"][0]) * 8.0, float(sign_obj["tile"][1]) * 8.0)
 		draw_texture_rect(sign_tex, Rect2(sp - cam_offset, Vector2(16, 16)), false)
 
-	# Town A sparkle hint (qstate == 0)
+	# Turtle Town sparkle hint (qstate == 0)
 	var spk_tex := AssetStore.get_prop_sprite("sparkle", sparkle_f)
 	for spk in map_data.get("sparkles", []):
 		if str(spk.get("show_when", "")) == "qstate==0" and GameState.qstate != 0:
@@ -2163,7 +2321,7 @@ func _draw_classic() -> void:
 		var pos := Vector2(float(spk["px"][0]), float(spk["px"][1]))
 		draw_texture_rect(spk_tex, Rect2(pos - cam_offset, Vector2(16, 16)), false)
 
-	# Forest B sparkle clue (after quest Mossling is down, while qstate == 1)
+	# Mossback Woods sparkle clue (after quest Mossling is down, while qstate == 1)
 	if GameState.map_id == "forest_b" and GameState.foe_down and GameState.qstate == 1 and map_data.has("clue_sparkle"):
 		var cp: Array = map_data["clue_sparkle"]["px"]
 		draw_texture_rect(spk_tex, Rect2(Vector2(float(cp[0]), float(cp[1])) - cam_offset, Vector2(16, 16)), false)
@@ -2191,7 +2349,7 @@ func _draw_classic() -> void:
 			var fi := AssetStore.get_character_frame(role, 0, 0)
 			drawables.append({"y": np.y, "pos": np + Vector2(0, -16), "size": Vector2(16, 32), "tex": fi["tex"], "flip_h": fi["flip_h"]})
 
-	# Story bosses in Classic mode (e.g. Gull Captain on Coast G)
+	# Story bosses in Classic mode (e.g. Gull Captain on Snackwreck Beach)
 	if not in_battle:
 		for boss in map_data.get("bosses", []):
 			var bflag := str(boss.get("flag", ""))
@@ -2202,7 +2360,7 @@ func _draw_classic() -> void:
 			var btex := AssetStore.get_prop_sprite(str(boss.get("enemy", "captain")), int(anim_t * 4.0) % 2)
 			drawables.append({"y": bp.y, "pos": Vector2(bp.x - 4.0, bp.y - 8.0 + bob), "size": Vector2(24, 24), "tex": btex, "flip_h": false})
 
-	# Two-headed Drazkul in Ruins C finale courtyard (classic mode parity with v2!)
+	# Two-headed Drazkul in Shellstone Ruins finale courtyard (classic mode parity with v2!)
 	if GameState.map_id == "ruins_c" and GameState.qstate >= 2:
 		var draz_f := (int(anim_t * 3.5) % 2) if paused else 0
 		var draz_tex := AssetStore.get_classic_drazkul_sprite(draz_f)
@@ -2222,7 +2380,7 @@ func _draw_classic() -> void:
 	if not in_battle:
 		for foe in map_data.get("foes", []):
 			var slot := int(foe.get("slot", 0))
-			if GameState.foes_dead.has(slot):
+			if _cave_foe_cleared(foe):
 				continue
 			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
 				continue
@@ -2267,6 +2425,30 @@ func _draw_classic() -> void:
 		draw_texture_rect(d["tex"], Rect2(dp, sz), false)
 
 
+func overworld_label_lines(label: String) -> Array[String]:
+	var lines: Array[String] = []
+	var line := ""
+	for word in label.split(" ", false):
+		var candidate := word if line.is_empty() else line + " " + word
+		if not line.is_empty() and ThemeDB.fallback_font.get_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x > 136.0:
+			lines.append(line)
+			line = word
+		else:
+			line = candidate
+	lines.append(line)
+	return lines
+
+
+func overworld_label_rect(pad: Dictionary) -> Rect2:
+	var lines := overworld_label_lines(str(pad.get("label", "")))
+	var width := 0.0
+	for line in lines:
+		width = maxf(width, ThemeDB.fallback_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x)
+	var center := _pad_rect_px(pad).get_center() * 2.0
+	var size := Vector2(width + 8.0, lines.size() * 14.0 + 4.0)
+	return Rect2(center - Vector2(size.x / 2.0, 18.0 + size.y), size)
+
+
 func _draw_overworld_v2() -> void:
 	var offset := -cam_offset * 2.0
 	var first_x := int(floorf(cam_offset.x / 8.0)) - 1
@@ -2298,6 +2480,8 @@ func _draw_overworld_v2() -> void:
 					draw_texture_rect(overlay, Rect2(pos + Vector2(-8, -12), Vector2(32, 32)), false)
 				else:
 					draw_rect(Rect2(pos + Vector2(2,2), Vector2(12,12)), Color("536e7b"))
+	if GameState.map_id in ["ow_past", "ow_future"]:
+		ERA_SCENERY.draw_edges(self, offset, true)
 	for pad in map_data.get("pads", []):
 		var rect := _pad_rect_px(pad)
 		var center := rect.get_center() * 2.0 + offset
@@ -2307,10 +2491,12 @@ func _draw_overworld_v2() -> void:
 		if icon == null:
 			icon = AssetStore.get_pad_art("exit", 0)
 		draw_texture_rect(icon, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false)
-		var label := str(pad.get("label", ""))
-		var label_width := ThemeDB.fallback_font.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x
-		draw_rect(Rect2(center + Vector2(-33,-34),Vector2(label_width+6,18)),Color(0.04,0.07,0.10,0.88))
-		draw_string(ThemeDB.fallback_font, center + Vector2(-30, -20), str(pad.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+		var label_rect := overworld_label_rect(pad)
+		label_rect.position += offset
+		draw_rect(label_rect, Color(0.04, 0.07, 0.10, 0.88))
+		var label_lines := overworld_label_lines(str(pad.get("label", "")))
+		for i in range(label_lines.size()):
+			draw_string(ThemeDB.fallback_font, label_rect.position + Vector2(4, 13 + i * 14), label_lines[i], HORIZONTAL_ALIGNMENT_CENTER, label_rect.size.x - 8, 12, Color.WHITE)
 	var drawables: Array = []
 	_append_party_v2(drawables, offset.x, offset.y, false)
 	drawables.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) < float(b["y"]))
@@ -2483,6 +2669,7 @@ func _draw_era_local_v2() -> void:
 			if GameState.map_id=="frozen_coast": terrain="ice" if ch=="I" else "sand"
 			var tex := AssetStore.get_present_terrain(folder+terrain+"-variants.png",posmod((tx/2)*5+(ty/2)*7,3))
 			if ch=="~": tex=AssetStore.get_present_terrain(era+"/overworld/water-variants.png",int(anim_t*3)%3)
+			tex = ERA_SCENERY.ground_texture(self, ch, tx, ty, tex)
 			if tex!=null:
 				draw_texture_rect_region(tex,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
 			var module := ""
@@ -2493,18 +2680,14 @@ func _draw_era_local_v2() -> void:
 				var block := AssetStore.get_contract_frame(era+"/"+module+".png")
 				if block!=null: draw_texture_rect_region(block,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
 
+	ERA_SCENERY.draw_edges(self, offset)
+	ERA_SCENERY.draw_ground_details(self, offset)
 	var drawables: Array = []
+	ERA_SCENERY.append_scenery(self, drawables, offset)
 	for prop in map_data.get("visual_props",[]):
+		if GameState.map_id in ERA_SCENERY.TOWNS and str(prop.file).ends_with("/door.png"): continue
 		var state := int(GameState.flags.has(str(prop.flag))) if not str(prop.flag).is_empty() else int(prop.get("state",0))
 		_append_contract_prop(drawables,str(prop.file),Vector2(prop.foot_px[0],prop.foot_px[1])*2+offset,state)
-	var tree := AssetStore.get_v2_tex(str(map_data.get("era","future"))+"/tree.png")
-	if tree != null:
-		for ty in range(0,map_h,2):
-			for tx in range(0,map_w,2):
-				if _tile_char(tx,ty) not in ["T","f","p"]: continue
-				var foot := Vector2(tx*16+16,ty*16+32)+offset
-				drawables.append({"y":foot.y,"pos":foot-Vector2(32,88),"size":Vector2(64,96),"tex":tree})
-
 	for npc in map_data.get("npcs", []):
 		var role := str(npc.sprite)
 		var foot := _entity_px(npc)*2+offset+Vector2(16,30)
@@ -2549,7 +2732,8 @@ func _draw_era_local_v2() -> void:
 	_append_party_v2(drawables,offset.x,offset.y,false)
 	drawables.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a.y)<float(b.y))
 	for entry in drawables:
-		if entry.get("tex") != null: draw_texture_rect(entry.tex,Rect2(entry.pos,entry.size),false)
+		if entry.get("era_building", false): ERA_SCENERY.draw_frozen_house(self, entry.pos)
+		elif entry.get("tex") != null: draw_texture_rect(entry.tex,Rect2(entry.pos,entry.size),false)
 
 
 func _talk_past(who: String) -> void:

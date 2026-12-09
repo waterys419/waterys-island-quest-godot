@@ -153,7 +153,7 @@
       {
         "speaker": "Waterys",
         "lines": [
-          "The Emerald Grove.",
+          "The Mossback Woods.",
           "He wants to see it."
         ]
       },
@@ -197,7 +197,7 @@
       {
         "speaker": "System",
         "lines": [
-          "Emerald Grove: 1/1",
+          "Mossback Woods: 1/1",
           "Sightseeing done!"
         ]
       }
@@ -424,7 +424,7 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Ruins C",
+          "Shellstone Ruins",
           "Old stones. New footprints.",
           "Please watch your step."
         ]

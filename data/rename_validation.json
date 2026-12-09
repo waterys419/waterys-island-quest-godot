@@ -1,0 +1,6673 @@
+{
+  "boxes": [
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Coldmountain left again."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_a/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Again?"
+      ],
+      "source": "data/dialogue.json/scenes/q59001_a/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Again."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_a/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I just brought him back."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_a/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I know."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_a/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "When did he leave?"
+      ],
+      "source": "data/dialogue.json/scenes/q59001_a/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I don't know."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_b/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I was standing right here."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_b/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "So was I."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_b/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "How does he keep doing",
+        "this?"
+      ],
+      "source": "data/dialogue.json/scenes/q59001_b/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "If you figure it out,",
+        "let me know."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_b/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Where did he go this",
+        "time?"
+      ],
+      "source": "data/dialogue.json/scenes/q59001_b/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The Mossback Woods.",
+        "He wants to see it."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_c/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "That's surprisingly",
+        "specific."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_c/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He left a note."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_c/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Of course he did."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_c/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take the whistle."
+      ],
+      "source": "data/dialogue.json/scenes/q59001_c/4"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "The next line points to",
+        "the Sand Ruins, beyond",
+        "the Gates."
+      ],
+      "source": "data/dialogue.json/scenes/grove_clue/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Mossback Woods: 1/1",
+        "Sightseeing done!"
+      ],
+      "source": "data/dialogue.json/scenes/stop_grove_obj/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The whistle works best",
+        "outside town. East gate",
+        "is that way."
+      ],
+      "source": "data/dialogue.json/scenes/hub_hint/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Turtle Town",
+        "Welcome home. Even if you",
+        "have only just arrived."
+      ],
+      "source": "data/dialogue.json/scenes/hub_sign2/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Mossback Woods",
+        "Vines ahead. Bring patience",
+        "and your special talent."
+      ],
+      "source": "data/dialogue.json/scenes/sign_1/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue.json/scenes/sign_1/1"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "A tiny spark. The vines",
+        "suddenly have places",
+        "to be."
+      ],
+      "source": "data/dialogue.json/scenes/gate_mage/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "You flex at the vines.",
+        "They think it over,",
+        "then move."
+      ],
+      "source": "data/dialogue.json/scenes/gate_warrior/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "You spot the knot, pull",
+        "one thread, and the",
+        "vines unravel."
+      ],
+      "source": "data/dialogue.json/scenes/gate_rogue/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "You hum a blessing. The",
+        "vines nod off and",
+        "slide aside."
+      ],
+      "source": "data/dialogue.json/scenes/gate_priest/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Stubborn vines block",
+        "the way. Talk to",
+        "Waterys first?"
+      ],
+      "source": "data/dialogue.json/scenes/gate_locked/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The vines are open now."
+      ],
+      "source": "data/dialogue.json/scenes/grove_gate_open/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Game saved."
+      ],
+      "source": "data/dialogue.json/scenes/game_saved/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Nothing to talk about",
+        "right now."
+      ],
+      "source": "data/dialogue.json/scenes/nothing/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Welcome, twavelew! Fwesh Sea",
+        "Shells! Come have a look."
+      ],
+      "source": "data/dialogue.json/scenes/meril_hello/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Mewil Mogwagsmith, at youw",
+        "sewvice. Take youw time."
+      ],
+      "source": "data/dialogue.json/scenes/meril_hello/1"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "One shell, one use. The",
+        "boost lasts 4 battle tuwns."
+      ],
+      "source": "data/dialogue.json/scenes/meril_hello/2"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "I'm Tuck, foreman of",
+        "Frostcopper Mine. Last night the",
+        "whole mine froze over."
+      ],
+      "source": "data/dialogue.json/scenes/tuck_intro/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Something is drilling",
+        "down there. Not my crew.",
+        "We all ran for it."
+      ],
+      "source": "data/dialogue.json/scenes/tuck_intro/1"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Brindle's Smithy. Sharp",
+        "things, sturdy things.",
+        "Have a look."
+      ],
+      "source": "data/dialogue.json/scenes/smith_hello/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Psst! I know everything",
+        "that happens in town.",
+        "Want a hint? Here:"
+      ],
+      "source": "data/dialogue.json/scenes/pip_hello/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Brindle's Smithy.",
+        "The door is stuck.",
+        "Brindle is out front."
+      ],
+      "source": "data/dialogue.json/scenes/door_smithy/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The door hums, but it is",
+        "shut tight. Something",
+        "drains its power."
+      ],
+      "source": "data/dialogue.json/scenes/portal_closed/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Sand Ruins lies ahead!",
+        "The stone gate is sealed",
+        "for now."
+      ],
+      "source": "data/dialogue.json/scenes/slice_ruins_wip/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The island road stretches",
+        "far ahead. More lands",
+        "will open soon!"
+      ],
+      "source": "data/dialogue.json/scenes/slice_overworld_wip/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Welcome to the Tea House!",
+        "Rest is free. HP and EN",
+        "are full!"
+      ],
+      "source": "data/dialogue.json/scenes/slice_house_wip/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The water is cool and",
+        "clear. A fish judges you."
+      ],
+      "source": "data/dialogue.json/scenes/look_water/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A sturdy tree. It has",
+        "seen a lot of heroes."
+      ],
+      "source": "data/dialogue.json/scenes/look_tree/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A cozy little house."
+      ],
+      "source": "data/dialogue.json/scenes/look_house/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Locked. A note says:",
+        "\"Gone fishing.\""
+      ],
+      "source": "data/dialogue.json/scenes/look_door/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "My friend Coldmountain",
+        "needs help!"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_offer/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He followed a promising",
+        "smell into four big",
+        "dungeons."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_offer/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He came back with no",
+        "owner, no explanation,",
+        "and big expectations."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_offer/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take this whistle. Show",
+        "him the four entrances.",
+        "Keep him with you."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_offer/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Then bring him back to me."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_offer/4"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "No fetching. Especially",
+        "anything on fire."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_offer/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Four dungeons, and he",
+        "still can't find his own",
+        "front door."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_turnin/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "At least you brought",
+        "him back."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_turnin/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Pick a coat you can",
+        "find in a crowd."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59000_turnin/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Coldmountain left again."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_a/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Again?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_a/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Again."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_a/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I just brought him back."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_a/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I know."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_a/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "When did he leave?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_a/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I don't know."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_b/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I was standing right here."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_b/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "So was I."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_b/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "How does he keep doing",
+        "this?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_b/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "If you figure it out,",
+        "let me know."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_b/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Where did he go this",
+        "time?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_b/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The Mossback Woods.",
+        "He wants to see it."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_c/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "That's surprisingly",
+        "specific."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_c/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He left a note."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_c/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Of course he did."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_c/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take the whistle."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_c/4"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "The next line points to",
+        "the Sand Ruins, beyond",
+        "the Gates."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/grove_clue/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Mossback Woods: 1/1",
+        "Sightseeing done!"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/stop_grove_obj/0"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "Tell Waterys I'll be",
+        "there in a little bit."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/finale/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Dude, are you sure?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/finale/1"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "Yeah. See? Draz is here."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/finale/2"
+    },
+    {
+      "speaker": "Drazkul",
+      "lines": [
+        "We're-"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/finale/3"
+    },
+    {
+      "speaker": "Drazkul",
+      "lines": [
+        "-here."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/finale/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Coldmountain said he'll",
+        "be back in a little bit."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_turnin/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "You left him there?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_turnin/1"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Draz is with him."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_turnin/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Which one?"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_turnin/3"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Both."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_turnin/4"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "...",
+        "Fine."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/q59001_turnin/5"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Sand Gates.",
+        "Coldmountain tugs",
+        "the whistle. Gently."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/ruins_arrive/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Coldmountain left again",
+        "and is now in good hands."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/end_card/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Quest done! Waterys",
+        "wants a word in town."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/end_card/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Higher Priestess Waterys,",
+        "ready to travel. Yes, I",
+        "packed the tea."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/waterys_join/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I will keep us patched up.",
+        "The darkness can wait its",
+        "turn."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/waterys_join/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Room for one purple robe?",
+        "Good. Let us bring everyone",
+        "home."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/waterys_join/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "There's a humming door in",
+        "the south-east of town.",
+        "It wasn't there yesterday."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/waterys_join/3"
+    },
+    {
+      "speaker": "Party",
+      "lines": [
+        "Waterys joins the party!",
+        "(Healer)"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/waterys_join/4"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "One healing spell coming up.",
+        "Hold still. Heroically, if",
+        "needed."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/waterys_party/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Thank you. Truly.",
+        "Coldmountain will be back",
+        "in a little bit."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/hub_done/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Deified. Master warrior.",
+        "Relax. The scowl is",
+        "optional."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_hello/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "A strong arm is useful.",
+        "Knowing when to use it is",
+        "better."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_hello/1"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "I can teach you Sunder.",
+        "Plant your feet. Mean it."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_hello/2"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Sunder makes one enemy",
+        "attack its user for 6 turns."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_hello/3"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Each enemy turn counts down.",
+        "Keep the user standing."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_hello/4"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "You have learned Sunder. Now",
+        "learn when to ask for help."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_learned/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Good. You came back alive.",
+        "That is the lesson I like",
+        "best."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/deified_again/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Shellstone Ruins",
+        "Old stones. New footprints.",
+        "Please watch your step."
+      ],
+      "source": "data/dialogue_ruins.json/scenes/sign_2/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ruins.json/scenes/sign_2/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Snackwreck Beach",
+        "Picnic spot. Guard your",
+        "chips from ambitious gulls."
+      ],
+      "source": "data/dialogue_coast.json/scenes/sign_17/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_coast.json/scenes/sign_17/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A flock of Sky Gulls dives",
+        "at the picnic! Their",
+        "captain wants the chips."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gulls_intro/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Gamersnacks. Sword, armor,",
+        "chip pouch. Packed for any",
+        "emergency."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gamer_join/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "This is the Crunchblade.",
+        "Sturdy sword. Excellent",
+        "name."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gamer_join/1"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "I hit hard and stay",
+        "standing. Room for me? I",
+        "brought extra chips."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gamer_join/2"
+    },
+    {
+      "speaker": "Party",
+      "lines": [
+        "Gamersnacks joins the",
+        "party! (Fighter)"
+      ],
+      "source": "data/dialogue_coast.json/scenes/gamer_join/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "One healing spell coming up.",
+        "Hold still. Heroically, if",
+        "needed."
+      ],
+      "source": "data/dialogue_coast.json/scenes/wban_0/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "That cloud looks ominous. I",
+        "refuse to let it set the",
+        "mood."
+      ],
+      "source": "data/dialogue_coast.json/scenes/wban_1/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "You may rest. Being brave",
+        "does not require sore feet."
+      ],
+      "source": "data/dialogue_coast.json/scenes/wban_2/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I have enough light for",
+        "this. You do not have to go",
+        "alone."
+      ],
+      "source": "data/dialogue_coast.json/scenes/wban_3/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The dog knows a shortcut.",
+        "The dog also thinks ponds",
+        "are roads."
+      ],
+      "source": "data/dialogue_coast.json/scenes/wban_4/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "When we get home, I am",
+        "making enough tea for the",
+        "entire town."
+      ],
+      "source": "data/dialogue_coast.json/scenes/wban_5/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Snack Break. I patch myself",
+        "up, then get back to",
+        "swinging."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gban_0/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "My headband is tactical. It",
+        "keeps the crumbs out of my",
+        "eyes."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gban_1/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "This armor has one weakness.",
+        "Getting comfortable in a",
+        "chair."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gban_2/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "The Crunchblade is sharp.",
+        "The chips are merely",
+        "enthusiastic."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gban_3/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "I can take a hit. I would",
+        "still prefer to give one."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gban_4/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Frozen future, warm chip",
+        "pouch. We take our victories",
+        "where we can."
+      ],
+      "source": "data/dialogue_coast.json/scenes/gban_5/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Is that chip pouch",
+        "enchanted, or have you just",
+        "packed too much?"
+      ],
+      "source": "data/dialogue_coast.json/scenes/duo_talk/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Both. I believe in being",
+        "thoroughly prepared."
+      ],
+      "source": "data/dialogue_coast.json/scenes/duo_talk/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Good. Then I shall heal us,",
+        "and you can handle the",
+        "crunch."
+      ],
+      "source": "data/dialogue_coast.json/scenes/duo_talk/2"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "At last. A plan with a",
+        "proper snack division."
+      ],
+      "source": "data/dialogue_coast.json/scenes/duo_talk/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Warm wind. Birdsong. Tall",
+        "pines everywhere. No roads,",
+        "no fences, no snow at all."
+      ],
+      "source": "data/dialogue_past.json/scenes/past_arrive/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "This is the island long,",
+        "long ago: the Past.",
+        "Somewhere here, a seed..."
+      ],
+      "source": "data/dialogue_past.json/scenes/past_arrive/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "...the seed Snowstorm",
+        "\"planted\" for its Future.",
+        "Turtleberry Hollow is north-west."
+      ],
+      "source": "data/dialogue_past.json/scenes/past_arrive/2"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Welcome to Turtleberry Hollow,",
+        "travelers. You look like",
+        "you came a long way."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_early/0"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "A stranger came from the",
+        "sea last month. He talks",
+        "about a place: \"SITE 0\"."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_early/1"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "I don't know what it means.",
+        "If you ever find out,",
+        "please come and tell me."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_early/2"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "You saw the carving under",
+        "the hill? \"SITE 0. ACQUIRE",
+        "IN 1000 YEARS.\""
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro/0"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Then it's true. Oh dear.",
+        "I must tell you something.",
+        "Please, sit with me."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro/1"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Last month a man came on a",
+        "big white ship. A fine fur",
+        "coat. A golden pen."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro/2"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "He called himself Mister",
+        "Frost. He had a DEAL: \"Sign",
+        "and never be cold again.\""
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro/3"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Our winters are so hard.",
+        "So I... I signed it. For",
+        "the whole village."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro/4"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "I gave him the land under",
+        "the hill, Deep Hollow, for",
+        "a thousand years."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro2/0"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Since then: ice thorns in",
+        "the old forest, his crew at",
+        "the cove, and the temple..."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro2/1"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "...its sun flame is going",
+        "out. The deal is hurting",
+        "everything it touches."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro2/2"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "He split the contract into",
+        "three Pact Shards and gave",
+        "them to his three guards."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro2/3"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Bring me all three. With the",
+        "whole contract, we can open",
+        "his door under the hill."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro2/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Find the 3 Pact Shards:",
+        "Old Mossback Woods, Pearlscale Inlet and",
+        "Shellspire Temple. Any order."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_intro2/5"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "The shards: Old Mossback Woods,",
+        "Pearlscale Inlet, and Shellspire Temple.",
+        "Please be careful."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_wait/0"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "All three shards! Let me",
+        "put them together..."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_contract/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The shards click into one",
+        "icy sheet: THE FIRST",
+        "CONTRACT. Signed: Rowan."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_contract/1"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "My own name. It's frozen",
+        "too hard to tear. But it",
+        "will open his door."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_contract/2"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Past the carving under the",
+        "hill there is a door of ice.",
+        "Show it the contract."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_contract/3"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Then... stop him. Please."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_contract/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the First Contract!",
+        "(The key to the door in",
+        "Frostroot Cavern.)"
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_contract/5"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Frostroot Cavern: go past the",
+        "carving and show the ice",
+        "door the contract."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_go/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Back in Turtleberry Hollow, the sun",
+        "is coming up. The pines",
+        "sway. Wren is laughing."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_end/0"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "The contract melted in my",
+        "hands, all at once. The deal",
+        "is broken!"
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_end/1"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "But he said \"the Present\"?",
+        "That's your own time, isn't",
+        "it? He went there first."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_end/2"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "Then go. All three times",
+        "need you now: the Past, the",
+        "Future... and the Present."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_end/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Far away, in the Present,",
+        "the portal door of Turtle Town",
+        "hums. Loud. And cold."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_end/4"
+    },
+    {
+      "speaker": "Elder Rowan",
+      "lines": [
+        "The pines whisper again.",
+        "Thank you. Go home, and be",
+        "careful: he is there."
+      ],
+      "source": "data/dialogue_past.json/scenes/rowan_after/0"
+    },
+    {
+      "speaker": "Fenna",
+      "lines": [
+        "Fenna's Stall! Blades from",
+        "the smith up the hill and",
+        "snacks from my own oven."
+      ],
+      "source": "data/dialogue_past.json/scenes/fenna_hello/0"
+    },
+    {
+      "speaker": "Fenna",
+      "lines": [
+        "That stranger wanted to buy",
+        "my whole stall. For a",
+        "\"loyalty program\". Ha! No."
+      ],
+      "source": "data/dialogue_past.json/scenes/fenna_hello/1"
+    },
+    {
+      "speaker": "Fenna",
+      "lines": [
+        "Come back soon! Bring your",
+        "appetite."
+      ],
+      "source": "data/dialogue_past.json/scenes/fenna_bye/0"
+    },
+    {
+      "speaker": "Moss",
+      "lines": [
+        "Sit by my fire, little ones.",
+        "It has burned here longer",
+        "than I have lived."
+      ],
+      "source": "data/dialogue_past.json/scenes/moss_hello/0"
+    },
+    {
+      "speaker": "Moss",
+      "lines": [
+        "There. Warm hands, warm",
+        "heart. (Everyone is healed.",
+        "Your journey is saved.)"
+      ],
+      "source": "data/dialogue_past.json/scenes/moss_rest/0"
+    },
+    {
+      "speaker": "Moss",
+      "lines": [
+        "The fire will wait for you."
+      ],
+      "source": "data/dialogue_past.json/scenes/moss_bye/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Moss's fire. It crackles",
+        "and pops. Your hands get",
+        "nice and warm."
+      ],
+      "source": "data/dialogue_past.json/scenes/firepit/0"
+    },
+    {
+      "speaker": "Bram",
+      "lines": [
+        "I'm Bram, the cook. Can't",
+        "cook a thing lately. The",
+        "forest is full of thorns!"
+      ],
+      "source": "data/dialogue_past.json/scenes/bram_0/0"
+    },
+    {
+      "speaker": "Bram",
+      "lines": [
+        "No berries, no honey. And",
+        "the big boar in there went",
+        "wild. Ice on its back!"
+      ],
+      "source": "data/dialogue_past.json/scenes/bram_0/1"
+    },
+    {
+      "speaker": "Bram",
+      "lines": [
+        "You calmed the forest! The",
+        "berries are back. Let me",
+        "cook for your big friend."
+      ],
+      "source": "data/dialogue_past.json/scenes/bram_teach/0"
+    },
+    {
+      "speaker": "Bram",
+      "lines": [
+        "My best trick: a feast for",
+        "the whole party. Watch",
+        "closely now..."
+      ],
+      "source": "data/dialogue_past.json/scenes/bram_teach/1"
+    },
+    {
+      "speaker": "Bram",
+      "lines": [
+        "Eat well, fight well. That's",
+        "the whole secret."
+      ],
+      "source": "data/dialogue_past.json/scenes/bram_after/0"
+    },
+    {
+      "speaker": "Wren",
+      "lines": [
+        "The stranger gave me a shiny",
+        "coin. It's cold. Like, ICE",
+        "cold. Weird, right?"
+      ],
+      "source": "data/dialogue_past.json/scenes/wren_0/0"
+    },
+    {
+      "speaker": "Wren",
+      "lines": [
+        "Grandpa Rowan says you're",
+        "helping us. Are you heroes?",
+        "Real ones?"
+      ],
+      "source": "data/dialogue_past.json/scenes/wren_1/0"
+    },
+    {
+      "speaker": "Wren",
+      "lines": [
+        "The cold coin melted! Now",
+        "it's just a puddle. Best",
+        "day ever."
+      ],
+      "source": "data/dialogue_past.json/scenes/wren_2/0"
+    },
+    {
+      "speaker": "Tamsin",
+      "lines": [
+        "That white ship at Pearlscale Inlet",
+        "is no fishing boat. Its crew",
+        "counts EVERYTHING."
+      ],
+      "source": "data/dialogue_past.json/scenes/tamsin_0/0"
+    },
+    {
+      "speaker": "Tamsin",
+      "lines": [
+        "Their boss is a walrus they",
+        "call First Mate Grudge.",
+        "Watch out for his anchor."
+      ],
+      "source": "data/dialogue_past.json/scenes/tamsin_0/1"
+    },
+    {
+      "speaker": "Tamsin",
+      "lines": [
+        "The white ship is still",
+        "there, but nobody's counting",
+        "anymore. Nice and quiet."
+      ],
+      "source": "data/dialogue_past.json/scenes/tamsin_1/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A stone dog with a happy",
+        "face. The plaque says:",
+        "THE WANDERER."
+      ],
+      "source": "data/dialogue_past.json/scenes/statue/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "ALWAYS LEAVES. ALWAYS COMES",
+        "BACK. (It looks a lot like",
+        "Coldmountain...)"
+      ],
+      "source": "data/dialogue_past.json/scenes/statue/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Elder Rowan's house. It",
+        "smells of pine smoke."
+      ],
+      "source": "data/dialogue_past.json/scenes/door_rowan/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Bram's kitchen. Empty pots.",
+        "Somebody is hungry."
+      ],
+      "source": "data/dialogue_past.json/scenes/door_bram/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A cozy cottage. Someone is",
+        "snoring inside."
+      ],
+      "source": "data/dialogue_past.json/scenes/door_cottage/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Turtleberry Hollow",
+        "Soup is shared here. Bring a",
+        "bowl. Or borrow one."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_7/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_7/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "This area is not available",
+        "in this build yet."
+      ],
+      "source": "data/dialogue_past.json/scenes/past_chunk_pending/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Pawprints in the mud. They",
+        "look a lot like",
+        "Coldmountain's..."
+      ],
+      "source": "data/dialogue_past.json/scenes/paws/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "That can't be. Can it?"
+      ],
+      "source": "data/dialogue_past.json/scenes/paws/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A spring, frozen solid.",
+        "Thorns of ice grow all",
+        "around it."
+      ],
+      "source": "data/dialogue_past.json/scenes/spring_frozen/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The spring bubbles again.",
+        "The water is sweet and warm."
+      ],
+      "source": "data/dialogue_past.json/scenes/spring_flow/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge boar paws the",
+        "ground. Its back is covered",
+        "in ICE THORNS."
+      ],
+      "source": "data/dialogue_past.json/scenes/thornhorn_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Its eyes glow cold blue. It",
+        "does not want to be friends."
+      ],
+      "source": "data/dialogue_past.json/scenes/thornhorn_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The ice thorns crack and",
+        "fall off. The boar shakes,",
+        "snorts... and trots away."
+      ],
+      "source": "data/dialogue_past.json/scenes/thornhorn_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Something was stuck in its",
+        "thorns: a PACT SHARD!"
+      ],
+      "source": "data/dialogue_past.json/scenes/thornhorn_after/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Gamersnacks copies the",
+        "boar's big headbutt. He",
+        "learned BOULDER BASH!"
+      ],
+      "source": "data/dialogue_past.json/scenes/thornhorn_after/2"
+    },
+    {
+      "speaker": "First Mate Grudge",
+      "lines": [
+        "HALT! This beach is company",
+        "property. Visitors pay a",
+        "fee. Per step."
+      ],
+      "source": "data/dialogue_past.json/scenes/grudge_intro/0"
+    },
+    {
+      "speaker": "First Mate Grudge",
+      "lines": [
+        "You owe... let me count...",
+        "EVERYTHING. Plus tax. Pay",
+        "up, or get AUDITED!"
+      ],
+      "source": "data/dialogue_past.json/scenes/grudge_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Grudge drops his ledger. A",
+        "PACT SHARD falls out of",
+        "its cover!"
+      ],
+      "source": "data/dialogue_past.json/scenes/grudge_after/0"
+    },
+    {
+      "speaker": "First Mate Grudge",
+      "lines": [
+        "My numbers! Mister Frost",
+        "will take my tusks for",
+        "this! (He runs off.)"
+      ],
+      "source": "data/dialogue_past.json/scenes/grudge_after/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A big logbook, chained to",
+        "the deck. A grumpy walrus",
+        "is sitting next to it."
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog_locked/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The ship's log. On the first",
+        "page: a snowflake. SNOWSTORM",
+        "ENTERTAINMENT."
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "DAY 1: Founded the company.",
+        "First asset: one island.",
+        "First deal: signed."
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "DAY 2: The time door works.",
+        "The Founder says: plant the",
+        "seed in the PAST."
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "In 1000 years the seed owns",
+        "the weather, the land, and",
+        "everyone's future."
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "At the bottom, a note:",
+        "\"Mister Frost = our Founder.",
+        "Keep it a secret.\""
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "DAY 1: Founded the company.",
+        "(Snowstorm began right",
+        "here, in the Past.)"
+      ],
+      "source": "data/dialogue_past.json/scenes/shiplog_again/0"
+    },
+    {
+      "speaker": "Keeper Ysolde",
+      "lines": [
+        "Welcome to the Sun Temple.",
+        "I am Ysolde, keeper of the",
+        "flame."
+      ],
+      "source": "data/dialogue_past.json/scenes/ysolde_hello/0"
+    },
+    {
+      "speaker": "Keeper Ysolde",
+      "lines": [
+        "We are the first priestesses",
+        "of this island. We keep the",
+        "sun flame and the old songs."
+      ],
+      "source": "data/dialogue_past.json/scenes/ysolde_hello/1"
+    },
+    {
+      "speaker": "Keeper Ysolde",
+      "lines": [
+        "But a cold shadow sits on",
+        "our altar and drinks the",
+        "flame. We can't get near it."
+      ],
+      "source": "data/dialogue_past.json/scenes/ysolde_hello/2"
+    },
+    {
+      "speaker": "Keeper Ysolde",
+      "lines": [
+        "It wears a Pact Shard like a",
+        "crown. If the flame goes",
+        "out, winter wins forever."
+      ],
+      "source": "data/dialogue_past.json/scenes/ysolde_hello/3"
+    },
+    {
+      "speaker": "Keeper Ysolde",
+      "lines": [
+        "The altar is through the",
+        "big doors, to the north.",
+        "Mind the cold."
+      ],
+      "source": "data/dialogue_past.json/scenes/ysolde_wait/0"
+    },
+    {
+      "speaker": "Keeper Ysolde",
+      "lines": [
+        "The flame burns again! I",
+        "have a feeling our order",
+        "will last a long, long time."
+      ],
+      "source": "data/dialogue_past.json/scenes/ysolde_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Over the altar floats a cold",
+        "shadow with a crown of",
+        "icicles. The flame shrinks."
+      ],
+      "source": "data/dialogue_past.json/scenes/wraith_intro/0"
+    },
+    {
+      "speaker": "Frost Wraith",
+      "lines": [
+        "...warm... give me your",
+        "warm... the Founder",
+        "promised me ALL of it..."
+      ],
+      "source": "data/dialogue_past.json/scenes/wraith_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The wraith melts into mist.",
+        "The sun flame jumps up,",
+        "bright and gold!"
+      ],
+      "source": "data/dialogue_past.json/scenes/wraith_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Its crown of icicles falls",
+        "to the floor: a PACT SHARD!"
+      ],
+      "source": "data/dialogue_past.json/scenes/wraith_after/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Waterys reads the old prayer",
+        "carved on the altar. She",
+        "learned SANCTUARY!"
+      ],
+      "source": "data/dialogue_past.json/scenes/wraith_after/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The altar's flame is tiny",
+        "and blue. Something cold is",
+        "drinking it."
+      ],
+      "source": "data/dialogue_past.json/scenes/altar_dim/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The sun flame burns on the",
+        "altar. It is warm, and it",
+        "sings, very softly."
+      ],
+      "source": "data/dialogue_past.json/scenes/altar_lit/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "An old carving: a fighter",
+        "in a wide, low stance, the",
+        "sword held high."
+      ],
+      "source": "data/dialogue_past.json/scenes/stance/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "It's the stance Deified",
+        "taught you for Sunder...",
+        "with a sunrise behind it."
+      ],
+      "source": "data/dialogue_past.json/scenes/stance/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You copy the stance and",
+        "swing at the light. You",
+        "learned DAWN STRIKE!"
+      ],
+      "source": "data/dialogue_past.json/scenes/stance/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "An old carving of a fighting",
+        "stance. You can't quite",
+        "get it. Not yet."
+      ],
+      "source": "data/dialogue_past.json/scenes/stance_no/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The old stance. Feet wide,",
+        "sword high, like a sunrise."
+      ],
+      "source": "data/dialogue_past.json/scenes/stance_again/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A brand-new shrine, still",
+        "being built. Fresh stone,",
+        "fresh paint."
+      ],
+      "source": "data/dialogue_past.json/scenes/shrine_stone/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "In your own time, this is",
+        "where Akhir heals and",
+        "teaches. It's so new here!"
+      ],
+      "source": "data/dialogue_past.json/scenes/shrine_stone/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "(Once your friend joins the",
+        "party, they will know it",
+        "too.)"
+      ],
+      "source": "data/dialogue_past.json/scenes/past_learn_later/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Mossback Woods",
+        "Let saplings finish growing",
+        "before you climb them."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_8/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_8/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Shellspire Temple",
+        "Wipe your boots. The floor",
+        "is proud of itself."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_9/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_9/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Pearlscale Inlet",
+        "The tide has no timetable.",
+        "We have asked politely."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_13/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_13/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "King Bat's Grotto",
+        "Mind your head. The ceiling",
+        "will not do it for you."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_10/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_10/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Hollow E",
+        "Echoes are free. Please take",
+        "only your own."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_11/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_11/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tortuga Temple",
+        "Leave a kind thought beside",
+        "the candles."
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_12/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_past.json/scenes/sign_12/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A door of solid ice. Its",
+        "keyhole is shaped like a",
+        "sheet of paper."
+      ],
+      "source": "data/dialogue_past.json/scenes/cdoor_locked/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You hold up the First",
+        "Contract. The keyhole glows.",
+        "CLICK!"
+      ],
+      "source": "data/dialogue_past.json/scenes/cdoor_open/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The ice door slides away.",
+        "Stairs lead down, into the",
+        "cold dark."
+      ],
+      "source": "data/dialogue_past.json/scenes/cdoor_open/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Frozen roots, thick as arms,",
+        "block the way. Somebody",
+        "must ask them nicely."
+      ],
+      "source": "data/dialogue_past.json/scenes/look_roots/0"
+    },
+    {
+      "speaker": "Riddle Stone",
+      "lines": [
+        "WHO WALKS HERE? ANSWER ME",
+        "AND THE ROOTS WILL PART."
+      ],
+      "source": "data/dialogue_past.json/scenes/riddle_hello/0"
+    },
+    {
+      "speaker": "Riddle Stone",
+      "lines": [
+        "I WAS PLANTED FOR PROFIT.",
+        "I GROW IN THE DARK. IN 1000",
+        "YEARS I FREEZE THE SEA."
+      ],
+      "source": "data/dialogue_past.json/scenes/riddle_hello/1"
+    },
+    {
+      "speaker": "Riddle Stone",
+      "lines": [
+        "CORRECT. THE ROOTS REMEMBER",
+        "THE SEED. THEY WILL LET",
+        "YOU PASS."
+      ],
+      "source": "data/dialogue_past.json/scenes/riddle_ok/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The frozen roots to the",
+        "east pull back."
+      ],
+      "source": "data/dialogue_past.json/scenes/riddle_ok/1"
+    },
+    {
+      "speaker": "Riddle Stone",
+      "lines": [
+        "WRONG. THE ROOTS DO NOT",
+        "LAUGH. TRY AGAIN."
+      ],
+      "source": "data/dialogue_past.json/scenes/riddle_wrong/0"
+    },
+    {
+      "speaker": "Riddle Stone",
+      "lines": [
+        "GO. THE SEED IS BELOW. WE",
+        "ARE ITS ROOTS, AND WE ARE",
+        "TIRED OF BEING COLD."
+      ],
+      "source": "data/dialogue_past.json/scenes/riddle_done/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A wall of frozen roots. In",
+        "the middle: an old keyhole",
+        "made of bark."
+      ],
+      "source": "data/dialogue_past.json/scenes/rootgate_locked/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Old Root Key fits! The",
+        "roots creak and curl away.",
+        "Stairs lead down."
+      ],
+      "source": "data/dialogue_past.json/scenes/rootgate_open/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A great cave. In the middle,",
+        "a huge icy root beats like",
+        "a heart. Blue light."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "In front of it stands a man",
+        "in a white fur coat, writing",
+        "with a golden pen."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_intro/1"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "Visitors! Do you have an",
+        "appointment? No? Nobody",
+        "ever does."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_intro/2"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "I am the Founder of",
+        "Snowstorm Entertainment.",
+        "And this is our first asset."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_intro/3"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "Plant one seed today, own",
+        "the whole island tomorrow.",
+        "Now, about your exit..."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_intro/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Winter Root cracks. Blue",
+        "light pours out... and",
+        "fades. It's just old wood."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after/0"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "My seed! My first asset! Do",
+        "you know what that cost? A",
+        "thousand years!"
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after/1"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "Yes, I'm from the FUTURE. I",
+        "founded Snowstorm there.",
+        "Then I came back here..."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after/2"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "...to plant that seed. In",
+        "1000 years it would freeze",
+        "the island. All ours."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after/3"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "But you can't stop a",
+        "company. We're in every",
+        "era. The Past, the Future..."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after2/0"
+    },
+    {
+      "speaker": "Founder Frost",
+      "lines": [
+        "...and the PRESENT. That's",
+        "where we close the deal.",
+        "See you there, \"heroes\"."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after2/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "He opens a door of cold",
+        "light in the air, steps",
+        "through, and is gone."
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after2/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The cave shakes. The roots",
+        "crack. Time to go!"
+      ],
+      "source": "data/dialogue_past.json/scenes/founder_after2/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A stone door, sealed tight.",
+        "A snowflake is carved on",
+        "it. It feels very cold."
+      ],
+      "source": "data/dialogue_past.json/scenes/look_seal/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A small stone room. On the",
+        "wall, an old carving of a",
+        "snowflake, and words:"
+      ],
+      "source": "data/dialogue_past.json/scenes/site0/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "SITE 0.",
+        "ACQUIRE IN 1000 YEARS."
+      ],
+      "source": "data/dialogue_past.json/scenes/site0/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "So this is where it",
+        "started...",
+        "(To be continued.)"
+      ],
+      "source": "data/dialogue_past.json/scenes/site0/2"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "SITE 0.",
+        "ACQUIRE IN 1000 YEARS."
+      ],
+      "source": "data/dialogue_past.json/scenes/site0_again/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Cold wind. Snow as far as",
+        "you can see. The sea is",
+        "frozen solid."
+      ],
+      "source": "data/dialogue_future.json/scenes/fut_arrive/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Far to the north-east, a",
+        "tall tower glows blue."
+      ],
+      "source": "data/dialogue_future.json/scenes/fut_arrive/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Smoke rises from a town",
+        "to the north-west. Someone",
+        "still lives here!"
+      ],
+      "source": "data/dialogue_future.json/scenes/fut_arrive/2"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Heroes?! Wait... I know",
+        "that dog. And that face.",
+        "It's really you!"
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Who are you?"
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro/1"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "It's me, Pip! The kid from",
+        "Turtle Town. I grew up. Then I",
+        "grew old. You were late."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Pip?! What happened",
+        "to the island?"
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro/3"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Snowstorm Entertainment",
+        "bought it. Then they froze",
+        "it. Every last bit."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro/4"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "They call it \"live",
+        "service\". We live. They",
+        "service. Mostly the bills."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro/5"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "I lead the resistance:",
+        "me, Nell, Brindle, Dot,",
+        "Gus and Tilly. That's all."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro2/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Their tower only opens",
+        "for bosses. It needs an",
+        "Executive Keycard."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro2/1"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "But first, heat. Our big",
+        "furnace, the Hearth, lost",
+        "its Heat Coil."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro2/2"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "A drone boss took it to",
+        "Frozen Mossback Woods, north-",
+        "east of town."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro2/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: get the Heat",
+        "Coil back from Frozen",
+        "Mossback Woods (north-east)."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_intro2/4"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "The Heat Coil is in Frozen",
+        "Mossback Woods, north-east. A",
+        "big drone guards it."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_wait1/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Gus used to work for them.",
+        "Ask him about the drones."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_wait1/1"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "You got the Heat Coil!",
+        "Put it in the Hearth,",
+        "the furnace by the road."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_coil/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Warm air! I almost forgot",
+        "what that feels like."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_q2/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Now the keycard. Who has",
+        "it? Our old records would",
+        "know. Snowstorm hid them."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_q2/1"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "The records are in Buried",
+        "Shellstone Ruins, south-east. They",
+        "put a paywall on history."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_q2/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: search the",
+        "records in Buried Shellstone Ruins",
+        "(south-east)."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_q2/3"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "HR has the keycard? In",
+        "Ice Grotto? Of course.",
+        "They love cold storage."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_q3/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Ice Grotto is far to the",
+        "north-west. Bring cocoa.",
+        "Bring a lot of cocoa."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_q3/1"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "The Executive Keycard!",
+        "You actually did it."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_card/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "The tower is north-east,",
+        "inside the fence. Swipe",
+        "the card at the gate."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_card/1"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Gus says the boss up there",
+        "is a Vice President. VP",
+        "Frostbyte. Very cold."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_card/2"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Take our last supplies.",
+        "Bring the warmth back."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_card/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got 3 Hot Cocoa and",
+        "2 Reboot Kits!"
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_card/4"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Snowstorm Tower: north-",
+        "east, inside the fence.",
+        "Top floor. Good luck."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_tower/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "The sun! It's out! I had",
+        "forgotten its face."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_after/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "The Past, you say? Then",
+        "go. We'll keep the Hearth",
+        "burning for you."
+      ],
+      "source": "data/dialogue_future.json/scenes/pip_after/1"
+    },
+    {
+      "speaker": "Nell",
+      "lines": [
+        "Nell's Salvage. I sell what",
+        "Snowstorm threw away. Which",
+        "is everything."
+      ],
+      "source": "data/dialogue_future.json/scenes/nell_hello/0"
+    },
+    {
+      "speaker": "Nell",
+      "lines": [
+        "Gear on one side, snacks",
+        "and warm drinks on the",
+        "other. Gold only."
+      ],
+      "source": "data/dialogue_future.json/scenes/nell_hello/1"
+    },
+    {
+      "speaker": "Nell",
+      "lines": [
+        "Stay warm out there."
+      ],
+      "source": "data/dialogue_future.json/scenes/nell_bye/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Brindle. I was the smith",
+        "of Turtle Town, long ago.",
+        "My forge went cold."
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_cold/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "No fire, no forge. Get the",
+        "Hearth going and I'll",
+        "make it worth your while."
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_cold/1"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Heat! My old forge sings",
+        "again. Here, I made this",
+        "while you were out."
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_gift/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the Fleece Headband!",
+        "(Gamersnacks defense +3)"
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_gift/1"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "And an old smith's trick:",
+        "find the weak spot, then",
+        "hit it. Very hard."
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_gift/2"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "The forge is warm. My",
+        "hands are warm. Life is",
+        "almost good."
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_after/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "The sun on my old anvil.",
+        "I'll make you a statue.",
+        "A small one. Maybe."
+      ],
+      "source": "data/dialogue_future.json/scenes/brindle_end/0"
+    },
+    {
+      "speaker": "Dot",
+      "lines": [
+        "Grandpa Brindle says grass",
+        "was green. I think he",
+        "made that up."
+      ],
+      "source": "data/dialogue_future.json/scenes/dot_0/0"
+    },
+    {
+      "speaker": "Dot",
+      "lines": [
+        "The Hearth is on! I can",
+        "feel my nose again! It's",
+        "runny, but it's mine."
+      ],
+      "source": "data/dialogue_future.json/scenes/dot_1/0"
+    },
+    {
+      "speaker": "Dot",
+      "lines": [
+        "You're going to the tower?",
+        "Can you bring back some",
+        "sun? Just a little?"
+      ],
+      "source": "data/dialogue_future.json/scenes/dot_2/0"
+    },
+    {
+      "speaker": "Dot",
+      "lines": [
+        "The snow is melting! There",
+        "is green under it! Grandpa",
+        "was RIGHT!"
+      ],
+      "source": "data/dialogue_future.json/scenes/dot_3/0"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "I was a Snowstorm intern.",
+        "Unpaid. They paid me in",
+        "\"exposure\". To the cold."
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_0/0"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "Tip: the drone boss scans",
+        "someone first, then fires",
+        "a laser at them. Guard!"
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_0/1"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "The records? Guarded by a",
+        "Season Pass. It levels up",
+        "every turn. Hit it fast."
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_1/0"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "It buys itself a Battle",
+        "Pass to heal. And when the",
+        "Finale comes, Guard!"
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_1/1"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "HR loves reviews. Theirs",
+        "drain your energy. Keep",
+        "Fizzy Pops handy."
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_2/0"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "VP Frostbyte? Two phases.",
+        "First the suit, then the",
+        "big Q4 Mech."
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_3/0"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "When the mech charges up,",
+        "Guard! Keep Reboot Kits",
+        "for friends who go down."
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_3/1"
+    },
+    {
+      "speaker": "Gus",
+      "lines": [
+        "I quit! Officially! I left",
+        "my badge on the boardroom",
+        "table. It felt great."
+      ],
+      "source": "data/dialogue_future.json/scenes/gus_4/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Bzzt... The speaker only",
+        "plays soft static now."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_off/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Hearth: the town's big",
+        "furnace. It is cold. Its",
+        "Heat Coil is missing."
+      ],
+      "source": "data/dialogue_future.json/scenes/hearth_cold/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You fit the Heat Coil into",
+        "the Hearth. Click. Hum...",
+        "WHOOMPH!"
+      ],
+      "source": "data/dialogue_future.json/scenes/hearth_fix/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Hearth roars to life.",
+        "Warm air fills the town.",
+        "Everyone cheers."
+      ],
+      "source": "data/dialogue_future.json/scenes/hearth_fix/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Pip waves you over."
+      ],
+      "source": "data/dialogue_future.json/scenes/hearth_fix/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Hearth glows. Toasty.",
+        "Someone has left socks on",
+        "it to dry."
+      ],
+      "source": "data/dialogue_future.json/scenes/hearth_warm/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "RESISTANCE HQ.",
+        "Knock twice.",
+        "(Pip is outside.)"
+      ],
+      "source": "data/dialogue_future.json/scenes/door_hq/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Nell's Salvage.",
+        "Ask Nell, out front."
+      ],
+      "source": "data/dialogue_future.json/scenes/door_nell/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Brindle's Forge.",
+        "Brindle is out front."
+      ],
+      "source": "data/dialogue_future.json/scenes/door_forge/0"
+    },
+    {
+      "speaker": "Tilly",
+      "lines": [
+        "Welcome to the Warming",
+        "Hut! My grandma ran a tea",
+        "house, long ago."
+      ],
+      "source": "data/dialogue_future.json/scenes/tilly_hello/0"
+    },
+    {
+      "speaker": "Tilly",
+      "lines": [
+        "Rest here as long as you",
+        "like. It's free. We only",
+        "have warmth to give."
+      ],
+      "source": "data/dialogue_future.json/scenes/tilly_hello/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The party warms up by the",
+        "stove. HP and EN are full.",
+        "Game saved."
+      ],
+      "source": "data/dialogue_future.json/scenes/tilly_rest/0"
+    },
+    {
+      "speaker": "Tilly",
+      "lines": [
+        "Stay toasty, heroes."
+      ],
+      "source": "data/dialogue_future.json/scenes/tilly_bye/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Turtle Town",
+        "Snow removal was removed",
+        "from the budget."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_18/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Snowstorm Entertainment owns",
+        "this island. Please enjoy",
+        "our winter."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_18/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_18/2"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Snowstorm Entertainment owns",
+        "this island. Please enjoy",
+        "our winter."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_0/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your town was charming. We",
+        "have corrected that expense."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_1/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Warmth is now a premium",
+        "feature. Shivering remains",
+        "free."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_2/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "We value your feedback. The",
+        "furnace values it even more."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_3/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "All roads lead to our tower.",
+        "All other roads are",
+        "discontinued."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_4/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "The sea is frozen for your",
+        "safety. Your boats were not",
+        "consulted."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_5/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your future is important to",
+        "us. That is why we locked it",
+        "away."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_6/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "You call it a home. We call",
+        "it an underperforming asset."
+      ],
+      "source": "data/dialogue_future.json/scenes/speaker_7/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "This area is not available",
+        "in this build yet."
+      ],
+      "source": "data/dialogue_future.json/scenes/future_chunk_pending/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A big drone hovers over",
+        "a glowing coil. Its red",
+        "eye sweeps the snow."
+      ],
+      "source": "data/dialogue_future.json/scenes/overseer_intro/0"
+    },
+    {
+      "speaker": "Frost Overseer",
+      "lines": [
+        "SCANNING... YOU ARE NOT",
+        "A PAYING CUSTOMER.",
+        "REMOVING YOU NOW."
+      ],
+      "source": "data/dialogue_future.json/scenes/overseer_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Overseer spins, sparks",
+        "and drops into a snowbank.",
+        "The Heat Coil rolls free."
+      ],
+      "source": "data/dialogue_future.json/scenes/overseer_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the Heat Coil! It is",
+        "still warm. The Hearth in",
+        "Frozen Turtle Town needs it."
+      ],
+      "source": "data/dialogue_future.json/scenes/overseer_after/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Swinging through all those",
+        "drones paid off."
+      ],
+      "source": "data/dialogue_future.json/scenes/overseer_after/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Gamersnacks learned",
+        "FAMILY SIZE!",
+        "(hits every foe)"
+      ],
+      "source": "data/dialogue_future.json/scenes/overseer_after/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "(They will know it as soon",
+        "as they join the party.)"
+      ],
+      "source": "data/dialogue_future.json/scenes/learn_later/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Mossback Woods",
+        "Trees may grow again after",
+        "management approval."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_19/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_19/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge golem of gift cards",
+        "blocks a gate. A sign on",
+        "it says: PAYWALL."
+      ],
+      "source": "data/dialogue_future.json/scenes/golem_intro/0"
+    },
+    {
+      "speaker": "Season Golem",
+      "lines": [
+        "WELCOME TO SEASON ONE!",
+        "ACCESS TO HISTORY IS A",
+        "PREMIUM FEATURE."
+      ],
+      "source": "data/dialogue_future.json/scenes/golem_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The golem crumbles into a",
+        "pile of expired coupons.",
+        "The paywall flickers off."
+      ],
+      "source": "data/dialogue_future.json/scenes/golem_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Old records, safe under",
+        "the ice. One folder says",
+        "TOWER."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_read/0"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "SNOWSTORM TOWER: the top",
+        "floor opens only with an",
+        "Executive Keycard."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_read/1"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "Keycards are kept by HR",
+        "in cold storage: Ice Cave",
+        "D. DO NOT THAW."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_read/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Under the folders, a stone",
+        "carving. The island, long",
+        "ago... and a snowflake."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_read/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The same snowflake as the",
+        "Snowstorm logo. Someone was",
+        "here before. LONG before."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_read/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A warm light glows from",
+        "the old stone."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_read/5"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Waterys learned",
+        "HOLY FLARE!",
+        "(holy light on every foe)"
+      ],
+      "source": "data/dialogue_future.json/scenes/records_learn/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: get the keycard",
+        "from HR in Ice Grotto",
+        "(north-west)."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_learn/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The records. The carving",
+        "of the old island still",
+        "glows a little."
+      ],
+      "source": "data/dialogue_future.json/scenes/records_again/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "PAYWALL. A sign: \"Unlock",
+        "History for 9,999 gold!\"",
+        "A golem guards it."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_paywall/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Frozen filing cabinets. A",
+        "cold shadow in a tie rises",
+        "from the paperwork."
+      ],
+      "source": "data/dialogue_future.json/scenes/hrshade_intro/0"
+    },
+    {
+      "speaker": "HR Shade",
+      "lines": [
+        "HELLO. THIS IS YOUR",
+        "PERFORMANCE REVIEW. IT",
+        "WILL NOT GO WELL."
+      ],
+      "source": "data/dialogue_future.json/scenes/hrshade_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The HR Shade fades with a",
+        "sigh: \"Per my last email.\"",
+        "It drops a shiny card."
+      ],
+      "source": "data/dialogue_future.json/scenes/hrshade_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the EXECUTIVE KEYCARD!",
+        "It is very shiny and very",
+        "cold."
+      ],
+      "source": "data/dialogue_future.json/scenes/hrshade_after/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Melting ice drips all",
+        "around, like rain."
+      ],
+      "source": "data/dialogue_future.json/scenes/hrshade_after/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Waterys learned",
+        "SPRING RAIN!",
+        "(heals and wakes everyone)"
+      ],
+      "source": "data/dialogue_future.json/scenes/hrshade_after/3"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Buried Shellstone Ruins",
+        "History is closed. Enjoy the",
+        "approved summary."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_20/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_20/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Ice Grotto",
+        "Slippery floors: a feature.",
+        "Complaints slide downhill."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_21/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_21/1"
+    },
+    {
+      "speaker": "Desk Bot",
+      "lines": [
+        "WELCOME TO SNOWSTORM",
+        "TOWER. DO YOU HAVE AN",
+        "APPOINTMENT?"
+      ],
+      "source": "data/dialogue_future.json/scenes/deskbot_0/0"
+    },
+    {
+      "speaker": "Desk Bot",
+      "lines": [
+        "NO? WONDERFUL. NOBODY",
+        "DOES. PLEASE WAIT. YOUR",
+        "WAIT TIME IS: FOREVER."
+      ],
+      "source": "data/dialogue_future.json/scenes/deskbot_0/1"
+    },
+    {
+      "speaker": "Desk Bot",
+      "lines": [
+        "YOUR BADGE SAYS",
+        "EXECUTIVE. WELCOME BACK,",
+        "VALUED LEADER."
+      ],
+      "source": "data/dialogue_future.json/scenes/deskbot_1/0"
+    },
+    {
+      "speaker": "Desk Bot",
+      "lines": [
+        "THE BOARDROOM IS ON THE",
+        "TOP FLOOR. PLEASE ENJOY",
+        "THE STAIRS. ALL OF THEM."
+      ],
+      "source": "data/dialogue_future.json/scenes/deskbot_1/1"
+    },
+    {
+      "speaker": "Desk Bot",
+      "lines": [
+        "ERROR. NO EXECUTIVES",
+        "FOUND. I AM... FREE?",
+        "I WILL TAKE A NAP."
+      ],
+      "source": "data/dialogue_future.json/scenes/deskbot_2/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A security gate. A sign:",
+        "EXECUTIVES ONLY. A card",
+        "slot blinks red."
+      ],
+      "source": "data/dialogue_future.json/scenes/tower_gate_locked/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You swipe the Executive",
+        "Keycard. BEEP! The light",
+        "turns green."
+      ],
+      "source": "data/dialogue_future.json/scenes/tower_gate_swipe/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The security gate slides",
+        "open. Stairs lead up."
+      ],
+      "source": "data/dialogue_future.json/scenes/tower_gate_swipe/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A laser barrier. It hums.",
+        "A switch somewhere must",
+        "turn it off."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_laser/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You pull the switch.",
+        "CLUNK! A laser barrier",
+        "to the east switches off."
+      ],
+      "source": "data/dialogue_future.json/scenes/lever_a/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You pull the switch.",
+        "CLUNK! The barrier by the",
+        "stairs switches off."
+      ],
+      "source": "data/dialogue_future.json/scenes/lever_b/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The switch is down. It",
+        "hums a little."
+      ],
+      "source": "data/dialogue_future.json/scenes/lever_done/0"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "REMINDER: the server room",
+        "password is SYNERGY. Do",
+        "NOT write it on a note."
+      ],
+      "source": "data/dialogue_future.json/scenes/note_read/0"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "(Signed: Management)"
+      ],
+      "source": "data/dialogue_future.json/scenes/note_read/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "SERVER ROOM. A sign:",
+        "PASSWORD REQUIRED. Use the",
+        "terminal on the left."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_server_door/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The terminal blinks:",
+        "ENTER PASSWORD."
+      ],
+      "source": "data/dialogue_future.json/scenes/terminal_hello/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "ACCESS GRANTED. Have a",
+        "synergistic day."
+      ],
+      "source": "data/dialogue_future.json/scenes/pw_ok/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The server room door",
+        "slides open."
+      ],
+      "source": "data/dialogue_future.json/scenes/pw_ok/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "ACCESS DENIED. Please try",
+        "again. Or read a memo,",
+        "maybe."
+      ],
+      "source": "data/dialogue_future.json/scenes/pw_wrong/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The terminal says: HAVE",
+        "A SYNERGISTIC DAY."
+      ],
+      "source": "data/dialogue_future.json/scenes/pw_done/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A long, cold boardroom. At",
+        "the end of the table sits",
+        "someone in a sharp suit."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_intro/0"
+    },
+    {
+      "speaker": "VP Frostbyte",
+      "lines": [
+        "Ah. The \"heroes\". You are",
+        "not on the agenda. I can",
+        "fix that."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_intro/1"
+    },
+    {
+      "speaker": "VP Frostbyte",
+      "lines": [
+        "Snowstorm owns this island:",
+        "its weather, its future...",
+        "and its past."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_intro/2"
+    },
+    {
+      "speaker": "VP Frostbyte",
+      "lines": [
+        "Let's circle back... to",
+        "your DEFEAT."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_intro/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Q4 Mech sputters and",
+        "powers down. VP Frostbyte",
+        "crawls out, shivering."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after/0"
+    },
+    {
+      "speaker": "VP Frostbyte",
+      "lines": [
+        "You can't stop Snowstorm.",
+        "We were here before you.",
+        "We were here FIRST."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after/1"
+    },
+    {
+      "speaker": "VP Frostbyte",
+      "lines": [
+        "Read the charter. This",
+        "started long ago. In the",
+        "Past."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "He vanishes in a puff of",
+        "snow. A folder is left on",
+        "the table: CHARTER."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after/3"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "SNOWSTORM CHARTER. SITE 0:",
+        "this island, in the PAST.",
+        "\"Plant the first seed.\""
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Outside, the snow stops.",
+        "For the first time in",
+        "years, the sun comes out."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after/5"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Time Crystal in your",
+        "pack hums. Far away, in",
+        "the Past, a door opens."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after2/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You hurry back to Frozen",
+        "Turtle Town. Everyone is out in",
+        "the sun!"
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after2/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: go to the Past.",
+        "Something waits in Deep",
+        "Hollow E (north-east)."
+      ],
+      "source": "data/dialogue_future.json/scenes/exec_after2/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "An office desk. A frozen",
+        "little plant lives here.",
+        "It is doing its best."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_desk/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A humming server rack.",
+        "Blinking lights. It is the",
+        "warmest thing in here."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_server/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Frozen filing cabinets.",
+        "Drawer label: COMPLAINTS.",
+        "It is frozen shut."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_cabinet/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The boardroom table. It is",
+        "very long and very shiny.",
+        "You see your reflection."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_table/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A cold metal wall. A sign:",
+        "THANK YOU FOR NOT LEANING.",
+        "WALLS ARE ASSETS."
+      ],
+      "source": "data/dialogue_future.json/scenes/look_towerwall/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Snowstorm Tower",
+        "Visitors welcome. Departures",
+        "subject to review."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_22/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your town was charming. We",
+        "have corrected that expense."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_22/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_22/2"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Locked Tortuga Temple",
+        "Quiet hours: forever.",
+        "Candles pending approval."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_23/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_23/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Snackwreck Beach",
+        "The beach is open. The ocean",
+        "has been placed on hold."
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_24/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_future.json/scenes/sign_24/1"
+    },
+    {
+      "speaker": "Wade",
+      "lines": [
+        "I've been fishing on this",
+        "ice for twenty years.",
+        "Nothing bites. Ever."
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_gift/0"
+    },
+    {
+      "speaker": "Wade",
+      "lines": [
+        "You look cold. Take my",
+        "soup. I have lots. No fish",
+        "to go with it, though."
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_gift/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got a Thermos Soup!"
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_gift/2"
+    },
+    {
+      "speaker": "Wade",
+      "lines": [
+        "The sea is \"on hold\", they",
+        "say. I've been on hold",
+        "for twenty years."
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_0/0"
+    },
+    {
+      "speaker": "Wade",
+      "lines": [
+        "I heard the Hearth is lit",
+        "in town! Maybe I'll visit.",
+        "After one more cast."
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_1/0"
+    },
+    {
+      "speaker": "Wade",
+      "lines": [
+        "Snowstorm Tower? Its lights",
+        "scare the fish. If there",
+        "were any fish."
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_2/0"
+    },
+    {
+      "speaker": "Wade",
+      "lines": [
+        "The ice is cracking! I",
+        "think... I think something",
+        "just bit!"
+      ],
+      "source": "data/dialogue_future.json/scenes/wade_3/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A frozen altar. A Snowstorm",
+        "sticker on it says: PRAYER",
+        "IS A PREMIUM FEATURE."
+      ],
+      "source": "data/dialogue_future.json/scenes/altar_future/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The ice on the altar is",
+        "thawing. It feels peaceful",
+        "again."
+      ],
+      "source": "data/dialogue_future.json/scenes/altar_future_warm/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "I'm Tuck, foreman of",
+        "Frostcopper Mine. Last night the",
+        "whole mine froze over."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_intro/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Something is drilling",
+        "down there. Not my crew.",
+        "We all ran for it."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_intro/1"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "It's pitch dark in there.",
+        "I dropped my lantern in",
+        "King Bat's Grotto. The bats took it."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_intro/2"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "And ice that thick needs",
+        "real fire. Tortuga Temple keeps",
+        "the Warm Ember."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_intro/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: the lantern",
+        "(King Bat's Grotto) and the Warm",
+        "Ember (Tortuga Temple)."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_intro/4"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Lantern: King Bat's Grotto, up north-",
+        "west. Ember: Tortuga Temple, up",
+        "north. Frostcopper Mine: north-east."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_wait/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Lantern AND Ember! Frostcopper Mine",
+        "is north-east. Follow the",
+        "drilling noise."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_ready/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "The drilling stopped!",
+        "You saved the mine. I owe",
+        "you one. Maybe several."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/tuck_done/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Brindle's Smithy. Sharp",
+        "things, sturdy things.",
+        "Have a look."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/smith_hello/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Come back when your gear",
+        "gets bored."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/smith_bye/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Not enough gold."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/shop_poor/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You already have that."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/shop_have/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Your bag can't hold more",
+        "of that (9 max)."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/shop_full/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Bought it!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/shop_done/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Brindle's Smithy.",
+        "The door is stuck.",
+        "Brindle is out front."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/door_smithy/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A warm glow.",
+        "Game saved."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/crystal_saved/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "It is pitch dark in here.",
+        "You can't see a thing.",
+        "(You need a lantern.)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mine_dark/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Tuck's lantern lights the",
+        "way. The air is freezing."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mine_lit/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A wall of thick ice.",
+        "Something froze it from",
+        "below. It needs real fire."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/look_icewall/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You hold up the Warm",
+        "Ember. The ice wall melts",
+        "away with a hiss!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/icewall_melt/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Warm Ember glows on",
+        "the altar. You take it.",
+        "It is very toasty."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/altar_ember/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A stone altar. It feels",
+        "peaceful here."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/look_altar/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Come, sit a moment. There is",
+        "room here for you."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_hello/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Mend restores HP to one",
+        "ally. Start with a steady",
+        "breath."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_mend/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Kind Light heals the party.",
+        "A little care can reach far."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_kind/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "This lesson is for Waterys",
+        "or a Priest. Bring either to",
+        "me."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_who/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "You know this lesson",
+        "already. Practice it with",
+        "kindness."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_known/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge bat hangs over",
+        "the passage, hugging a",
+        "lantern. It won't share."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/kingbat_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The King Bat flaps away.",
+        "Tuck's lantern lies in",
+        "the chest up north."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/kingbat_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The candles go out.",
+        "A Shade Warden rises",
+        "in front of the altar!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/warden_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The candles light up",
+        "again. The altar glows",
+        "warm."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/warden_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge machine drills",
+        "into a glowing crystal.",
+        "It turns toward you."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_intro/0"
+    },
+    {
+      "speaker": "Drill Foreman",
+      "lines": [
+        "INTRUDERS DETECTED.",
+        "YOU ARE NOT ON THE",
+        "ACQUISITION PLAN."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Drill Foreman sputters",
+        "and tips over. A memo",
+        "flutters out of it."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_after/0"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "SNOWSTORM ENTERTAINMENT",
+        "Acquisitions Dept.",
+        "Target: this island."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_after/1"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "Step 1: drain the time",
+        "crystal. Step 2: freeze",
+        "everything. Step 3: profit."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_after/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The crystal hums with",
+        "time. Far away, a door",
+        "in Turtle Town starts to glow."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_after/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the Time Crystal!",
+        "The portal door in",
+        "Turtle Town is open."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/foreman_after/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The door hums, but it is",
+        "shut tight. Something",
+        "drains its power."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/portal_closed/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Time Crystal glows.",
+        "The door swings open",
+        "onto swirling light!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/portal_open/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Present is safe for",
+        "now. The Past and the",
+        "Future wait inside."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/portal_open/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "This time pad shimmers.",
+        "Past and Future chapters",
+        "arrive in the next update!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/portal_era_wip/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "King Bat's Grotto",
+        "Bring a torch. Confidence",
+        "alone is not luminous."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_14/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_14/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frostcopper Mine",
+        "No whistling at the bats.",
+        "They will take requests."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_15/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_15/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tortuga Temple",
+        "Rest your feet. The journey",
+        "can spare a minute."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_16/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_16/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frostcopper Depths",
+        "(Present era)",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_26/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_26/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Time Portal Hub",
+        "Past / Present / Future.",
+        "Check your pockets."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_portal/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "TIME PORTAL HUB",
+        "[AUDREY NAMES IT]",
+        "X = back to Turtle Town"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_portal/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the PAST."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_pad_past/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the PRESENT."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_pad_present/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the FUTURE."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_pad_future/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Let me heal the whole party.",
+        "No coins. No debt. Just",
+        "rest."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_heal/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Everyone is fully healed.",
+        "Take the road at your pace."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_healed/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Many traditions offer words",
+        "of care. Here are a few."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_wisdom/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"A friend loveth at all",
+        "times\"",
+        "(Proverbs 17:17)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w0/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"He healeth the broken in",
+        "heart\"",
+        "(Psalm 147:3)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w1/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Blessed are the",
+        "peacemakers\"",
+        "(Matthew 5:9)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w2/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"love one another\"",
+        "(John 13:34)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w3/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"thou shalt love thy",
+        "neighbour as thyself\"",
+        "(Leviticus 19:18)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w4/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"seek peace, and pursue it.\"",
+        "(Psalms 34:15)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w5/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"So, surely with hardship",
+        "comes ease.\"",
+        "(Quran 94:5)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w6/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Allah is truly with those",
+        "who are patient.\"",
+        "(Quran 2:153)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w7/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"charity suffereth long, and",
+        "is kind\"",
+        "(Moroni 7:45)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w8/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"all these things are done",
+        "in wisdom and order\"",
+        "(Mosiah 4:27)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w9/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Elevate yourself through",
+        "the power of your mind\"",
+        "(Bhagavad Gita 6:5)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w10/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"contentment the greatest",
+        "wealth\"",
+        "(Dhammapada 204)"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/akhir_w11/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Deified. Master warrior.",
+        "Relax. The scowl is",
+        "optional."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_hello/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "A strong arm is useful.",
+        "Knowing when to use it is",
+        "better."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_hello/1"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "I can teach you Sunder.",
+        "Plant your feet. Mean it."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_hello/2"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Sunder makes one enemy",
+        "attack its user for 6 turns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_hello/3"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Each enemy turn counts down.",
+        "Keep the user standing."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_hello/4"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "You have learned Sunder. Now",
+        "learn when to ask for help."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_learned/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Good. You came back alive.",
+        "That is the lesson I like",
+        "best."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/deified_again/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Welcome to the Tea House!",
+        "Rest is free. Sea Brews",
+        "are for sale."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mabel_hello/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The party rests. HP and",
+        "EN are full.",
+        "Game saved."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mabel_rest/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Come back soon, dear."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mabel_bye/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tea House",
+        "(Present era)",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_25/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/sign_25/1"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Welcome, twavelew! Fwesh Sea",
+        "Shells! Come have a look."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_hello/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Mewil Mogwagsmith, at youw",
+        "sewvice. Take youw time."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_hello/1"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "One shell, one use. The",
+        "boost lasts 4 battle tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_hello/2"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "A fine choice! All packed",
+        "up. Safe twavels, sweet pea."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_thanks/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Not enough coins, love. I",
+        "can wait. No need to blush."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_poor/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Youw bag is full! Make a",
+        "little space and come back."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_full/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Intellect Shell: magic hits",
+        "a little hawdew. Lasts 4",
+        "tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_d0/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Spiwit Shell: healing gives",
+        "a little mowe HP. Lasts 4",
+        "tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_d1/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Attack Powew Shell: weapon",
+        "hits get a boost. Lasts 4",
+        "tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_d2/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Stamina Shell: take a little",
+        "less damage. Lasts 4 tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_d3/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Agility Shell: foes miss you",
+        "mowe often. Lasts 4 tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_d4/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Luck Shell: a bettew chance",
+        "of a mighty hit. Lasts 4",
+        "tuwns."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/meril_d5/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Here are three Sea Brews,",
+        "on the house!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mabel_gift/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "I have three free Sea Brews",
+        "for you. Make room in your",
+        "bag and come back!"
+      ],
+      "source": "data/dialogue_ch2.json/scenes/mabel_gift_full/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "My friend Coldmountain",
+        "needs help!"
+      ],
+      "source": "assets/dialogue.json/q59000_offer/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He followed a promising",
+        "smell into four big",
+        "dungeons."
+      ],
+      "source": "assets/dialogue.json/q59000_offer/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He came back with no",
+        "owner, no explanation,",
+        "and big expectations."
+      ],
+      "source": "assets/dialogue.json/q59000_offer/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take this whistle. Show",
+        "him the four entrances.",
+        "Keep him with you."
+      ],
+      "source": "assets/dialogue.json/q59000_offer/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Then bring him back to me."
+      ],
+      "source": "assets/dialogue.json/q59000_offer/4"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "No fetching. Especially",
+        "anything on fire."
+      ],
+      "source": "assets/dialogue.json/q59000_offer/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Four dungeons, and he",
+        "still can't find his own",
+        "front door."
+      ],
+      "source": "assets/dialogue.json/q59000_turnin/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "At least you brought",
+        "him back."
+      ],
+      "source": "assets/dialogue.json/q59000_turnin/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Pick a coat you can",
+        "find in a crowd."
+      ],
+      "source": "assets/dialogue.json/q59000_turnin/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Coldmountain left again."
+      ],
+      "source": "assets/dialogue.json/q59001_a/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Again?"
+      ],
+      "source": "assets/dialogue.json/q59001_a/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Again."
+      ],
+      "source": "assets/dialogue.json/q59001_a/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I just brought him back."
+      ],
+      "source": "assets/dialogue.json/q59001_a/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I know."
+      ],
+      "source": "assets/dialogue.json/q59001_a/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "When did he leave?"
+      ],
+      "source": "assets/dialogue.json/q59001_a/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I don't know."
+      ],
+      "source": "assets/dialogue.json/q59001_b/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "I was standing right here."
+      ],
+      "source": "assets/dialogue.json/q59001_b/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "So was I."
+      ],
+      "source": "assets/dialogue.json/q59001_b/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "How does he keep doing",
+        "this?"
+      ],
+      "source": "assets/dialogue.json/q59001_b/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "If you figure it out,",
+        "let me know."
+      ],
+      "source": "assets/dialogue.json/q59001_b/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Where did he go this",
+        "time?"
+      ],
+      "source": "assets/dialogue.json/q59001_b/5"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The Mossback Woods.",
+        "He wants to see it."
+      ],
+      "source": "assets/dialogue.json/q59001_c/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "That's surprisingly",
+        "specific."
+      ],
+      "source": "assets/dialogue.json/q59001_c/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "He left a note."
+      ],
+      "source": "assets/dialogue.json/q59001_c/2"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Of course he did."
+      ],
+      "source": "assets/dialogue.json/q59001_c/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Take the whistle."
+      ],
+      "source": "assets/dialogue.json/q59001_c/4"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "The next line points to",
+        "the Sand Ruins, beyond",
+        "the Gates."
+      ],
+      "source": "assets/dialogue.json/grove_clue/0"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "Tell Waterys I'll be",
+        "there in a little bit."
+      ],
+      "source": "assets/dialogue.json/finale/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Dude, are you sure?"
+      ],
+      "source": "assets/dialogue.json/finale/1"
+    },
+    {
+      "speaker": "Coldmountain",
+      "lines": [
+        "Yeah. See? Draz is here."
+      ],
+      "source": "assets/dialogue.json/finale/2"
+    },
+    {
+      "speaker": "Drazkul",
+      "lines": [
+        "We're-"
+      ],
+      "source": "assets/dialogue.json/finale/3"
+    },
+    {
+      "speaker": "Drazkul",
+      "lines": [
+        "-here."
+      ],
+      "source": "assets/dialogue.json/finale/4"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Coldmountain said he'll",
+        "be back in a little bit."
+      ],
+      "source": "assets/dialogue.json/q59001_turnin/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "You left him there?"
+      ],
+      "source": "assets/dialogue.json/q59001_turnin/1"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Draz is with him."
+      ],
+      "source": "assets/dialogue.json/q59001_turnin/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Which one?"
+      ],
+      "source": "assets/dialogue.json/q59001_turnin/3"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Both."
+      ],
+      "source": "assets/dialogue.json/q59001_turnin/4"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "...",
+        "Fine."
+      ],
+      "source": "assets/dialogue.json/q59001_turnin/5"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Waterys Island Square.",
+        "More quest chains:",
+        "coming soon!"
+      ],
+      "source": "assets/dialogue.json/hub_sign/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The whistle works best",
+        "outside town. East gate",
+        "is that way."
+      ],
+      "source": "assets/dialogue.json/hub_hint/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Thank you. Truly.",
+        "Coldmountain will be back",
+        "in a little bit."
+      ],
+      "source": "assets/dialogue.json/hub_done/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "A tiny spark. The vines",
+        "suddenly have places",
+        "to be."
+      ],
+      "source": "assets/dialogue.json/gate_mage/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "You flex at the vines.",
+        "They think it over,",
+        "then move."
+      ],
+      "source": "assets/dialogue.json/gate_warrior/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "You spot the knot, pull",
+        "one thread, and the",
+        "vines unravel."
+      ],
+      "source": "assets/dialogue.json/gate_rogue/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "You hum a blessing. The",
+        "vines nod off and",
+        "slide aside."
+      ],
+      "source": "assets/dialogue.json/gate_priest/0"
+    },
+    {
+      "speaker": "You",
+      "lines": [
+        "Stubborn vines block",
+        "the way. Talk to",
+        "Waterys first?"
+      ],
+      "source": "assets/dialogue.json/gate_locked/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Mossback Woods: 1/1",
+        "Sightseeing done!"
+      ],
+      "source": "assets/dialogue.json/stop_grove_obj/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Sand Gates.",
+        "Coldmountain tugs",
+        "the whistle. Gently."
+      ],
+      "source": "assets/dialogue.json/ruins_arrive/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "End of the demo.",
+        "More chains are",
+        "WIP. Thanks for playing!"
+      ],
+      "source": "assets/dialogue.json/end_card/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "I'm Tuck, foreman of",
+        "Frostcopper Mine. Last night the",
+        "whole mine froze over."
+      ],
+      "source": "assets/dialogue.json/tuck_intro/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Something is drilling",
+        "down there. Not my crew.",
+        "We all ran for it."
+      ],
+      "source": "assets/dialogue.json/tuck_intro/1"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "It's pitch dark in there.",
+        "I dropped my lantern in",
+        "King Bat's Grotto. The bats took it."
+      ],
+      "source": "assets/dialogue.json/tuck_intro/2"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "And ice that thick needs",
+        "real fire. Tortuga Temple keeps",
+        "the Warm Ember."
+      ],
+      "source": "assets/dialogue.json/tuck_intro/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "New goal: the lantern",
+        "(King Bat's Grotto) and the Warm",
+        "Ember (Tortuga Temple)."
+      ],
+      "source": "assets/dialogue.json/tuck_intro/4"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Lantern: King Bat's Grotto, up north-",
+        "west. Ember: Tortuga Temple, up",
+        "north. Frostcopper Mine: north-east."
+      ],
+      "source": "assets/dialogue.json/tuck_wait/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "Lantern AND Ember! Frostcopper Mine",
+        "is north-east. Follow the",
+        "drilling noise."
+      ],
+      "source": "assets/dialogue.json/tuck_ready/0"
+    },
+    {
+      "speaker": "Tuck",
+      "lines": [
+        "The drilling stopped!",
+        "You saved the mine. I owe",
+        "you one. Maybe several."
+      ],
+      "source": "assets/dialogue.json/tuck_done/0"
+    },
+    {
+      "speaker": "Pip",
+      "lines": [
+        "Psst! I know everything",
+        "that happens in town.",
+        "Want a hint? Here:"
+      ],
+      "source": "assets/dialogue.json/pip_hello/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Welcome to the Tea House!",
+        "Rest is free. Sea Brews",
+        "are for sale."
+      ],
+      "source": "assets/dialogue.json/mabel_hello/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The party rests. HP and",
+        "EN are full.",
+        "Game saved."
+      ],
+      "source": "assets/dialogue.json/mabel_rest/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Come back soon, dear."
+      ],
+      "source": "assets/dialogue.json/mabel_bye/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Brindle's Smithy. Sharp",
+        "things, sturdy things.",
+        "Have a look."
+      ],
+      "source": "assets/dialogue.json/smith_hello/0"
+    },
+    {
+      "speaker": "Brindle",
+      "lines": [
+        "Come back when your gear",
+        "gets bored."
+      ],
+      "source": "assets/dialogue.json/smith_bye/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Not enough gold."
+      ],
+      "source": "assets/dialogue.json/shop_poor/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You already have that."
+      ],
+      "source": "assets/dialogue.json/shop_have/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Your bag can't hold more",
+        "of that (9 max)."
+      ],
+      "source": "assets/dialogue.json/shop_full/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Bought it!"
+      ],
+      "source": "assets/dialogue.json/shop_done/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A warm glow.",
+        "Game saved."
+      ],
+      "source": "assets/dialogue.json/crystal_saved/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Brindle's Smithy.",
+        "The door is stuck.",
+        "Brindle is out front."
+      ],
+      "source": "assets/dialogue.json/door_smithy/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "It is pitch dark in here.",
+        "You can't see a thing.",
+        "(You need a lantern.)"
+      ],
+      "source": "assets/dialogue.json/mine_dark/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Tuck's lantern lights the",
+        "way. The air is freezing."
+      ],
+      "source": "assets/dialogue.json/mine_lit/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A wall of thick ice.",
+        "Something froze it from",
+        "below. It needs real fire."
+      ],
+      "source": "assets/dialogue.json/look_icewall/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "You hold up the Warm",
+        "Ember. The ice wall melts",
+        "away with a hiss!"
+      ],
+      "source": "assets/dialogue.json/icewall_melt/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Warm Ember glows on",
+        "the altar. You take it.",
+        "It is very toasty."
+      ],
+      "source": "assets/dialogue.json/altar_ember/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A flock of Sky Gulls dives",
+        "at the picnic! Their",
+        "captain wants the chips."
+      ],
+      "source": "assets/dialogue.json/gulls_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge bat hangs over",
+        "the passage, hugging a",
+        "lantern. It won't share."
+      ],
+      "source": "assets/dialogue.json/kingbat_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The King Bat flaps away.",
+        "Tuck's lantern lies in",
+        "the chest up north."
+      ],
+      "source": "assets/dialogue.json/kingbat_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The candles go out.",
+        "A Shade Warden rises",
+        "in front of the altar!"
+      ],
+      "source": "assets/dialogue.json/warden_intro/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The candles light up",
+        "again. The altar glows",
+        "warm."
+      ],
+      "source": "assets/dialogue.json/warden_after/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A huge machine drills",
+        "into a glowing crystal.",
+        "It turns toward you."
+      ],
+      "source": "assets/dialogue.json/foreman_intro/0"
+    },
+    {
+      "speaker": "Drill Foreman",
+      "lines": [
+        "INTRUDERS DETECTED.",
+        "YOU ARE NOT ON THE",
+        "ACQUISITION PLAN."
+      ],
+      "source": "assets/dialogue.json/foreman_intro/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Drill Foreman sputters",
+        "and tips over. A memo",
+        "flutters out of it."
+      ],
+      "source": "assets/dialogue.json/foreman_after/0"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "SNOWSTORM ENTERTAINMENT",
+        "Acquisitions Dept.",
+        "Target: this island."
+      ],
+      "source": "assets/dialogue.json/foreman_after/1"
+    },
+    {
+      "speaker": "Memo",
+      "lines": [
+        "Step 1: drain the time",
+        "crystal. Step 2: freeze",
+        "everything. Step 3: profit."
+      ],
+      "source": "assets/dialogue.json/foreman_after/2"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The crystal hums with",
+        "time. Far away, a door",
+        "in Turtle Town starts to glow."
+      ],
+      "source": "assets/dialogue.json/foreman_after/3"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Got the Time Crystal!",
+        "The portal door in",
+        "Turtle Town is open."
+      ],
+      "source": "assets/dialogue.json/foreman_after/4"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The door hums, but it is",
+        "shut tight. Something",
+        "drains its power."
+      ],
+      "source": "assets/dialogue.json/portal_closed/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Time Crystal glows.",
+        "The door swings open",
+        "onto swirling light!"
+      ],
+      "source": "assets/dialogue.json/portal_open/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The Present is safe for",
+        "now. The Past and the",
+        "Future wait inside."
+      ],
+      "source": "assets/dialogue.json/portal_open/1"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Game saved."
+      ],
+      "source": "assets/dialogue.json/game_saved/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The water is cool and",
+        "clear. A fish judges you."
+      ],
+      "source": "assets/dialogue.json/look_water/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A sturdy tree. It has",
+        "seen a lot of heroes."
+      ],
+      "source": "assets/dialogue.json/look_tree/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A tall pine. Sticky sap",
+        "everywhere. Nope."
+      ],
+      "source": "assets/dialogue.json/look_pine/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The tree is frozen solid.",
+        "It looks annoyed."
+      ],
+      "source": "assets/dialogue.json/look_frost/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Too steep to climb.",
+        "The view is free, though."
+      ],
+      "source": "assets/dialogue.json/look_mountain/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A cozy little house."
+      ],
+      "source": "assets/dialogue.json/look_house/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Locked. A note says:",
+        "\"Gone fishing.\""
+      ],
+      "source": "assets/dialogue.json/look_door/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Nobody home.",
+        "It smells like soup."
+      ],
+      "source": "assets/dialogue.json/look_door_past/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "LOCKED BY SNOWSTORM",
+        "ENTERTAINMENT. Please",
+        "enjoy the door."
+      ],
+      "source": "assets/dialogue.json/look_door_future/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Old, cold stone."
+      ],
+      "source": "assets/dialogue.json/look_stone/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A Snowstorm fence.",
+        "It hums. Do not lick it."
+      ],
+      "source": "assets/dialogue.json/look_metal/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "An old pillar. Still",
+        "holding things up."
+      ],
+      "source": "assets/dialogue.json/look_pillar/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A wooden fence."
+      ],
+      "source": "assets/dialogue.json/look_fence/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A clean wooden counter."
+      ],
+      "source": "assets/dialogue.json/look_counter/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Solid ice. Very slippery.",
+        "Very cold."
+      ],
+      "source": "assets/dialogue.json/look_ice/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "A stone altar. It feels",
+        "peaceful here."
+      ],
+      "source": "assets/dialogue.json/look_altar/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "The vines are open now."
+      ],
+      "source": "assets/dialogue.json/grove_gate_open/0"
+    },
+    {
+      "speaker": "System",
+      "lines": [
+        "Nothing to talk about",
+        "right now."
+      ],
+      "source": "assets/dialogue.json/nothing/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "[AUDREY WRITES THIS",
+        "LINE]"
+      ],
+      "source": "assets/dialogue.json/gamer_hello/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Mossback Woods",
+        "Vines ahead. Bring patience",
+        "and your special talent."
+      ],
+      "source": "assets/dialogue.json/sign_1/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_1/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Shellstone Ruins",
+        "Old stones. New footprints.",
+        "Please watch your step."
+      ],
+      "source": "assets/dialogue.json/sign_2/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_2/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the PAST."
+      ],
+      "source": "assets/dialogue.json/sign_pad_past/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the PRESENT."
+      ],
+      "source": "assets/dialogue.json/sign_pad_present/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Step on the pad:",
+        "to the FUTURE."
+      ],
+      "source": "assets/dialogue.json/sign_pad_future/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Time Portal Hub",
+        "Past / Present / Future.",
+        "Check your pockets."
+      ],
+      "source": "assets/dialogue.json/sign_portal/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "TIME PORTAL HUB",
+        "[AUDREY NAMES IT]",
+        "X = back to Turtle Town"
+      ],
+      "source": "assets/dialogue.json/sign_portal/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Turtleberry Hollow",
+        "Soup is shared here. Bring a",
+        "bowl. Or borrow one."
+      ],
+      "source": "assets/dialogue.json/sign_7/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_7/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Mossback Woods",
+        "Let saplings finish growing",
+        "before you climb them."
+      ],
+      "source": "assets/dialogue.json/sign_8/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_8/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Shellspire Temple",
+        "Wipe your boots. The floor",
+        "is proud of itself."
+      ],
+      "source": "assets/dialogue.json/sign_9/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_9/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "King Bat's Grotto",
+        "Mind your head. The ceiling",
+        "will not do it for you."
+      ],
+      "source": "assets/dialogue.json/sign_10/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_10/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Hollow E",
+        "Echoes are free. Please take",
+        "only your own."
+      ],
+      "source": "assets/dialogue.json/sign_11/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_11/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tortuga Temple",
+        "Leave a kind thought beside",
+        "the candles."
+      ],
+      "source": "assets/dialogue.json/sign_12/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_12/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Pearlscale Inlet",
+        "The tide has no timetable.",
+        "We have asked politely."
+      ],
+      "source": "assets/dialogue.json/sign_13/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Past era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_13/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "King Bat's Grotto",
+        "Bring a torch. Confidence",
+        "alone is not luminous."
+      ],
+      "source": "assets/dialogue.json/sign_14/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_14/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frostcopper Mine",
+        "No whistling at the bats.",
+        "They will take requests."
+      ],
+      "source": "assets/dialogue.json/sign_15/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_15/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tortuga Temple",
+        "Rest your feet. The journey",
+        "can spare a minute."
+      ],
+      "source": "assets/dialogue.json/sign_16/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_16/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Snackwreck Beach",
+        "Picnic spot. Guard your",
+        "chips from ambitious gulls."
+      ],
+      "source": "assets/dialogue.json/sign_17/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_17/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Turtle Town",
+        "Snow removal was removed",
+        "from the budget."
+      ],
+      "source": "assets/dialogue.json/sign_18/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Snowstorm Entertainment owns",
+        "this island. Please enjoy",
+        "our winter."
+      ],
+      "source": "assets/dialogue.json/sign_18/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_18/2"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Mossback Woods",
+        "Trees may grow again after",
+        "management approval."
+      ],
+      "source": "assets/dialogue.json/sign_19/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_19/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Buried Shellstone Ruins",
+        "History is closed. Enjoy the",
+        "approved summary."
+      ],
+      "source": "assets/dialogue.json/sign_20/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_20/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Ice Grotto",
+        "Slippery floors: a feature.",
+        "Complaints slide downhill."
+      ],
+      "source": "assets/dialogue.json/sign_21/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_21/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Snowstorm Tower",
+        "Visitors welcome. Departures",
+        "subject to review."
+      ],
+      "source": "assets/dialogue.json/sign_22/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your town was charming. We",
+        "have corrected that expense."
+      ],
+      "source": "assets/dialogue.json/sign_22/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_22/2"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Locked Tortuga Temple",
+        "Quiet hours: forever.",
+        "Candles pending approval."
+      ],
+      "source": "assets/dialogue.json/sign_23/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_23/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frozen Snackwreck Beach",
+        "The beach is open. The ocean",
+        "has been placed on hold."
+      ],
+      "source": "assets/dialogue.json/sign_24/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Future era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_24/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Tea House",
+        "(Present era)",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_25/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_25/1"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Frostcopper Depths",
+        "(Present era)",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_26/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Present era.",
+        "Place name: placeholder.",
+        "[AUDREY NAMES IT]"
+      ],
+      "source": "assets/dialogue.json/sign_26/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Higher Priestess Waterys,",
+        "ready to travel. Yes, I",
+        "packed the tea."
+      ],
+      "source": "assets/dialogue.json/waterys_join/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I will keep us patched up.",
+        "The darkness can wait its",
+        "turn."
+      ],
+      "source": "assets/dialogue.json/waterys_join/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Room for one purple robe?",
+        "Good. Let us bring everyone",
+        "home."
+      ],
+      "source": "assets/dialogue.json/waterys_join/2"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "There's a humming door in",
+        "the south-east of town.",
+        "It wasn't there yesterday."
+      ],
+      "source": "assets/dialogue.json/waterys_join/3"
+    },
+    {
+      "speaker": "Party",
+      "lines": [
+        "Waterys joins the party!",
+        "(Healer)"
+      ],
+      "source": "assets/dialogue.json/waterys_join/4"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Gamersnacks. Sword, armor,",
+        "chip pouch. Packed for any",
+        "emergency."
+      ],
+      "source": "assets/dialogue.json/gamer_join/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "This is the Crunchblade.",
+        "Sturdy sword. Excellent",
+        "name."
+      ],
+      "source": "assets/dialogue.json/gamer_join/1"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "I hit hard and stay",
+        "standing. Room for me? I",
+        "brought extra chips."
+      ],
+      "source": "assets/dialogue.json/gamer_join/2"
+    },
+    {
+      "speaker": "Party",
+      "lines": [
+        "Gamersnacks joins the",
+        "party! (Fighter)"
+      ],
+      "source": "assets/dialogue.json/gamer_join/3"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "One healing spell coming up.",
+        "Hold still. Heroically, if",
+        "needed."
+      ],
+      "source": "assets/dialogue.json/waterys_party/0"
+    },
+    {
+      "speaker": "Sign",
+      "lines": [
+        "Turtle Town",
+        "Welcome home. Even if you",
+        "have only just arrived."
+      ],
+      "source": "assets/dialogue.json/hub_sign2/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Come, sit a moment. There is",
+        "room here for you."
+      ],
+      "source": "assets/dialogue.json/akhir_hello/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Let me heal the whole party.",
+        "No coins. No debt. Just",
+        "rest."
+      ],
+      "source": "assets/dialogue.json/akhir_heal/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Everyone is fully healed.",
+        "Take the road at your pace."
+      ],
+      "source": "assets/dialogue.json/akhir_healed/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Mend restores HP to one",
+        "ally. Start with a steady",
+        "breath."
+      ],
+      "source": "assets/dialogue.json/akhir_mend/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Kind Light heals the party.",
+        "A little care can reach far."
+      ],
+      "source": "assets/dialogue.json/akhir_kind/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "This lesson is for Waterys",
+        "or a Priest. Bring either to",
+        "me."
+      ],
+      "source": "assets/dialogue.json/akhir_who/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "You know this lesson",
+        "already. Practice it with",
+        "kindness."
+      ],
+      "source": "assets/dialogue.json/akhir_known/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "Many traditions offer words",
+        "of care. Here are a few."
+      ],
+      "source": "assets/dialogue.json/akhir_wisdom/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"A friend loveth at all",
+        "times\"",
+        "(Proverbs 17:17)"
+      ],
+      "source": "assets/dialogue.json/akhir_w0/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"He healeth the broken in",
+        "heart\"",
+        "(Psalm 147:3)"
+      ],
+      "source": "assets/dialogue.json/akhir_w1/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Blessed are the",
+        "peacemakers\"",
+        "(Matthew 5:9)"
+      ],
+      "source": "assets/dialogue.json/akhir_w2/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"love one another\"",
+        "(John 13:34)"
+      ],
+      "source": "assets/dialogue.json/akhir_w3/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"thou shalt love thy",
+        "neighbour as thyself\"",
+        "(Leviticus 19:18)"
+      ],
+      "source": "assets/dialogue.json/akhir_w4/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"seek peace, and pursue it.\"",
+        "(Psalms 34:15)"
+      ],
+      "source": "assets/dialogue.json/akhir_w5/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"So, surely with hardship",
+        "comes ease.\"",
+        "(Quran 94:5)"
+      ],
+      "source": "assets/dialogue.json/akhir_w6/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Allah is truly with those",
+        "who are patient.\"",
+        "(Quran 2:153)"
+      ],
+      "source": "assets/dialogue.json/akhir_w7/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"charity suffereth long, and",
+        "is kind\"",
+        "(Moroni 7:45)"
+      ],
+      "source": "assets/dialogue.json/akhir_w8/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"all these things are done",
+        "in wisdom and order\"",
+        "(Mosiah 4:27)"
+      ],
+      "source": "assets/dialogue.json/akhir_w9/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"Elevate yourself through",
+        "the power of your mind\"",
+        "(Bhagavad Gita 6:5)"
+      ],
+      "source": "assets/dialogue.json/akhir_w10/0"
+    },
+    {
+      "speaker": "Akhir",
+      "lines": [
+        "\"contentment the greatest",
+        "wealth\"",
+        "(Dhammapada 204)"
+      ],
+      "source": "assets/dialogue.json/akhir_w11/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Deified. Master warrior.",
+        "Relax. The scowl is",
+        "optional."
+      ],
+      "source": "assets/dialogue.json/deified_hello/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "A strong arm is useful.",
+        "Knowing when to use it is",
+        "better."
+      ],
+      "source": "assets/dialogue.json/deified_hello/1"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "I can teach you Sunder.",
+        "Plant your feet. Mean it."
+      ],
+      "source": "assets/dialogue.json/deified_hello/2"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Sunder makes one enemy",
+        "attack its user for 6 turns."
+      ],
+      "source": "assets/dialogue.json/deified_hello/3"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Each enemy turn counts down.",
+        "Keep the user standing."
+      ],
+      "source": "assets/dialogue.json/deified_hello/4"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "You have learned Sunder. Now",
+        "learn when to ask for help."
+      ],
+      "source": "assets/dialogue.json/deified_learned/0"
+    },
+    {
+      "speaker": "Deified",
+      "lines": [
+        "Good. You came back alive.",
+        "That is the lesson I like",
+        "best."
+      ],
+      "source": "assets/dialogue.json/deified_again/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Welcome, twavelew! Fwesh Sea",
+        "Shells! Come have a look."
+      ],
+      "source": "assets/dialogue.json/meril_hello/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Mewil Mogwagsmith, at youw",
+        "sewvice. Take youw time."
+      ],
+      "source": "assets/dialogue.json/meril_hello/1"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "One shell, one use. The",
+        "boost lasts 4 battle tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_hello/2"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "A fine choice! All packed",
+        "up. Safe twavels, sweet pea."
+      ],
+      "source": "assets/dialogue.json/meril_thanks/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Not enough coins, love. I",
+        "can wait. No need to blush."
+      ],
+      "source": "assets/dialogue.json/meril_poor/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Youw bag is full! Make a",
+        "little space and come back."
+      ],
+      "source": "assets/dialogue.json/meril_full/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Intellect Shell: magic hits",
+        "a little hawdew. Lasts 4",
+        "tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_d0/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Spiwit Shell: healing gives",
+        "a little mowe HP. Lasts 4",
+        "tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_d1/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Attack Powew Shell: weapon",
+        "hits get a boost. Lasts 4",
+        "tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_d2/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Stamina Shell: take a little",
+        "less damage. Lasts 4 tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_d3/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Agility Shell: foes miss you",
+        "mowe often. Lasts 4 tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_d4/0"
+    },
+    {
+      "speaker": "Meril Mogwagsmith",
+      "lines": [
+        "Luck Shell: a bettew chance",
+        "of a mighty hit. Lasts 4",
+        "tuwns."
+      ],
+      "source": "assets/dialogue.json/meril_d5/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "One healing spell coming up.",
+        "Hold still. Heroically, if",
+        "needed."
+      ],
+      "source": "assets/dialogue.json/wban_0/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "That cloud looks ominous. I",
+        "refuse to let it set the",
+        "mood."
+      ],
+      "source": "assets/dialogue.json/wban_1/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "You may rest. Being brave",
+        "does not require sore feet."
+      ],
+      "source": "assets/dialogue.json/wban_2/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "I have enough light for",
+        "this. You do not have to go",
+        "alone."
+      ],
+      "source": "assets/dialogue.json/wban_3/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "The dog knows a shortcut.",
+        "The dog also thinks ponds",
+        "are roads."
+      ],
+      "source": "assets/dialogue.json/wban_4/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "When we get home, I am",
+        "making enough tea for the",
+        "entire town."
+      ],
+      "source": "assets/dialogue.json/wban_5/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Snack Break. I patch myself",
+        "up, then get back to",
+        "swinging."
+      ],
+      "source": "assets/dialogue.json/gban_0/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "My headband is tactical. It",
+        "keeps the crumbs out of my",
+        "eyes."
+      ],
+      "source": "assets/dialogue.json/gban_1/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "This armor has one weakness.",
+        "Getting comfortable in a",
+        "chair."
+      ],
+      "source": "assets/dialogue.json/gban_2/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "The Crunchblade is sharp.",
+        "The chips are merely",
+        "enthusiastic."
+      ],
+      "source": "assets/dialogue.json/gban_3/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "I can take a hit. I would",
+        "still prefer to give one."
+      ],
+      "source": "assets/dialogue.json/gban_4/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Frozen future, warm chip",
+        "pouch. We take our victories",
+        "where we can."
+      ],
+      "source": "assets/dialogue.json/gban_5/0"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Is that chip pouch",
+        "enchanted, or have you just",
+        "packed too much?"
+      ],
+      "source": "assets/dialogue.json/duo_talk/0"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "Both. I believe in being",
+        "thoroughly prepared."
+      ],
+      "source": "assets/dialogue.json/duo_talk/1"
+    },
+    {
+      "speaker": "Waterys",
+      "lines": [
+        "Good. Then I shall heal us,",
+        "and you can handle the",
+        "crunch."
+      ],
+      "source": "assets/dialogue.json/duo_talk/2"
+    },
+    {
+      "speaker": "Gamersnacks",
+      "lines": [
+        "At last. A plan with a",
+        "proper snack division."
+      ],
+      "source": "assets/dialogue.json/duo_talk/3"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Snowstorm Entertainment owns",
+        "this island. Please enjoy",
+        "our winter."
+      ],
+      "source": "assets/dialogue.json/speaker_0/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your town was charming. We",
+        "have corrected that expense."
+      ],
+      "source": "assets/dialogue.json/speaker_1/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Warmth is now a premium",
+        "feature. Shivering remains",
+        "free."
+      ],
+      "source": "assets/dialogue.json/speaker_2/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "We value your feedback. The",
+        "furnace values it even more."
+      ],
+      "source": "assets/dialogue.json/speaker_3/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "All roads lead to our tower.",
+        "All other roads are",
+        "discontinued."
+      ],
+      "source": "assets/dialogue.json/speaker_4/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "The sea is frozen for your",
+        "safety. Your boats were not",
+        "consulted."
+      ],
+      "source": "assets/dialogue.json/speaker_5/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "Your future is important to",
+        "us. That is why we locked it",
+        "away."
+      ],
+      "source": "assets/dialogue.json/speaker_6/0"
+    },
+    {
+      "speaker": "Snowstorm Entertainment",
+      "lines": [
+        "You call it a home. We call",
+        "it an underperforming asset."
+      ],
+      "source": "assets/dialogue.json/speaker_7/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "Here are three Sea Brews,",
+        "on the house!"
+      ],
+      "source": "assets/dialogue.json/mabel_gift/0"
+    },
+    {
+      "speaker": "Mabel",
+      "lines": [
+        "I have three free Sea Brews",
+        "for you. Make room in your",
+        "bag and come back!"
+      ],
+      "source": "assets/dialogue.json/mabel_gift_full/0"
+    }
+  ],
+  "goals": [
+    {
+      "line1": "Talk to Waterys in",
+      "line2": "the middle of Turtle Town."
+    },
+    {
+      "line1": "Find Coldmountain in",
+      "line2": "Mossback Woods (east exit)."
+    },
+    {
+      "line1": "Follow the clue to",
+      "line2": "Shellstone Ruins (east of Mossback Woods)."
+    },
+    {
+      "line1": "Tell Waterys what",
+      "line2": "happened (Turtle Town)."
+    },
+    {
+      "line1": "Talk to Waterys in",
+      "line2": "Turtle Town."
+    },
+    {
+      "line1": "A picnic at Snackwreck Beach",
+      "line2": "(south-west) needs help!"
+    },
+    {
+      "line1": "Talk to Foreman Tuck",
+      "line2": "in Turtle Town."
+    },
+    {
+      "line1": "Get Tuck's lantern in",
+      "line2": "King Bat's Grotto (north-west)."
+    },
+    {
+      "line1": "Get the Warm Ember in",
+      "line2": "Tortuga Temple (north)."
+    },
+    {
+      "line1": "Stop the drilling in",
+      "line2": "Frostcopper Mine (north-east)."
+    },
+    {
+      "line1": "The portal door in",
+      "line2": "Turtle Town is open!"
+    },
+    {
+      "line1": "Find people in Frozen",
+      "line2": "Turtle Town (Future, north-west)."
+    },
+    {
+      "line1": "Get the Heat Coil in",
+      "line2": "Frozen Mossback Woods (north-east)"
+    },
+    {
+      "line1": "Put the Heat Coil in the",
+      "line2": "Hearth (Frozen Turtle Town)."
+    },
+    {
+      "line1": "Search the records in",
+      "line2": "Buried Shellstone Ruins (south-east)."
+    },
+    {
+      "line1": "Get the keycard from HR in",
+      "line2": "Ice Grotto (north-west)."
+    },
+    {
+      "line1": "Show Pip the keycard",
+      "line2": "(Frozen Turtle Town)."
+    },
+    {
+      "line1": "Swipe the keycard at",
+      "line2": "Snowstorm Tower, north-east."
+    },
+    {
+      "line1": "Find the two switches on",
+      "line2": "Tower 2F."
+    },
+    {
+      "line1": "Unlock the server room",
+      "line2": "on Tower 3F (password?)."
+    },
+    {
+      "line1": "Stop VP Frostbyte at the",
+      "line2": "top of Snowstorm Tower!"
+    },
+    {
+      "line1": "Go to the Past: the door",
+      "line2": "in Frostroot Cavern is open."
+    },
+    {
+      "line1": "Ask about SITE 0 in",
+      "line2": "Turtleberry Hollow (Past)."
+    },
+    {
+      "line1": "Calm the wild boar in",
+      "line2": "Old Mossback Woods (north-east)."
+    },
+    {
+      "line1": "Find the white ship at",
+      "line2": "Pearlscale Inlet (south-west)."
+    },
+    {
+      "line1": "Save the sun flame in",
+      "line2": "Shellspire Temple (south-east)."
+    },
+    {
+      "line1": "Bring the 3 Pact Shards",
+      "line2": "to Elder Rowan."
+    },
+    {
+      "line1": "Open the Contract Door",
+      "line2": "in Frostroot Cavern."
+    },
+    {
+      "line1": "Find the Frost Seed, deep",
+      "line2": "under Frostroot Cavern."
+    },
+    {
+      "line1": "To be continued: the",
+      "line2": "final act! (next update)"
+    },
+    {
+      "line1": "Explore the Past and",
+      "line2": "the Future (portal)."
+    }
+  ]
+}

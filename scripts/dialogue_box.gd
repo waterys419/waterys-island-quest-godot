@@ -64,6 +64,14 @@ func start_dynamic(speaker: String, lines: Array, action_tag: String = "") -> vo
 
 
 func _begin(action_tag: String) -> void:
+	var fitted: Array = []
+	for box in _boxes:
+		var lines := UiTheme.wrap_display_lines(box.get("lines", []), 300.0)
+		for start in range(0, maxi(1, lines.size()), 3):
+			var page: Dictionary = box.duplicate()
+			page["lines"] = lines.slice(start, start + 3)
+			fitted.append(page)
+	_boxes = fitted
 	_action_tag = action_tag
 	_box_idx = 0
 	active = true
@@ -73,7 +81,10 @@ func _begin(action_tag: String) -> void:
 
 func _load_current_box() -> void:
 	var box: Dictionary = _boxes[_box_idx]
-	var spk := str(box.get("speaker", "")).to_upper()
+	var speaker := str(box.get("speaker", ""))
+	if not GameState.custom_hero_name.is_empty() and speaker in ["You", "MAGE", "WARRIOR", "ROGUE", "PRIEST"]:
+		speaker = GameState.hero_name()
+	var spk := speaker.to_upper()
 	_speaker_lbl.text = spk
 	var lines: Array = box.get("lines", [])
 	var joined := ""

@@ -72,7 +72,7 @@
     {
       "id": "past_icon_0",
       "kind": "transition",
-      "label": "Village A",
+      "label": "Turtleberry Hollow",
       "rect_tiles": [
         23,
         29,
@@ -89,7 +89,7 @@
     {
       "id": "past_icon_1",
       "kind": "transition",
-      "label": "Old Forest B",
+      "label": "Old Mossback Woods",
       "rect_tiles": [
         41,
         21,
@@ -106,7 +106,7 @@
     {
       "id": "past_icon_2",
       "kind": "transition",
-      "label": "Temple C",
+      "label": "Shellspire Temple",
       "rect_tiles": [
         45,
         34,
@@ -123,7 +123,7 @@
     {
       "id": "past_icon_3",
       "kind": "transition",
-      "label": "Cave D",
+      "label": "King Bat's Grotto",
       "rect_tiles": [
         13,
         16,
@@ -140,7 +140,7 @@
     {
       "id": "past_icon_4",
       "kind": "transition",
-      "label": "Deep Hollow E",
+      "label": "Frostroot Cavern",
       "rect_tiles": [
         50,
         13,
@@ -157,7 +157,7 @@
     {
       "id": "past_icon_5",
       "kind": "transition",
-      "label": "Shrine F",
+      "label": "Tortuga Temple",
       "rect_tiles": [
         31,
         10,
@@ -174,7 +174,7 @@
     {
       "id": "past_icon_6",
       "kind": "transition",
-      "label": "Cove G",
+      "label": "Pearlscale Inlet",
       "rect_tiles": [
         15,
         43,

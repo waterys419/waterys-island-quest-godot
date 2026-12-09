@@ -4,7 +4,7 @@
   "maps": [
     {
       "id": "town_a",
-      "name": "Town A",
+      "name": "Turtle Town",
       "width": 32,
       "height": 28,
       "spawn": [
@@ -2257,7 +2257,7 @@
     },
     {
       "id": "forest_b",
-      "name": "Forest B",
+      "name": "Mossback Woods",
       "width": 32,
       "height": 28,
       "spawn": [

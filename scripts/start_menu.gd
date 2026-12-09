@@ -12,6 +12,7 @@ signal closed
 signal request_dialogue(speaker: String, lines: Array, reopen_menu: bool)
 signal request_scene(scene_id: String, reopen_menu: bool)
 signal request_settings
+signal request_rename
 
 var active: bool = false
 var _mode: String = "main"
@@ -44,7 +45,8 @@ var _sub_title_lbl: Label
 var _sub_rows: Array[Label] = []
 var _sub_detail_lbl: Label
 
-const MAIN_OPTS := ["Magic", "Items", "Equip", "Status", "Settings", "Talk", "Save", "Close"]
+const MAIN_OPTS := ["Magic", "Items", "Equip", "Status", "Settings", "Talk", "Save", "Rename", "Close"]
+const MAIN_ROWS := 5
 const COL_DISABLED := Color("#6f7ea3")
 
 
@@ -92,9 +94,9 @@ func _ready() -> void:
 
 	for i in range(MAIN_OPTS.size()):
 		var lbl := UiTheme.make_label("", 8, UiTheme.COL_TEXT)
-		var col := i / 4
-		var row := i % 4
-		lbl.position = Vector2(18 + col * 136, 16 + row * 21)
+		var col := i / MAIN_ROWS
+		var row := i % MAIN_ROWS
+		lbl.position = Vector2(18 + col * 136, 12 + row * 18)
 		_bot_panel.add_child(lbl)
 		_main_labels.append(lbl)
 
@@ -137,7 +139,10 @@ func get_next_goal_text() -> String:
 	var g := GameState.get_current_goal()
 	var l1 := str(g.get("line1", ""))
 	var l2 := str(g.get("line2", ""))
-	return (l1 + "\n" + l2).strip_edges()
+	var lines := UiTheme.wrap_display_lines([l1, l2], 292.0)
+	if lines.size() > 2:
+		lines = UiTheme.wrap_display_lines([l1 + " " + l2], 292.0)
+	return "\n".join(lines).strip_edges()
 
 
 func get_status_summary(member_id: int = 0) -> String:
@@ -554,6 +559,10 @@ func _activate_main() -> void:
 			request_scene.emit("game_saved", true)
 		"Close":
 			close_menu()
+		"Rename":
+			active = false
+			visible = false
+			request_rename.emit()
 
 
 func _use_selected_item() -> void:
@@ -666,10 +675,10 @@ func handle_input() -> bool:
 				_sel -= 1; AudioManager.play_sfx("move"); _refresh()
 			elif Input.is_action_just_pressed("move_down") and _sel + 1 < MAIN_OPTS.size():
 				_sel += 1; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_left") and _sel >= 4:
-				_sel -= 4; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_right") and _sel + 4 < MAIN_OPTS.size():
-				_sel += 4; AudioManager.play_sfx("move"); _refresh()
+			elif Input.is_action_just_pressed("move_left") and _sel >= MAIN_ROWS:
+				_sel -= MAIN_ROWS; AudioManager.play_sfx("move"); _refresh()
+			elif Input.is_action_just_pressed("move_right") and _sel + MAIN_ROWS < MAIN_OPTS.size():
+				_sel += MAIN_ROWS; AudioManager.play_sfx("move"); _refresh()
 			elif Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("menu"):
 				AudioManager.play_sfx("cancel"); close_menu()
 			elif Input.is_action_just_pressed("confirm"):

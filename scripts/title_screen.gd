@@ -57,8 +57,9 @@ func _ready() -> void:
 func _render_gradient_pixel_word(word: String, scale: int, c_top: Color, c_mid: Color, c_bot: Color) -> ImageTexture:
 	var path := "res://assets/ui/font.png"
 	var src: Image = null
-	if FileAccess.file_exists(path):
-		src = Image.load_from_file(ProjectSettings.globalize_path(path))
+	var font_tex = load(path)
+	if font_tex is Texture2D:
+		src = (font_tex as Texture2D).get_image()
 	if src == null or src.is_empty():
 		return null
 	if src.get_format() != Image.FORMAT_RGBA8:

@@ -1,7 +1,7 @@
 {
   "id": "forest_b",
-  "name": "Forest B",
-  "subtitle": "Emerald Grove",
+  "name": "Mossback Woods",
+  "subtitle": "Mossback Woods",
   "song": "field",
   "width": 32,
   "height": 28,
@@ -60,7 +60,7 @@
     {
       "id": "forest_west_road",
       "kind": "transition",
-      "label": "< Town A",
+      "label": "< Turtle Town",
       "rect_tiles": [
         0,
         9,
@@ -76,7 +76,7 @@
     {
       "id": "forest_east_road",
       "kind": "transition",
-      "label": "Ruins C >",
+      "label": "Shellstone Ruins >",
       "rect_tiles": [
         30,
         9,

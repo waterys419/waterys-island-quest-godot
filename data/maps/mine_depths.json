@@ -1,70 +1,106 @@
 {
   "id": "mine_depths",
-  "name": "Mine E Depths",
-  "subtitle": "Crystal Cavern",
+  "name": "Frostcopper Depths",
+  "subtitle": "Frostcopper Mine / 4 - Foreman's ironworks",
   "song": "dungeon",
-  "width": 32,
-  "height": 28,
+  "width": 72,
+  "height": 56,
   "border_tile": "O",
   "spawn_px": [
-    28,
-    95
+    492,
+    375
   ],
   "spawn_face": 3,
   "rows": [
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO____________________OOOOOO",
-    "OOO__________________________OOO",
-    "OOO_______________________LL_OOO",
-    "OO________________________LL__OO",
-    "OO______P______________P______OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OOZ___________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO____________________________OO",
-    "OO______P______________P______OO",
-    "OO________________________LL__OO",
-    "OO________________________LL__OO",
-    "OOO__________________________OOO",
-    "OOO__________________________OOO",
-    "OOOOOO____________________OOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOO____________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOO__________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOO_______________________LL_OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO________________________LL__OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO______P______________P______OOOOOOOO__________________________OOOOOOOO",
+    "OO____________________________OOOOOOOO__________________________OOOOOOOO",
+    "OO____________________________OOOOOOOO__________________________OOOOOOOO",
+    "OO____________________________OOOOOOOO__________________________OOOOOOOO",
+    "OO____________________________OOOOOOOO__________________________OOOOOOOO",
+    "OO____________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO____________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOZ___________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO____________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO____________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO____________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO____________________________OOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO_________________________________________OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO_________________________________________OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO______P__________________________________OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO_________________________________________OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OO_________________________________________OOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOO__________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOO__________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOO____________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________________OOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO___________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOO___________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________OOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
   ],
-  "exits": {
-    "west": {
-      "target": "mine_e",
-      "px": [
-        124,
-        32
-      ]
-    }
-  },
+  "exits": {},
   "pads": [
     {
       "id": "depths_exit_ladder",
       "kind": "ladder",
-      "label": "< Mine E",
+      "label": "EXIT",
+      "target": "mine_e",
+      "spawn_px": [
+        124,
+        31
+      ],
       "rect_tiles": [
         1,
         12,
         3,
         3
-      ],
-      "target": "mine_e",
+      ]
+    },
+    {
+      "id": "mine_3_up",
+      "kind": "ladder",
+      "label": "UP",
+      "target": "mine_b3",
       "spawn_px": [
-        124,
-        23
+        316,
+        375
+      ],
+      "rect_tiles": [
+        61,
+        47,
+        3,
+        3
       ]
     }
   ],
@@ -103,9 +139,43 @@
       "kind": "gold",
       "amount": 80,
       "gold": 80
+    },
+    {
+      "id": 3130,
+      "tile": [
+        31,
+        44
+      ],
+      "kind": "gold",
+      "amount": 35
     }
   ],
-  "foes": [],
+  "foes": [
+    {
+      "tile": [
+        40,
+        34
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ],
+      "radius": 22,
+      "slot": 3230
+    },
+    {
+      "tile": [
+        40,
+        8
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ],
+      "radius": 22,
+      "slot": 3231
+    }
+  ],
   "bosses": [
     {
       "id": "foreman",
@@ -123,5 +193,10 @@
       "after_scene": "foreman_after",
       "after_action": ""
     }
+  ],
+  "mine_floor": 3,
+  "visual_palette": [
+    "#c2b5a3",
+    "#81796c"
   ]
 }

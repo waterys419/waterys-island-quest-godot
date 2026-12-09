@@ -1,55 +1,76 @@
 {
   "id": "shrine_f",
-  "name": "Shrine F",
-  "subtitle": "Warm Shrine",
+  "name": "Tortuga Temple — Garden of Stone",
+  "subtitle": "Garden of Stone · Floor 1 of 4",
   "song": "field",
-  "width": 32,
-  "height": 28,
+  "width": 72,
+  "height": 56,
   "border_tile": "O",
   "spawn_px": [
     28,
     95
   ],
   "spawn_face": 3,
+  "dungeon_family": "shrine_f",
+  "shrine_floor": 0,
   "rows": [
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "O..............................O",
-    "O..............................O",
-    "O..............................O",
-    "O.......________________.......O",
-    "O......._P____________P_.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O......._______YY_______.......O",
-    "O......._______YY_______.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O_______________________.......O",
-    "O_X______P____________P_.......O",
-    "O_______________________.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O.......________________.......O",
-    "O......._P____________P_.......O",
-    "O.......________________.......O",
-    "O..............................O",
-    "O..............................O",
-    "O..............................O",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "O......................OOOOOOOOO...........OOOOOOOOOOOOO...........OOOOO",
+    "O......_____________...OOOOOOOOO...........OOOOOOOOOOOOO...........OOOOO",
+    "O......_____________...OOOOOOOOO...........OOOOOOOOOOOOO...........OOOOO",
+    "O......_____________...OOOOOOOOO..._____________________________...OOOOO",
+    "O......_____________...OOOOOOOOO..._____________________________...OOOOO",
+    "O......_____P_______P..OOOOOOOOO..._____________________________...OOOOO",
+    "O......_____________...OOOOOOOOO..._____________________________...OOOOO",
+    "O......_____________...OOOOOOOOO..._____________________________...OOOOO",
+    "O......_____________...OOOOOOOOO..._____...OOOOOOOOOOOOO..._____...OOOOO",
+    "O......_____________...OOOOOOOOO..._____...OOOOOOOOOOOOO..._____...OOOOO",
+    "O......_____________...OOOOOOOOO..._____...OOOOOOOOOOOOO..._____...OOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......_____________...OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "O......................OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOO_______________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOO_______________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOO_________________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOO_________________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOO_________________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOO_______________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOO_______________OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO_____OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO________________OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO________________OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO________________OOOOOOOO",
+    "OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOO________________OOOOOOOO",
+    "OOOOOOOOOOO..._____...OOOOOOOOOO..._____...OOOOO________________OOOOOOOO",
+    "OOOOOOOOOOO..._____...OOOOOOOOOO..._____...OOOOO________________OOOOOOOO",
+    "OOOOOOOOOOO..._____...OOOOOOOOOO..._____...OOOOO________________OOOOOOOO",
+    "OOOOOOOOOOO...__________________________...OOOOO________________OOOOOOOO",
+    "OOOOOOOOOOO...__________________________...OOOOO________________...OOOOO",
+    "OOOOOOOOOOO...__________________________...OOOOOOOOO___O..._____...OOOOO",
+    "OOOOOOOOOOO...__________________________...OOOOOOOOO____________...OOOOO",
+    "OOOOOOOOOOO...__________________________...OOOOOOOOO____________...OOOOO",
+    "OOOOOOOOOOO...........OOOOOOOOOO...........OOOOOOOOO____________...OOOOO",
+    "OOOOOOOOOOO...........OOOOOOOOOO...........OOOOOOOOOOOOO..._____...OOOOO",
+    "OOOOOOOOOOO...........OOOOOOOOOO...........OOOOOOOOOOOOO..._____...OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO..._____...OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO.P.........OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO...........OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO...........OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
   ],
-  "exits": {
-    "west": {
-      "target": "ow_present",
-      "px": [
-        252,
-        79
-      ]
-    }
-  },
   "pads": [
     {
       "id": "shrine_exit_pad",
@@ -66,8 +87,34 @@
         252,
         79
       ]
+    },
+    {
+      "id": "shrine_0_down",
+      "kind": "ladder",
+      "label": "DOWN",
+      "rect_tiles": [
+        60,
+        45,
+        3,
+        3
+      ],
+      "target": "shrine_f_b2",
+      "spawn_px": [
+        64,
+        323
+      ],
+      "guard_slot": 730
     }
   ],
+  "exits": {
+    "west": {
+      "target": "ow_present",
+      "px": [
+        252,
+        79
+      ]
+    }
+  },
   "doors": [],
   "npcs": [
     {
@@ -108,8 +155,8 @@
     {
       "id": 8,
       "tile": [
-        21,
-        20
+        54,
+        36
       ],
       "kind": "gear",
       "gear_id": 5,
@@ -118,8 +165,8 @@
     {
       "id": 9,
       "tile": [
-        10,
-        6
+        29,
+        28
       ],
       "kind": "item",
       "item_id": 5,
@@ -130,44 +177,56 @@
     {
       "slot": 30,
       "tile": [
-        12,
-        18
+        17,
+        14
       ],
       "enemy": "shade",
       "group": [
         "shade"
-      ]
+      ],
+      "stationary": true
     },
     {
       "slot": 31,
       "tile": [
-        20,
-        18
+        17,
+        43
       ],
       "enemy": "wisp",
       "group": [
         "wisp",
         "shade"
-      ]
-    }
-  ],
-  "bosses": [
+      ],
+      "stationary": true
+    },
     {
-      "id": "warden",
-      "enemy": "warden",
+      "slot": 733,
+      "tile": [
+        62,
+        11
+      ],
+      "enemy": "shade",
       "group": [
-        "warden",
+        "wisp",
+        "shade"
+      ],
+      "stationary": true
+    },
+    {
+      "slot": 730,
+      "tile": [
+        61,
+        44
+      ],
+      "enemy": "shade",
+      "group": [
+        "shade",
         "wisp"
       ],
-      "tile": [
-        16,
-        12
-      ],
-      "radius": 26,
-      "flag": "WARDEN",
-      "intro_scene": "warden_intro",
-      "after_scene": "warden_after",
-      "after_action": ""
+      "stationary": true,
+      "guard_flag": "SHRINE_GUARD_0",
+      "guard_clear_boss": "WARDEN"
     }
-  ]
+  ],
+  "bosses": []
 }

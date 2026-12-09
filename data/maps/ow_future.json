@@ -72,7 +72,7 @@
     {
       "id": "future_icon_0",
       "kind": "transition",
-      "label": "Frozen Town A",
+      "label": "Frozen Turtle Town",
       "rect_tiles": [
         23,
         29,
@@ -89,7 +89,7 @@
     {
       "id": "future_icon_1",
       "kind": "transition",
-      "label": "Frozen Forest B",
+      "label": "Frozen Mossback Woods",
       "rect_tiles": [
         41,
         21,
@@ -106,7 +106,7 @@
     {
       "id": "future_icon_2",
       "kind": "transition",
-      "label": "Buried Ruins C",
+      "label": "Buried Shellstone Ruins",
       "rect_tiles": [
         45,
         34,
@@ -123,7 +123,7 @@
     {
       "id": "future_icon_3",
       "kind": "transition",
-      "label": "Ice Cave D",
+      "label": "Ice Grotto",
       "rect_tiles": [
         13,
         16,
@@ -157,7 +157,7 @@
     {
       "id": "future_icon_5",
       "kind": "transition",
-      "label": "Locked Shrine F",
+      "label": "Locked Tortuga Temple",
       "rect_tiles": [
         31,
         10,
@@ -174,7 +174,7 @@
     {
       "id": "future_icon_6",
       "kind": "transition",
-      "label": "Frozen Coast G",
+      "label": "Frozen Snackwreck Beach",
       "rect_tiles": [
         15,
         43,

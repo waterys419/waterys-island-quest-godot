@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Waterys Island Quest"
 config/icon="res://icon.png"
-config/description="Playable native Godot 4.7 slice of Waterys Island Quest (Town A, Emerald Grove / Forest B, Vine Gate, Mossling Battle, Sparkle Clue)."
+config/description="Playable native Godot 4.7 slice of Waterys Island Quest (Turtle Town, Mossback Woods / Mossback Woods, Vine Gate, Mossling Battle, Sparkle Clue)."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 

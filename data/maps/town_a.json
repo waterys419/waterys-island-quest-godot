@@ -1,6 +1,6 @@
 {
   "id": "town_a",
-  "name": "Town A",
+  "name": "Turtle Town",
   "song": "town",
   "width": 32,
   "height": 28,
@@ -53,7 +53,7 @@
     {
       "id": "town_east_road",
       "kind": "transition",
-      "label": "Forest B >",
+      "label": "Mossback Woods >",
       "rect_tiles": [
         30,
         12,

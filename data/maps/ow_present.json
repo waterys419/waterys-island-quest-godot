@@ -71,7 +71,7 @@
     {
       "id": "ow_town_a",
       "kind": "transition",
-      "label": "Town A",
+      "label": "Turtle Town",
       "rect_tiles": [
         23,
         29,
@@ -88,7 +88,7 @@
     {
       "id": "ow_forest_b",
       "kind": "transition",
-      "label": "Forest B",
+      "label": "Mossback Woods",
       "rect_tiles": [
         41,
         21,
@@ -105,7 +105,7 @@
     {
       "id": "ow_ruins_c",
       "kind": "transition",
-      "label": "Ruins C",
+      "label": "Shellstone Ruins",
       "rect_tiles": [
         45,
         34,
@@ -122,7 +122,7 @@
     {
       "id": "ow_cave_d",
       "kind": "transition",
-      "label": "Cave D",
+      "label": "King Bat's Grotto",
       "rect_tiles": [
         13,
         16,
@@ -139,7 +139,7 @@
     {
       "id": "ow_mine_e",
       "kind": "transition",
-      "label": "Mine E",
+      "label": "Frostcopper Mine",
       "rect_tiles": [
         50,
         13,
@@ -156,7 +156,7 @@
     {
       "id": "ow_shrine_f",
       "kind": "transition",
-      "label": "Shrine F",
+      "label": "Tortuga Temple",
       "rect_tiles": [
         31,
         10,
@@ -173,7 +173,7 @@
     {
       "id": "ow_coast_g",
       "kind": "transition",
-      "label": "Coast G",
+      "label": "Snackwreck Beach",
       "rect_tiles": [
         15,
         43,
