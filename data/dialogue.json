@@ -51,6 +51,9 @@
     "gate_priest": [
       {"speaker": "You", "lines": ["You hum a blessing. The", "vines nod off and", "slide aside."]}
     ],
+    "gate_warlock": [
+      {"speaker": "You", "lines": ["You whisper a pact.", "An imp unties the vines", "and pockets a berry."]}
+    ],
     "gate_locked": [
       {"speaker": "You", "lines": ["Stubborn vines block", "the way. Talk to", "Waterys first?"]}
     ],
@@ -104,6 +107,16 @@
     ],
     "look_door": [
       {"speaker": "System", "lines": ["Locked. A note says:", "\"Gone fishing.\""]}
-    ]
+    ],
+    "pip_lookout": [{"speaker": "Pip", "lines": ["Psst! See the blue pins?", "Those are all the places", "I heard a secret."]}, {"speaker": "Pip", "lines": ["The red one is where", "I found out the pond", "has an echo."]}],
+    "forge_after": [{"speaker": "", "lines": ["The coals glow again.", "Two small mittens steam", "over the fire."]}],
+    "kitchen_after": [{"speaker": "", "lines": ["A purple stain on a spoon!", "The berries are back."]}],
+    "isle_franklin": [{"speaker": "Franklin", "lines": ["Mrrrp! Prrrrrr..."]}],
+    "hq": [{"speaker": "", "lines": ["Two knocks. A map unfolds.", "Blue pins mark the places", "you can still get warm."]}],
+    "forge": [{"speaker": "", "lines": ["The coals are cold.", "Two small mittens hang", "stiff as boards."]}],
+    "dot_home": [{"speaker": "", "lines": ["Dot drew a meadow in", "every colour but green.", "The sky is green."]}],
+    "rowan_home": [{"speaker": "", "lines": ["A village carved in pine.", "One piece is missing.", "It looks like a door."]}],
+    "kitchen": [{"speaker": "", "lines": ["Three pots, three lids.", "Not a berry between them."]}],
+    "wren_home": [{"speaker": "", "lines": ["A shiny coin on the table.", "A perfect ring of frost", "clings to the wood."]}]
   }
 }

@@ -1,0 +1,6 @@
+{
+  "day_start_hour": 6,
+  "night_start_hour": 18,
+  "day": {"texture":"res://assets/art_v2/title/day.png","menu_rect":[32,145,99,65],"surround":"132e35"},
+  "night": {"texture":"res://assets/art_v2/title/night.png","menu_rect":[49,94,100,64],"surround":"161b2b"}
+}

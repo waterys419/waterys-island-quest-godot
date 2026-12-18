@@ -9,6 +9,7 @@ extends Control
 
 signal god_mode_changed(enabled: bool)
 signal closed
+signal request_title
 var debug_allowed := false
 
 var active: bool = false
@@ -40,7 +41,13 @@ const ROW_KEYS: Array[String] = [
 	"music_vol",
 	"sfx_vol",
 	"quality",
+	"ambient",
+	"weather",
+	"day_night",
+	"flashes",
 	"art_style",
+	"battle_animation",
+	"attack_timing",
 	"debug_options",
 	"invincible",
 	"damage",
@@ -48,6 +55,7 @@ const ROW_KEYS: Array[String] = [
 	"reset",
 	"back",
 ]
+var _row_keys: Array[String] = ROW_KEYS.duplicate()
 const VISIBLE_ROWS := 9
 const REVERT_SECONDS := 15.0
 
@@ -119,7 +127,10 @@ func _sync_pending_from_manager() -> void:
 	_pend_art_style = SettingsManager.art_style
 
 
-func open_settings() -> void:
+func open_settings(in_game := false) -> void:
+	_row_keys = ROW_KEYS.duplicate()
+	if in_game:
+		_row_keys.insert(_row_keys.find("back"), "return_title")
 	active = true
 	visible = true
 	_sel = 0
@@ -173,12 +184,19 @@ func _row_name(key: String) -> String:
 		"music_vol": return "Music Volume"
 		"sfx_vol": return "Sound Volume"
 		"quality": return "Graphics FX"
+		"ambient": return "Ambient effects"
+		"weather": return "Weather"
+		"day_night": return "Day/Night"
+		"flashes": return "Lightning flashes"
 		"art_style": return "Art Style"
+		"battle_animation": return "Battle Animations"
+		"attack_timing": return "Attack timing"
 		"debug_options": return "Debug options"
 		"invincible": return "Invincible"
 		"damage": return "Damage multiplier"
 		"infinite_en": return "Infinite MP / EN"
 		"reset": return "Reset Defaults"
+		"return_title": return "Return to Main Menu"
 		"back": return "Back"
 	return key
 
@@ -219,14 +237,24 @@ func _row_value(key: String) -> String:
 			return "< %d%% >" % SettingsManager.sfx_volume
 		"quality":
 			return "< High >" if SettingsManager.graphics_quality == "high" else "< Low >"
+		"ambient":
+			return "< On >" if SettingsManager.ambient_effects else "< Off >"
+		"weather":
+			return "< On >" if SettingsManager.weather_effects else "< Off >"
+		"day_night":
+			return "< On >" if SettingsManager.day_night else "< Off >"
+		"flashes":
+			return "< On >" if SettingsManager.lightning_flashes else "< Off >"
 		"art_style":
 			var lbl := "Modern Pixel" if _pend_art_style == "v2" else "Classic"
 			return "< %s >*" % lbl if has_pending_art() else "< %s >" % lbl
+		"battle_animation": return "< %s >" % SettingsManager.battle_animation.capitalize()
+		"attack_timing": return {"normal": "< Normal >", "wide": "< Wider window >", "auto": "< Automatic Good >"}.get(SettingsManager.attack_timing, "< Normal >")
 		"debug_options": return ""
 		"invincible": return ("ON" if GameState.debug_invincible else "OFF") if debug_allowed else "Load a game first"
 		"damage": return ("< %dx >" % GameState.debug_damage) if debug_allowed else "Load a game first"
 		"infinite_en": return ("ON" if GameState.debug_infinite_en else "OFF") if debug_allowed else "Load a game first"
-		"reset":
+		"reset", "return_title":
 			return "[Confirm]"
 		"back":
 			return "[Return]"
@@ -234,15 +262,17 @@ func _row_value(key: String) -> String:
 
 
 func _refresh() -> void:
-	_footer_lbl.text = "All OFF / 1x restores pre-test progress." if ROW_KEYS[_sel] in ["invincible","damage","infinite_en"] else "Left/Right: pick  Z: apply  X/Esc: back"
+	_footer_lbl.text = "All OFF / 1x restores pre-test progress." if _row_keys[_sel] in ["invincible","damage","infinite_en"] else "Left/Right: pick  Z: apply  X/Esc: back"
+	if _row_keys[_sel] == "battle_animation":
+		_footer_lbl.text = "Left/Right: change and save  X/Esc: back"
 	var top := maxi(0, _sel - (VISIBLE_ROWS - 1))
 	for i in range(VISIBLE_ROWS):
 		var idx := top + i
-		if idx >= ROW_KEYS.size():
+		if idx >= _row_keys.size():
 			_row_labels[i].visible = false
 			_val_labels[i].visible = false
 			continue
-		var key := ROW_KEYS[idx]
+		var key := _row_keys[idx]
 		var is_sel := (idx == _sel)
 		_row_labels[i].visible = true
 		_val_labels[i].visible = true
@@ -259,7 +289,7 @@ func _refresh() -> void:
 		_row_labels[i].add_theme_color_override("font_color", rcol)
 		_val_labels[i].add_theme_color_override("font_color", vcol)
 
-	_title_lbl.text = "SETTINGS   [%d/%d]" % [_sel + 1, ROW_KEYS.size()]
+	_title_lbl.text = "SETTINGS   [%d/%d]" % [_sel + 1, _row_keys.size()]
 	if _confirm_revert:
 		_confirm_panel.visible = true
 		_confirm_lbl.text = "Keep display settings?\nZ/Enter: Keep   X/Esc: Revert\nAuto-revert in %ds" % maxi(1, int(ceilf(_revert_timer)))
@@ -298,11 +328,19 @@ func _adjust_debug(key: String, dir: int) -> void:
 	_refresh()
 
 func _adjust_selected(dir: int) -> void:
-	if ROW_KEYS[_sel] in ["invincible","damage","infinite_en"]:
-		_adjust_debug(ROW_KEYS[_sel],dir)
+	if _row_keys[_sel] in ["invincible","damage","infinite_en"]:
+		_adjust_debug(_row_keys[_sel],dir)
 		return
-	var key := ROW_KEYS[_sel]
+	var key := _row_keys[_sel]
 	match key:
+		"battle_animation":
+			var styles := SettingsManager.BATTLE_ANIMATIONS
+			SettingsManager.battle_animation = styles[posmod(styles.find(SettingsManager.battle_animation) + dir, styles.size())]
+			SettingsManager.save_settings()
+		"attack_timing":
+			var modes := SettingsManager.ATTACK_TIMING_MODES
+			SettingsManager.attack_timing = modes[posmod(modes.find(SettingsManager.attack_timing) + dir, modes.size())]
+			SettingsManager.save_settings()
 		"window_mode":
 			# Stage only — never apply or prompt while scrolling!
 			var idx := SettingsManager.WINDOW_MODES.find(_pend_window_mode)
@@ -338,6 +376,15 @@ func _adjust_selected(dir: int) -> void:
 			SettingsManager.graphics_quality = "low" if SettingsManager.graphics_quality == "high" else "high"
 			SettingsManager.apply_all()
 			SettingsManager.save_settings()
+		"ambient":
+			SettingsManager.ambient_effects = not SettingsManager.ambient_effects
+			SettingsManager.save_settings()
+			SettingsManager.settings_changed.emit()
+		"weather", "day_night", "flashes":
+			var prop: String = {"weather": "weather_effects", "day_night": "day_night", "flashes": "lightning_flashes"}[key]
+			SettingsManager.set(prop, not bool(SettingsManager.get(prop)))
+			SettingsManager.save_settings()
+			SettingsManager.settings_changed.emit()
 		"art_style":
 			# Stage only — requires explicit Confirm modal so Classic cannot be hit by accident!
 			_pend_art_style = "classic" if _pend_art_style == "v2" else "v2"
@@ -392,7 +439,7 @@ func _process(delta: float) -> void:
 
 
 func select_row_by_key(key: String) -> void:
-	var idx := ROW_KEYS.find(key)
+	var idx := _row_keys.find(key)
 	if idx >= 0:
 		_sel = idx
 		_refresh()
@@ -412,7 +459,7 @@ func step_confirm() -> void:
 	if _confirm_art:
 		_do_confirm_art()
 		return
-	var key := ROW_KEYS[_sel]
+	var key := _row_keys[_sel]
 	match key:
 		"window_mode", "resolution", "apply_display":
 			_apply_pending_display()
@@ -422,12 +469,15 @@ func step_confirm() -> void:
 				AudioManager.play_sfx("confirm")
 				_refresh()
 		"invincible", "damage", "infinite_en":
-			_adjust_debug(ROW_KEYS[_sel],1)
+			_adjust_debug(_row_keys[_sel],1)
 		"reset":
 			SettingsManager.reset_defaults()
 			_sync_pending_from_manager()
 			AudioManager.play_sfx("confirm")
 			_refresh()
+		"return_title":
+			AudioManager.play_sfx("confirm")
+			request_title.emit()
 		"back":
 			AudioManager.play_sfx("confirm")
 			close_settings()
@@ -463,7 +513,7 @@ func handle_input() -> bool:
 
 	if Input.is_action_just_pressed("move_up") and _sel > 0:
 		_sel -= 1; AudioManager.play_sfx("move"); _refresh()
-	elif Input.is_action_just_pressed("move_down") and _sel + 1 < ROW_KEYS.size():
+	elif Input.is_action_just_pressed("move_down") and _sel + 1 < _row_keys.size():
 		_sel += 1; AudioManager.play_sfx("move"); _refresh()
 	elif Input.is_action_just_pressed("move_left"):
 		_adjust_selected(-1)

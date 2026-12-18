@@ -1,0 +1,3 @@
+const sharp=require('/tmp/picky-qte-packaging/node_modules/sharp');
+const fs=require('fs'),path=require('path');
+(async()=>{let result={};for(const key of ['ring_outer','ring_target']){let {data,info}=await sharp(path.join(__dirname,key+'_192.png')).ensureAlpha().raw().toBuffer({resolveWithObject:true});let bins=Array(136).fill(0);for(let y=0;y<192;y++)for(let x=0;x<192;x++){let i=(y*192+x)*4;let light=(data[i]+data[i+1]+data[i+2])/3;if(data[i+3]>128&&light>100){let r=Math.round(Math.hypot(x-95.5,y-95.5));bins[r]+=data[i+3]*light;}}let radius=bins.indexOf(Math.max(...bins));result[key]={stroke_radius:radius,canvas_size:192};}fs.writeFileSync(path.join(__dirname,'ring-metrics.json'),JSON.stringify(result,null,2)+'\n');console.log(result)})();

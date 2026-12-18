@@ -1,0 +1,82 @@
+{
+  "charge": {
+    "maximum": 100,
+    "action": 4,
+    "perfect": 1,
+    "crit": 1,
+    "command_bonus_cap": 2,
+    "battle_action_cap": 18,
+    "victory": 12
+  },
+  "rings": 4,
+  "boss_cap": 0.2,
+  "crit_chance": 0.0,
+  "abilities": {
+    "mage": {
+      "name": "Island Fizzworks",
+      "base_skill": 0,
+      "power": 1.5,
+      "element": "fire",
+      "target": "all",
+      "menu_category": "magic"
+    },
+    "warrior": {
+      "name": "Breakwater Bash",
+      "base_skill": 4,
+      "power": 2.5,
+      "element": "neutral",
+      "target": "foe",
+      "protection": 0.25,
+      "protection_rounds": 1,
+      "menu_category": "skills"
+    },
+    "rogue": {
+      "name": "Pocket-Sand Parade",
+      "base_skill": 8,
+      "power": 2.5,
+      "element": "neutral",
+      "target": "foe",
+      "strikes": 3,
+      "weaken_turns": 2,
+      "menu_category": "skills"
+    },
+    "priest": {
+      "name": "Sea Brew Jubilee",
+      "base_skill": 12,
+      "power": 0,
+      "element": "neutral",
+      "target": "party",
+      "heal": 0.35,
+      "heal_perfect": 0.5,
+      "protection": 0.25,
+      "protection_rounds": 1,
+      "menu_category": "magic"
+    },
+    "waterys": {
+      "name": "Waterys' Tidal Encore",
+      "base_skill": 16,
+      "power": 1.25,
+      "element": "light",
+      "target": "all",
+      "heal": 0.2,
+      "menu_category": "magic"
+    },
+    "gamer": {
+      "name": "Mega Munchy Madness",
+      "base_skill": 20,
+      "power": 3,
+      "element": "neutral",
+      "target": "foe",
+      "energy_others": 0.25,
+      "menu_category": "skills"
+    },
+    "warlock": {
+      "name": "Lucifer's Fire",
+      "base_skill": 1100,
+      "power": 1.7,
+      "element": "shadow",
+      "target": "all",
+      "menu_category": "magic"
+    }
+  }
+}

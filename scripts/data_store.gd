@@ -11,6 +11,7 @@ var enemies: Dictionary = {}
 var goals: Array = []
 var scenes: Dictionary = {}
 var maps: Dictionary = {}
+var island: Dictionary = {}
 var asset_maps: Dictionary = {}
 
 const SOLID_TILES := {
@@ -62,6 +63,10 @@ func reload_all() -> void:
 
 	# Load fallback/slice scenes first, then overlay exact SNES exported dialogue.json
 	scenes.clear()
+	island = _load_json("res://data/dialogue_secret_island.json")
+	scenes.merge(island.scenes, true)
+	gear[108].name = island.cog
+	gear[108].desc = island.description
 	var dlg_local: Dictionary = _load_json("res://data/dialogue.json")
 	for k in dlg_local.get("scenes", {}).keys():
 		scenes[str(k)] = dlg_local["scenes"][k]
@@ -73,9 +78,10 @@ func reload_all() -> void:
 
 	# Load gameplay map definitions (rows, NPCs, chests, triggers)
 	maps.clear()
-	for map_name in ["town_a", "forest_b"]:
+	for map_name in ["town_a", "smithy", "pip_house", "hq", "nell_shop", "forge", "dot_home", "rowan_home", "kitchen", "fenna_shop", "wren_home", "forest_b", "secret_island", "secret_home", "secret_loft"]:
 		var m: Dictionary = _load_json("res://data/maps/%s.json" % map_name)
 		if not m.is_empty():
+			if map_name.begins_with("secret_"): m.name = island.place
 			maps[str(m.get("id", map_name))] = m
 
 	# Load exported SNES tile-index maps from res://assets/maps.json

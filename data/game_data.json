@@ -83,7 +83,8 @@
         0,
         1,
         2,
-        3
+        3,
+        32
       ],
       "gate_scene": "gate_mage"
     },
@@ -149,6 +150,28 @@
         15
       ],
       "gate_scene": "gate_priest"
+    },
+    {
+      "id": 4,
+      "key": "warlock",
+      "name": "WARLOCK",
+      "recruit_name": "Morrow",
+      "desc": "Shadow pacts and borrowed demons.",
+      "base_hp": 21,
+      "base_en": 11,
+      "base_atk": 3,
+      "base_def": 1,
+      "gr_hp": 8,
+      "gr_en": 4,
+      "gr_atk": 3,
+      "gr_def": 1,
+      "skills": [
+        1100,
+        1101,
+        1108,
+        1102
+      ],
+      "gate_scene": "gate_warlock"
     }
   ],
   "skills": [
@@ -160,7 +183,11 @@
       "cost": 0,
       "magic": true,
       "field": false,
-      "desc": "Magic hit (one foe)."
+      "desc": "Magic hit (one foe).",
+      "element": "lightning",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
     },
     {
       "id": 1,
@@ -170,7 +197,11 @@
       "cost": 2,
       "magic": true,
       "field": false,
-      "desc": "Magic hit + weaken (2 turns)."
+      "desc": "Magic hit + weaken (2 turns).",
+      "element": "frost",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
     },
     {
       "id": 2,
@@ -180,7 +211,11 @@
       "cost": 3,
       "magic": false,
       "field": true,
-      "desc": "Heals one ally."
+      "desc": "Heals one ally.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 3,
@@ -190,7 +225,11 @@
       "cost": 5,
       "magic": true,
       "field": false,
-      "desc": "Magic hit (all foes)."
+      "desc": "Magic hit (all foes).",
+      "element": "fire",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
     },
     {
       "id": 4,
@@ -200,7 +239,11 @@
       "cost": 0,
       "magic": false,
       "field": false,
-      "desc": "Weapon hit (one foe)."
+      "desc": "Weapon hit (one foe).",
+      "element": "neutral",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
     },
     {
       "id": 5,
@@ -210,7 +253,11 @@
       "cost": 1,
       "magic": false,
       "field": false,
-      "desc": "Braces for half damage."
+      "desc": "Braces for half damage.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 6,
@@ -220,7 +267,11 @@
       "cost": 2,
       "magic": false,
       "field": false,
-      "desc": "Hit + weaken foe (2 turns)."
+      "desc": "Hit + weaken foe (2 turns).",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
     },
     {
       "id": 7,
@@ -230,7 +281,11 @@
       "cost": 2,
       "magic": false,
       "field": true,
-      "desc": "Heals self."
+      "desc": "Heals self.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 8,
@@ -240,7 +295,11 @@
       "cost": 0,
       "magic": false,
       "field": false,
-      "desc": "Quick hit (one foe)."
+      "desc": "Quick hit (one foe).",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
     },
     {
       "id": 9,
@@ -250,7 +309,11 @@
       "cost": 3,
       "magic": false,
       "field": false,
-      "desc": "Strong hit (one foe)."
+      "desc": "Strong hit (one foe).",
+      "element": "neutral",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
     },
     {
       "id": 10,
@@ -260,7 +323,11 @@
       "cost": 2,
       "magic": false,
       "field": false,
-      "desc": "Dodge the next hit."
+      "desc": "Dodge the next hit.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 11,
@@ -270,7 +337,11 @@
       "cost": 2,
       "magic": false,
       "field": true,
-      "desc": "Heals self."
+      "desc": "Heals self.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 12,
@@ -280,7 +351,11 @@
       "cost": 0,
       "magic": true,
       "field": false,
-      "desc": "Magic hit (one foe)."
+      "desc": "Magic hit (one foe).",
+      "element": "light",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
     },
     {
       "id": 13,
@@ -290,7 +365,11 @@
       "cost": 3,
       "magic": false,
       "field": true,
-      "desc": "Heals one ally."
+      "desc": "Heals one ally.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
     },
     {
       "id": 14,
@@ -300,7 +379,11 @@
       "cost": 2,
       "magic": false,
       "field": false,
-      "desc": "Ally next hit x1.5."
+      "desc": "Ally next hit x1.5.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 15,
@@ -310,7 +393,11 @@
       "cost": 3,
       "magic": true,
       "field": false,
-      "desc": "Magic hit (one foe)."
+      "desc": "Magic hit (one foe).",
+      "element": "light",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
     },
     {
       "id": 23,
@@ -320,7 +407,25 @@
       "cost": 0,
       "magic": false,
       "field": false,
-      "desc": "Half damage this turn."
+      "desc": "Half damage this turn.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
+    },
+    {
+      "id": 32,
+      "name": "Insight",
+      "kind": 12,
+      "pow": 0,
+      "cost": 1,
+      "magic": true,
+      "field": false,
+      "element": "neutral",
+      "desc": "Reveals one foe's weakness this battle.",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
     }
   ],
   "items": [
@@ -394,7 +499,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "More mighty hits (4 t)."
+      "desc": "Wider attack timing (4 t)."
     },
     {
       "id": 10,
@@ -443,6 +548,14 @@
       "kind": 3,
       "amt": 15,
       "desc": "Restores 15 EN (one ally)."
+    },
+    {
+      "id": 16,
+      "name": "Lens Leaf",
+      "price": 4,
+      "kind": 6,
+      "amt": 0,
+      "desc": "Reveals one foe's weakness in battle."
     }
   ],
   "gear": [
@@ -540,7 +653,8 @@
       "drop_item": 1,
       "drop_gear": 102,
       "drop_pct": 20,
-      "behaviour": 0
+      "behaviour": 0,
+      "weak_to": "neutral"
     },
     "sprout": {
       "id": "sprout",
@@ -553,7 +667,8 @@
       "gold": 3,
       "drop_item": 0,
       "drop_pct": 0,
-      "behaviour": 0
+      "behaviour": 0,
+      "weak_to": "fire"
     }
   },
   "goals": [

@@ -12,6 +12,886 @@
   "filter": "nearest",
   "assets": [
     {
+      "file": "spire/developers-lanyard-icon.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/patch-banner.png",
+      "frame_size": [
+        240,
+        56
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        120,
+        28
+      ],
+      "intended_in_game_size": [
+        240,
+        56
+      ],
+      "nine_slice": [
+        14,
+        14,
+        14,
+        14
+      ],
+      "ui": true
+    },
+    {
+      "file": "spire/wing3-cable.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "past-spool",
+        "present-dead",
+        "future-off",
+        "future-on"
+      ]
+    },
+    {
+      "file": "spire/wing3-beam.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 6,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "h",
+        "v",
+        "stub-up",
+        "stub-right",
+        "stub-down",
+        "stub-left"
+      ]
+    },
+    {
+      "file": "spire/wing3-timer-future.png",
+      "frame_size": [
+        32,
+        40
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        37
+      ],
+      "intended_in_game_size": [
+        32,
+        40
+      ],
+      "frame_names": [
+        "idle",
+        "running"
+      ]
+    },
+    {
+      "file": "spire/wing3-door-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "closed",
+        "open"
+      ]
+    },
+    {
+      "file": "spire/wing3-receiver-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "off",
+        "lit"
+      ]
+    },
+    {
+      "file": "spire/wing3-emitter-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 8,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "off-up",
+        "off-right",
+        "off-down",
+        "off-left",
+        "on-up",
+        "on-right",
+        "on-down",
+        "on-left"
+      ]
+    },
+    {
+      "file": "spire/wing3-mirror-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "slash",
+        "backslash"
+      ]
+    },
+    {
+      "file": "spire/wing3-conveyor-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "directions": [
+        "up",
+        "right",
+        "down",
+        "left"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "fps": 8,
+      "note": "rows up,right,down,left; 4 frames scroll the chevrons in the belt direction"
+    },
+    {
+      "file": "spire/wing3-notice-future.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ]
+    },
+    {
+      "file": "spire/wing3-pillar-future.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ]
+    },
+    {
+      "file": "spire/wing3-wall-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing3-floor-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing3-timer-present.png",
+      "frame_size": [
+        32,
+        40
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        37
+      ],
+      "intended_in_game_size": [
+        32,
+        40
+      ],
+      "frame_names": [
+        "idle",
+        "running"
+      ]
+    },
+    {
+      "file": "spire/wing3-door-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "closed",
+        "open"
+      ]
+    },
+    {
+      "file": "spire/wing3-receiver-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "off",
+        "lit"
+      ]
+    },
+    {
+      "file": "spire/wing3-emitter-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 8,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "off-up",
+        "off-right",
+        "off-down",
+        "off-left",
+        "on-up",
+        "on-right",
+        "on-down",
+        "on-left"
+      ]
+    },
+    {
+      "file": "spire/wing3-mirror-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "slash",
+        "backslash"
+      ]
+    },
+    {
+      "file": "spire/wing3-conveyor-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "directions": [
+        "up",
+        "right",
+        "down",
+        "left"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "fps": 8,
+      "note": "rows up,right,down,left; 4 frames scroll the chevrons in the belt direction"
+    },
+    {
+      "file": "spire/wing3-notice-present.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ]
+    },
+    {
+      "file": "spire/wing3-pillar-present.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ]
+    },
+    {
+      "file": "spire/wing3-wall-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing3-floor-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing3-timer-past.png",
+      "frame_size": [
+        32,
+        40
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        37
+      ],
+      "intended_in_game_size": [
+        32,
+        40
+      ],
+      "frame_names": [
+        "idle",
+        "running"
+      ]
+    },
+    {
+      "file": "spire/wing3-door-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "closed",
+        "open"
+      ]
+    },
+    {
+      "file": "spire/wing3-receiver-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "off",
+        "lit"
+      ]
+    },
+    {
+      "file": "spire/wing3-emitter-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 8,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "off-up",
+        "off-right",
+        "off-down",
+        "off-left",
+        "on-up",
+        "on-right",
+        "on-down",
+        "on-left"
+      ]
+    },
+    {
+      "file": "spire/wing3-mirror-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true,
+      "frame_names": [
+        "slash",
+        "backslash"
+      ]
+    },
+    {
+      "file": "spire/wing3-conveyor-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 4,
+      "directions": [
+        "up",
+        "right",
+        "down",
+        "left"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "fps": 8,
+      "note": "rows up,right,down,left; 4 frames scroll the chevrons in the belt direction"
+    },
+    {
+      "file": "spire/wing3-notice-past.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ]
+    },
+    {
+      "file": "spire/wing3-pillar-past.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ]
+    },
+    {
+      "file": "spire/wing3-wall-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing3-floor-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "field/the_patch_notes.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 60
+    },
+    {
+      "file": "battle/the_patch_notes.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ]
+    },
+    {
+      "file": "field/quality_assurance.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 40,
+      "hover": true
+    },
+    {
+      "file": "battle/quality_assurance.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "hover": true
+    },
+    {
       "file": "terrain/water.png",
       "frame_size": [
         32,
@@ -7548,6 +8428,2786 @@
       ],
       "provenance": "Audrey approved imagegen source-match alternate; previews/alt-source-match/promotion.json",
       "sha256": "73e51d5089f80f69e8088e4c0e0f960bc7b2aff6b56bb66dacafddc62be2cfc3"
+    },
+    {
+      "file": "field/mossling.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "w3"
+    },
+    {
+      "file": "field/sprout.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 24,
+      "by": "w3"
+    },
+    {
+      "file": "field/bat.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 20,
+      "by": "w3"
+    },
+    {
+      "file": "field/crab.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 32,
+      "by": "w3"
+    },
+    {
+      "file": "field/gull.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 20,
+      "by": "w3"
+    },
+    {
+      "file": "field/mole.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 34,
+      "by": "w3"
+    },
+    {
+      "file": "field/wisp.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 18,
+      "by": "w3"
+    },
+    {
+      "file": "field/shade.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 20,
+      "by": "w3"
+    },
+    {
+      "file": "field/drone.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 22,
+      "by": "w3"
+    },
+    {
+      "file": "field/captain.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 48,
+      "by": "w3"
+    },
+    {
+      "file": "field/kingbat.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "w3"
+    },
+    {
+      "file": "field/foreman.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 64,
+      "by": "w3"
+    },
+    {
+      "file": "field/warden.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 52,
+      "by": "w3"
+    },
+    {
+      "file": "field/vp_frostbyte.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 37,
+      "by": "besty"
+    },
+    {
+      "file": "field/hr_shade.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 34,
+      "by": "besty"
+    },
+    {
+      "file": "field/frostbyte_ex.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 70,
+      "by": "besty"
+    },
+    {
+      "file": "field/manager.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 21,
+      "by": "picky"
+    },
+    {
+      "file": "field/snowstorm_intern.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 20,
+      "by": "picky"
+    },
+    {
+      "file": "field/wild_boarlet.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 32,
+      "by": "gem"
+    },
+    {
+      "file": "field/reef_crab.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 36,
+      "by": "gem"
+    },
+    {
+      "file": "field/root_crawler.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 34,
+      "by": "gem"
+    },
+    {
+      "file": "field/thornling.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 28,
+      "by": "gem"
+    },
+    {
+      "file": "field/stone_sentinel.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 34,
+      "by": "gem"
+    },
+    {
+      "file": "field/deckhand.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 28,
+      "by": "gem"
+    },
+    {
+      "file": "field/thornhorn.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 50,
+      "by": "gem"
+    },
+    {
+      "file": "field/first_mate_grudge.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 46,
+      "by": "gem"
+    },
+    {
+      "file": "field/season_golem.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 52,
+      "by": "gem"
+    },
+    {
+      "file": "field/frost_mite.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "beavis"
+    },
+    {
+      "file": "field/frost_seedling.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 20,
+      "by": "beavis"
+    },
+    {
+      "file": "field/frost_wraith.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 23,
+      "by": "beavis"
+    },
+    {
+      "file": "field/frost_overseer.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 36,
+      "by": "beavis"
+    },
+    {
+      "file": "field/ice_wolf.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 31,
+      "by": "beavis"
+    },
+    {
+      "file": "field/rimewisp.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 18,
+      "by": "beavis"
+    },
+    {
+      "file": "field/the_winter_root.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 46,
+      "by": "beavis"
+    },
+    {
+      "file": "field/secbot.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 31,
+      "by": "butthead"
+    },
+    {
+      "file": "field/pop_up_ad.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 22,
+      "by": "butthead"
+    },
+    {
+      "file": "field/loot_box.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 33,
+      "by": "butthead"
+    },
+    {
+      "file": "field/founder_frost.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 39,
+      "by": "butthead"
+    },
+    {
+      "file": "field/frost_scout.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 22,
+      "by": "w3"
+    },
+    {
+      "file": "field/cinderkeeper.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 52
+    },
+    {
+      "file": "spire/wing1-floor-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "24a9eed3267a2c27a20af5cb96290307ba49982f2f703c72f8b7df96e5787038"
+    },
+    {
+      "file": "spire/wing1-wall-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "2e431573cad9a1a00fd06e27aa2c6267c0b7316e1889af2a188667def6881be2"
+    },
+    {
+      "file": "spire/wing1-pillar-past.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ],
+      "sha256": "517bc4630b527e75505c56dfcd873fbbba3ffcb4611a626ff033b941ba48520b"
+    },
+    {
+      "file": "spire/wing1-floor-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "4803a12cf7b340e21d697df1d71e81bca6fc08523fcaa45685b62723e0e3f6ef"
+    },
+    {
+      "file": "spire/wing1-wall-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "c32ebe4b501fb7f1cb851d18bbc1d4c64b552b2d065371f1cf9662515dde4313"
+    },
+    {
+      "file": "spire/wing1-pillar-present.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ],
+      "sha256": "a76ea949271d6619e8fbb4144829f81689ea63b6d15ea0426df1600ee5b91336"
+    },
+    {
+      "file": "spire/wing1-floor-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "7d062358b332d5474c8297e47c231f48b302c4e7afd91370845958397ae1914b"
+    },
+    {
+      "file": "spire/wing1-wall-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "eec5d7fe31ada49b0ea0cf70fc8387d13e0d25a28ee39f80b7874350a68ede90"
+    },
+    {
+      "file": "spire/wing1-pillar-future.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ],
+      "sha256": "3af46b3af7c568568e045be13f2066724d0b41454ee07ec5d794d6cdbc085565"
+    },
+    {
+      "file": "spire/block.png",
+      "frame_size": [
+        32,
+        38
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        36
+      ],
+      "intended_in_game_size": [
+        32,
+        38
+      ],
+      "sha256": "bf1a9ca3c16260e82a03c4bf4ef0f40faf0cf0073785b1092d8f3874417cfaed"
+    },
+    {
+      "file": "spire/plate.png",
+      "frame_size": [
+        16,
+        16
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        8,
+        8
+      ],
+      "intended_in_game_size": [
+        16,
+        16
+      ],
+      "sha256": "a64ca8fd5ebaad64a5f947def53bbf3e15ef46002cc92f68a3a5d0b36410ea1f",
+      "frame_names": [
+        "up",
+        "down"
+      ]
+    },
+    {
+      "file": "spire/spire-key.png",
+      "frame_size": [
+        28,
+        28
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        14,
+        14
+      ],
+      "intended_in_game_size": [
+        28,
+        28
+      ],
+      "sha256": "de85d4251581eafb35f8c0ad16debad792e07eabce34f6eb8b982339f94d7d88"
+    },
+    {
+      "file": "spire/era-lens.png",
+      "frame_size": [
+        28,
+        28
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        14,
+        14
+      ],
+      "intended_in_game_size": [
+        28,
+        28
+      ],
+      "sha256": "92ef57eb3163ca120a4670ba56bb06e1fe3c66f38c262a3bce3556c9e0d89d6f"
+    },
+    {
+      "file": "spire/stairs.png",
+      "frame_size": [
+        36,
+        36
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        18,
+        18
+      ],
+      "intended_in_game_size": [
+        36,
+        36
+      ],
+      "sha256": "cd451364ed41f73ef0cfd3b1e29bbf30198b02a407f48596abc4f38f534a27d3"
+    },
+    {
+      "file": "spire/gap-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "1cfa3f728ce63aeaddab946b03d68f4bd938eaf78959b82da82863a8fc2d1351"
+    },
+    {
+      "file": "spire/bridge-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "86005c45453bc920a894bd67e5d00385d9e87bbac02dd684583072e2b50bf6a9"
+    },
+    {
+      "file": "spire/todo-past.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ],
+      "sha256": "24e6a3054c59223eae64e884ba953d8b5cd4eaff8c85fb0066f0815c180e039f"
+    },
+    {
+      "file": "spire/gap-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "222fc8a63040a369d1613e1188c971f5dcddac4322e92254801903d6587f0b29"
+    },
+    {
+      "file": "spire/bridge-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "a78219afb5fba17568525fd0b47382a760238bb11fc43d9855e71858a3a58da5"
+    },
+    {
+      "file": "spire/todo-present.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ],
+      "sha256": "f3e4de9d19976c9e1778db88fdd246194c576d4e3899528bc3e2016dc1a4d7a1"
+    },
+    {
+      "file": "spire/gap-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "6c4a8a0b4d9a93fa8a9461e0f47409a794f09081a29d4f1058790464d23879f3"
+    },
+    {
+      "file": "spire/bridge-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "sha256": "9e4ac2ea8e2a61a09b92d128e98f687de7ed26233536ae1e6fd0123f58b33403"
+    },
+    {
+      "file": "spire/todo-future.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ],
+      "sha256": "7a2b284e1219be9cbde831ec138d6624e4503ad60042249ce79fd20424343e33"
+    },
+    {
+      "file": "spire/seed.png",
+      "frame_size": [
+        32,
+        64
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        61
+      ],
+      "intended_in_game_size": [
+        32,
+        64
+      ],
+      "sha256": "91868136e6779cc9957df2f7343df5ac75fcb73074f04b56815668697ae79514"
+    },
+    {
+      "file": "spire/sapling.png",
+      "frame_size": [
+        32,
+        64
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        61
+      ],
+      "intended_in_game_size": [
+        32,
+        64
+      ],
+      "sha256": "6cf13fbb5bf09f52e7d1f13e031388d729209de95ab4e488b88196228d5bdd8f"
+    },
+    {
+      "file": "spire/tree.png",
+      "frame_size": [
+        32,
+        64
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        61
+      ],
+      "intended_in_game_size": [
+        32,
+        64
+      ],
+      "sha256": "9d583d86ebb2f0f94e89d987f77da9e717d96d5f4659174e55eb9cd8833f7960"
+    },
+    {
+      "file": "spire/stump.png",
+      "frame_size": [
+        32,
+        64
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        61
+      ],
+      "intended_in_game_size": [
+        32,
+        64
+      ],
+      "sha256": "944db8b77c5401d377385b500cc270256d2fde86d8f37f0cdc3615a67dd301eb"
+    },
+    {
+      "file": "spire/hub-pad.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        24
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "sha256": "92b271796049cf2aef932fdc48ae017a6e0df9870f653a2db63574139b33e705"
+    },
+    {
+      "file": "spire/gear-pylon.png",
+      "frame_size": [
+        28,
+        28
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        14,
+        14
+      ],
+      "intended_in_game_size": [
+        28,
+        28
+      ],
+      "sha256": "67a6676481de82654a25818b3e2f46524256b620e12f805628e1c9c7b4c52dfe"
+    },
+    {
+      "file": "spire/gear-pylon-2.png",
+      "frame_size": [
+        28,
+        28
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        14,
+        14
+      ],
+      "intended_in_game_size": [
+        28,
+        28
+      ],
+      "sha256": "a5508963666ca04fd4f68593efac08eeda8631b30bc9d9e1f790ab445f8f9736"
+    },
+    {
+      "file": "spire/gear-pylon-3.png",
+      "frame_size": [
+        28,
+        28
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        14,
+        14
+      ],
+      "intended_in_game_size": [
+        28,
+        28
+      ],
+      "sha256": "8a93377055ac5b5ff244b753425a611b52ec110f2a159c6d5639e3940b2837a2"
+    },
+    {
+      "file": "spire/terminal.png",
+      "frame_size": [
+        40,
+        52
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        48
+      ],
+      "intended_in_game_size": [
+        40,
+        52
+      ],
+      "sha256": "36edfa9a6652097ed4458561611cba12e13c51d8e1a976e7af3b4c52237712fd"
+    },
+    {
+      "file": "spire/shift-shimmer.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 8,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        32
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "sha256": "31524dffd73ada85c73f5699b65f23c16e9e70825c7bbeac89b29748bb7f3db4",
+      "fps": 20
+    },
+    {
+      "file": "battle/the_placeholder.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "sha256": "aa83044b8d5536398598a1950e4b70759275d4155ee52cc78ee30a4f36cf5434",
+      "frame_names": [
+        "idle",
+        "hit"
+      ]
+    },
+    {
+      "file": "field/the_placeholder.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "sha256": "8fd29025d22c511c69ac7a4bbd351e45a39e7c32217914f680c5ae6945d2016d",
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 52
+    },
+    {
+      "file": "battle/clockwork_concierge.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "sha256": "3fb51b819f38abe48055c6d1991fb37007596e870ef06bcc3ef88bdd6c0fbcbe",
+      "frame_names": [
+        "idle",
+        "hit"
+      ]
+    },
+    {
+      "file": "field/clockwork_concierge.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "sha256": "51358c8ae0337b80e90b642eb367d8226da9cf98708bfb987613c34cb179c49b",
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 52
+    },
+    {
+      "file": "spire/last_tester.png",
+      "frame_size": [
+        48,
+        64
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        60
+      ],
+      "intended_in_game_size": [
+        48,
+        64
+      ],
+      "sha256": "977a1fa04095e466bcf705d763c08d83efafc9b22fa90dc4d0687142fad21883"
+    },
+    {
+      "file": "battle/overdue_librarian.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "hover": true
+    },
+    {
+      "file": "field/overdue_librarian.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 44,
+      "hover": true
+    },
+    {
+      "file": "battle/tidebinder_past.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ]
+    },
+    {
+      "file": "field/tidebinder_past.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 60
+    },
+    {
+      "file": "battle/tidebinder_future.png",
+      "frame_size": [
+        80,
+        80
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        40,
+        76
+      ],
+      "intended_in_game_size": [
+        80,
+        80
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ]
+    },
+    {
+      "file": "field/tidebinder_future.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        48,
+        93
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 60
+    },
+    {
+      "file": "spire/wing2-floor-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-wall-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-water-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-basin-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-pillar-past.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ]
+    },
+    {
+      "file": "spire/wing2-notice-past.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ]
+    },
+    {
+      "file": "spire/wing2-valve-past.png",
+      "frame_size": [
+        32,
+        40
+      ],
+      "frames": 3,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        37
+      ],
+      "intended_in_game_size": [
+        32,
+        40
+      ],
+      "frame_names": [
+        "level0",
+        "level1",
+        "level2"
+      ]
+    },
+    {
+      "file": "spire/wing2-raft-past.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-floor-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-wall-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-water-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-basin-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-pillar-present.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ]
+    },
+    {
+      "file": "spire/wing2-notice-present.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ]
+    },
+    {
+      "file": "spire/wing2-valve-present.png",
+      "frame_size": [
+        32,
+        40
+      ],
+      "frames": 3,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        37
+      ],
+      "intended_in_game_size": [
+        32,
+        40
+      ],
+      "frame_names": [
+        "level0",
+        "level1",
+        "level2"
+      ]
+    },
+    {
+      "file": "spire/wing2-raft-present.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-floor-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-wall-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-water-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-basin-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-pillar-future.png",
+      "frame_size": [
+        48,
+        80
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        76
+      ],
+      "intended_in_game_size": [
+        48,
+        80
+      ]
+    },
+    {
+      "file": "spire/wing2-notice-future.png",
+      "frame_size": [
+        40,
+        42
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        20,
+        39
+      ],
+      "intended_in_game_size": [
+        40,
+        42
+      ]
+    },
+    {
+      "file": "spire/wing2-valve-future.png",
+      "frame_size": [
+        32,
+        40
+      ],
+      "frames": 3,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        37
+      ],
+      "intended_in_game_size": [
+        32,
+        40
+      ],
+      "frame_names": [
+        "level0",
+        "level1",
+        "level2"
+      ]
+    },
+    {
+      "file": "spire/wing2-raft-future.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-ice.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-mark-1.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true
+    },
+    {
+      "file": "spire/wing2-mark-2.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ],
+      "overlay": true
+    },
+    {
+      "file": "spire/wing2-float-book.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-float-crate.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/wing2-gauge.png",
+      "frame_size": [
+        24,
+        48
+      ],
+      "frames": 3,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        12,
+        46
+      ],
+      "intended_in_game_size": [
+        24,
+        48
+      ],
+      "frame_names": [
+        "level0",
+        "level1",
+        "level2"
+      ]
+    },
+    {
+      "file": "spire/tidebinder-shawl-icon.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        16,
+        16
+      ],
+      "intended_in_game_size": [
+        32,
+        32
+      ]
+    },
+    {
+      "file": "spire/trophy-cat-bed.png",
+      "frame_size": [
+        48,
+        40
+      ],
+      "frames": 1,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        24,
+        38
+      ],
+      "intended_in_game_size": [
+        48,
+        40
+      ]
     }
   ],
   "alpha": "binary straight alpha (0 or 255); transparent PNGs for objects and characters",

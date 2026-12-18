@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "id": "f09_r2",
+  "title": "All Departments Sign Here",
+  "intent": "Plant the crossing and place the crate before its pushing approach vanishes; return the Future key across Present roots.",
+  "floor": 9,
+  "eras": {
+    "past": [
+      "#########################",
+      "###.##...ooo....###...###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo..##..#....##",
+      "#........ooo.=..#.#.....#",
+      "#........ooo..##..#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "##.......ooo...........##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "###.##...ooo....###...###",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "###.##...ooo....###...###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo..##..#....##",
+      "#........ooo.o..#.#.....#",
+      "#........ooo..##..#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "##.......ooo...........##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "###.##...ooo....###...###",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "###.##...ooo....###...###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo..##..#....##",
+      "#........ooo.o..#.#.....#",
+      "#........ooo..##..#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "##.......ooo...........##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "###.##...ooo....###...###",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      7
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [
+    {
+      "id": "crate",
+      "at": [
+        14,
+        5
+      ],
+      "born": "past"
+    }
+  ],
+  "plates": [
+    {
+      "id": "checkout_weight",
+      "at": [
+        15,
+        5
+      ],
+      "eras": [
+        "future"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "checkout",
+      "at": [
+        18,
+        10
+      ],
+      "open_when": {
+        "plate": "checkout_weight"
+      }
+    }
+  ],
+  "switches": [],
+  "seeds": [
+    {
+      "id": "oak",
+      "at": [
+        6,
+        11
+      ],
+      "bridge": [
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "at": [
+      20,
+      6
+    ],
+    "eras": [
+      "future"
+    ]
+  },
+  "stairs": {
+    "at": [
+      5,
+      3
+    ],
+    "eras": [
+      "future"
+    ],
+    "open_when": {
+      "all": [
+        {
+          "seed": "oak"
+        },
+        {
+          "plate": "checkout_weight"
+        }
+      ]
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      8
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present",
+    "future"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Plant the crossing and place the crate before its pushing approach vanishes; return the Future key across Present roots. Floor routing and boss guards remain in the map wrapper."
+}

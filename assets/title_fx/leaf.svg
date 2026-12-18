@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="136" viewBox="0 0 96 136">
+<defs>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0.6"><stop stop-color="#263e76"/><stop offset=".52" stop-color="#144157"/><stop offset="1" stop-color="#081937"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2=".45" y2="1"><stop stop-color="#65bbc5"/><stop offset=".4" stop-color="#328191"/><stop offset="1" stop-color="#153552"/></linearGradient>
+</defs>
+<path d="M44 0 Q43 13 51 20" fill="none" stroke="#927253" stroke-width="5"/>
+<path fill="url(#a)" stroke="#081d33" stroke-width="3" d="M50 13 Q87 21 92 62 L86 59 Q89 78 78 97 L76 90 Q62 112 32 132 Q36 111 17 91 L23 94 Q4 74 5 52 L11 57 Q15 22 50 13Z"/>
+<path fill="url(#b)" d="M49 15 Q29 36 42 71 Q50 92 33 128 Q35 106 17 90 L25 94 Q7 73 7 56 L12 61 Q16 24 49 15"/>
+<path fill="none" stroke="#72b5ac" stroke-width="2.8" d="M50 15 Q32 37 43 70 Q51 94 33 126 M40 59 Q21 48 20 41 M44 86 Q25 76 16 62"/>
+<path fill="none" stroke="#467f8c" stroke-width="3.5" d="M39 49 Q55 29 74 33 M44 75 Q56 52 81 49 M44 94 Q66 77 76 64"/>
+<path fill="#aedbc1" d="M16 45 Q22 22 48 15 Q27 25 16 45"/>
+</svg>

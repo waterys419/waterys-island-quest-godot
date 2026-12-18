@@ -30,9 +30,9 @@
     "T................=.......TT....T",
     "T..~~~~..........=.......TT....T",
     "T..~~~~..........=.......,.....T",
-    "T..~~~~.......,..=.............T",
-    "T................=.............T",
-    "T.......,........===========Q..T",
+    "T..~~~~RRRRR..,..=.............T",
+    "T......RRRRR.....=.............T",
+    "T......HHDHH.....===========Q..T",
     "T..............................T",
     "T.......................TT.....T",
     "T..................,...........T",
@@ -109,6 +109,36 @@
         116,
         127
       ]
+    },
+    {
+      "id": "smithy_door",
+      "kind": "transition",
+      "rect_tiles": [
+        21,
+        5,
+        3,
+        1
+      ],
+      "target": "smithy",
+      "spawn_px": [
+        120,
+        125
+      ]
+    },
+    {
+      "id": "pip_house_door",
+      "kind": "transition",
+      "rect_tiles": [
+        8,
+        22,
+        3,
+        1
+      ],
+      "target": "pip_house",
+      "spawn_px": [
+        120,
+        125
+      ]
     }
   ],
   "doors": [
@@ -125,8 +155,16 @@
         22,
         4
       ],
-      "action": "scene",
-      "scene": "door_smithy"
+      "action": "enter",
+      "target": "smithy"
+    },
+    {
+      "tile": [
+        9,
+        21
+      ],
+      "action": "enter",
+      "target": "pip_house"
     }
   ],
   "npcs": [
@@ -164,29 +202,6 @@
       "solid": true,
       "interaction": "tuck",
       "scene": "tuck_intro"
-    },
-    {
-      "id": "smith",
-      "sprite": "smith",
-      "tall": true,
-      "tile": [
-        16,
-        6
-      ],
-      "solid": true,
-      "interaction": "smith",
-      "scene": "smith_hello"
-    },
-    {
-      "id": "pip",
-      "sprite": "pip",
-      "tall": true,
-      "tile": [
-        11,
-        23
-      ],
-      "solid": true,
-      "interaction": "pip"
     }
   ],
   "signs": [

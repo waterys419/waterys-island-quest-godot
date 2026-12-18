@@ -70,6 +70,70 @@
         116,
         127
       ]
+    },
+    {
+      "id": "hq_door",
+      "kind": "transition",
+      "rect_tiles": [
+        5,
+        5,
+        3,
+        1
+      ],
+      "target": "hq",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
+    },
+    {
+      "id": "nell_shop_door",
+      "kind": "transition",
+      "rect_tiles": [
+        14,
+        5,
+        3,
+        1
+      ],
+      "target": "nell_shop",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
+    },
+    {
+      "id": "forge_door",
+      "kind": "transition",
+      "rect_tiles": [
+        5,
+        21,
+        3,
+        1
+      ],
+      "target": "forge",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
+    },
+    {
+      "id": "dot_home_door",
+      "kind": "transition",
+      "rect_tiles": [
+        24,
+        21,
+        3,
+        1
+      ],
+      "target": "dot_home",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
     }
   ],
   "npcs": [
@@ -82,16 +146,6 @@
       ],
       "solid": true,
       "interaction": "future:pipold"
-    },
-    {
-      "id": "nell",
-      "sprite": "nell",
-      "tile": [
-        17,
-        6
-      ],
-      "solid": true,
-      "interaction": "future:nell"
     },
     {
       "id": "brindleold",
@@ -173,24 +227,32 @@
         6,
         4
       ],
-      "action": "scene",
-      "scene": "door_hq"
+      "action": "enter",
+      "target": "hq"
     },
     {
       "tile": [
         15,
         4
       ],
-      "action": "scene",
-      "scene": "door_nell"
+      "action": "enter",
+      "target": "nell_shop"
     },
     {
       "tile": [
         6,
         20
       ],
-      "action": "scene",
-      "scene": "door_forge"
+      "action": "enter",
+      "target": "forge"
+    },
+    {
+      "tile": [
+        25,
+        20
+      ],
+      "action": "enter",
+      "target": "dot_home"
     }
   ],
   "visual_props": [

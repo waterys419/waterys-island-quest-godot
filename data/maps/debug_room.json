@@ -1,0 +1,119 @@
+{
+	"id": "debug_room",
+	"name": "Debug Room",
+	"subtitle": "Practice · nothing here counts",
+	"song": "dungeon",
+	"width": 32,
+	"height": 28,
+	"border_tile": "O",
+	"spawn_px": [
+		124,
+		118
+	],
+	"spawn_face": 1,
+	"indoor": true,
+	"debug_room": true,
+	"exits": {},
+	"doors": [],
+	"chests": [],
+	"foes": [],
+	"npcs": [
+		{
+			"id": "practice_dummy",
+			"sprite": "practice_dummy",
+			"tile": [
+				16,
+				11
+			],
+			"solid": true,
+			"interaction": "practice_dummy"
+		},
+		{
+			"id": "morrow",
+			"sprite": "warlock",
+			"tile": [
+				21,
+				11
+			],
+			"solid": false,
+			"interaction": "recruit_warlock"
+		}
+	],
+	"signs": [
+		{
+			"id": "debug_keys",
+			"px": [
+				84,
+				52
+			],
+			"speaker": "Debug Room",
+			"lines": [
+				"Fight the dummy: walk into it or press Confirm.",
+				"In battle: F1 Mage  F2 Warrior  F3 Rogue  F4 Priest  F9 Warlock.",
+				"Morrow is on the right. Confirm to recruit. Shift+F3 practices as Morrow.",
+				"Shift+F1 Waterys / Shift+F2 Gamersnacks solo. F8 Full party / Solo.",
+				"F5 heal all. F6 down an ally. F7 cycle attack + ultimate.",
+				"F10 or Run: back to this room. Nothing here is saved."
+			]
+		}
+	],
+	"pads": [
+		{
+			"id": "debug_exit",
+			"kind": "debug_room",
+			"rect_tiles": [
+				15,
+				17,
+				2,
+				2
+			],
+			"action": "leave"
+		},
+		{
+			"id": "debug_dummy_bump",
+			"kind": "debug_room",
+			"rect_tiles": [
+				14,
+				10,
+				4,
+				3
+			],
+			"action": "fight"
+		}
+	],
+	"rows": [
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOHHHHHHHHHHHHHHHHHHOOOOOOO",
+		"OOOOOOOHHHHHHHHHHHHHHHHHHOOOOOOO",
+		"OOOOOOOHHHHHHHHHHHHHHHHHHOOOOOOO",
+		"OOOOOOOHwwSSwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHwwwwwwwwwwwwwwwwHOOOOOOO",
+		"OOOOOOOHHHHHHHHHHHHHHHHHHOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+		"OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+	],
+	"return_px": [
+		100,
+		84
+	],
+	"return_face": 3
+}

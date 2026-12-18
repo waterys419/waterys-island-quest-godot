@@ -1,113 +1,83 @@
 class_name ClassSelect
-extends Control
-## SNES-faithful 4-class hero picker (MAGE, WARRIOR, ROGUE, PRIEST) with live sprite preview.
+extends "res://scripts/portrait_panel.gd"
 
 signal class_chosen(cls_id: int)
 signal cancelled
 
-var _sel: int = 0
-var _anim_t: float = 0.0
-var _name_labels: Array[Label] = []
-var _desc_lbl: Label
-var _stats_lbl: Label
-var _skills_lbl: Label
+var _sel := 0
+var _anim_t := 0.0
+var _backdrop: Image
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	visible = false
-
-	var hdr := Panel.new()
-	hdr.position = Vector2(92, 10)
-	hdr.size = Vector2(200, 28)
-	hdr.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
-	add_child(hdr)
-
-	var hdr_lbl := UiTheme.make_label("Choose your hero!", 11, UiTheme.COL_GOLD)
-	hdr_lbl.position = Vector2(0, 4)
-	hdr_lbl.size = Vector2(200, 20)
-	hdr_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hdr.add_child(hdr_lbl)
-
-	for i in range(4):
-		var lbl := UiTheme.make_label("", 9, UiTheme.COL_TEXT)
-		lbl.position = Vector2(24 + i * 88, 106)
-		lbl.size = Vector2(80, 16)
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		add_child(lbl)
-		_name_labels.append(lbl)
-
-	var info := Panel.new()
-	info.position = Vector2(24, 128)
-	info.size = Vector2(336, 78)
-	info.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
-	add_child(info)
-
-	_desc_lbl = UiTheme.make_label("", 10, UiTheme.COL_TEXT)
-	_desc_lbl.position = Vector2(12, 8)
-	info.add_child(_desc_lbl)
-
-	_stats_lbl = UiTheme.make_label("", 9, UiTheme.COL_GOLD)
-	_stats_lbl.position = Vector2(12, 26)
-	info.add_child(_stats_lbl)
-
-	_skills_lbl = UiTheme.make_label("", 8, UiTheme.COL_MUTED)
-	_skills_lbl.position = Vector2(12, 42)
-	info.add_child(_skills_lbl)
-
-	var prompt := UiTheme.make_label("Left/Right: choose   Confirm: pick   Cancel: title", 8, UiTheme.COL_MUTED)
-	prompt.position = Vector2(12, 58)
-	info.add_child(prompt)
-
+	super()
 	refresh()
 
 
 func refresh() -> void:
-	for i in range(4):
-		var c := DataStore.get_class_data(i)
-		var nm := str(c.get("name", ""))
-		_name_labels[i].text = ("> " + nm) if i == _sel else nm
-		_name_labels[i].add_theme_color_override("font_color", UiTheme.COL_GOLD if i == _sel else UiTheme.COL_TEXT)
-
+	frame = Image.create(384,216,false,Image.FORMAT_RGBA8)
+	frame.fill(INK)
+	var count := DataStore.classes.size()
+	var spacing := 360 / count
+	_text(14,5,"CHOOSE YOUR HERO",GOLD,false,_atlas)
+	frame.fill_rect(Rect2i(144,11,181,1),Color("476080"))
+	_text(370,5,"%d / %d" % [_sel+1,count],IVORY,true,_atlas)
+	for i in count:
+		var cx := 12 + spacing*i + spacing/2
+		var active := i == _sel
+		var title := str(DataStore.get_class_data(i).name)
+		_box(cx-spacing/2,23,spacing,91,active)
+		_text(cx-_width(title)/2,96,title,GOLD if active else IVORY,false,_atlas)
+		if active:
+			_arrow(cx,17,Vector2i.DOWN)
+			for dy in range(-31,31):
+				var half := roundi(sqrt(31*31 - (dy+0.5)*(dy+0.5)))
+				frame.fill_rect(Rect2i(cx-half,58+dy,2*half,1),GOLD)
 	var cur := DataStore.get_class_data(_sel)
-	_desc_lbl.text = str(cur.get("desc", ""))
-	_stats_lbl.text = "HP %d   EN %d   ATK %d   DEF %d" % [
-		int(cur.get("base_hp", 25)), int(cur.get("base_en", 10)),
-		int(cur.get("base_atk", 4)), int(cur.get("base_def", 1))
-	]
-	var sk_names: Array[String] = []
-	for sid in cur.get("skills", []):
-		sk_names.append(str(DataStore.get_skill(int(sid)).get("name", "")))
-	_skills_lbl.text = "Skills: " + ", ".join(sk_names)
-	queue_redraw()
+	_box(12,118,360,70)
+	_badge(cur.key,334,141)
+	_text(62,126,cur.desc,IVORY)
+	_text(62,146,"HP %d   EN %d   ATK %d   DEF %d" % [
+		cur.base_hp,cur.base_en,cur.base_atk,cur.base_def], GOLD)
+	var skills: Array[String] = []
+	for sid in cur.skills:
+		skills.append(DataStore.get_skill(int(sid)).name)
+	var kit := ", ".join(skills)
+	_text(192-_width(kit)/2,168,kit,SKY)
+	var prompt := "Left/Right: choose    Confirm: pick    Cancel: title"
+	_text(192-_width(prompt)/2,195,prompt,MUTED)
+	frame.resize(768,432,Image.INTERPOLATE_NEAREST)
+	for i in count:
+		var x := 2*(12 + spacing*i + spacing/2 - 30)
+		var face := _portrait(DataStore.get_class_data(i).key,120)
+		frame.blend_rect(face,Rect2i(0,0,120,120),Vector2i(x,56))
+	_backdrop = frame
+	_preview()
 
 
 func _process(delta: float) -> void:
-	if not visible:
-		return
+	if not visible: return
+	var step := int(_anim_t*6)
 	_anim_t += delta
-	queue_redraw()
+	if int(_anim_t*6) != step:
+		_preview()
 
 
-func _draw() -> void:
-	draw_rect(Rect2(0, 0, 384, 216), Color("#111b3b"))
-	for i in range(4):
-		var cx := 56 + i * 88
-		var cy := 62
-		if i == _sel:
-			draw_rect(Rect2(cx - 12, cy - 4, 40, 44), Color("#2649a6", 0.7))
-			draw_rect(Rect2(cx - 12, cy - 4, 40, 44), UiTheme.COL_GOLD, false, 1.5)
-		var c := DataStore.get_class_data(i)
-		var role := str(c.get("key", "mage"))
-		var dir := 0
-		var step := 0
-		if i == _sel:
-			var cycle := int(_anim_t * 1.2) % 4
-			dir = [0, 2, 0, 3][cycle]
-			step = int(_anim_t * 6.0) % 2
-		var frame_info := AssetStore.get_character_frame(role, dir, step)
-		var tex: Texture2D = frame_info["tex"]
-		draw_texture_rect(tex, Rect2(cx, cy, 16, 32), false)
+func _preview() -> void:
+	var role := str(DataStore.get_class_data(_sel).key)
+	var step := int(_anim_t*6)
+	var dir: int = [0,2,0,3][(step/5)%4]
+	var sprite: Texture2D
+	if SettingsManager.art_style == "v2" and AssetStore.has_art_v2:
+		sprite = AssetStore.get_v2_char_frame(role,dir,step,true)
+	if not sprite:
+		sprite = AssetStore.get_character_frame(role,dir,step%2).tex
+	var pic := sprite.get_image()
+	pic.convert(Image.FORMAT_RGBA8)
+	pic.resize(64*pic.get_width()/pic.get_height(),64,Image.INTERPOLATE_NEAREST)
+	frame = _backdrop.duplicate()
+	frame.blend_rect(pic,Rect2i(Vector2i.ZERO,pic.get_size()),Vector2i(74-pic.get_width()/2,252))
+	_present()
 
 
 func handle_input() -> void:
@@ -117,7 +87,7 @@ func handle_input() -> void:
 		_sel -= 1
 		AudioManager.play_sfx("move")
 		refresh()
-	elif Input.is_action_just_pressed("move_right") and _sel < 3:
+	elif Input.is_action_just_pressed("move_right") and _sel + 1 < DataStore.classes.size():
 		_sel += 1
 		AudioManager.play_sfx("move")
 		refresh()

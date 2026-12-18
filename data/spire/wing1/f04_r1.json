@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "id": "f04_r1",
+  "title": "A Door With No History",
+  "intent": "Use yesterday's arch and today's bridge, approve its repair, then bring that approval back to Future checkout.",
+  "floor": 4,
+  "eras": {
+    "past": [
+      "#########################",
+      "#####...###..oooo....####",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "#............oooo.......#",
+      "#.......#....oooo.......#",
+      "#.......#....oooo.......#",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#####...###..oooo....####",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "#####...###..oooo....####",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "#............oooo.......#",
+      "#.......#....oooo.......#",
+      "#.......#....oooo.......#",
+      "#.......#....====.......#",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#####...###..oooo....####",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "#####...###..oooo....####",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "#............oooo.......#",
+      "#.......#....oooo.......#",
+      "#.......#....oooo.......#",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#.......#....oooo.......#",
+      "##......#....oooo......##",
+      "#####...###..oooo....####",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      9
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [],
+  "plates": [],
+  "doors": [
+    {
+      "id": "unbuilt_door",
+      "at": [
+        8,
+        6
+      ],
+      "eras": [
+        "present",
+        "future"
+      ],
+      "open_when": false
+    }
+  ],
+  "switches": [
+    {
+      "id": "repair_approved",
+      "at": [
+        19,
+        11
+      ],
+      "eras": [
+        "present"
+      ]
+    }
+  ],
+  "seeds": [],
+  "key": {
+    "at": [
+      20,
+      4
+    ],
+    "eras": [
+      "present"
+    ]
+  },
+  "stairs": {
+    "at": [
+      4,
+      3
+    ],
+    "eras": [
+      "future"
+    ],
+    "open_when": {
+      "switch": "repair_approved"
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      10
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Use yesterday's arch and today's bridge, approve its repair, then bring that approval back to Future checkout. Floor routing and boss guards remain in the map wrapper."
+}

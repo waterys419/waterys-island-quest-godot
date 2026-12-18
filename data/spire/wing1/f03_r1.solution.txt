@@ -1,0 +1,39 @@
+PASS f03_r1
+States: 6135
+Shortest solution: 34 actions
+1. move right
+2. move right
+3. move right
+4. move up
+5. move up
+6. move right
+7. move right
+8. move right
+9. shift past
+10. move right
+11. move right
+12. move right
+13. move right
+14. shift future
+15. move right
+16. move right
+17. move right
+18. move left
+19. move left
+20. move left
+21. move up
+22. move up
+23. move right
+24. move right
+25. move right
+26. move right
+27. move right
+28. move right
+29. move down
+30. move right
+31. move down
+32. move down
+33. move down
+34. move down
+Unrecoverable states: 0
+Reset rescues: 0

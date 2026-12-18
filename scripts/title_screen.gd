@@ -1,207 +1,157 @@
 class_name TitleScreen
 extends Control
-## Authentic SNES-inspired 16:9 Title screen:
-## - Sunset-gold pixel-art "WATERYS ISLAND / QUEST" logo over a starry twilight sky
-## - Clean menu options: NEW GAME, CONTINUE (when save exists), SETTINGS
-## - No engine/slice/port subtitles anywhere
-## - Scenic wildflower meadow with animated Coldmountain dog
-
+## Approved title-only crops. Time choice is session-local and never enters saves.
 signal new_game_requested
 signal continue_requested
 signal settings_requested
-
-var _sel: int = 0
-var _opts: Array[String] = []
-var _menu_box: Panel
-var _opt_labels: Array[Label] = []
-var _dog_x: float = 96.0
-var _anim_t: float = 0.0
-var _logo_top_tex: ImageTexture = null
-var _logo_bot_tex: ImageTexture = null
-
-
-func _ready() -> void:
+signal debug_room_requested
+const VISIBLE_ROWS := 3 # the painted menu holds three rows; a fourth option scrolls
+const CONFIG=preload("res://scripts/title_time.gd")
+var _sel:=0
+var _top:=0
+var _opts:Array[String]=[]
+var _menu_box:Panel
+var _opt_labels:Array[Label]=[]
+var _preview_button:Button
+var _preview_focus:=false
+var variant:="day"
+var background:Texture2D
+var background_rect := Rect2()
+var _title_scaling := false
+var _previous_aspect: Window.ContentScaleAspect
+var _previous_stretch: Window.ContentScaleStretch
+const CANVAS := Vector2(384,216)
+var _ambient := preload("res://scripts/title_ambient.gd").new()
+func _ready()->void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+	add_child(_ambient)
+	_menu_box=Panel.new();add_child(_menu_box)
+	var style:=StyleBoxFlat.new();style.bg_color=Color("102c34");style.border_color=Color("bfa772");style.set_border_width_all(1);style.set_corner_radius_all(4)
+	_menu_box.add_theme_stylebox_override("panel",style)
+	_menu_box.draw.connect(_draw_scroll_marks)
+	for i in range(VISIBLE_ROWS):
+		var lbl:=UiTheme.make_label("",8,UiTheme.COL_TEXT);lbl.position=Vector2(8,6+i*17);lbl.size=Vector2(87,14);lbl.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		_menu_box.add_child(lbl);_opt_labels.append(lbl)
+	_preview_button=Button.new();_preview_button.position=Vector2(332,4);_preview_button.size=Vector2(48,14);_preview_button.focus_mode=Control.FOCUS_NONE
+	_preview_button.add_theme_font_override("font",UiTheme.get_pixel_font());_preview_button.add_theme_font_size_override("font_size",8)
+	var button_style:=style.duplicate();button_style.content_margin_top=1;button_style.content_margin_bottom=1;button_style.content_margin_left=2;button_style.content_margin_right=2
+	for state in ["normal","hover","pressed"]:_preview_button.add_theme_stylebox_override(state,button_style)
+	_preview_button.pressed.connect(toggle_preview);add_child(_preview_button)
+	visibility_changed.connect(_on_visibility_changed)
+	get_viewport().size_changed.connect(_layout_title)
+	SettingsManager.settings_changed.connect(_on_display_settings)
+	_set_title_scaling(is_visible_in_tree())
+	choose_clock();refresh()
+func _on_visibility_changed()->void:
+	_set_title_scaling(is_visible_in_tree())
+	if is_visible_in_tree() and is_instance_valid(_preview_button):choose_clock()
 
-	_logo_top_tex = _render_gradient_pixel_word("WATERYS ISLAND", 2, Color("#fff2a6"), Color("#f09c38"), Color("#c45b1e"))
-	_logo_bot_tex = _render_gradient_pixel_word("QUEST", 3, Color("#fff7bd"), Color("#f5a638"), Color("#c7541c"))
+func _exit_tree() -> void:
+	_set_title_scaling(false)
 
-	_menu_box = Panel.new()
-	_menu_box.position = Vector2(132, 92)
-	_menu_box.size = Vector2(120, 44)
-	_menu_box.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
-	add_child(_menu_box)
+func _set_title_scaling(enabled: bool) -> void:
+	if enabled == _title_scaling: return
+	var window := get_window()
+	_title_scaling = enabled
+	if enabled:
+		_previous_aspect = window.content_scale_aspect
+		_previous_stretch = window.content_scale_stretch
+		window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+		window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	else:
+		window.content_scale_aspect = _previous_aspect
+		window.content_scale_stretch = _previous_stretch
 
-	for i in range(3):
-		var lbl := UiTheme.make_label("", 8, UiTheme.COL_TEXT)
-		lbl.position = Vector2(14, 9 + i * 15)
-		lbl.size = Vector2(96, 14)
-		_menu_box.add_child(lbl)
-		_opt_labels.append(lbl)
+func _on_display_settings() -> void:
+	if not _title_scaling: return
+	# Settings can change the saved gameplay mode while the title is showing.
+	_previous_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER if SettingsManager.scaling_mode == "integer" else Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	get_window().content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	_layout_title()
 
-	var foot1 := UiTheme.make_label("Original art and music.", 8, UiTheme.COL_TEXT)
-	foot1.position = Vector2(0, 185)
-	foot1.size = Vector2(384, 13)
-	foot1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(foot1)
-
-	var foot2 := UiTheme.make_label("Z/Enter: Confirm  Esc: Menu  F11: Fullscreen", 8, UiTheme.COL_GOLD)
-	foot2.position = Vector2(0, 198)
-	foot2.size = Vector2(384, 13)
-	foot2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(foot2)
-
-	refresh()
-
-
-func _render_gradient_pixel_word(word: String, scale: int, c_top: Color, c_mid: Color, c_bot: Color) -> ImageTexture:
-	var path := "res://assets/ui/font.png"
-	var src: Image = null
-	var font_tex = load(path)
-	if font_tex is Texture2D:
-		src = (font_tex as Texture2D).get_image()
-	if src == null or src.is_empty():
-		return null
-	if src.get_format() != Image.FORMAT_RGBA8:
-		src.convert(Image.FORMAT_RGBA8)
-
-	var char_w := 8
-	var char_h := 11
-	var w := word.length() * char_w * scale + 4
-	var h := char_h * scale + 4
-	var out := Image.create(w, h, false, Image.FORMAT_RGBA8)
-	out.fill(Color(0, 0, 0, 0))
-
-	for ci in range(word.length()):
-		var code := word.unicode_at(ci)
-		if code < 32 or code >= 128:
-			continue
-		var idx := code - 32
-		var gx := (idx % 16) * 8
-		var gy := (idx / 16) * 16 + 1
-		for ly in range(char_h):
-			var t := float(ly) / float(maxi(1, char_h - 1))
-			var grad := c_top.lerp(c_mid, minf(1.0, t * 2.0)) if t < 0.5 else c_mid.lerp(c_bot, (t - 0.5) * 2.0)
-			for lx in range(char_w):
-				var px := src.get_pixel(gx + lx, gy + ly)
-				if px.a < 0.2:
-					continue
-				# White interior pixels get the sunset-gold gradient; dark outline pixels become deep brown-black
-				var lum := px.r * 0.3 + px.g * 0.59 + px.b * 0.11
-				var dst_col := grad if lum > 0.45 else Color("#180d24")
-				var bx := ci * char_w * scale + lx * scale
-				var by := ly * scale
-				for sy in range(scale):
-					for sx in range(scale):
-						# Drop shadow offset (+2, +2)
-						var shx := bx + sx + 2
-						var shy := by + sy + 2
-						if shx < w and shy < h and out.get_pixel(shx, shy).a < 0.1:
-							out.set_pixel(shx, shy, Color(0.03, 0.04, 0.12, 0.85))
-						out.set_pixel(bx + sx, by + sy, dst_col)
-
-	return ImageTexture.create_from_image(out)
-
-
-func refresh() -> void:
-	_opts.clear()
-	_opts.append("NEW GAME")
-	if GameState.has_save():
-		_opts.append("CONTINUE")
-	_opts.append("SETTINGS")
-	_sel = clampi(_sel, 0, _opts.size() - 1)
-	_update_labels()
+func choose_clock(hour:int=-1)->void:
+	_preview_focus=false
+	set_variant(CONFIG.variant_for_hour(int(Time.get_datetime_dict_from_system().hour) if hour<0 else hour))
+func set_variant(value:String)->void:
+	variant=value
+	_ambient.use_day(variant == "day")
+	background=load(CONFIG.data[variant].texture)
+	_layout_title()
+	_preview_button.text="Dark" if variant=="day" else "Light"
+	_preview_button.tooltip_text="Preview "+("night" if variant=="day" else "day")+" title. Automatic on next title entry."
 	queue_redraw()
-
-
-func _update_labels() -> void:
-	# Compact snug panel sized cleanly to 2 or 3 options
-	var h := 14 + _opts.size() * 15
-	_menu_box.position = Vector2(136, 94 if _opts.size() == 2 else 88)
-	_menu_box.size = Vector2(112, h)
-
+func _layout_title() -> void:
+	if not _title_scaling or background == null: return
+	var frame := get_viewport().get_visible_rect().size / 2.0
+	var source := background.get_size()
+	# Frame the day logo above the dog's paws. The narrower night painting
+	# needs side bleed to retain both the lettering and the sleeping dog's face.
+	var night := variant == "night"
+	var bleed := 112.0 if night else 0.0
+	var area := Vector2(source.x + bleed, source.y)
+	var cover := maxf(frame.x / area.x, frame.y / area.y)
+	var scaled := source * cover
+	var left := clampf((frame.x-scaled.x)*0.5, -cover*8, cover*40 if night else 0.0)
+	var top := maxf((frame.y-scaled.y)*(0.88 if night else 0.52), -cover*(75 if night else 44))
+	var origin := Vector2(left,top)
+	background_rect = Rect2(origin,scaled)
+	# Round-three effects are authored against the original contained artwork.
+	var reference := (source * minf(CANVAS.x/source.x,CANVAS.y/source.y)).floor()
+	var ratio := scaled.y/reference.y
+	_ambient.scale = Vector2.ONE*ratio
+	_ambient.position = origin - (CANVAS-reference)*0.5*ratio
+	# Keep the painted mock menu covered by the actual three live commands.
+	var r: Array = CONFIG.data[variant].menu_rect
+	var ink := Rect2(56,306,181,136) if night else Rect2(22,440,263,206)
+	var painted := Rect2(origin+ink.position*cover,ink.size*cover).intersection(Rect2(Vector2.ZERO,frame))
+	var box_size := Vector2(r[2],r[3]).max(painted.size.ceil()+Vector2(2,2))
+	_menu_box.size = box_size
+	_menu_box.position = (painted.get_center()-box_size/2).round().clamp(Vector2.ZERO,frame-box_size)
 	for i in range(_opt_labels.size()):
-		if i < _opts.size():
-			_opt_labels[i].visible = true
-			_opt_labels[i].text = ("> " if i == _sel else "  ") + _opts[i]
-			_opt_labels[i].add_theme_color_override("font_color", UiTheme.COL_GOLD if i == _sel else UiTheme.COL_TEXT)
-		else:
-			_opt_labels[i].visible = false
-
-
-func _process(delta: float) -> void:
-	if not visible:
-		return
-	_anim_t += delta
-	_dog_x = 76.0 + fmod(_anim_t * 28.0, 224.0)
+		_opt_labels[i].position = Vector2(8,6+17*i)+((box_size-Vector2(r[2],r[3]))/2).floor()
+	_preview_button.position = Vector2(frame.x-52,4)
 	queue_redraw()
 
-
-func _draw() -> void:
-	# Deep twilight sky gradient matching SNES title atmosphere
-	draw_rect(Rect2(0, 0, 384, 152), Color("#0b122b"))
-	draw_rect(Rect2(0, 86, 384, 66), Color("#152452"))
-	draw_rect(Rect2(0, 126, 384, 26), Color("#233c78"))
-	draw_rect(Rect2(0, 144, 384, 8), Color("#34589c"))
-
-	# Subtle twinkling stars in upper twilight sky
-	for si in range(26):
-		var sx := posmod(si * 71 + 19, 368) + 8
-		var sy := posmod(si * 37 + 11, 88) + 6
-		var tw := 0.45 + 0.55 * absf(sin(_anim_t * 1.8 + float(si)))
-		var scol := Color(0.95, 0.96, 1.0, tw * 0.75) if (si % 3 != 0) else Color(1.0, 0.9, 0.55, tw * 0.85)
-		draw_rect(Rect2(sx, sy, 1, 1), scol)
-
-	# Sunset-gold pixel-art "WATERYS ISLAND / QUEST" logo floating cleanly (no box!)
-	if _logo_top_tex != null:
-		var tw := float(_logo_top_tex.get_width())
-		draw_texture(_logo_top_tex, Vector2(floorf((384.0 - tw) * 0.5), 14.0))
-	if _logo_bot_tex != null:
-		var bw := float(_logo_bot_tex.get_width())
-		draw_texture(_logo_bot_tex, Vector2(floorf((384.0 - bw) * 0.5), 42.0))
-
-	# Real SNES town_a scenic 2x2 bush horizon + pure wildflower meadow at bottom
-	var am := DataStore.get_asset_map("town_a")
-	var sheet := str(am.get("sheet", ""))
-	var cols := int(am.get("sheet_columns", 16))
-	var use_real := not sheet.is_empty()
-	var grass_ids: Array[int] = [48, 49, 52, 90]
-	var flower_ids: Array[int] = [89, 103, 104, 105, 106, 109]
-
-	for tx in range(48):
-		var bx := tx / 2
-		var tall_tree := posmod(bx * 7 + 3, 11) < 7
-		if tall_tree:
-			var ttop: Texture2D = AssetStore.get_map_sheet_tile("town_a", 122 if (tx % 2 == 0) else 123, sheet, cols) if use_real else AssetStore.get_tile("T", 0)
-			var tbot: Texture2D = AssetStore.get_map_sheet_tile("town_a", 131 if (tx % 2 == 0) else 132, sheet, cols) if use_real else AssetStore.get_tile("T", 0)
-			if ttop != null:
-				draw_texture_rect(ttop, Rect2(tx * 8, 144, 8, 8), false)
-			if tbot != null:
-				draw_texture_rect(tbot, Rect2(tx * 8, 152, 8, 8), false)
-		else:
-			var gtop: Texture2D = AssetStore.get_map_sheet_tile("town_a", grass_ids[tx % grass_ids.size()], sheet, cols) if use_real else AssetStore.get_tile(".", 0)
-			if gtop != null:
-				draw_texture_rect(gtop, Rect2(tx * 8, 152, 8, 8), false)
-
-		for ty in range(20, 27):
-			var gtex: Texture2D = null
-			var h := posmod(tx * 31 + ty * 17, 19)
-			if use_real:
-				var gid := flower_ids[h % flower_ids.size()] if h < 3 else grass_ids[posmod(tx * 3 + ty * 5, grass_ids.size())]
-				gtex = AssetStore.get_map_sheet_tile("town_a", gid, sheet, cols)
-			if gtex == null:
-				gtex = AssetStore.get_tile("," if h < 3 else ".", 0)
-			draw_texture_rect(gtex, Rect2(tx * 8, ty * 8, 8, 8), false)
-
-	# Clean translucent dark bar behind bottom credits/controls line
-	draw_rect(Rect2(16, 182, 352, 30), Color(0.04, 0.07, 0.16, 0.72))
-
-	# Coldmountain (dog_0/dog_1 already face RIGHT) trotting cleanly across the meadow
-	var dog_frame := int(_anim_t * 6.0) % 2
-	var dog_tex := AssetStore.get_prop_sprite("dog", dog_frame)
-	draw_texture_rect(dog_tex, Rect2(floorf(_dog_x), 163, 16, 16), false)
-
-
+func toggle_preview()->void:
+	set_variant("night" if variant=="day" else "day")
+func refresh()->void:
+	_opts=["NEW GAME"]
+	if GameState.has_any_save():_opts.append("CONTINUE")
+	_opts.append("SETTINGS");_opts.append("DEBUG ROOM");_sel=clampi(_sel,0,_opts.size()-1);_update_labels()
+func _update_labels()->void:
+	_top=clampi(_top,maxi(0,_sel-VISIBLE_ROWS+1),mini(_sel,maxi(0,_opts.size()-VISIBLE_ROWS)))
+	for row in range(_opt_labels.size()):
+		var i:=_top+row
+		_opt_labels[row].visible=i<_opts.size()
+		if i<_opts.size():
+			_opt_labels[row].text=(">" if i==_sel and not _preview_focus else " ")+_opts[i]
+			_opt_labels[row].add_theme_color_override("font_color",UiTheme.COL_GOLD if i==_sel and not _preview_focus else UiTheme.COL_TEXT)
+	if is_instance_valid(_menu_box):_menu_box.queue_redraw()
+	_preview_button.add_theme_color_override("font_color",UiTheme.COL_GOLD if _preview_focus else UiTheme.COL_TEXT)
+func visible_options()->Array[String]:
+	return _opts.slice(_top,_top+VISIBLE_ROWS)
+func _draw_scroll_marks()->void:
+	# Small gold arrows on the right edge when rows are hidden above/below (like the other scrolling lists).
+	var x:=_menu_box.size.x-8.0
+	var col:=UiTheme.COL_GOLD
+	if _top>0:
+		var y:=_opt_labels[0].position.y+3.0
+		_menu_box.draw_colored_polygon(PackedVector2Array([Vector2(x,y+3),Vector2(x+4,y+3),Vector2(x+2,y)]),col)
+	if _top+VISIBLE_ROWS<_opts.size():
+		var y:=_opt_labels[VISIBLE_ROWS-1].position.y+9.0
+		_menu_box.draw_colored_polygon(PackedVector2Array([Vector2(x,y),Vector2(x+4,y),Vector2(x+2,y+3)]),col)
+func _draw()->void:
+	if background == null: return
+	draw_texture_rect(background,background_rect,false)
+	# Only the unlettered foliage and outer window trim extend past the crop.
+	# Reuse those edges at the exact same scale as the rest of the painting.
+	var frame := get_viewport().get_visible_rect().size / 2.0
+	for edge in [background_rect.position.x,background_rect.end.x]:
+		if edge > 0 and edge < frame.x:
+			draw_set_transform(Vector2(2*edge,0),0,Vector2(-1,1))
+			draw_texture_rect(background,background_rect,false)
+	draw_set_transform(Vector2.ZERO)
 func select_option_by_name(opt_name: String) -> void:
 	var idx := _opts.find(opt_name)
 	if idx >= 0:
@@ -218,20 +168,22 @@ func _activate() -> void:
 			continue_requested.emit()
 		"SETTINGS":
 			settings_requested.emit()
+		"DEBUG ROOM":
+			debug_room_requested.emit()
 		_:
 			new_game_requested.emit()
 
 
-func handle_input() -> void:
-	if not visible:
-		return
-	if Input.is_action_just_pressed("move_up") and _sel > 0:
-		_sel -= 1
-		AudioManager.play_sfx("move")
-		_update_labels()
-	elif Input.is_action_just_pressed("move_down") and _sel + 1 < _opts.size():
-		_sel += 1
-		AudioManager.play_sfx("move")
-		_update_labels()
+func handle_input()->void:
+	if not visible:return
+	if Input.is_action_just_pressed("move_right"):
+		_preview_focus=true;_update_labels()
+	elif Input.is_action_just_pressed("move_left") or (_preview_focus and Input.is_action_just_pressed("cancel")):
+		_preview_focus=false;_update_labels()
+	elif Input.is_action_just_pressed("move_up") and _sel>0:
+		_preview_focus=false;_sel-=1;AudioManager.play_sfx("move");_update_labels()
+	elif Input.is_action_just_pressed("move_down") and _sel+1<_opts.size():
+		_preview_focus=false;_sel+=1;AudioManager.play_sfx("move");_update_labels()
 	elif Input.is_action_just_pressed("confirm") or Input.is_action_just_pressed("menu"):
-		_activate()
+		if _preview_focus:toggle_preview()
+		else:_activate()

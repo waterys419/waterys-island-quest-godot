@@ -33,7 +33,7 @@ func _ready() -> void:
 	panel.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
 	add_child(panel)
 
-	var title := UiTheme.make_label("TRAVEL — PRESENT ISLAND", 8, UiTheme.COL_GOLD)
+	var title := UiTheme.make_label("TRAVEL - PRESENT ISLAND", 8, UiTheme.COL_GOLD)
 	title.position = Vector2(12, 8)
 	panel.add_child(title)
 

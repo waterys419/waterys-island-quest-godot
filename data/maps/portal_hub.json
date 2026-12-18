@@ -114,6 +114,24 @@
         268,
         319
       ]
+    },
+    {
+      "id": "portal_pad_spire",
+      "kind": "transition",
+      "label": "ENDLESS SPIRE",
+      "rect_tiles": [
+        15,
+        2,
+        3,
+        3
+      ],
+      "when": "flag:PORTAL",
+      "locked_scene": "spire_pad_dark",
+      "target": "spire_base",
+      "spawn_px": [
+        120,
+        152
+      ]
     }
   ],
   "doors": [],
@@ -150,6 +168,14 @@
         10
       ],
       "scene": "sign_portal"
+    },
+    {
+      "id": "sign_pad_spire",
+      "tile": [
+        19,
+        3
+      ],
+      "scene": "sign_pad_spire"
     }
   ],
   "sparkles": [],

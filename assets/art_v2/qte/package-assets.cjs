@@ -1,0 +1,19 @@
+// Mechanical export/contact-sheet assembly only; original artwork made with imagegen.
+const sharp=require('/tmp/picky-qte-packaging/node_modules/sharp');
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const root=__dirname, entries=JSON.parse(fs.readFileSync(path.join(root,'generation-manifest.json')));
+async function box(file){const {data,info}=await sharp(file).ensureAlpha().raw().toBuffer({resolveWithObject:true});let x0=info.width,y0=info.height,x1=0,y1=0;for(let y=0;y<info.height;y++)for(let x=0;x<info.width;x++)if(data[(y*info.width+x)*4+3]>16){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return {left:x0,top:y0,width:x1-x0+1,height:y1-y0+1};}
+(async()=>{
+fs.mkdirSync(path.join(root,'sources'),{recursive:true});let manifest=[];
+for(const e of entries){fs.copyFileSync(e.source,path.join(root,'sources',e.id+'.png'));const b=await box(e.source);const glyph=!e.id.startsWith('ring_')&&!e.id.startsWith('flash_');const sizes=glyph?[64,128]:(e.id==='flash_crit'?[192,256]:[192]);
+for(const size of sizes){const fill=glyph?Math.round(size*.8):Math.round(size*.86);const png=await sharp(e.source).extract(b).resize(fill,fill,{fit:'contain',background:'#00000000',kernel:'nearest'}).png().toBuffer();const offset=Math.floor((size-fill)/2);const file=e.id+'_'+size+'.png';await sharp({create:{width:size,height:size,channels:4,background:'#00000000'}}).composite([{input:png,left:offset,top:offset}]).png().toFile(path.join(root,file));const stats=await sharp(path.join(root,file)).stats();manifest.push({file,width:size,height:size,alpha_min:stats.channels[3].min,alpha_max:stats.channels[3].max,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex')});}}
+const w=960,h=800;const bg=await sharp('/home/waterys/tbots-dev/research/waterys-quest-godot/game/assets/art_v2/battle/grove-background.png').resize(w,h,{fit:'cover',kernel:'nearest'}).modulate({brightness:.22}).png().toBuffer();let layers=[];
+const groups=[['ps_cross','ps_circle','ps_square','ps_triangle'],['xbox_a','xbox_b','xbox_x','xbox_y'],['nintendo_south_b','nintendo_east_a','nintendo_west_y','nintendo_north_x'],['keyboard_z','keyboard_x','keyboard_c','keyboard_v']];
+for(let row=0;row<4;row++)for(let col=0;col<4;col++)layers.push({input:path.join(root,groups[row][col]+'_64.png'),left:44+col*110,top:40+row*108});
+// Three ring+glyph compositions on the right: approaching, target, perfect result.
+for(let i=0;i<3;i++){let cx=710,cy=100+i*165;const target=await sharp(path.join(root,'ring_target_192.png')).resize(106,106,{kernel:'nearest'}).toBuffer();layers.push({input:target,left:cx-53,top:cy-53});const outer=await sharp(path.join(root,'ring_outer_192.png')).resize(i===0?156:110,i===0?156:110,{kernel:'nearest'}).toBuffer();layers.push({input:outer,left:cx-(i===0?78:55),top:cy-(i===0?78:55)});if(i===2)layers.push({input:path.join(root,'flash_perfect_192.png'),left:cx-96,top:cy-96});layers.push({input:path.join(root,['ps_cross','keyboard_z','xbox_a'][i]+'_64.png'),left:cx-32,top:cy-32});}
+const fx=['ring_outer','ring_target','flash_miss','flash_good','flash_perfect','flash_crit'];for(let i=0;i<6;i++){const img=await sharp(path.join(root,fx[i]+'_192.png')).resize(140,140,{kernel:'nearest'}).toBuffer();layers.push({input:img,left:10+i*158,top:530});}
+// Small-size readability strip: final icons at 32x32, without labels.
+for(let i=0;i<16;i++){const id=groups.flat()[i];layers.push({input:await sharp(path.join(root,id+'_64.png')).resize(32,32,{kernel:'nearest'}).toBuffer(),left:30+i*56,top:728});}
+await sharp(bg).composite(layers).png().toFile(path.join(root,'preview.png'));fs.writeFileSync(path.join(root,'asset-manifest.json'),JSON.stringify(manifest,null,2)+'\n');console.log('Exported',manifest.length,'transparent sprites + preview; original sources retained.');
+})().catch(e=>{console.error(e);process.exit(1)});

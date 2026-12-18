@@ -1,0 +1,129 @@
+{
+  "id": "spire_base",
+  "name": "The Endless Spire \u2014 Base Lobby",
+  "subtitle": "Spire Lobby \u00b7 Wing I Access",
+  "song": "dungeon",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    120,
+    168
+  ],
+  "spawn_face": 1,
+  "spire_floor": 0,
+  "era_locked": true,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______P________P______OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______P________P______OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______P________P______OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOO______________________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "spire_base_exit",
+      "kind": "transition",
+      "label": "Portal Hub",
+      "rect_tiles": [
+        14,
+        22,
+        4,
+        3
+      ],
+      "target": "portal_hub",
+      "spawn_px": [
+        124,
+        56
+      ]
+    },
+    {
+      "id": "spire_base_up_f01",
+      "kind": "ladder",
+      "label": "FLOOR 1",
+      "rect_tiles": [
+        14,
+        3,
+        4,
+        3
+      ],
+      "target": "spire_f01",
+      "spawn_px": [
+        96,
+        123
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "crystal_spire_base",
+      "sprite": "crystal",
+      "tall": false,
+      "tile": [
+        8,
+        13
+      ],
+      "solid": true,
+      "interaction": "crystal"
+    },
+    {
+      "id": "spire_elevator",
+      "sprite": "terminal",
+      "tall": false,
+      "tile": [
+        22,
+        12
+      ],
+      "solid": true,
+      "interaction": "spire_elevator"
+    },
+    {
+      "id": "spire_exchange",
+      "sprite": "terminal",
+      "tall": false,
+      "tile": [
+        22,
+        17
+      ],
+      "solid": true,
+      "interaction": "spire_exchange"
+    }
+  ],
+  "signs": [
+    {
+      "id": "sign_spire_lobby",
+      "tile": [
+        10,
+        19
+      ],
+      "scene": "sign_spire_lobby"
+    }
+  ],
+  "chests": [],
+  "foes": [],
+  "bosses": []
+}

@@ -12,6 +12,15 @@ func run() -> void:
 		var expected = root.get_node("DataStore").get_map(id).get("name", "")
 		assert(adapter.client._wanted_activity.details == expected)
 		assert(adapter.client._wanted_activity.timestamps.start == start)
+	# Debug Room practice fight: the throwaway party sits on the start map, but the presence shows the room.
+	var gs = root.get_node("GameState")
+	gs.debug_room_active = true
+	gs.map_id = "town_a"
+	adapter._update_activity()
+	assert(adapter.client._wanted_activity.details == "Debug Room")
+	gs.debug_room_active = false
+	adapter._update_activity()
+	assert(adapter.client._wanted_activity.details == root.get_node("DataStore").get_map("town_a").get("name", ""))
 	assert(not adapter.client._supported()) # Headless makes no IPC connections.
 	adapter.client._handle_frame(1, {"cmd":"DISPATCH", "evt":"READY", "data":{}})
 	assert(adapter.client._ready_received)
@@ -19,5 +28,5 @@ func run() -> void:
 	assert(not adapter.client._ready_received)
 	adapter.client.set_activity(adapter.activity_for_map("Turtle Town"))
 	assert(adapter.client._activity_dirty)
-	print("DISCORD_ADAPTER_OK: app ID, all map names, stable timestamp, headless no-op, READY/CLOSE/reconnect state")
+	print("DISCORD_ADAPTER_OK: app ID, all map names, stable timestamp, headless no-op, READY/CLOSE/reconnect state, Debug Room fight")
 	quit()

@@ -9,12 +9,21 @@ signal trigger_dynamic(speaker: String, lines: Array, action_tag: String)
 signal start_battle(enemy_key: String, slot: int, enemy_pos: Vector2, group_keys: Array)
 signal open_start_menu
 signal open_travel_menu
+signal debug_room_action(action: String) # Debug Room: "fight" (dummy) or "leave" (exit portal)
 
 const ERA_SCENERY = preload("res://scripts/era_scenery.gd")
+
+const GATE_FLAGS := {"hollow_b2":{"G":"RIDDLE","J":"ROOTGATE"},"deep_hollow":{"E":"EXEC","G":"CDOOR"},"snowstorm_tower":{"G":"GATE1"},"tower_2f":{"G":"SW_A","J":"SW_B"},"tower_3f":{"G":"PASSWORD"},"locked_shrine":{"G":"LOCKED_SHRINE_OPEN"}}
 
 const VIEW_W := 384.0
 const VIEW_H := 216.0
 const WALK_SPEED := 112.0 # ~2 px per SNES 60Hz frame, crisp and responsive
+
+var _terrain_tiles: Dictionary = {}
+var _geometry_key := 0
+var _geometry_valid := false
+var _pillar_cells: Array[Vector2i] = []
+var _cave_minimap: ImageTexture
 
 var cave_water: Sprite2D
 var map_data: Dictionary = {}
@@ -32,51 +41,154 @@ var border_tile: String = "T"
 var cam_offset: Vector2 = Vector2.ZERO
 var moving: bool = false
 var anim_t: float = 0.0
+var secret = preload("res://scripts/secret_island.gd").new()
+var gear_floor := preload("res://scripts/gearworks_floor.gd").new()
+var spire_room := preload("res://scripts/spire_room.gd").new()
+var lens := preload("res://scripts/horizon_lens.gd").new()
 var run_cool: float = 0.0
 var _latched_pads: Dictionary = {} # pad_id -> true until hero walks completely clear of the pad rect
 var paused: bool = false
 # Last frame the world was paused (dialogue/menu). The Confirm press that closes a box must not also interact.
 var _paused_frame: int = -10
 var in_battle: bool = false
+var king_bat_bowing := false
+var era_render_audit_enabled:=false
+var era_render_audit:Dictionary={}
+const ERA_RENDER=preload("res://scripts/era_render_rules.gd")
+
 var last_portal_screen_pos: Vector2 = Vector2.ZERO
 var _mine_checked: bool = false
 var _speaker_index: int = 0
+var ambient: AmbientLayer # clouds, birds and water life on outdoor maps (scripts/ambient_layer.gd)
 
 
 func _ready() -> void:
 	if has_node("/root/SettingsManager"):
 		SettingsManager.settings_changed.connect(queue_redraw)
+	ambient = AmbientLayer.new()
+	add_child(ambient)
 
 
 func _use_v2_world() -> bool:
-	return GameState.map_id in ["town_a", "forest_b", "ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"] and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
+	return (map_data.get("indoor",false) or map_data.has("spire_floor") or GameState.map_id in ["town_a", "smithy", "pip_house", "forest_b", "ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "locked_shrine_b1", "locked_shrine_b2", "locked_shrine_b3", "locked_shrine_b4", "frozen_coast"]) and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
 
 
 func _use_v2_town() -> bool:
 	return GameState.map_id == "town_a" and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
 
 
+# Keep quest data intact for relocation. Both renderers and contact checks use
+# this same view, including on a return from the Debug Room.
+func _playable_map(mid: String) -> Dictionary:
+	var source := DataStore.get_map(mid)
+	if GameState.coldmountain_enabled or source.is_empty() or mid not in ["forest_b","ruins_c"]:
+		return source
+	var room := source.duplicate(true)
+	match mid:
+		"forest_b":
+			room.erase("quest_foe")
+			room.erase("clue_sparkle")
+			for pad in room.pads:
+				if pad.id == "forest_east_road":
+					pad.erase("when")
+					pad.erase("locked_scene")
+		"ruins_c":
+			room.pads = room.pads.filter(func(p): return p.id not in ["ruins_arrival","ruins_finale"])
+	return room
+
+
 func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
-	map_data = DataStore.get_map(new_map_id)
+	king_bat_bowing = false
+	map_data = _playable_map(new_map_id)
 	if map_data.is_empty():
 		push_error("WorldView: unknown map %s" % new_map_id)
 		return
 	GameState.map_id = new_map_id
 	GameState.foes_dead.clear()
 	_mine_checked = false
+	_bind_map_tiles()
+	if map_data.has("spire_floor"):
+		# Flee immunity and its all-foes blink belong to the previous room.
+		run_cool = 0.0
+		if spawn_px == Vector2(-1, -1) and new_map_id.begins_with("spire_f"):
+			var arrival: Array = map_data.spawn_px
+			spawn_px = Vector2(arrival[0], arrival[1])
+		# An old position can be inside a new wall or stranded beyond a closed gate.
+		# Re-enter a revised layout once. Keep permanent keys, chests and boss flags.
+		var revision := int(map_data.get("spire_layout_revision", 0))
+		var fresh := revision > 0 and int(GameState.spire.get_room_state(new_map_id).get("layout_revision", 0)) < revision
+		if fresh:
+			GameState.spire.clear_room_state(new_map_id)
+		spire_room.load_from_map(new_map_id, map_data)
+		if fresh:
+			spawn_px = spire_room.cell_center_px(spire_room.entry_at)
+			spire_room.persist_room_state()
+
+	if spawn_px.x >= 0.0 and spawn_px.y >= 0.0:
+		GameState.px = spawn_px.x
+		GameState.py = spawn_px.y
+	if map_data.has("spawn_face") and spawn_px == Vector2(float(map_data.get("spawn_px", [-1, -1])[0]), float(map_data.get("spawn_px", [-1, -1])[1])):
+		GameState.face = int(map_data["spawn_face"])
+	if new_map_id.begins_with("spire_f") and not can_stand(GameState.px, GameState.py):
+		# Recover an invalid save at the nearest clear cell in the restored era.
+		var origin := Vector2(GameState.px, GameState.py)
+		var best := INF
+		var nearest := Vector2(map_data.spawn_px[0], map_data.spawn_px[1])
+		for y in range(1, map_h / spire_room.cell_scale - 1):
+			for x in range(1, map_w / spire_room.cell_scale - 1):
+				var point := spire_room.cell_center_px(Vector2i(x, y))
+				var distance := point.distance_squared_to(origin)
+				if distance < best and can_stand(point.x, point.y):
+					best = distance
+					nearest = point
+		GameState.px = nearest.x
+		GameState.py = nearest.y
+	# The new cottage covers formerly open grass.
+	if new_map_id == "town_a" and _hero_feet_rect().intersects(Rect2(56,152,40,24)) and not can_stand(GameState.px,GameState.py):
+		GameState.px = 68
+		GameState.py = 171
+	# Saves from before the source crystal relocation can overlap its new feet.
+	if GameState.map_id == "mine_e" and not can_stand(GameState.px, GameState.py):
+		GameState.px = 28.0
+		GameState.py = 95.0
+	# The expanded cave retains its old map ID. Move only invalid old-save
+	# positions to this floor's safe arrival; retain quest/inventory flags.
+	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor")) and not can_stand(GameState.px, GameState.py):
+		var safe: Array = map_data["spawn_px"]
+		GameState.px = float(safe[0])
+		GameState.py = float(safe[1])
+	_rescue_if_trapped_in_forest()
+	GameState.reset_trail()
+	gear_floor.regroup()
+	if map_data.has("spire_floor"):
+		gear_floor.arrive(self)
+	_latch_overlapping_pads()
+	_update_camera()
+	AudioManager.play_music(str(map_data.get("song", "town")))
+	secret.setup(self)
+	if is_instance_valid(ambient):
+		ambient.configure(new_map_id, map_data, rows)
+	queue_redraw()
+
+
+func _bind_map_tiles() -> void:
+	## Tiles, geometry, cave water and the SNES asset sheet for map_data (no gameplay side effects).
 	rows = map_data.get("rows", [])
 	map_w = int(map_data.get("width", 32))
 	map_h = int(map_data.get("height", 28))
 	border_tile = str(map_data.get("border_tile", "T"))
+	invalidate_geometry_cache()
+	if map_data.has("cave_floor"):
+		_ensure_geometry_cache()
 
 	if is_instance_valid(cave_water):
 		cave_water.free()
-	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor")) and "~" in "".join(rows):
+	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("reliquary_floor") or map_data.has("mine_floor")) and "~" in "".join(rows):
 		cave_water = load("res://scripts/cave_water.gd").new()
 		add_child(cave_water)
 		cave_water.configure(rows, map_w, map_h)
 	# Bind exported SNES tile sheet & tile indices from assets/maps.json if present
-	asset_map = {} if map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor") else DataStore.get_asset_map(new_map_id)
+	asset_map = {} if map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("reliquary_floor") or map_data.has("mine_floor") or map_data.has("spire_floor") else DataStore.get_asset_map(GameState.map_id)
 	asset_tiles = asset_map.get("tiles", [])
 	asset_sheet = str(asset_map.get("sheet", ""))
 	asset_cols = int(asset_map.get("sheet_columns", 16))
@@ -92,26 +204,16 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 			asset_grass_idx = int(asset_tiles[9][14])
 		asset_border_idx = int(asset_tiles[0][0])
 
-	if spawn_px.x >= 0.0 and spawn_px.y >= 0.0:
-		GameState.px = spawn_px.x
-		GameState.py = spawn_px.y
-	if map_data.has("spawn_face") and spawn_px == Vector2(float(map_data.get("spawn_px", [-1, -1])[0]), float(map_data.get("spawn_px", [-1, -1])[1])):
-		GameState.face = int(map_data["spawn_face"])
-	# Saves from before the source crystal relocation can overlap its new feet.
-	if GameState.map_id == "mine_e" and not can_stand(GameState.px, GameState.py):
-		GameState.px = 28.0
-		GameState.py = 95.0
-	# The expanded cave retains its old map ID. Move only invalid old-save
-	# positions to this floor's safe arrival; retain quest/inventory flags.
-	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor")) and not can_stand(GameState.px, GameState.py):
-		var safe: Array = map_data["spawn_px"]
-		GameState.px = float(safe[0])
-		GameState.py = float(safe[1])
-	_rescue_if_trapped_in_forest()
-	GameState.reset_trail()
-	_latch_overlapping_pads()
+
+func rebind_after_debug_room(map_id: String) -> void:
+	## Debug Room exit: show the original map again WITHOUT load_map's side effects. Field foes, the Spire room and its
+	## timers, the follower trail, latched pads, the secret island state and the music all stay exactly as they were.
+	map_data = _playable_map(map_id)
+	GameState.map_id = map_id
+	_bind_map_tiles()
+	if is_instance_valid(ambient):
+		ambient.configure(map_id, map_data, rows) # clouds/birds back on for outdoor maps (the room had none)
 	_update_camera()
-	AudioManager.play_music(str(map_data.get("song", "town")))
 	queue_redraw()
 
 
@@ -157,6 +259,8 @@ func _pad_when_ok(pad: Dictionary) -> bool:
 		return GameState.waterys_joined
 	if expr == "gamersnacks_joined":
 		return GameState.gamersnacks_joined
+	if expr.begins_with("flag:"):
+		return GameState.flags.has(expr.substr(5))
 	if expr.begins_with("qstate=="):
 		return GameState.qstate == int(expr.substr(8))
 	if expr.begins_with("qstate>="):
@@ -185,23 +289,41 @@ func _tile_char(tx: int, ty: int) -> String:
 	if tx >= row.length():
 		return border_tile
 	var ch := row.substr(tx, 1)
-	if GameState.map_id == "forest_b" and ch == "V" and GameState.gate_open:
+	return terrain_char(GameState.map_id, ch)
+
+
+# The lens checks the destination without loading it or mutating the active map.
+static func terrain_char(mid: String, ch: String) -> String:
+	if mid == "secret_loft" and ch == "O" and GameState.flags.has("ISLE_OARS"):
 		return "."
-	if GameState.map_id == "mine_e" and ch == "W" and GameState.flags.has("MELTED"):
+	if mid == "forest_b" and ch == "V" and GameState.gate_open:
+		return "."
+	if mid == "mine_e" and ch == "W" and GameState.flags.has("MELTED"):
 		return "_"
-	if GameState.map_id == "buried_ruins" and ch == "G" and GameState.flags.has("GOLEM"):
+	if mid == "buried_ruins" and ch == "G" and GameState.flags.has("GOLEM"):
 		return "_"
-	var gate_flags := {"hollow_b2":{"G":"RIDDLE","J":"ROOTGATE"},"deep_hollow":{"E":"EXEC","G":"CDOOR"},"snowstorm_tower":{"G":"GATE1"},"tower_2f":{"G":"SW_A","J":"SW_B"},"tower_3f":{"G":"PASSWORD"}}
-	var map_gates: Dictionary = gate_flags.get(GameState.map_id,{})
+	if not GATE_FLAGS.has(mid): return ch
+	var map_gates: Dictionary = GATE_FLAGS[mid]
 	if map_gates.has(ch) and GameState.flags.has(map_gates[ch]):
-		if GameState.map_id in ["deep_hollow","hollow_b2"]: return "_"
-		return "y" if GameState.map_id=="tower_2f" else "m"
+		if mid in ["deep_hollow","hollow_b2","locked_shrine"]: return "_"
+		return "y" if mid=="tower_2f" else "m"
 	return ch
+
+
+func _raw_tile_char(tx: int, ty: int) -> String:
+	if tx < 0 or ty < 0 or tx >= map_w or ty >= map_h:
+		return border_tile
+	var row := str(rows[ty])
+	if tx >= row.length():
+		return border_tile
+	return row.substr(tx, 1)
 
 
 func _solid_tile(tx: int, ty: int) -> bool:
 	if tx < 0 or ty < 0 or tx >= map_w or ty >= map_h:
 		return true
+	if map_data.has("spire_floor"):
+		return spire_room.is_tile_solid_for_era(_raw_tile_char(tx, ty), Vector2i(tx, ty), Vector2i(feet_tile_x(), feet_tile_y()))
 	return DataStore.is_tile_solid(_tile_char(tx, ty))
 
 
@@ -293,12 +415,12 @@ func _update_camera() -> void:
 	if world_w <= VIEW_W:
 		cx = -(VIEW_W - world_w) * 0.5
 	else:
-		cx = clampf(GameState.px + 8.0 - VIEW_W * 0.5, 0.0, world_w - VIEW_W)
+		cx = clampf(gear_floor.visual().x + 8.0 - VIEW_W * 0.5, 0.0, world_w - VIEW_W)
 	var cy: float
 	if world_h <= VIEW_H:
 		cy = -(VIEW_H - world_h) * 0.5
 	else:
-		cy = clampf(GameState.py + 8.0 - VIEW_H * 0.5, 0.0, world_h - VIEW_H)
+		cy = clampf(gear_floor.visual().y + 8.0 - VIEW_H * 0.5, 0.0, world_h - VIEW_H)
 	cam_offset = Vector2(floorf(cx), floorf(cy))
 
 
@@ -306,6 +428,8 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	anim_t += delta
+	lens.tick(delta)
+	secret.tick(self,delta)
 	if run_cool > 0.0:
 		run_cool = maxf(0.0, run_cool - delta)
 	if paused or in_battle:
@@ -318,23 +442,88 @@ func _process(delta: float) -> void:
 		open_start_menu.emit()
 		return
 
+	if map_data.has("spire_floor"):
+		spire_room.tick(delta)
+		if Input.is_action_just_pressed("era_shift") and Engine.get_process_frames() - _paused_frame > 1:
+			spire_room.try_era_shift(self, -1, 1)
+			queue_redraw()
+			return
+		if Input.is_action_just_pressed("era_shift_prev") and Engine.get_process_frames() - _paused_frame > 1:
+			spire_room.try_era_shift(self, -1, -1)
+			queue_redraw()
+			return
+
+	elif Engine.get_process_frames() - _paused_frame > 1 and GameState.flags.has("HORIZON_LENS"):
+		if Input.is_action_just_pressed("era_shift") or Input.is_action_just_pressed("era_shift_prev"):
+			lens.shift(self, 1 if Input.is_action_just_pressed("era_shift") else -1)
+			return
+
 	var vx := Input.get_axis("move_left", "move_right")
 	var vy := Input.get_axis("move_up", "move_down")
 	moving = false
-	var step := WALK_SPEED * delta
-	var hold_x := absf(vx) > 0.2
-	var hold_y := absf(vy) > 0.2
-	if hold_x:
-		_step_x(signf(vx) * step, hold_y)
-		GameState.face = 2 if vx < 0.0 else 3
+	var step := minf(4.0, 76.0*delta) if secret.here() else WALK_SPEED * delta
+	var puzzle := map_data.has("spire_floor") and spire_room.has_puzzle
+	if puzzle and (gear_floor.needs_step(self, Vector2(vx, vy)) or gear_floor.remaining > 0):
+		if Input.is_action_just_pressed("confirm") and Engine.get_process_frames() - _paused_frame > 1:
+			try_interact()
+			queue_redraw()
+			return
+		moving = gear_floor.travel(self,vx,vy,delta)
+		if paused: return
+	elif map_data.has("spire_floor") and spire_room.sliding:
+		var sdx := float(spire_room.slide_dir.x) * step * 1.15
+		var sdy := float(spire_room.slide_dir.y) * step * 1.15
+		var prev_p := Vector2(GameState.px, GameState.py)
+		if sdx != 0.0:
+			_step_x(sdx, true)
+		if sdy != 0.0:
+			_step_y(sdy, true)
+		var cur_t := Vector2i(feet_tile_x(), feet_tile_y())
+		if Vector2(GameState.px, GameState.py).distance_to(prev_p) < 0.05 or not spire_room.is_ice_tile(_raw_tile_char(cur_t.x, cur_t.y), cur_t):
+			# Land at the centre along the slide axis, clear of the bank on turns.
+			var landing := spire_room.cell_center_px(spire_room.hero_cell(self))
+			if sdx != 0 and can_stand(landing.x, GameState.py):
+				GameState.px = landing.x
+			if sdy != 0 and can_stand(GameState.px, landing.y):
+				GameState.py = landing.y
+			spire_room.sliding = false
+			spire_room.slide_dir = Vector2i.ZERO
 		moving = true
-	if hold_y:
-		_step_y(signf(vy) * step, hold_x)
-		if not hold_x:
-			GameState.face = 1 if vy < 0.0 else 0
-		moving = true
+	else:
+		var hold_x := absf(vx) > 0.2
+		var hold_y := absf(vy) > 0.2
+		if hold_x:
+			var before_x := GameState.px
+			_step_x(signf(vx) * step, hold_y)
+			GameState.face = 2 if vx < 0.0 else 3
+			moving = true
+			if map_data.has("spire_floor") and absf(GameState.px - before_x) < 0.05:
+				var dx_i := -1 if vx < 0.0 else 1
+				if spire_room.try_push_block(self, Vector2i(feet_tile_x() + dx_i, feet_tile_y()), Vector2i(dx_i, 0)):
+					_step_x(signf(vx) * step, hold_y)
+		if hold_y:
+			var before_y := GameState.py
+			_step_y(signf(vy) * step, hold_x)
+			if not hold_x:
+				GameState.face = 1 if vy < 0.0 else 0
+			moving = true
+			if map_data.has("spire_floor") and absf(GameState.py - before_y) < 0.05:
+				var dy_i := -1 if vy < 0.0 else 1
+				if spire_room.try_push_block(self, Vector2i(feet_tile_x(), feet_tile_y() + dy_i), Vector2i(0, dy_i)):
+					_step_y(signf(vy) * step, hold_x)
+		if map_data.has("spire_floor") and moving:
+			var ft := Vector2i(feet_tile_x(), feet_tile_y())
+			if spire_room.is_ice_tile(_raw_tile_char(ft.x, ft.y), ft):
+				var sd := Vector2i(-1 if vx < -0.2 else (1 if vx > 0.2 else 0), -1 if vy < -0.2 else (1 if vy > 0.2 else 0))
+				if sd.x != 0 and sd.y != 0:
+					sd.y = 0
+				if sd != Vector2i.ZERO:
+					spire_room.sliding = true
+					spire_room.slide_dir = sd
 
-	if moving:
+	if puzzle:
+		gear_floor.record(spire_room.cell_scale * 8.0)
+	elif moving:
 		GameState.push_trail(Vector2(GameState.px, GameState.py))
 
 	_update_camera()
@@ -349,6 +538,16 @@ func _process(delta: float) -> void:
 
 
 func check_world_events() -> void:
+	if secret.here():
+		secret.events(self)
+		return
+	if GameState.coldmountain_enabled and GameState.map_id=="town_a" and GameState.flags.has("ISLE_LANDED") and GameState.waterys_joined:
+		if GameState.qstate==0:
+			trigger_scenes.emit(["isle_town","q59001_a","q59001_b","q59001_c"],"waterys_intro_done")
+			return
+		if GameState.qstate==3:
+			trigger_scenes.emit(["q59001_turnin"],"coat_pick")
+			return
 	if map_data.get("era","")=="past" and not GameState.flags.has("PAST_ARRIVED"):
 		if GameState.map_id=="ow_past":
 			trigger_scenes.emit(["past_arrive"],"past_arrived")
@@ -373,6 +572,12 @@ func check_world_events() -> void:
 			trigger_scenes.emit(["mine_lit"], "")
 			return
 
+	if map_data.has("spire_floor"):
+		var pickup_scene := spire_room.check_pickups(self)
+		if not pickup_scene.is_empty():
+			trigger_scenes.emit([pickup_scene], "")
+			return
+
 	# BIG walk-on transition pads, ladders, and road exits (no Confirm press, no bounce-back loop)
 	var feet := _hero_feet_rect()
 	for pad in map_data.get("pads", []):
@@ -386,7 +591,10 @@ func check_world_events() -> void:
 		if not once_flag.is_empty() and GameState.flags.has(once_flag):
 			continue
 		if _latched_pads.has(pid):
-			continue
+			# The last action can be a shift while standing on the stairs (Foyer and Archive).
+			# Keep locked prompts latched until the puzzle actually becomes solved.
+			if not (pad.get("is_spire_stairs", false) and spire_room.is_goal_cell(spire_room.hero_cell(self))):
+				continue
 		if not _pad_when_ok(pad):
 			_latched_pads[pid] = true
 			if pad.has("locked_scene"):
@@ -394,6 +602,9 @@ func check_world_events() -> void:
 				return
 			continue
 		_latched_pads[pid] = true
+		if str(pad.get("kind", "")) == "debug_room":
+			debug_room_action.emit(str(pad.get("action", "")))
+			return
 		var p_interact := str(pad.get("interaction", ""))
 		if p_interact == "portal_door":
 			if not GameState.flags.has("FOREMAN"):
@@ -407,6 +618,18 @@ func check_world_events() -> void:
 			return
 		var kind := str(pad.get("kind", "pad"))
 		if kind == "transition" or kind == "ladder":
+			if bool(pad.get("is_spire_stairs", false)) and spire_room.has_puzzle:
+				var sready := spire_room.is_stairs_ready(self)
+				if not bool(sready.get("ready", false)):
+					if str(sready.get("reason", "")) == "spire_key_needed":
+						trigger_scenes.emit(["spire_key_needed"], "")
+					return
+			if pad.has("requires_flag") and not GameState.flags.has(str(pad["requires_flag"])):
+				trigger_scenes.emit([str(pad.get("locked_scene", "spire_boss_locked"))], "")
+				return
+			if bool(pad.get("requires_spire_key", false)) and not GameState.spire.has_key(str(pad.get("floor_key_id", GameState.map_id))):
+				trigger_scenes.emit(["spire_key_needed"], "")
+				return
 			if pad.has("guard_slot"):
 				for foe in map_data.get("foes",[]):
 					if int(foe.slot)==int(pad.guard_slot) and not _cave_foe_cleared(foe):
@@ -418,7 +641,9 @@ func check_world_events() -> void:
 			var sp: Array = pad.get("spawn_px", [8, 76])
 			AudioManager.play_sfx("door")
 			load_map(target_map, Vector2(float(sp[0]), float(sp[1])))
-			GameState.save_game()
+			# Spire rule (DESIGN §1): Rest & saves ONLY on F5, F10, and Base Lobby (no auto-save on puzzle floors!)
+			if not (target_map.begins_with("spire_f") and not target_map.ends_with("_arena")):
+				GameState.save_game()
 			return
 		elif pad.has("scene"):
 			trigger_scenes.emit([str(pad["scene"])], str(pad.get("action", "")))
@@ -431,7 +656,11 @@ func check_world_events() -> void:
 			if _cave_foe_cleared(foe):
 				continue
 			var fp := _foe_patrol_pos(foe)
-			if _near(fp, 12.0):
+			# A Spire encounter only triggers inside its cell, never while
+			# gliding or sliding through a neighbouring puzzle action.
+			if map_data.has("spire_room") and (spire_room.sliding or gear_floor.remaining > 0):
+				continue
+			if _near(fp, 8.0 if map_data.has("spire_room") else 12.0):
 				var ex0 := (maxf(0.0, fp.x - 28.0)) if (fp.x < GameState.px) else (fp.x + 28.0)
 				var group: Array = foe.get("group", [])
 				start_battle.emit(str(foe.get("enemy", "mossling")), slot, Vector2(ex0, fp.y), group)
@@ -440,6 +669,9 @@ func check_world_events() -> void:
 	# Story bosses / mini-bosses (proximity trigger -> intro scene -> no-run boss fight, exact SNES main.c:1540!)
 	if run_cool <= 0.0:
 		for boss in map_data.get("bosses", []):
+			var wflag := str(boss.get("when_flag", ""))
+			if not wflag.is_empty() and not GameState.flags.has(wflag):
+				continue
 			var bflag := str(boss.get("flag", ""))
 			if not bflag.is_empty() and GameState.flags.has(bflag):
 				continue
@@ -471,7 +703,20 @@ func check_world_events() -> void:
 				return
 
 
+func _room_variant() -> String:
+	var flag := str(map_data.get("display_flag",""))
+	return GameState.map_id + ("_after" if not flag.is_empty() and GameState.flags.has(flag) else "")
+
 func try_interact() -> bool:
+	if gear_floor.remaining > 0:
+		gear_floor.regroup()
+		_update_camera()
+	if map_data.has("display_flag") and _hero_feet_rect().grow(15).intersects(Rect2(112,80,32,8)):
+		trigger_scenes.emit([_room_variant()], "")
+		return true
+	if secret.here(): return secret.interact(self)
+	if map_data.has("debug_room"):
+		return _debug_room_interact()
 	var hxc := GameState.px + 8.0
 	var hyc := GameState.py + 13.0
 
@@ -483,7 +728,10 @@ func try_interact() -> bool:
 		var np := _entity_px(npc)
 		if interact_kind == "waterys":
 			if _near(np, 26.0):
-				if GameState.qstate == 0:
+				if not GameState.coldmountain_enabled:
+					# Pre-island saves still need to recruit the healer.
+					trigger_scenes.emit(["waterys_join"], "waterys_joined")
+				elif GameState.qstate == 0:
 					trigger_scenes.emit(["q59001_a", "q59001_b", "q59001_c"], "waterys_intro_done")
 				elif GameState.qstate == 3:
 					trigger_scenes.emit(["q59001_turnin"], "coat_pick")
@@ -516,6 +764,8 @@ func try_interact() -> bool:
 					_talk_past(interact_kind.trim_prefix("past:"))
 				elif interact_kind.begins_with("future:"):
 					_talk_future(interact_kind.trim_prefix("future:"))
+				elif interact_kind == "scene" and npc.id == "pip":
+					trigger_scenes.emit(["pip_lookout","pip_hello"], "pip_hint")
 				elif interact_kind == "pip":
 					trigger_scenes.emit(["pip_hello"], "pip_hint")
 				elif interact_kind == "tuck":
@@ -552,6 +802,22 @@ func try_interact() -> bool:
 						trigger_scenes.emit(["akhir_hello"], "akhir_main")
 					else:
 						trigger_scenes.emit([], "akhir_main")
+				elif interact_kind == "spire_elevator":
+					if GameState.flags.has("SPIRE_F10_BOSS") or GameState.spire.unlocked_wing > 0:
+						trigger_scenes.emit(["spire_elevator_hello"], "spire_elevator")
+					else:
+						trigger_scenes.emit(["spire_elevator_locked"], "")
+				elif interact_kind == "spire_exchange":
+					trigger_scenes.emit([], "spire_exchange")
+				elif interact_kind == "last_tester_f25":
+					GameState.flags["SPIRE_TESTER_F25"] = true
+					trigger_scenes.emit(["tester25_after" if GameState.flags.has("SPIRE_F25_BOSS") else "tester25_intro"], "")
+				elif interact_kind == "last_tester_f5":
+					GameState.flags["SPIRE_TESTER_F5"] = true
+					trigger_scenes.emit(["spire_tester_f5_after" if GameState.flags.has("SPIRE_F5_BOSS") else "spire_tester_f5_intro"], "")
+				elif interact_kind == "last_tester_f15":
+					GameState.flags["SPIRE_TESTER_F15"] = true
+					trigger_scenes.emit(["spire_tester_f15_after" if GameState.flags.has("SPIRE_F15_BOSS") else "spire_tester_f15_intro"], "")
 				else:
 					trigger_scenes.emit([str(npc.get("scene", "nothing"))], "")
 				return true
@@ -569,11 +835,31 @@ func try_interact() -> bool:
 				_open_chest(chest)
 			return true
 
+	# 2.5 Spire puzzle objects (switches, seeds, chests, mirrors, blocks, brazier) before signs!
+	if map_data.has("spire_floor"):
+		var sbx := feet_tile_x()
+		var sby := feet_tile_y()
+		match GameState.face:
+			0: sby += 1
+			1: sby -= 1
+			2: sbx -= 1
+			3: sbx += 1
+		var sres_hi := spire_room.try_interact(self, Vector2i(sbx, sby), false)
+		if bool(sres_hi.get("handled", false)):
+			invalidate_geometry_cache()
+			var ssc_hi := str(sres_hi.get("scene", ""))
+			if not ssc_hi.is_empty():
+				trigger_scenes.emit([ssc_hi], str(sres_hi.get("action", "")))
+			return true
+
 	# 3. Signs
 	for sign_obj in map_data.get("signs", []):
 		var sp := Vector2(float(sign_obj["px"][0]), float(sign_obj["px"][1])) if sign_obj.has("px") else Vector2(float(sign_obj["tile"][0]) * 8.0, float(sign_obj["tile"][1]) * 8.0)
 		if _near(sp, 22.0):
-			trigger_scenes.emit([str(sign_obj.get("scene", "hub_sign2"))], "")
+			var scene := str(sign_obj.get("scene", "hub_sign2"))
+			if sign_obj.has("after_flag") and GameState.flags.has(sign_obj.after_flag):
+				scene = sign_obj.after_scene
+			trigger_scenes.emit([scene], "")
 			return true
 
 	if GameState.map_id == "buried_ruins" and not GameState.flags.has("GOLEM") and _near(Vector2(168,104),22):
@@ -585,7 +871,7 @@ func try_interact() -> bool:
 		var vg: Dictionary = map_data["vine_gate"]
 		var vpos := Vector2(float(vg["center_px"][0]), float(vg["center_px"][1]))
 		if _near(vpos, float(vg.get("radius", 34.0))):
-			if GameState.qstate < 1:
+			if GameState.coldmountain_enabled and GameState.qstate < 1:
 				trigger_scenes.emit(["gate_locked"], "")
 			else:
 				var gate_scene := str(DataStore.get_class_data(GameState.hero_class).get("gate_scene", "gate_mage"))
@@ -601,6 +887,13 @@ func try_interact() -> bool:
 		2: bx -= 1
 		3: bx += 1
 	var ch := _tile_char(bx, by)
+	if map_data.has("spire_floor"):
+		var sres := spire_room.try_interact(self, Vector2i(bx, by))
+		if bool(sres.get("handled", false)):
+			var ssc := str(sres.get("scene", ""))
+			if not ssc.is_empty():
+				trigger_scenes.emit([ssc], str(sres.get("action", "")))
+			return true
 	if GameState.face == 1 and ch != "D" and ch != "W" and ch != "Y":
 		var ch2 := _tile_char(bx, by - 1)
 		if ch2 == "D" or ch2 == "W" or ch2 == "Y":
@@ -619,10 +912,29 @@ func try_interact() -> bool:
 		return true
 	if map_data.get("era","")=="future":
 		if ch=="Y" and GameState.map_id=="locked_shrine":
-			trigger_scenes.emit(["altar_future_warm" if GameState.flags.has("EXEC") else "altar_future"],"")
+			if GameState.flags.has("AKHIR_TAPER") and not GameState.flags.has("LOCKED_SHRINE_OPEN"):
+				trigger_scenes.emit(["locked_shrine_unlock"], "unlock_locked_shrine")
+			elif GameState.flags.has("CINDERKEEPER"):
+				GameState.heal_all()
+				GameState.save_game()
+				AudioManager.play_sfx("heal")
+				trigger_scenes.emit(["altar_future_brazier"], "")
+			else:
+				trigger_scenes.emit(["altar_future_warm" if GameState.flags.has("EXEC") else "altar_future"],"")
+			return true
+		if ch=="Y" and GameState.map_id=="locked_shrine_b4":
+			if GameState.flags.has("CINDERKEEPER"):
+				GameState.heal_all()
+				GameState.save_game()
+				AudioManager.play_sfx("heal")
+				trigger_scenes.emit(["reliquary_brazier_warm"], "")
+			else:
+				trigger_scenes.emit(["reliquary_brazier_cold"], "")
 			return true
 		if ch in ["G","J"]:
-			if GameState.map_id=="snowstorm_tower":
+			if GameState.map_id=="locked_shrine":
+				trigger_scenes.emit(["locked_shrine_unlock" if GameState.flags.has("AKHIR_TAPER") else "altar_future"], "unlock_locked_shrine" if GameState.flags.has("AKHIR_TAPER") else "")
+			elif GameState.map_id=="snowstorm_tower":
 				trigger_scenes.emit(["tower_gate_swipe" if GameState.flags.has("HRSHADE") else "tower_gate_locked"],"future_flag:GATE1" if GameState.flags.has("HRSHADE") else "")
 			else:
 				trigger_scenes.emit(["look_paywall" if GameState.map_id=="buried_ruins" else ("look_server_door" if GameState.map_id=="tower_3f" else "look_laser")],"")
@@ -651,6 +963,10 @@ func try_interact() -> bool:
 	for door in map_data.get("doors", []):
 		var dt: Array = door.get("tile", [-1, -1])
 		if int(dt[0]) == bx and int(dt[1]) == by:
+			if door.get("action") == "enter":
+				load_map(door.target, Vector2(120,125))
+				GameState.save_game()
+				return true
 			if str(door.get("action", "")) == "rest_house":
 				load_map("tea_house", Vector2(116, 127))
 				GameState.save_game()
@@ -702,6 +1018,10 @@ func _open_chest(chest: Dictionary) -> void:
 		var amount := int(chest.get("gold", chest.get("amount", 0)))
 		GameState.gold = mini(9999, GameState.gold + amount)
 		lines.append("%d gold." % amount)
+	elif kind == "shards":
+		var samount := int(chest.get("amount", 10))
+		GameState.spire.add_shards(samount)
+		lines.append("%d Spire Shards!" % samount)
 	elif kind == "flag":
 		var fkey := str(chest.get("flag", ""))
 		if not fkey.is_empty():
@@ -712,7 +1032,59 @@ func _open_chest(chest: Dictionary) -> void:
 
 
 func _cave_foe_cleared(foe: Dictionary) -> bool:
+	# A crate pushed off the witness route takes priority over an optional foe.
+	if map_data.has("spire_room") and foe.has("px"):
+		var cell := Vector2i(int(foe.px[0])/16, (int(foe.px[1])+5)/16)
+		if spire_room.block_at_cell(cell) >= 0:
+			return true
 	return GameState.foes_dead.has(int(foe.get("slot",0))) or (foe.has("guard_flag") and (GameState.flags.has(str(foe.guard_flag)) or GameState.flags.has(str(foe.get("guard_clear_boss","KINGBAT")))))
+
+
+func _foe_anim_frame(slot: int) -> int:
+	## Walk frame of a field foe: 6 frames a second, offset per slot so a group does not step in unison.
+	## Old 1- and 2-frame sheets wrap it with posmod in AssetStore.get_v2_foe_frame.
+	return int(anim_t * 6.0) + slot
+
+
+func _foe_blinks(slot: int) -> bool:
+	## A short blink about every 3.4 s, offset per slot.
+	return fmod(anim_t + float(slot) * 1.3, 3.4) < 0.14
+
+
+func _foe_faces_right(foe: Dictionary) -> bool:
+	## A patrolling foe faces the way it walks (_foe_patrol_pos: right on the first half of its 32-step loop);
+	## a stationary one faces the hero.
+	if bool(foe.get("stationary", false)):
+		return float(GameState.px) > _entity_px(foe).x
+	var slot := int(foe.get("slot", 0))
+	return fmod(anim_t * 15.0 + float(slot * 7), 32.0) < 16.0
+
+
+func _foe_shadow(enemy_key: String, foot: Vector2, legacy: Rect2) -> Rect2:
+	## Field sheets size their shadow from the manifest and centre it under the feet; old art keeps its rectangle.
+	var meta := AssetStore.get_v2_foe_field_meta(enemy_key)
+	if meta.is_empty():
+		return legacy
+	var w := float(meta.get("shadow_w", 30))
+	return Rect2(foot.x - w * 0.5, foot.y - 5.0, w, 11.0)
+
+
+func _field_foe_drawable(enemy_key: String, foot: Vector2, slot: int, facing_right: bool) -> Dictionary:
+	## A foe or boss that has a field sheet (field/<key>.png): walk frame, facing row, blink, feet on the manifest
+	## anchor, manifest-sized shadow. Empty when the key only has old art, so the caller keeps drawing it the old way.
+	if AssetStore.get_v2_foe_field_meta(enemy_key).is_empty():
+		return {}
+	var tex := AssetStore.get_v2_foe_frame(enemy_key, _foe_anim_frame(slot), facing_right, _foe_blinks(slot))
+	if tex == null:
+		return {}
+	var anc := AssetStore.get_v2_foe_foot(enemy_key, tex)
+	return {"y": foot.y, "pos": foot - anc, "size": Vector2(tex.get_width(), tex.get_height()), "tex": tex,
+		"shadow": _foe_shadow(enemy_key, foot, Rect2())}
+
+
+func _boss_faces_right(boss: Dictionary) -> bool:
+	## Bosses stand still and face the hero.
+	return float(GameState.px) > _entity_px(boss).x
 
 
 func _foe_patrol_pos(foe: Dictionary) -> Vector2:
@@ -783,18 +1155,27 @@ func _wing_tile_idx(tx: int, ty: int) -> int:
 
 
 func _draw() -> void:
+	if secret.here():
+		secret.draw(self)
+		lens.draw(self)
+		return
 	last_portal_screen_pos = Vector2.ZERO
 	if rows.is_empty():
 		return
+	if map_data.has("debug_room"):
+		preload("res://scripts/debug_room_draw.gd").draw_world(self)
+		return
 	if _use_v2_world():
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		if map_data.has("mine_floor"):
+		if map_data.has("spire_floor"):
+			load("res://scripts/spire_draw.gd").draw_world(self)
+		elif map_data.has("mine_floor"):
 			preload("res://scripts/mine_expansion.gd").draw(self)
 		elif GameState.map_id in ["ow_present", "ow_future", "ow_past"]:
 			_draw_overworld_v2()
 		elif GameState.map_id in ["hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"]:
 			_draw_era_local_v2()
-		elif GameState.map_id == "tea_house":
+		elif map_data.get("indoor",false) or GameState.map_id in ["tea_house", "smithy", "pip_house"]:
 			_draw_tea_house_v2()
 		elif GameState.map_id == "forest_b":
 			_draw_forest_b_v2()
@@ -802,6 +1183,8 @@ func _draw() -> void:
 			_draw_ruins_c_v2()
 		elif GameState.map_id == "coast_g":
 			_draw_coast_g_v2()
+		elif map_data.has("reliquary_floor"):
+			load("res://scripts/frozen_reliquary_draw.gd").draw_world(self)
 		elif map_data.has("shrine_floor"):
 			load("res://scripts/shrine_expansion_draw.gd").draw_world(self)
 		elif GameState.map_id == "shrine_f":
@@ -812,11 +1195,13 @@ func _draw() -> void:
 			_draw_dungeon_v2()
 		else:
 			_draw_town_a_v2()
+		lens.draw(self)
 		return
 	# Classic SNES mode renders at exact 2x integer pixel scale on the 768x432 base viewport
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(2.0, 2.0))
 	_draw_classic()
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	lens.draw(self)
 
 
 func _is_v2_path_tile(tx: int, ty: int) -> bool:
@@ -827,6 +1212,11 @@ func _is_v2_path_tile(tx: int, ty: int) -> bool:
 		return false
 	var ch := str(rows[ty]).substr(tx, 1)
 	return ch == "=" or ch == "D"
+
+
+func _show_sparkle(spk: Dictionary) -> bool:
+	if spk.get("id") == "waterys_hint" and not GameState.coldmountain_enabled: return false
+	return spk.get("show_when", "") != "qstate==0" or GameState.qstate == 0
 
 
 func _draw_town_a_v2() -> void:
@@ -920,7 +1310,7 @@ func _draw_town_a_v2() -> void:
 			continue # arrival/finale are invisible story triggers, not travel pads
 		var pr := _pad_rect_px(pad)
 		var center := (pr.position + pr.size * 0.5) * S + Vector2(ox, oy)
-		if pid == "tea_house_door":
+		if pid in ["tea_house_door", "smithy_door", "pip_house_door"]:
 			continue # Door art is on the house; no duplicate overworld stone.
 		if pid == "town_east_road":
 			# Plant in-world east trailhead signpost on the grassy verge just north of the east road
@@ -952,6 +1342,9 @@ func _draw_town_a_v2() -> void:
 		var anchor2 := Vector2(22.5 * 16.0 + ox, 116.0 + oy)
 		drawables.append({"y": 102.0 + oy, "pos": anchor2 - Vector2(88.0, 124.0), "size": Vector2(176.0, 128.0), "tex": h2_tex, "shadow": Rect2(anchor2.x - 64.0, anchor2.y - 16.0, 192.0, 40.0)})
 
+	var cottage := AssetStore.get_v2_tex("house/lookout.png")
+	if cottage:
+		drawables.append({"y":353.0+oy,"pos":Vector2(96+ox,264+oy),"size":Vector2(112,96),"tex":cottage})
 	# In-world wooden east trailhead signpost pointing along the east road to Mossback Woods
 	if east_sign_pos != Vector2.ZERO:
 		var etex := AssetStore.get_v2_east_signpost_tex()
@@ -1072,7 +1465,7 @@ func _draw_town_a_v2() -> void:
 	# Sparkle hint (qstate == 0)
 	var spk_tex := AssetStore.get_prop_sprite("sparkle", int(anim_t * 4.0) % 2)
 	for spk in map_data.get("sparkles", []):
-		if str(spk.get("show_when", "")) == "qstate==0" and GameState.qstate != 0:
+		if not _show_sparkle(spk):
 			continue
 		var pos := Vector2(float(spk["px"][0]), float(spk["px"][1])) * S + Vector2(ox, oy)
 		drawables.append({"y": pos.y + 16.0, "pos": pos, "size": Vector2(32.0, 32.0), "tex": spk_tex})
@@ -1110,9 +1503,11 @@ func _append_party_v2(drawables: Array, ox: float, oy: float, hide_dog: bool) ->
 	const S := 2.0
 	var walk_step := int(anim_t * 7.0) % 4
 	var slot_k := 1
-	if GameState.waterys_joined:
+	var puzzle := map_data.has("spire_floor") and spire_room.has_puzzle
+	var slots := gear_floor.visible_slots(spire_room) if puzzle else 3
+	if GameState.waterys_joined and slot_k <= slots:
 		var widx := mini(GameState.trail.size() - 1, 6 * slot_k)
-		var wpos := (GameState.trail[widx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)) * S + Vector2(ox, oy)
+		var wpos := (gear_floor.follower(spire_room, slot_k) if puzzle else GameState.trail[widx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)) * S + Vector2(ox, oy)
 		var wfoot := wpos + Vector2(16.0, 30.0)
 		var wtex := AssetStore.get_v2_char_frame("waterys", GameState.face, walk_step, moving)
 		var wsz := Vector2(48.0, 64.0)
@@ -1123,22 +1518,22 @@ func _append_party_v2(drawables: Array, ox: float, oy: float, hide_dog: bool) ->
 			wanc = Vector2(16.0, 60.0)
 		drawables.append({"y": wfoot.y - 0.6, "pos": wfoot - wanc, "size": wsz, "tex": wtex, "shadow": Rect2(wfoot.x - 10.0, wfoot.y - 6.0, 42.0, 16.0)})
 		slot_k += 1
-	if GameState.gamersnacks_joined:
+	if (GameState.warlock_joined() or GameState.gamersnacks_joined) and slot_k <= slots:
 		var gidx := mini(GameState.trail.size() - 1, 6 * slot_k)
-		var gpos := (GameState.trail[gidx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)) * S + Vector2(ox, oy)
+		var gpos := (gear_floor.follower(spire_room, slot_k) if puzzle else GameState.trail[gidx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)) * S + Vector2(ox, oy)
 		var gfoot := gpos + Vector2(16.0, 30.0)
-		var gtex := AssetStore.get_v2_char_frame("gamer", GameState.face, walk_step, moving)
+		var gtex := AssetStore.get_v2_char_frame("warlock" if GameState.warlock_joined() else "gamer", GameState.face, walk_step, moving)
 		var gsz := Vector2(48.0, 64.0)
 		var ganc := Vector2(24.0, 60.0)
 		if gtex == null:
-			gtex = AssetStore.get_character_frame("gamer", GameState.face, int(anim_t * 7.0) % 2 if moving else 0)["tex"]
+			gtex = AssetStore.get_character_frame("warlock" if GameState.warlock_joined() else "gamer", GameState.face, int(anim_t * 7.0) % 2 if moving else 0)["tex"]
 			gsz = Vector2(32.0, 64.0)
 			ganc = Vector2(16.0, 60.0)
 		drawables.append({"y": gfoot.y - 0.55, "pos": gfoot - ganc, "size": gsz, "tex": gtex, "shadow": Rect2(gfoot.x - 10.0, gfoot.y - 6.0, 42.0, 16.0)})
 		slot_k += 1
-	if GameState.dog_shown() and not hide_dog:
+	if GameState.dog_shown() and not hide_dog and slot_k <= slots:
 		var idx := mini(GameState.trail.size() - 1, 6 * slot_k + 2)
-		var dpos := (GameState.trail[idx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)) * S + Vector2(ox, oy)
+		var dpos := (gear_floor.follower(spire_room, slot_k) if puzzle else GameState.trail[idx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)) * S + Vector2(ox, oy)
 		var dfoot := dpos + Vector2(16.0, 28.0)
 		var dtex := AssetStore.get_v2_dog_frame(GameState.face, walk_step, moving)
 		var dsz := Vector2(dtex.get_width(), dtex.get_height()) if dtex != null else Vector2(32.0, 32.0)
@@ -1150,7 +1545,7 @@ func _append_party_v2(drawables: Array, ox: float, oy: float, hide_dog: bool) ->
 				dtex = AssetStore.get_flipped(dtex)
 			ddraw_pos = dpos
 		drawables.append({"y": dfoot.y - 0.5, "pos": ddraw_pos, "size": dsz, "tex": dtex, "shadow": Rect2(dfoot.x - 8.0, dfoot.y - 4.0, 32.0, 12.0)})
-	var hpos := Vector2(GameState.px, GameState.py) * S + Vector2(ox, oy)
+	var hpos := gear_floor.visual() * S + Vector2(ox, oy)
 	var hfoot := hpos + Vector2(16.0, 30.0)
 	var role := str(DataStore.get_class_data(GameState.hero_class).get("key", "mage"))
 	var htex := AssetStore.get_v2_char_frame(role, GameState.face, walk_step, moving)
@@ -1396,12 +1791,16 @@ func _draw_forest_b_v2() -> void:
 		var qp: Array = map_data["quest_foe"]["px"]
 		var qpos := Vector2(float(qp[0]), float(qp[1])) * S + Vector2(ox, oy)
 		var qfoot := qpos + Vector2(16.0, 28.0)
-		var bob := 2.0 if (int(anim_t * 4.0) % 2 == 1) else 0.0
-		var mtex := AssetStore.get_v2_foe_frame("mossling", int(anim_t * 4.0) % 2)
+		var qfield := not AssetStore.get_v2_foe_field_meta("mossling").is_empty()
+		# A field sheet animates its own bob; the old 32x32 art is bounced here.
+		var bob := 0.0 if qfield else (2.0 if (int(anim_t * 4.0) % 2 == 1) else 0.0)
+		var qright := float(GameState.px) > float(qp[0])
+		var mtex := AssetStore.get_v2_foe_frame("mossling", _foe_anim_frame(0), qright, _foe_blinks(0))
 		var msz := Vector2(mtex.get_width(), mtex.get_height()) if mtex != null else Vector2(32.0, 32.0)
 		if mtex == null:
 			mtex = AssetStore.get_prop_sprite("mossling", int(anim_t * 4.0) % 2)
-		drawables.append({"y": qfoot.y, "pos": qfoot - Vector2(msz.x * 0.5, msz.y - 4.0 - bob), "size": msz, "tex": mtex, "shadow": Rect2(qfoot.x - 12.0, qfoot.y - 5.0, 36.0, 12.0)})
+		var manc := AssetStore.get_v2_foe_foot("mossling", mtex)
+		drawables.append({"y": qfoot.y, "pos": qfoot - Vector2(manc.x, manc.y - bob), "size": msz, "tex": mtex, "shadow": _foe_shadow("mossling", qfoot, Rect2(qfoot.x - 12.0, qfoot.y - 5.0, 36.0, 12.0))})
 
 	# Patrolling field foes (Mossling & Sprouts)
 	if not in_battle:
@@ -1414,11 +1813,16 @@ func _draw_forest_b_v2() -> void:
 			var fp := _foe_patrol_pos(foe) * S + Vector2(ox, oy)
 			var ffoot := fp + Vector2(16.0, 28.0)
 			var ekey := str(foe.get("enemy", "mossling"))
-			var ftex := AssetStore.get_v2_foe_frame(ekey, int(anim_t * 4.0) % 2)
+			var fdraw := _field_foe_drawable(ekey, ffoot, slot, _foe_faces_right(foe))
+			if not fdraw.is_empty():
+				drawables.append(fdraw)
+				continue
+			var ftex := AssetStore.get_v2_foe_frame(ekey, _foe_anim_frame(slot), _foe_faces_right(foe), _foe_blinks(slot))
 			var fsz := Vector2(ftex.get_width(), ftex.get_height()) if ftex != null else Vector2(32.0, 32.0)
 			if ftex == null:
 				ftex = AssetStore.get_prop_sprite(ekey, int(anim_t * 4.0) % 2)
-			drawables.append({"y": ffoot.y, "pos": ffoot - Vector2(fsz.x * 0.5, fsz.y - 4.0), "size": fsz, "tex": ftex, "shadow": Rect2(ffoot.x - 10.0, ffoot.y - 5.0, 32.0, 11.0)})
+			var fanc := AssetStore.get_v2_foe_foot(ekey, ftex)
+			drawables.append({"y": ffoot.y, "pos": ffoot - fanc, "size": fsz, "tex": ftex, "shadow": _foe_shadow(ekey, ffoot, Rect2(ffoot.x - 10.0, ffoot.y - 5.0, 32.0, 11.0))})
 
 	# Party followers (Waterys -> Gamersnacks -> Coldmountain snake) + Hero
 	_append_party_v2(drawables, ox, oy, false)
@@ -1609,7 +2013,7 @@ func _draw_ruins_c_v2() -> void:
 		drawables.append({"y": foot.y, "pos": foot - anc, "size": nsz, "tex": ntex, "shadow": Rect2(foot.x - 10.0, foot.y - 6.0, 42.0, 16.0)})
 
 	# Two-headed Drazkul at the east sand courtyard finale landmark (legacy 192, 80 -> 80x96 anchor [40, 92]!)
-	if GameState.qstate >= 2:
+	if GameState.coldmountain_enabled and GameState.qstate >= 2:
 		var draz_frame := (int(anim_t * 3.5) % 2) if paused else 0
 		var draz_tex := AssetStore.get_v2_drazkul_frame(draz_frame)
 		if draz_tex != null:
@@ -1633,6 +2037,10 @@ func _draw_ruins_c_v2() -> void:
 			var fp := _foe_patrol_pos(foe) * S + Vector2(ox, oy)
 			var ffoot := fp + Vector2(16.0, 28.0)
 			var ekey := str(foe.get("enemy", "bat"))
+			var fdraw := _field_foe_drawable(ekey, ffoot, slot, _foe_faces_right(foe))
+			if not fdraw.is_empty():
+				drawables.append(fdraw)
+				continue
 			var ftex := AssetStore.get_v2_foe_frame(ekey, int(anim_t * 4.0) % 2)
 			var fsz := Vector2(ftex.get_width(), ftex.get_height()) if ftex != null else Vector2(32.0, 32.0)
 			if ftex == null:
@@ -1783,6 +2191,10 @@ func _draw_coast_g_v2() -> void:
 				continue
 			var bp := _entity_px(boss) * S + Vector2(ox, oy)
 			var bfoot := bp + Vector2(16.0, 30.0)
+			var bdraw := _field_foe_drawable(str(boss.get("enemy", "captain")), bfoot, 0, _boss_faces_right(boss))
+			if not bdraw.is_empty():
+				drawables.append(bdraw)
+				continue
 			var btex := AssetStore.get_v2_foe_frame(str(boss.get("enemy", "captain")), int(anim_t * 4.5) % 2)
 			var bsz := Vector2(btex.get_width(), btex.get_height()) if btex != null else Vector2(48.0, 48.0)
 			var bob := 4.0 * sin(anim_t * 5.0)
@@ -1799,6 +2211,10 @@ func _draw_coast_g_v2() -> void:
 			var fp := _foe_patrol_pos(foe) * S + Vector2(ox, oy)
 			var ffoot := fp + Vector2(16.0, 28.0)
 			var ekey := str(foe.get("enemy", "crab"))
+			var fdraw := _field_foe_drawable(ekey, ffoot, slot, _foe_faces_right(foe))
+			if not fdraw.is_empty():
+				drawables.append(fdraw)
+				continue
 			var ftex := AssetStore.get_v2_foe_frame(ekey, int(anim_t * 4.5) % 2)
 			var fsz := Vector2(ftex.get_width(), ftex.get_height()) if ftex != null else Vector2(32.0, 32.0)
 			if ftex == null:
@@ -1817,14 +2233,25 @@ func _draw_coast_g_v2() -> void:
 
 func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, high_fx: bool) -> void:
 	const S := 2.0
-	var sign_tex := AssetStore.get_v2_tex("house/tea-sign.png" if GameState.map_id == "tea_house" else "ruins/signpost.png")
+	var is_spire_sign := map_data.has("spire_floor")
+	var sign_path := "house/tea-sign.png" if GameState.map_id == "tea_house" else "ruins/signpost.png"
+	if is_spire_sign:
+		sign_path = "objects/signpost.png"
+		if spire_room.floor_num >= 11:
+			var wing := 2 if spire_room.floor_num <= 20 else 3
+			var era: String = ["past", "present", "future"][spire_room.current_era()]
+			sign_path = "spire/wing%d-notice-%s.png" % [wing, era]
+	var sign_tex := AssetStore.get_v2_tex(sign_path)
 	if sign_tex == null:
 		sign_tex = AssetStore.get_v2_tex("objects/signpost.png")
 	for sign_obj in map_data.get("signs", []):
 		var sp := Vector2(float(sign_obj["px"][0]), float(sign_obj["px"][1])) * S + Vector2(ox, oy) if sign_obj.has("px") else Vector2(float(sign_obj["tile"][0]) * 16.0 + ox, float(sign_obj["tile"][1]) * 16.0 + oy)
 		var foot := sp + Vector2(16.0, 28.0)
 		var stex := sign_tex if sign_tex != null else AssetStore.get_prop_sprite("sign", 0)
-		drawables.append({"y": foot.y, "pos": foot - Vector2(20.0, 44.0), "size": Vector2(40.0, 48.0), "tex": stex, "shadow": Rect2(foot.x - 6.0, foot.y - 5.0, 32.0, 14.0)})
+		if is_spire_sign and sign_tex != null:
+			drawables.append({"y": foot.y, "pos": foot - Vector2(20.0, 39.0), "size": Vector2(40.0, 42.0), "tex": stex, "shadow": Rect2(foot.x - 8.0, foot.y - 4.0, 32.0, 12.0)})
+		else:
+			drawables.append({"y": foot.y, "pos": foot - Vector2(20.0, 44.0), "size": Vector2(40.0, 48.0), "tex": stex, "shadow": Rect2(foot.x - 6.0, foot.y - 5.0, 32.0, 14.0)})
 
 	var ch_open := AssetStore.get_v2_tex("objects/chest-open.png")
 	var ch_closed := AssetStore.get_v2_tex("objects/chest-closed.png")
@@ -1847,24 +2274,48 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 				var cglow := AssetStore.get_radial_glow_texture(Color(0.28, 0.82, 1.0, 0.50), "save_crystal_glow")
 				draw_texture_rect(cglow, Rect2(foot - Vector2(36.0, 52.0), Vector2(72.0, 72.0)), false)
 			drawables.append({"y": foot.y, "pos": foot - Vector2(16.0, 38.0), "size": Vector2(32.0, 40.0), "tex": ctex, "shadow": Rect2(foot.x - 10.0, foot.y - 5.0, 34.0, 12.0)})
+		elif role == "terminal":
+			var ttex := AssetStore.get_v2_tex("spire/terminal.png")
+			if ttex == null:
+				ttex = AssetStore.get_v2_tex("future/terminal.png")
+			drawables.append({"y": foot.y, "pos": foot - Vector2(20.0, 48.0), "size": Vector2(40.0, 52.0), "tex": ttex, "shadow": Rect2(foot.x - 12.0, foot.y - 5.0, 40.0, 14.0)})
 		else:
-			var ntex := AssetStore.get_v2_char_frame(role, 0, 0, false)
+			var lookup_role := role
+			if role == "last_tester" and AssetStore.get_v2_char_frame("last_tester", 0, 0, false) == null:
+				var lt_tex := AssetStore.get_v2_tex("spire/last_tester.png")
+				if lt_tex != null:
+					drawables.append({"y": foot.y, "pos": foot - Vector2(24.0, 60.0), "size": Vector2(48.0, 64.0), "tex": lt_tex, "shadow": Rect2(foot.x - 10.0, foot.y - 6.0, 42.0, 16.0)})
+					continue
+				lookup_role = "wade"
+			var ntex := AssetStore.get_v2_char_frame(lookup_role, 0, 0, false)
 			var nsz := Vector2(48.0, 64.0)
 			var anc := Vector2(24.0, 60.0)
 			if ntex == null:
-				ntex = AssetStore.get_character_frame(role, 0, 0)["tex"]
+				ntex = AssetStore.get_character_frame(lookup_role, 0, 0)["tex"]
 				nsz = Vector2(32.0, 64.0)
 				anc = Vector2(16.0, 60.0)
 			drawables.append({"y": foot.y, "pos": foot - anc, "size": nsz, "tex": ntex, "shadow": Rect2(foot.x - 10.0, foot.y - 6.0, 42.0, 16.0)})
 
 	if not in_battle:
 		for boss in map_data.get("bosses", []):
+			var wflag := str(boss.get("when_flag", ""))
+			if not wflag.is_empty() and not GameState.flags.has(wflag):
+				continue
+			if king_bat_bowing and boss.get("id") == "kingbat":
+				var foot := (_entity_px(boss) + BattleView.KingBat.BOW_OFFSET) * S + Vector2(ox, oy)
+				drawables.append({"y": foot.y, "pos": foot - Vector2(32,60),
+					"size": Vector2(64,64), "tex": BattleView.KingBat.FIELD})
+				continue
 			var bflag := str(boss.get("flag", ""))
 			if not bflag.is_empty() and GameState.flags.has(bflag):
 				continue
 			var bp := _entity_px(boss) * S + Vector2(ox, oy)
 			var bfoot := bp + Vector2(16.0, 30.0)
 			var bekey := str(boss.get("enemy", "kingbat"))
+			var bdraw := _field_foe_drawable(bekey, bfoot, 0, _boss_faces_right(boss))
+			if not bdraw.is_empty():
+				drawables.append(bdraw)
+				continue
 			var btex := AssetStore.get_v2_foe_frame(bekey, int(anim_t * 4.0) % 2)
 			var bsz := Vector2(btex.get_width(), btex.get_height()) if btex != null else Vector2(48.0, 48.0)
 			if bekey == "foreman":
@@ -1881,6 +2332,10 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 			var fp := _foe_patrol_pos(foe) * S + Vector2(ox, oy)
 			var ffoot := fp + Vector2(16.0, 28.0)
 			var ekey := str(foe.get("enemy", "bat"))
+			var fdraw := _field_foe_drawable(ekey, ffoot, slot, _foe_faces_right(foe))
+			if not fdraw.is_empty():
+				drawables.append(fdraw)
+				continue
 			var ftex := AssetStore.get_v2_foe_frame(ekey, int(anim_t * 4.0) % 2)
 			var fsz := Vector2(ftex.get_width(), ftex.get_height()) if ftex != null else Vector2(32.0, 32.0)
 			if ftex == null:
@@ -1921,10 +2376,13 @@ func _draw_dungeon_v2() -> void:
 		cave_water.visible = true
 		cave_water.position = Vector2(ox, oy)
 		cave_water.material.set_shader_parameter("water_time", anim_t)
+	_ensure_geometry_cache()
+	var min_ty := maxi(0, int(floorf(cam_offset.y / 8.0)) - 2)
+	var max_ty := mini(map_h, int(ceilf((cam_offset.y + VIEW_H) / 8.0)) + 2)
 	var min_tx := int(floorf(cam_offset.x / 8.0)) - 2
 	var max_tx := int(ceilf((cam_offset.x + VIEW_W) / 8.0)) + 2
 	var metal_tex := AssetStore.get_v2_mine_metal_block_tex()
-	for ty in range(0, map_h):
+	for ty in range(min_ty, max_ty):
 		var gy := int(floorf(float(ty) / 2.0))
 		for tx in range(min_tx, max_tx):
 			var gx := int(floorf(float(tx) / 2.0))
@@ -1937,7 +2395,7 @@ func _draw_dungeon_v2() -> void:
 				if expanded:
 					_draw_cave_wall(tx, ty, Vector2(wx, wy), wall_tint)
 					continue
-				var winfo := AssetStore.get_v2_ch2_tile_variant(GameState.map_id, "wall", posmod(gx * 3 + gy * 7, 3))
+				var winfo := _cached_dungeon_tile_variant(GameState.map_id, "wall", posmod(gx * 3 + gy * 7, 3))
 				var wtex: Texture2D = winfo["tex"]
 				if wtex != null:
 					draw_texture_rect_region(wtex, Rect2(wx, wy, 16.0, 16.0), src_rect, wall_tint if expanded or not bool(winfo["is_custom"]) else Color.WHITE)
@@ -1947,7 +2405,7 @@ func _draw_dungeon_v2() -> void:
 				if expanded and int(map_data.cave_floor) == 1:
 					_draw_cave_dock(tx,ty,Vector2(wx,wy))
 					continue
-				var finfo := AssetStore.get_v2_ch2_tile_variant(GameState.map_id, "floor", posmod(gx * 5 + gy * 11 + (gx ^ gy), 3))
+				var finfo := _cached_dungeon_tile_variant(GameState.map_id, "floor", posmod(gx * 5 + gy * 11 + (gx ^ gy), 3))
 				var ftex: Texture2D = finfo["tex"]
 				if ftex != null:
 					draw_texture_rect_region(ftex, Rect2(wx, wy, 16.0, 16.0), src_rect, floor_tint if expanded or not bool(finfo["is_custom"]) else Color.WHITE)
@@ -1998,12 +2456,9 @@ func _draw_dungeon_v2() -> void:
 	# Stone/industrial pillars in Frostcopper Depths
 	var pil_tex := AssetStore.get_v2_zone_pillar_tex(GameState.map_id)
 	if pil_tex != null:
-		for ty in range(map_h):
-			var rstr := str(rows[ty])
-			for tx in range(mini(map_w, rstr.length())):
-				if rstr.substr(tx, 1) == "P":
-					var pf := Vector2((float(tx) + 0.5) * 16.0 + ox, (float(ty) + 0.9) * 16.0 + oy)
-					drawables.append({"y": pf.y, "pos": pf - Vector2(24.0, 76.0), "size": Vector2(48.0, 80.0), "tex": pil_tex, "shadow": Rect2(pf.x - 10.0, pf.y - 7.0, 46.0, 18.0)})
+		for cell in _pillar_cells:
+			var pf := Vector2((float(cell.x) + 0.5) * 16.0 + ox, (float(cell.y) + 0.9) * 16.0 + oy)
+			drawables.append({"y": pf.y, "pos": pf - Vector2(24.0, 76.0), "size": Vector2(48.0, 80.0), "tex": pil_tex, "shadow": Rect2(pf.x - 10.0, pf.y - 7.0, 46.0, 18.0)})
 
 	last_portal_screen_pos = Vector2.ZERO
 	_append_common_dungeon_entities_v2(drawables, ox, oy, high_fx)
@@ -2020,7 +2475,7 @@ func _draw_dungeon_v2() -> void:
 
 func _draw_dark_cave_wall(x: int, y: int, pos: Vector2) -> void:
 	var neutral := int(map_data.cave_floor) == 0
-	var info := AssetStore.get_v2_ch2_tile_variant("mine_e","wall",posmod(x/2+y/2,3))
+	var info := _cached_dungeon_tile_variant("mine_e","wall",posmod(x/2+y/2,3))
 	var tex: Texture2D = info["tex"]
 	draw_rect(Rect2(pos,Vector2(16,16)),(Color("#101010") if neutral else Color("#090d17")))
 	if tex != null:
@@ -2059,7 +2514,7 @@ func _draw_cave_wall(x: int, y: int, pos: Vector2, tint: Color) -> void:
 		_draw_dark_cave_wall(x,y,pos)
 		return
 	# Solid rock has broad strata, a lit cap and a continuous vertical face.
-	var info := AssetStore.get_v2_ch2_tile_variant("mine_e" if int(map_data.cave_floor) == 2 else "cave_d_b2", "wall", posmod(x / 2 + y / 2, 3))
+	var info := _cached_dungeon_tile_variant("mine_e" if int(map_data.cave_floor) == 2 else "cave_d_b2", "wall", posmod(x / 2 + y / 2, 3))
 	var tex: Texture2D = info["tex"]
 	draw_rect(Rect2(pos, Vector2(16,16)), tint.darkened(0.25))
 	if tex != null:
@@ -2092,20 +2547,127 @@ func _draw_cave_details(ox: float, oy: float) -> void:
 			draw_line(pos+Vector2(1,0),pos+Vector2(1,16),Color("#c0b18a"),2)
 
 
-func _draw_cave_map_panel() -> void:
-	# A readable whole-floor map makes the longer routes navigable, while
-	# leaving the main viewport at its existing pixel scale.
-	var origin := Vector2(612, 299)
-	draw_rect(Rect2(origin-Vector2(7,7), Vector2(154,129)), Color(0.04,0.06,0.10,0.92))
+func _cached_dungeon_tile_variant(zone: String, kind: String, index: int) -> Dictionary:
+	if not _terrain_tiles.has(zone): _terrain_tiles[zone] = {}
+	if not _terrain_tiles[zone].has(kind):
+		var variants: Array = []
+		for i in range(3): variants.append(AssetStore.get_v2_ch2_tile_variant(zone, kind, i))
+		_terrain_tiles[zone][kind] = variants
+	return _terrain_tiles[zone][kind][posmod(index, 3)]
+
+
+func invalidate_geometry_cache() -> void:
+	_geometry_valid = false
+
+
+func _ensure_geometry_cache(need_map: bool = false) -> void:
+	# A cheap content hash also catches in-place edits to rows by future events.
+	# Include live gate state, not the entire inventory/quest state.
+	var key := hash(rows) ^ hash(Vector2i(map_w, map_h)) ^ hash(GameState.map_id)
+	if GATE_FLAGS.has(GameState.map_id):
+		for flag in GATE_FLAGS[GameState.map_id].values():
+			key = hash([key, GameState.flags.has(flag)])
+	if GameState.map_id == "mine_e":
+		key = hash([key, GameState.flags.has("MELTED")])
+	if map_data.has("spire_floor"):
+		var s_sig: Array = [spire_room.current_era(), spire_room.room_key_taken, spire_room.water_level]
+		for b in spire_room.blocks:
+			s_sig.append(b["pos"][spire_room.current_era()])
+		for sw in spire_room.switches:
+			s_sig.append(sw["timeline"][spire_room.current_era()])
+		for mirror in spire_room.mirrors:
+			s_sig.append(mirror.timeline[spire_room.current_era()])
+		for sd in spire_room.seeds:
+			s_sig.append(sd["planted"])
+		for tm in spire_room.timers:
+			s_sig.append(int(tm["remaining"]) > 0)
+		key = hash([key, s_sig])
+	if _geometry_valid and key == _geometry_key and (not need_map or _cave_minimap != null): return
+	_geometry_key = key
+	_geometry_valid = true
+	_pillar_cells.clear()
+	_cave_minimap = null
+	var image: Image
+	if need_map or map_data.has("cave_floor") or map_data.has("spire_floor"):
+		image = Image.create(map_w * 2, map_h * 2, false, Image.FORMAT_RGBA8)
+	var is_spire_puz: bool = map_data.has("spire_floor") and spire_room.has_puzzle
+	var hero_t := Vector2i(feet_tile_x(), feet_tile_y())
 	for y in range(map_h):
 		for x in range(map_w):
-			var tile := _tile_char(x,y)
-			if tile == "O": continue
-			draw_rect(Rect2(origin+Vector2(x*2,y*2),Vector2(2,2)),Color("#244555") if tile == "~" else Color("#9eabb3"))
+			var tile := _tile_char(x, y)
+			if tile == "P": _pillar_cells.append(Vector2i(x, y))
+			if image != null:
+				if is_spire_puz:
+					var cell := spire_room.tile_to_cell(x, y)
+					var ct := spire_room.terrain_at(cell, spire_room.current_era())
+					if ct == "~":
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#237ea5"))
+					elif not spire_room.is_tile_solid_for_era(tile, Vector2i(x, y), hero_t):
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#9eabb3"))
+				elif map_data.has("spire_floor"):
+					if tile == "~":
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#237ea5"))
+					elif not spire_room.is_tile_solid_for_era(tile, Vector2i(x, y), hero_t):
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#9eabb3"))
+				elif tile == "~" or not DataStore.is_tile_solid(tile):
+					image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#237ea5") if tile == "~" else Color("#9eabb3"))
+	if image != null:
+		_cave_minimap = ImageTexture.create_from_image(image)
+
+
+func _spire_map_offset() -> Vector2:
+	if map_data.has("spire_room"):
+		var feet := (gear_floor.visual() + Vector2(8, 13) - cam_offset) * 2
+		# Leave the entire vertical mirror path visible, including the lower receiver.
+		if GameState.map_id == "spire_f15" and spire_room.current_era() == SpireRoom.ERA_FUTURE:
+			return Vector2(-595,-218) if feet.x > 200 else Vector2(-215,0)
+		var stairs := Vector2(spire_room.stairs_at) * 32 + Vector2(16,16) - cam_offset * 2
+		if (feet.x > 548 and feet.y > 244) or (stairs.x > 512 and stairs.y > 252 and feet.y > 188):
+			return Vector2(0, -236)
+	return Vector2.ZERO
+
+
+func _minimap_rect() -> Rect2:
+	# Preserve the 72x56 layout and shrink larger floors uniformly.
+	var area := Rect2(612, 299, 144, 112)
+	area.position += _spire_map_offset()
+	var size := Vector2(map_w, map_h) * 2.0
+	size *= minf(1.0, minf(area.size.x / size.x, area.size.y / size.y))
+	return Rect2(area.get_center() - size * 0.5, size)
+
+
+func _draw_spire_minimap_panel() -> void:
+	draw_rect(Rect2(Vector2(605, 292) + _spire_map_offset(), Vector2(154, 129)), Color(0.04, 0.06, 0.10, 0.92))
+	_ensure_geometry_cache(true)
+	var rect := _minimap_rect()
+	var scale_px := rect.size / (Vector2(map_w, map_h) * 8.0)
+	draw_texture_rect(_cave_minimap, rect, false)
+	for foe in map_data.get("foes", []):
+		if _cave_foe_cleared(foe): continue
+		var dot := rect.position + (_foe_patrol_pos(foe) + Vector2(8, 8)) * scale_px
+		draw_circle(dot, 2.5, Color("#32182a"))
+		draw_circle(dot, 1.5, Color("#ff786c"))
 	for pad in map_data.get("pads", []):
-		var r := _pad_rect_px(pad)
-		draw_rect(Rect2(origin+(r.position+r.size*0.5)*0.25-Vector2(2,2),Vector2(4,4)),Color("#f2ca79"))
-	draw_circle(origin+Vector2(GameState.px+8,GameState.py+13)*0.25,3,Color("#fff7df"))
+		var center := rect.position + _pad_rect_px(pad).get_center() * scale_px
+		draw_rect(Rect2(center - Vector2(2, 2), Vector2(4, 4)), Color("#f2ca79"))
+	var marker := rect.position + Vector2(GameState.px + 8, GameState.py + 13) * scale_px
+	draw_circle(marker, 4, Color("#182533"))
+	draw_circle(marker, 3, Color("#fff7df"))
+
+
+func _draw_cave_map_panel() -> void:
+	draw_rect(Rect2(605,292,154,129), Color(0.04,0.06,0.10,0.92))
+	# The panel requests the map even when a previous pass cached only pillars.
+	_ensure_geometry_cache(true)
+	var rect := _minimap_rect()
+	var scale_px := rect.size / (Vector2(map_w, map_h) * 8.0)
+	draw_texture_rect(_cave_minimap, rect, false)
+	for pad in map_data.get("pads", []):
+		var center := rect.position + _pad_rect_px(pad).get_center() * scale_px
+		draw_rect(Rect2(center - Vector2(2,2), Vector2(4,4)), Color("#f2ca79"))
+	var marker := rect.position + Vector2(GameState.px+8,GameState.py+13) * scale_px
+	draw_circle(marker, 4, Color("#182533"))
+	draw_circle(marker, 3, Color("#fff7df"))
 	draw_rect(Rect2(12,40,410,27),Color(0.04,0.06,0.10,0.88))
 	draw_string(ThemeDB.fallback_font,Vector2(22,59),str(map_data["subtitle"]),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#ead9ba"))
 
@@ -2224,6 +2786,19 @@ func _draw_portal_hub_v2() -> void:
 		if pid == "hub_exit_x":
 			if xtex != null:
 				draw_texture_rect(xtex, Rect2(center - Vector2(24.0, 24.0), Vector2(48.0, 48.0)), false)
+		elif pid == "portal_pad_spire":
+			var spire_on := GameState.flags.has("PORTAL")
+			var htex := AssetStore.get_v2_tex("spire/hub-pad.png")
+			if htex != null:
+				draw_texture_rect(htex, Rect2(center - Vector2(24.0, 24.0), Vector2(48.0, 48.0)), false, Color.WHITE if spire_on else Color(0.35, 0.35, 0.42, 0.85))
+			else:
+				if spire_on and high_fx:
+					var spulse := 0.85 + 0.15 * sin(anim_t * 4.2)
+					var sglow := AssetStore.get_radial_glow_texture(Color(0.95, 0.55, 0.98, 0.60 * spulse), "hub_pad_spire")
+					draw_texture_rect(sglow, Rect2(center - Vector2(54.0, 54.0), Vector2(108.0, 108.0)), false)
+				draw_circle(center, 22.0, Color("#242236") if not spire_on else Color("#6e449e"))
+				draw_circle(center, 15.0, Color("#36334a") if not spire_on else Color("#e6b8ff"))
+			draw_string(ThemeDB.fallback_font, center + Vector2(-42.0, 34.0), "ENDLESS SPIRE" if spire_on else "DARK PAD", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ffe9a8") if spire_on else Color("#7d7894"))
 		else:
 			var era_idx := 0 if "past" in pid else (1 if "present" in pid else 2)
 			var gcol := Color(0.95, 0.72, 0.25, 0.55) if era_idx == 0 else (Color(0.28, 0.92, 0.74, 0.55) if era_idx == 1 else Color(0.58, 0.34, 0.98, 0.58))
@@ -2246,6 +2821,13 @@ func _draw_portal_hub_v2() -> void:
 		if high_fx and d.has("shadow") and shadow_tex != null:
 			draw_texture_rect(shadow_tex, d["shadow"], false)
 		draw_texture_rect(d["tex"], Rect2(d["pos"], d["size"]), false)
+
+
+func _classic_foe_frame(key: String) -> Texture2D:
+	var frame := int(anim_t * 4.0) % 2
+	if map_data.has("spire_floor"):
+		return AssetStore.get_v2_foe_frame(key, frame)
+	return AssetStore.get_prop_sprite(key, frame)
 
 
 func _draw_classic() -> void:
@@ -2316,7 +2898,7 @@ func _draw_classic() -> void:
 	# Turtle Town sparkle hint (qstate == 0)
 	var spk_tex := AssetStore.get_prop_sprite("sparkle", sparkle_f)
 	for spk in map_data.get("sparkles", []):
-		if str(spk.get("show_when", "")) == "qstate==0" and GameState.qstate != 0:
+		if not _show_sparkle(spk):
 			continue
 		var pos := Vector2(float(spk["px"][0]), float(spk["px"][1]))
 		draw_texture_rect(spk_tex, Rect2(pos - cam_offset, Vector2(16, 16)), false)
@@ -2352,16 +2934,21 @@ func _draw_classic() -> void:
 	# Story bosses in Classic mode (e.g. Gull Captain on Snackwreck Beach)
 	if not in_battle:
 		for boss in map_data.get("bosses", []):
+			if king_bat_bowing and boss.get("id") == "kingbat":
+				var foot := _entity_px(boss) + BattleView.KingBat.BOW_OFFSET
+				drawables.append({"y": foot.y, "pos": foot - Vector2(16,30),
+					"size": Vector2(32,32), "tex": BattleView.KingBat.FIELD, "flip_h": false})
+				continue
 			var bflag := str(boss.get("flag", ""))
 			if not bflag.is_empty() and GameState.flags.has(bflag):
 				continue
 			var bp := _entity_px(boss)
 			var bob := 2.0 if (int(anim_t * 4.0) % 2 == 1) else 0.0
-			var btex := AssetStore.get_prop_sprite(str(boss.get("enemy", "captain")), int(anim_t * 4.0) % 2)
+			var btex := _classic_foe_frame(str(boss.get("enemy", "captain")))
 			drawables.append({"y": bp.y, "pos": Vector2(bp.x - 4.0, bp.y - 8.0 + bob), "size": Vector2(24, 24), "tex": btex, "flip_h": false})
 
 	# Two-headed Drazkul in Shellstone Ruins finale courtyard (classic mode parity with v2!)
-	if GameState.map_id == "ruins_c" and GameState.qstate >= 2:
+	if GameState.map_id == "ruins_c" and GameState.coldmountain_enabled and GameState.qstate >= 2:
 		var draz_f := (int(anim_t * 3.5) % 2) if paused else 0
 		var draz_tex := AssetStore.get_classic_drazkul_sprite(draz_f)
 		drawables.append({"y": 84.0, "pos": Vector2(192.0 - 16.0, 84.0 - 38.0), "size": Vector2(32, 40), "tex": draz_tex, "flip_h": false})
@@ -2385,7 +2972,7 @@ func _draw_classic() -> void:
 			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
 				continue
 			var fp := _foe_patrol_pos(foe)
-			var ftex := AssetStore.get_prop_sprite(str(foe.get("enemy", "mossling")), int(anim_t * 4.0) % 2)
+			var ftex := _classic_foe_frame(str(foe.get("enemy", "mossling")))
 			drawables.append({"y": fp.y, "pos": fp, "size": Vector2(16, 16), "tex": ftex, "flip_h": false})
 
 	# Party snake in Classic mode (Waterys -> Gamersnacks -> Coldmountain -> Hero)
@@ -2398,11 +2985,11 @@ func _draw_classic() -> void:
 			var wfi := AssetStore.get_character_frame("waterys", GameState.face, wframe)
 			drawables.append({"y": wpos.y - 0.6, "pos": Vector2(wpos.x, wpos.y - 16.0), "size": Vector2(16, 32), "tex": wfi["tex"]})
 			slot_k += 1
-		if GameState.gamersnacks_joined:
+		if GameState.warlock_joined() or GameState.gamersnacks_joined:
 			var gidx := mini(GameState.trail.size() - 1, 6 * slot_k)
 			var gpos := GameState.trail[gidx] if not GameState.trail.is_empty() else Vector2(GameState.px, GameState.py)
 			var gframe := (int(anim_t * 7.0) % 2) if moving else 0
-			var gfi := AssetStore.get_character_frame("gamer", GameState.face, gframe)
+			var gfi := AssetStore.get_character_frame("warlock" if GameState.warlock_joined() else "gamer", GameState.face, gframe)
 			drawables.append({"y": gpos.y - 0.55, "pos": Vector2(gpos.x, gpos.y - 16.0), "size": Vector2(16, 32), "tex": gfi["tex"]})
 			slot_k += 1
 		if GameState.dog_shown() and not (GameState.map_id == "ruins_c" and GameState.qstate == 3):
@@ -2425,12 +3012,17 @@ func _draw_classic() -> void:
 		draw_texture_rect(d["tex"], Rect2(dp, sz), false)
 
 
+func _overworld_label_font() -> Font:
+	return UiTheme.get_pixel_font() if GameState.map_id in ["ow_past","ow_future"] else ThemeDB.fallback_font
+func _overworld_label_font_size() -> int:
+	return 8 if GameState.map_id in ["ow_past","ow_future"] else 12
+
 func overworld_label_lines(label: String) -> Array[String]:
 	var lines: Array[String] = []
 	var line := ""
 	for word in label.split(" ", false):
 		var candidate := word if line.is_empty() else line + " " + word
-		if not line.is_empty() and ThemeDB.fallback_font.get_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x > 136.0:
+		if not line.is_empty() and _overworld_label_font().get_string_size(candidate, HORIZONTAL_ALIGNMENT_LEFT, -1, _overworld_label_font_size()).x > 136.0:
 			lines.append(line)
 			line = word
 		else:
@@ -2443,66 +3035,109 @@ func overworld_label_rect(pad: Dictionary) -> Rect2:
 	var lines := overworld_label_lines(str(pad.get("label", "")))
 	var width := 0.0
 	for line in lines:
-		width = maxf(width, ThemeDB.fallback_font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x)
+		width = maxf(width, _overworld_label_font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, _overworld_label_font_size()).x)
 	var center := _pad_rect_px(pad).get_center() * 2.0
 	var size := Vector2(width + 8.0, lines.size() * 14.0 + 4.0)
+	if GameState.map_id in ["ow_past","ow_future"]:
+		return Rect2(center + Vector2(-size.x/2.0,30),size)
 	return Rect2(center - Vector2(size.x / 2.0, 18.0 + size.y), size)
 
 
 func _draw_overworld_v2() -> void:
+	if era_render_audit_enabled:era_render_audit={"shadows":0,"pads":[],"glows":[],"modules":{},"terrain":{}}
 	var offset := -cam_offset * 2.0
 	var first_x := int(floorf(cam_offset.x / 8.0)) - 1
 	var first_y := int(floorf(cam_offset.y / 8.0)) - 1
-	for ty in range(first_y, first_y + 30):
-		for tx in range(first_x, first_x + 51):
-			var ch := _tile_char(tx, ty)
-			var variant := posmod((tx / 2) * 5 + (ty / 2) * 7, 3)
-			var tex: Texture2D
-			var terrain := "water" if ch == "~" else ("path" if ch == "=" else ("sand" if ch == "s" else "grass"))
-			var future := GameState.map_id == "ow_future"
-			var past := GameState.map_id == "ow_past"
-			var prefix := "future/overworld/" if future else ("past/overworld/" if past else "overworld/")
-			if past and terrain=="grass": terrain="ground"
-			if future:
-				terrain = "water" if ch == "I" else ("path" if ch == "m" else "ground")
-			tex = AssetStore.get_present_terrain(prefix + terrain + "-variants.png", variant)
-			var pos := Vector2(tx * 16, ty * 16) + offset
-			if tex != null:
-				draw_texture_rect_region(tex, Rect2(pos, Vector2(16, 16)), Rect2(posmod(tx, 2) * 16, posmod(ty, 2) * 16, 16, 16))
-			if tex == null:
-				draw_rect(Rect2(pos, Vector2(16,16)), Color("9bbdce") if ch == "I" else (Color("4c606f") if ch == "L" else (Color("9faeb9") if ch == "m" else Color("d9e5ec"))))
-			# Solid source metal fence stays visible even after ground art loads.
-			if future and ch == "L":
-				draw_rect(Rect2(pos, Vector2(16,16)),Color("4c606f"))
-			if ch in ["T", "M", "f", "p"]:
-				var overlay := AssetStore.get_v2_tex(prefix + ("mountain.png" if ch == "M" else ("tree.png" if future or past else "forest.png")))
-				if overlay != null:
-					draw_texture_rect(overlay, Rect2(pos + Vector2(-8, -12), Vector2(32, 32)), false)
-				else:
-					draw_rect(Rect2(pos + Vector2(2,2), Vector2(12,12)), Color("536e7b"))
-	if GameState.map_id in ["ow_past", "ow_future"]:
-		ERA_SCENERY.draw_edges(self, offset, true)
+	var paths: String = ERA_SCENERY.TRAILS.get(GameState.map_id, "")
+	var shore: String = ERA_SCENERY.SHORES.get(GameState.map_id, "")
+	# Each terrain plate follows its own 64 × 56 grid at 16 screen pixels per cell.
+	# Retain the tile pass for missing art and terrain audits.
+	var era_dir := "past/overworld/" if GameState.map_id == "ow_past" else ("future/overworld/" if GameState.map_id == "ow_future" else "")
+	var island: Texture2D = AssetStore.get_v2_tex("overworld/present-island.png") if GameState.map_id == "ow_present" else AssetStore.get_v2_tex(era_dir + "island.png")
+	if island != null and island.get_size() != Vector2(1024, 896):
+		island = null
+	if island == null or era_render_audit_enabled:
+		for ty in range(first_y, first_y + 30):
+			for tx in range(first_x, first_x + 51):
+				var ch := _tile_char(tx, ty)
+				var variant := posmod((tx / 2) * 5 + (ty / 2) * 7, 3)
+				var tex: Texture2D
+				var terrain := ERA_RENDER.overworld_terrain(GameState.map_id,ch)
+				var future := GameState.map_id == "ow_future"
+				var past := GameState.map_id == "ow_past"
+				var prefix := "future/overworld/" if future else ("past/overworld/" if past else "overworld/")
+				tex = AssetStore.get_present_terrain(prefix + ("ground" if terrain == "path" and (past or future) else terrain) + "-variants.png", variant)
+				if era_render_audit_enabled:era_render_audit.terrain[terrain]=int(era_render_audit.terrain.get(terrain,0))+1
+				var pos := Vector2(tx * 16, ty * 16) + offset
+				if tex != null:
+					draw_texture_rect_region(tex, Rect2(pos, Vector2(16, 16)), Rect2(posmod(tx, 2) * 16, posmod(ty, 2) * 16, 16, 16))
+				if tex == null:
+					draw_rect(Rect2(pos, Vector2(16,16)), Color("9bbdce") if ch == "I" else (Color("4c606f") if ch == "L" else (Color("9faeb9") if ch == "m" else Color("d9e5ec"))))
+				if past or future:
+					ERA_SCENERY.overlay(self, tx, ty, pos, ch, paths, shore)
+				# Solid source metal fence stays visible even after ground art loads.
+				if future and ch == "L":
+					var fence:=AssetStore.get_v2_tex("future/metal-block.png")
+					if era_render_audit_enabled:era_render_audit.modules["future/metal-block.png"]=int(era_render_audit.modules.get("future/metal-block.png",0))+1
+					if fence!=null:draw_texture_rect_region(fence,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
+				if ch in ["T", "M", "f", "p"]:
+					var overlay := AssetStore.get_v2_tex(prefix + ("mountain.png" if ch == "M" else ("tree.png" if future or past else "forest.png")))
+					if overlay != null:
+						if future or past:_draw_era_shadow(Rect2(pos+Vector2(-3,11),Vector2(24,10)))
+						draw_texture_rect(overlay, Rect2(pos + Vector2(-8, -12), Vector2(32, 32)), false)
+					else:
+						draw_rect(Rect2(pos + Vector2(2,2), Vector2(12,12)), Color("536e7b"))
+	if island != null:
+		draw_texture(island, offset)
+	# Present labels sit above their 64 × 48 icons. Past and Future labels
+	# sit below, leaving room for 64 × 64 art at the same pad centers.
+	var era_landmarks: Texture2D = AssetStore.get_v2_tex(era_dir + "landmarks.png") if not era_dir.is_empty() else null
+	var landmarks: Texture2D = AssetStore.get_v2_tex("overworld/present-landmarks.png") if GameState.map_id == "ow_present" else null
 	for pad in map_data.get("pads", []):
 		var rect := _pad_rect_px(pad)
 		var center := rect.get_center() * 2.0 + offset
-		var icon := AssetStore.get_present_terrain(str(map_data.get("era","present"))+"/overworld/entrances.png" if GameState.map_id in ["ow_future","ow_past"] else "overworld/entrances.png", int(pad.get("icon", 0)), 8 if GameState.map_id in ["ow_future","ow_past"] else 7)
-		if icon == null:
-			icon = AssetStore.get_v2_tex("objects/exit-pad.png")
-		if icon == null:
-			icon = AssetStore.get_pad_art("exit", 0)
-		draw_texture_rect(icon, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false)
-		var label_rect := overworld_label_rect(pad)
-		label_rect.position += offset
-		draw_rect(label_rect, Color(0.04, 0.07, 0.10, 0.88))
-		var label_lines := overworld_label_lines(str(pad.get("label", "")))
-		for i in range(label_lines.size()):
-			draw_string(ThemeDB.fallback_font, label_rect.position + Vector2(4, 13 + i * 14), label_lines[i], HORIZONTAL_ALIGNMENT_CENTER, label_rect.size.x - 8, 12, Color.WHITE)
+		var slot := int(pad.get("icon", -1))
+		if landmarks != null and landmarks.get_size() == Vector2(448, 48) and slot >= 0 and slot < 7:
+			draw_texture_rect_region(landmarks, Rect2(center - Vector2(32, 20), Vector2(64, 48)), Rect2(slot * 64, 0, 64, 48))
+		elif era_landmarks != null and era_landmarks.get_size() == Vector2(512, 64) and slot >= 0 and slot < 8:
+			_draw_era_shadow(Rect2(center + Vector2(-21, 6), Vector2(42, 14)))
+			draw_texture_rect_region(era_landmarks, Rect2(center - Vector2(32, 32), Vector2(64, 64)), Rect2(slot * 64, 0, 64, 64))
+		else:
+			var icon := AssetStore.get_present_terrain(str(map_data.get("era","present"))+"/overworld/entrances.png" if GameState.map_id in ["ow_future","ow_past"] else "overworld/entrances.png", int(pad.get("icon", 0)), 8 if GameState.map_id in ["ow_future","ow_past"] else 7)
+			if icon == null:
+				icon = AssetStore.get_v2_tex("objects/exit-pad.png")
+			if icon == null:
+				icon = AssetStore.get_pad_art("exit", 0)
+			if GameState.map_id in ["ow_past","ow_future"]:_draw_era_shadow(Rect2(center+Vector2(-12,8),Vector2(24,10)))
+			draw_texture_rect(icon, Rect2(center - Vector2(16, 16), Vector2(32, 32)), false)
 	var drawables: Array = []
 	_append_party_v2(drawables, offset.x, offset.y, false)
 	drawables.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) < float(b["y"]))
 	for entry in drawables:
 		if entry.get("tex") != null:
+			if GameState.map_id in ["ow_past","ow_future"] and entry.has("shadow"):_draw_era_shadow(entry.shadow)
 			draw_texture_rect(entry["tex"], Rect2(entry["pos"], entry["size"]), false)
+	# Names are foreground UI. Draw after the party so a tall sprite cannot erase a name.
+	for pad in map_data.get("pads", []):
+		var label_rect := overworld_label_rect(pad)
+		label_rect.position += offset
+		var center := _pad_rect_px(pad).get_center() * 2.0 + offset
+		if not Rect2(0,0,768,432).has_point(center): continue
+		# Keep complete names on screen while their landmarks are visible.
+		label_rect.position.x = clampf(label_rect.position.x, 36, 732 - label_rect.size.x)
+		var below := center.y + 34
+		var above := center.y - label_rect.size.y - 36
+		var alternate := below if label_rect.position.y < center.y else above
+		for actor in drawables:
+			if label_rect.intersects(Rect2(actor.pos,actor.size)):
+				label_rect.position.y = alternate
+				break
+		label_rect.position.y = clampf(label_rect.position.y, 38, 404 - label_rect.size.y)
+		if GameState.map_id in ["ow_past","ow_future"]:draw_style_box(UiTheme.make_panel_style(),label_rect)
+		else:draw_rect(label_rect, Color(0.04, 0.07, 0.10, 0.88))
+		var label_lines := overworld_label_lines(str(pad.get("label", "")))
+		for i in range(label_lines.size()):
+			draw_string(_overworld_label_font(), label_rect.position + Vector2(4, 13 + i * 14), label_lines[i], HORIZONTAL_ALIGNMENT_CENTER, label_rect.size.x - 8, _overworld_label_font_size(), UiTheme.COL_TEXT)
 
 
 func _draw_tea_house_v2() -> void:
@@ -2527,12 +3162,16 @@ func _draw_tea_house_v2() -> void:
 	if threshold != null:
 		var frame := 0
 		for pad in map_data.get("pads", []):
-			if str(pad.get("id", "")) == "tea_house_exit" and _pad_rect_px(pad).intersects(_hero_feet_rect()):
+			if pad.get("kind") == "transition" and _pad_rect_px(pad).intersects(_hero_feet_rect()):
 				frame = 1
 		# One threshold spans source X tiles[15,19]/[16,19], under actors.
 		draw_texture_rect_region(threshold, Rect2(Vector2(240, 304) + offset, Vector2(32, 16)), Rect2(frame * 32, 0, 32, 16))
 	var drawables: Array = []
-	for tx in range(12, 20, 2):
+	if GameState.map_id != "tea_house":
+		var furnishings := AssetStore.get_v2_tex("house/" + _room_variant() + ".png")
+		if furnishings:
+			draw_texture(furnishings, offset)
+	for tx in range(12, 20 if map_data.get("counter",GameState.map_id != "pip_house") else 12, 2):
 		var frame := 0 if tx == 12 else (2 if tx == 18 else 1)
 		var counter := AssetStore.get_present_terrain("house/counter.png", frame)
 		drawables.append({"y": 192.0 + offset.y, "pos": Vector2(tx * 16, 160) + offset, "size": Vector2(32, 32), "tex": counter})
@@ -2649,21 +3288,34 @@ func _talk_future(who: String) -> void:
 
 
 func _draw_era_local_v2() -> void:
+	if era_render_audit_enabled:era_render_audit={"shadows":0,"pads":[],"glows":[],"modules":{},"terrain":{}}
+	var table_origin := Vector2i(-1, -1)
 	# Source collision grid is unchanged; delivered art is drawn over its visual floor.
 	var offset := -cam_offset * 2.0
 	var era := str(map_data.get("era","future"))
+	draw_rect(Rect2(0,0,768,432),Color("201c29"))
 	var colors := {"n": Color("dce9ed"), "k": Color("d1e1e7"), "I": Color("91adbe"), "f": Color("405d69"), "H": Color("667e91"), "R": Color("526877"), "D": Color("594732"), "m": Color("b0bcc5"), "w": Color("b89466"), "C": Color("69513a"), "O": Color("26303b"), "X": Color("dfba73")}
 	for ty in range(int(cam_offset.y / 8) - 1, int(cam_offset.y / 8) + 29):
 		for tx in range(int(cam_offset.x / 8) - 1, int(cam_offset.x / 8) + 50):
 			var ch := _tile_char(tx, ty)
 			var pos := Vector2(tx * 16, ty * 16) + offset
+			if GameState.map_id=="warming_hut" and ch=="O":continue
+			if (tx<0 or ty<0 or tx>=map_w or ty>=map_h) and border_tile in ["L","O"]:
+				var margin_file:=ERA_RENDER.margin_texture(GameState.map_id)
+				if not margin_file.is_empty():
+					var margin:=AssetStore.get_present_terrain(margin_file,posmod(tx+ty,3))
+					if margin!=null:draw_texture_rect_region(margin,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
+				continue
 			draw_rect(Rect2(pos, Vector2(16,16)), colors.get(ch, Color("c0d0d7")))
 			var folder := str({"hollow_b2":"past/hollow/","hollow_b3":"past/hollow/","past_cave":"past/cave/","deep_hollow":"past/hollow/","past_shrine":"past/shrine/","past_temple":"past/temple/","past_cove":"past/cove/","old_forest":"past/forest/","village_a":"past/village/","warming_hut":"future/hut/","frozen_forest":"future/forest/","buried_ruins":"future/ruins/","ice_cave":"future/cave/","snowstorm_tower":"future/tower/","tower_2f":"future/tower/","tower_3f":"future/tower/","boardroom":"future/tower/","locked_shrine":"future/shrine/","frozen_coast":"future/coast/"}.get(GameState.map_id,"future/town/"))
 			var terrain := "ground" if GameState.map_id in ["old_forest","village_a","frozen_town","frozen_forest"] else "floor"
 			if ch in ["H","L","O"]: terrain="wall"
 			elif ch=="y": terrain="carpet"
 			elif ch=="R": terrain="roof"
-			elif ch in ["m","k","s","."] and GameState.map_id in ["old_forest","village_a","frozen_town","frozen_forest"]: terrain="path"
+			elif GameState.map_id == "boardroom" and ch == "C":
+				terrain = "carpet"
+				if _tile_char(tx-1, ty) != "C" and _tile_char(tx, ty-1) != "C":
+					table_origin = Vector2i(tx, ty)
 			if GameState.map_id=="hollow_b3" and terrain=="floor": terrain="roots-floor"
 			if GameState.map_id=="past_cove": terrain="deck" if ch=="w" else "sand"
 			if GameState.map_id=="frozen_coast": terrain="ice" if ch=="I" else "sand"
@@ -2672,22 +3324,45 @@ func _draw_era_local_v2() -> void:
 			tex = ERA_SCENERY.ground_texture(self, ch, tx, ty, tex)
 			if tex!=null:
 				draw_texture_rect_region(tex,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
-			var module := ""
-			if era=="future":
-				module=str({"I":"ice-block","L":"metal-block","d":"desk","C":"desk","S":"cabinet"}.get(ch,""))
-			elif ch=="F": module="rail"
-			if not module.is_empty():
-				var block := AssetStore.get_contract_frame(era+"/"+module+".png")
-				if block!=null: draw_texture_rect_region(block,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
+			var module_file:=ERA_RENDER.module_file(GameState.map_id,era,ch)
+			if not module_file.is_empty():
+				if era_render_audit_enabled:era_render_audit.modules[module_file]=int(era_render_audit.modules.get(module_file,0))+1
+				var block:=AssetStore.get_contract_frame(module_file)
+				if block!=null:
+					var source:=ERA_RENDER.module_region(module_file,tx,ty,_tile_char(tx-1,ty),_tile_char(tx+1,ty))
+					draw_texture_rect_region(block,Rect2(pos,Vector2(16,16)),source)
 
 	ERA_SCENERY.draw_edges(self, offset)
 	ERA_SCENERY.draw_ground_details(self, offset)
+	if table_origin.x >= 0:
+		var table := AssetStore.get_v2_tex("future/boardroom-table.png")
+		if table != null:
+			draw_texture(table, Vector2(table_origin) * 16 + offset)
+			if era_render_audit_enabled: era_render_audit.modules["future/boardroom-table.png"] = 1
+	for pad_visual in era_pad_visuals(offset):
+		draw_texture_rect(pad_visual.tex,pad_visual.rect,false)
+		if era_render_audit_enabled:era_render_audit.pads.append(pad_visual.id)
+	if GameState.map_id == "locked_shrine":
+		var arch_center := Vector2(16.0 * 16.0, 5.0 * 16.0) + offset
+		if GameState.flags.has("LOCKED_SHRINE_OPEN"):
+			var stex := AssetStore.get_v2_ladder_tex()
+			if stex != null:
+				draw_texture_rect(stex, Rect2(arch_center - Vector2(18, 18), Vector2(36, 36)), false)
+			var aglow := AssetStore.get_radial_glow_texture(Color(1.0, 0.68, 0.25, 0.52), "locked_shrine_open_glow")
+			draw_texture_rect(aglow, Rect2(Vector2(128.0 * 2.0, 62.0 * 2.0) + offset - Vector2(68, 68), Vector2(136, 136)), false)
+		else:
+			var gtex := AssetStore.get_v2_tex("future/gate.png")
+			if gtex != null:
+				draw_texture_rect(gtex, Rect2(Vector2(15.0 * 16.0, 4.0 * 16.0) + offset, Vector2(32, 16)), false)
+	_draw_era_glows(offset)
 	var drawables: Array = []
 	ERA_SCENERY.append_scenery(self, drawables, offset)
 	for prop in map_data.get("visual_props",[]):
 		if GameState.map_id in ERA_SCENERY.TOWNS and str(prop.file).ends_with("/door.png"): continue
 		var state := int(GameState.flags.has(str(prop.flag))) if not str(prop.flag).is_empty() else int(prop.get("state",0))
-		_append_contract_prop(drawables,str(prop.file),Vector2(prop.foot_px[0],prop.foot_px[1])*2+offset,state)
+		var file := ERA_SCENERY.prop_file(GameState.map_id, str(prop.file))
+		if _append_contract_prop(drawables,file,Vector2(prop.foot_px[0],prop.foot_px[1])*2+offset,state) and file != prop.file:
+			drawables.back()["era_art"] = file
 	for npc in map_data.get("npcs", []):
 		var role := str(npc.sprite)
 		var foot := _entity_px(npc)*2+offset+Vector2(16,30)
@@ -2708,19 +3383,21 @@ func _draw_era_local_v2() -> void:
 		if tex!=null: drawables.append({"y":foot.y,"pos":foot-Vector2(24,60),"size":Vector2(48,64),"tex":tex})
 	for sign_obj in map_data.get("signs", []):
 		_append_contract_prop(drawables,era+"/sign.png",Vector2(sign_obj.tile[0]*16+8,sign_obj.tile[1]*16+16)+offset)
-	for chest in map_data.get("chests", []):
-		var pos := _entity_px(chest) * 2 + offset
-		draw_texture_rect(AssetStore.get_prop_sprite("chest_open" if GameState.chests_open.has(int(chest.id)) else "chest_closed",0),Rect2(pos,Vector2(32,32)),false)
+	_append_era_chests_v2(drawables, offset)
 	# Source field foes and bosses remain visible with labelled silhouettes until art arrives.
 	var enemies: Array = []
 	for foe in map_data.get("foes", []):
 		if not GameState.foes_dead.has(int(foe.slot)):
-			enemies.append({"key": str(foe.enemy), "pos": _foe_patrol_pos(foe)})
+			enemies.append({"key": str(foe.enemy), "pos": _foe_patrol_pos(foe), "slot": int(foe.slot), "right": _foe_faces_right(foe)})
 	for boss in map_data.get("bosses", []):
 		if not GameState.flags.has(str(boss.flag)):
-			enemies.append({"key": str(boss.enemy), "pos": _entity_px(boss)})
+			enemies.append({"key": str(boss.enemy), "pos": _entity_px(boss), "slot": 0, "right": _boss_faces_right(boss)})
 	for enemy in enemies:
 		var foot: Vector2 = enemy.pos * 2 + offset + Vector2(16,30)
+		var edraw := _field_foe_drawable(str(enemy.key), foot, int(enemy.slot), bool(enemy.right))
+		if not edraw.is_empty():
+			drawables.append(edraw)
+			continue
 		var tex := AssetStore.get_v2_foe_frame(enemy.key, int(anim_t*3)%2)
 		if tex != null:
 			var meta := AssetStore.get_v2_asset_meta("enemies/"+str(enemy.key)+".png")
@@ -2731,9 +3408,28 @@ func _draw_era_local_v2() -> void:
 			draw_string(ThemeDB.fallback_font,foot-Vector2(28,30),enemy.key,HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color.BLACK)
 	_append_party_v2(drawables,offset.x,offset.y,false)
 	drawables.sort_custom(func(a: Dictionary,b: Dictionary) -> bool: return float(a.y)<float(b.y))
+	
 	for entry in drawables:
-		if entry.get("era_building", false): ERA_SCENERY.draw_frozen_house(self, entry.pos)
-		elif entry.get("tex") != null: draw_texture_rect(entry.tex,Rect2(entry.pos,entry.size),false)
+		ERA_RENDER.ensure_shadow(entry)
+		if entry.has("shadow"):_draw_era_shadow(entry.shadow)
+		if entry.get("tex") != null:
+			draw_texture_rect(entry.tex,Rect2(entry.pos,entry.size),false)
+			if era_render_audit_enabled and entry.has("era_art"):
+				era_render_audit.modules[entry.era_art] = int(era_render_audit.modules.get(entry.era_art, 0)) + 1
+
+
+func _append_era_chests_v2(drawables: Array, offset: Vector2) -> void:
+	# Past/Future share this renderer. Match Present's size, foot anchor and shadow;
+	# retain its null-texture fallback without changing interaction/collision data.
+	var closed := AssetStore.get_v2_tex("objects/chest-closed.png")
+	var opened := AssetStore.get_v2_tex("objects/chest-open.png")
+	for chest in map_data.get("chests", []):
+		var is_open := GameState.chests_open.has(int(chest.get("id", 0)))
+		var tex: Texture2D = opened if is_open else closed
+		if tex == null:
+			tex = AssetStore.get_prop_sprite("chest_open" if is_open else "chest_closed", 0)
+		var foot := _entity_px(chest)*2.0 + offset + Vector2(16,28)
+		drawables.append({"era_chest":true, "y":foot.y, "pos":foot-Vector2(20,44), "size":Vector2(40,48), "tex":tex, "shadow":Rect2(foot.x-8,foot.y-5,38,15)})
 
 
 func _talk_past(who: String) -> void:
@@ -2799,3 +3495,75 @@ func _append_contract_prop(drawables: Array, file: String, foot: Vector2, state:
 	var anchor: Array=meta.get("anchor",[tex.get_width()/2,tex.get_height()])
 	drawables.append({"y":foot.y,"pos":foot-Vector2(anchor[0],anchor[1]),"size":tex.get_size(),"tex":tex})
 	return true
+
+
+func _draw_era_shadow(rect:Rect2)->void:
+	if not SettingsManager.high_quality():return
+	var shadow:=AssetStore.get_soft_shadow_texture()
+	if shadow!=null:
+		draw_texture_rect(shadow,rect,false)
+		if era_render_audit_enabled:era_render_audit.shadows=int(era_render_audit.get("shadows",0))+1
+
+func era_pad_visuals(offset:Vector2)->Array[Dictionary]:
+	var result:Array[Dictionary]=[]
+	for pad in map_data.get("pads",[]):
+		if str(pad.get("kind",""))=="ladder":continue # Existing stairs already mark these.
+		var center:=_pad_rect_px(pad).get_center()*2+offset
+		var threshold:=bool(pad.get("threshold",false)) or str(pad.get("id","")).begins_with("warming_hut_")
+		var tex:Texture2D
+		var extent:=Vector2(40,40)
+		if threshold:
+			tex=AssetStore.get_contract_frame("house/exit-threshold.png",int(_pad_rect_px(pad).intersects(_hero_feet_rect())))
+			extent=Vector2(32,16)
+		else:tex=AssetStore.get_v2_stone_x_pad_tex()
+		if tex!=null:result.append({"id":str(pad.get("id","")),"tex":tex,"rect":Rect2(center-extent/2,extent)})
+	return result
+
+func era_glow_entries(offset:Vector2)->Array[Dictionary]:
+	var result:Array[Dictionary]=[]
+	for npc in map_data.get("npcs",[]):
+		var role:=str(npc.get("sprite",""))
+		if role not in ["crystal","firepit","hearth","spring"]:continue
+		if role=="hearth" and not GameState.flags.has("HEARTH"):continue
+		if role=="spring" and not GameState.flags.has("THORNHORN"):continue
+		result.append({"kind":role,"center":_entity_px(npc)*2+offset+Vector2(16,10)})
+	for prop in map_data.get("visual_props",[]):
+		if str(prop.get("file","")).ends_with("/altar.png"):
+			result.append({"kind":"altar","center":Vector2(prop.foot_px[0],prop.foot_px[1])*2+offset+Vector2(0,-20)})
+	return result
+
+func _draw_era_glows(offset:Vector2)->void:
+	last_portal_screen_pos=Vector2.ZERO
+	if not SettingsManager.high_quality():return
+	var closest:=INF
+	for entry in era_glow_entries(offset):
+		if era_render_audit_enabled:era_render_audit.glows.append(entry.kind)
+		var cool:bool=entry.kind in ["crystal","spring"]
+		var color:=Color(0.28,0.82,1.0,0.50) if cool else Color(1.0,0.56,0.14,0.5)
+		var glow:=AssetStore.get_radial_glow_texture(color,"era_cool" if cool else "era_warm")
+		var center:Vector2=entry.center
+		draw_texture_rect(glow,Rect2(center-Vector2(36,36),Vector2(72,72)),false)
+		if Rect2(0,0,768,432).has_point(center) and center.distance_squared_to(Vector2(384,216))<closest:
+			closest=center.distance_squared_to(Vector2(384,216));last_portal_screen_pos=center
+
+
+func _debug_room_interact() -> bool:
+	## Confirm in the Debug Room: the dummy starts a practice fight, the sign lists the keys, the portal leaves.
+	for npc in map_data.get("npcs", []):
+		if _near(_entity_px(npc), 22.0):
+			if npc.get("sprite") == "warlock":
+				if GameState.warlock_joined(): continue
+				GameState.recruit_warlock()
+				trigger_dynamic.emit("Morrow", ["I only borrow them. They always go back.", "Try the dummy. I'll take the next turn."], "")
+			else:
+				debug_room_action.emit("fight")
+			return true
+	for sign_obj in map_data.get("signs", []):
+		if _near(Vector2(float(sign_obj["px"][0]), float(sign_obj["px"][1])), 22.0):
+			trigger_dynamic.emit(str(sign_obj.get("speaker", "")), sign_obj.get("lines", []), "")
+			return true
+	for pad in map_data.get("pads", []):
+		if str(pad.get("action", "")) == "leave" and _hero_feet_rect().grow(10.0).intersects(_pad_rect_px(pad)):
+			debug_room_action.emit("leave")
+			return true
+	return false

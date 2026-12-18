@@ -26,11 +26,11 @@ func _ready() -> void:
 		panel.add_child(row)
 		rows.append(row)
 
-func open_choice(prompt: String, choices: Array, action: String) -> void:
+func open_choice(prompt: String, choices: Array, action: String, initial := 0) -> void:
 	assert(choices.size() > 0 and choices.size() <= rows.size())
 	tag = action
 	options = choices
-	selected = 0
+	selected = clampi(initial, 0, choices.size() - 1)
 	title.text = prompt
 	active = true
 	visible = true

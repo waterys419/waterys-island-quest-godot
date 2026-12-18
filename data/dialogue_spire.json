@@ -1,0 +1,1058 @@
+{
+  "scenes": {
+    "sign_pad_spire": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "THE ENDLESS SPIRE",
+          "Build 0.99-rc4 (DO NOT SHIP).",
+          "Authorized climbers only."
+        ]
+      }
+    ],
+    "spire_pad_dark": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A fifth pad lies dark behind",
+          "the era portals. It waits for",
+          "the Time Portal to wake."
+        ]
+      }
+    ],
+    "sign_spire_lobby": [
+      {
+        "speaker": "Snowstorm Memo",
+        "lines": [
+          "THE ENDLESS SPIRE \u2014 WING I",
+          "Reminder: the tower is NOT",
+          "allowed to be finished."
+        ]
+      },
+      {
+        "speaker": "Snowstorm Memo",
+        "lines": [
+          "Executive mandate: players",
+          "must climb forever. Save",
+          "crystals only on F5 & F10."
+        ]
+      }
+    ],
+    "spire_elevator_locked": [
+      {
+        "speaker": "Spire Elevator",
+        "lines": [
+          "WING EXPRESS ELEVATOR: OFFLINE.",
+          "Clear Floor 10 (Clockwork",
+          "Concierge) to unlock Wing I."
+        ]
+      }
+    ],
+    "spire_elevator_hello": [
+      {
+        "speaker": "Spire Elevator",
+        "lines": [
+          "WING I EXPRESS ONLINE.",
+          "Select a cleared checkpoint",
+          "stop."
+        ]
+      }
+    ],
+    "spire_era_lens_found": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You found the ERA LENS!",
+          "A cracked monocle humming",
+          "with three overlapping eras."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "[{era_next}] goes forward one era.",
+          "[{era_prev}] goes back. Try the arch",
+          "in the Past, before it stood."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Missing cargo? Look in the",
+          "Future. A gold outline marks",
+          "a plate from another era."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Tip: Past bridges rot later.",
+          "Future water freezes into ice.",
+          "Past pushes persist forward!"
+        ]
+      }
+    ],
+    "spire_key_needed": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The stairs up are sealed.",
+          "Find this floor's Spire Key",
+          "by solving the room puzzle!"
+        ]
+      }
+    ],
+    "spire_key_got": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Got the Spire Key!",
+          "The ascending stairs click",
+          "open."
+        ]
+      }
+    ],
+    "spire_reset_done": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The reset lever clanks.",
+          "Blocks and switches snap back",
+          "to their starting places."
+        ]
+      }
+    ],
+    "spire_brazier_rest": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You warm your hands at the",
+          "checkpoint brazier. HP and EN",
+          "are fully restored! Game saved."
+        ]
+      }
+    ],
+    "spire_tester_f5_intro": [
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "Oh! Real footsteps. I kept",
+          "reporting those as a sound bug.",
+          "I'm QA\u2014Snowstorm never closed"
+        ]
+      },
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "my Floor 5 ticket. The brazier",
+          "works. I tested that part very",
+          "carefully. Watch the Placeholder!"
+        ]
+      }
+    ],
+    "spire_tester_f5_after": [
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "It borrowed a face again? That's",
+          "all right. At least it showed",
+          "up. Rest at the brazier anytime."
+        ]
+      },
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "If you find a finished floor,",
+          "could you leave me a note?",
+          "(Tip: F10's pylons aren't built"
+        ]
+      },
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "yet in the Past!)"
+        ]
+      }
+    ],
+    "spire_placeholder_intro": [
+      {
+        "speaker": "The Placeholder",
+        "lines": [
+          "MIMIC ROUTINE ONLINE.",
+          "COPYING LAST ENEMY ATTACK.",
+          "PLEASE DO NOT REPORT."
+        ]
+      }
+    ],
+    "spire_placeholder_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Placeholder flickers into",
+          "grey checkers and vanishes!",
+          "Got Spire Mantle (+4 DEF, Waterys)!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Also found 25 Spire Shards!",
+          "Floor 5 rest brazier and",
+          "stairs to Floor 6 are open."
+        ]
+      }
+    ],
+    "spire_concierge_intro": [
+      {
+        "speaker": "Clockwork Concierge",
+        "lines": [
+          "WELCOME TO WING I CHECKOUT.",
+          "THREE GEAR-PYLONS MAINTAIN",
+          "INVULNERABILITY COMPLIANCE."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Tip: Use ERA SHIFT in battle",
+          "to slip into the Past and",
+          "smash its unbuilt pylons!"
+        ]
+      }
+    ],
+    "spire_concierge_after": [
+      {
+        "speaker": "Clockwork Concierge",
+        "lines": [
+          "ALL PYLONS... DECOMMISSIONED.",
+          "WING I CLEARED. PLEASE ENJOY",
+          "YOUR COMPLEMENTARY POCKETWATCH."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "WING I CLEARED!",
+          "Got Concierge's Pocketwatch",
+          "(Party acts first on Turn 1)!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Also found 50 Spire Shards!",
+          "Wing I Express Elevator is",
+          "now unlocked at the Base Lobby."
+        ]
+      }
+    ],
+    "spire_wing2_stub": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Stairs to Wing II: The Drowned",
+          "Archive (Floors 11-20).",
+          "Coming in Endless Spire Phase 2!"
+        ]
+      }
+    ],
+    "spire_sign_f01_crate": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Push the crate onto the brass",
+          "plate. The door likes",
+          "commitment."
+        ]
+      }
+    ],
+    "spire_sign_f01_reset": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "RESET ROOM - restores the",
+          "puzzle. Your earned rewards",
+          "stay earned."
+        ]
+      }
+    ],
+    "spire_sign_f02_bridge": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Bridge inspection: passed.",
+          "Inspector's return trip:",
+          "pending."
+        ]
+      }
+    ],
+    "spire_sign_f02_plate": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Leave something heavy here.",
+          "You may keep your opinions."
+        ]
+      }
+    ],
+    "spire_sign_f03_lens": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Lost property: one Era Lens.",
+          "Three dates. One unfortunate",
+          "crack."
+        ]
+      }
+    ],
+    "spire_sign_f03_bridge": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "That bridge was sound in the",
+          "Past. Try the Lens while",
+          "standing on stone."
+        ]
+      }
+    ],
+    "spire_sign_f03_across": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Leave the crate on the gold",
+          "outline. In Present it holds",
+          "the return stairs open."
+        ]
+      }
+    ],
+    "spire_sign_f04_door": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "This door wasn't built in the",
+          "Past. The next crossing was",
+          "repaired later."
+        ]
+      }
+    ],
+    "spire_sign_f04_island": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Repair desk, far right. Press",
+          "Confirm beside the lever in",
+          "Present."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The Future stairs need both",
+          "the key and your approval."
+        ]
+      }
+    ],
+    "spire_sign_f05_boss": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Costume check in the Past.",
+          "Hold the door with the crate",
+          "and cross the old bridge."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Sign off at the wardrobe",
+          "lever. Future checkout leads",
+          "to the Placeholder."
+        ]
+      }
+    ],
+    "spire_sign_f05_rest": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Five floors. One working",
+          "chair. Please take your time."
+        ]
+      }
+    ],
+    "spire_sign_f06_socket": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Press Confirm by the seed in",
+          "the Past. Its roots bridge the",
+          "gap in Present."
+        ]
+      }
+    ],
+    "spire_sign_f06_garden": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Nursery budget: one seed.",
+          "Expected return: shade."
+        ]
+      }
+    ],
+    "spire_sign_f06_growth": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Plant both trees in the Past.",
+          "The second seal also needs the",
+          "Future lever."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "A grown tree blocks the way.",
+          "Its stump lets you through in",
+          "Future."
+        ]
+      }
+    ],
+    "spire_sign_f07_crate": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Move it yesterday; find it",
+          "there today. Tomorrow cannot",
+          "move yesterday's crate."
+        ]
+      }
+    ],
+    "spire_sign_f07_opt": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "OPTIONAL: Unclaimed Bonus.",
+          "Harder puzzle. No stair key",
+          "inside."
+        ]
+      }
+    ],
+    "spire_sign_f07_bonus": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Two signatures outstanding.",
+          "Present at the top right, Past",
+          "at the bottom right."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "In Future, push the parcel",
+          "left. The chest and return",
+          "stairs share the same lock."
+        ]
+      }
+    ],
+    "spire_sign_f08_hub": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Turn on the Past lever. Cross",
+          "the bridge in Present and push",
+          "the crate right once."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Take the Future key. Return",
+          "across the Present bridge.",
+          "Check out in Future."
+        ]
+      }
+    ],
+    "spire_sign_f08_wall": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Checkout needs approval and",
+          "weight. Leave the crate on the",
+          "plate across the bridge."
+        ]
+      }
+    ],
+    "spire_sign_f09_memo": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Push the crate right in the",
+          "Past. The gate checks the",
+          "plate in that era only."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Collect the receipt and key in",
+          "Present. Return to the Future",
+          "stairs."
+        ]
+      }
+    ],
+    "spire_sign_f09_entry": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Plant in Past. Cross the roots",
+          "in Present. Push right from",
+          "the Past ledge."
+        ]
+      }
+    ],
+    "spire_sign_f09_wall": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Gold corners mark the Future",
+          "plate. Leave the crate there",
+          "before checkout."
+        ]
+      }
+    ],
+    "spire_sign_f10_foyer": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Three approvals, left to",
+          "right. Past, Present, Future."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "One more requirement. Push the",
+          "Future weight onto its plate",
+          "in the upper left."
+        ]
+      }
+    ],
+    "spire_sign_f10_arena": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Snowstorm Entertainment: your",
+          "departure is important to us."
+        ]
+      }
+    ],
+    "spire_sign_f10_before": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Elevator inspection pending.",
+          "Defeat the Concierge to open",
+          "this stop."
+        ]
+      }
+    ],
+    "spire_sign_f10_after": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Elevator stop approved. Please",
+          "enjoy the stairs less often."
+        ]
+      }
+    ],
+    "spire_boss_locked": [
+      {
+        "speaker": "System",
+        "lines": [
+          "This stairway is sealed by the",
+          "floor's guardian! Defeat the",
+          "boss to proceed."
+        ]
+      }
+    ],
+    "spire_boss_locked_f5": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Floor 6 stairs are locked.",
+          "Defeat The Placeholder to earn",
+          "the Floor 5 Spire Key!"
+        ]
+      }
+    ],
+    "spire_boss_locked_f10": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Wing II is sealed by the Warden.",
+          "Defeat The Clockwork Concierge",
+          "to complete Wing I!"
+        ]
+      }
+    ],
+    "spire_f07_bonus_opened": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Good news: the bonus was",
+          "approved! Found 40 Spire Shards.",
+          "(Please do not inform payroll.)"
+        ]
+      }
+    ],
+    "spire_sign_f11_drain": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Find LOW above and right.",
+          "Stand beside it and press",
+          "Confirm."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Watch WATER LEVEL fall from",
+          "MID to LOW. Walk right across",
+          "the dry shelves."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Water stays set across eras.",
+          "Later, books and rafts float",
+          "where shelves stay wet."
+        ]
+      }
+    ],
+    "spire_sign_f11_stacks": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The far lever opens the left",
+          "drawer. Bring its key back to",
+          "the right stairs."
+        ]
+      }
+    ],
+    "spire_sign_f12_books": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "PAST FLOATS: Shift to Past!",
+          "Books float on the water here",
+          "so you can walk across them."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Plant on the far bank in the",
+          "Past. The books close. In the",
+          "Present, take the root bridge"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "back to the drawer."
+        ]
+      }
+    ],
+    "spire_sign_f13_ice": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "FUTURE FREEZE: Shift to Future!",
+          "Standing water freezes into ice",
+          "so you can slide to stone stops."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Stop on the stone spine. Find",
+          "its latch in the Past. The",
+          "upper ice leads to the key in"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "the Future."
+        ]
+      }
+    ],
+    "spire_sign_f14_ferry": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Valves raise or lower water.",
+          "Rafts ride the tide."
+        ]
+      }
+    ],
+    "spire_sign_f15_quiet": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cross the books in Past. Set",
+          "LOW on the island in Present",
+          "to power the Future lamp."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "In Future, skate right along",
+          "the beam. Press Confirm by the",
+          "mirror to aim down."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The receiver opens the island",
+          "drawer. Take the token and",
+          "cross the ice again."
+        ]
+      }
+    ],
+    "spire_sign_f15_rest": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Fifteen floors up and still no",
+          "coffee machine. Enjoy the warm",
+          "brazier."
+        ]
+      }
+    ],
+    "spire_sign_f15_boss": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "NOTICE: Taking unguarded hits",
+          "raises NOISE. Guarding calms",
+          "the stacks."
+        ]
+      }
+    ],
+    "spire_sign_f16_tiers": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "STEPPED BASINS: Starts at HIGH.",
+          "Turn MID to drain upper shelves,",
+          "then LOW to drain the deep floor!"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "At LOW, push the island block",
+          "east onto the plate. Leave it",
+          "there to open the entrance"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "drawer in the Present."
+        ]
+      }
+    ],
+    "spire_sign_f17_raft": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Set MID in Present. Shift to",
+          "Past to cross the raft below.",
+          "Skate right in Future."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Pull the Future lever. Return",
+          "by raft for the Future key on",
+          "the left."
+        ]
+      }
+    ],
+    "spire_sign_f17_opt": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "OPTIONAL: Late-Fee Vault.",
+          "Harder branch with Spire",
+          "Shards inside."
+        ]
+      }
+    ],
+    "spire_sign_f17_bonus": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Drain to LOW in Present and",
+          "sign in Past. Skate across in",
+          "Future."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Take the token to return. The",
+          "chest is optional."
+        ]
+      }
+    ],
+    "spire_sign_f18_crate": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Push the crate onto the plate",
+          "BEFORE turning MID — raising",
+          "water floats the raft to exit!"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Leave the crate in place. Sign",
+          "the receipt across the canal,",
+          "then claim the key beside the"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "entrance in the Present."
+        ]
+      }
+    ],
+    "spire_sign_f19_exam": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cross the books in Past. Set",
+          "MID in Present and walk across",
+          "the raft."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Skate right in Future. On the",
+          "far bank, shift to Past for",
+          "the seal."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Retrace all three crossings.",
+          "Get the Future key on the",
+          "left, then cross again."
+        ]
+      }
+    ],
+    "spire_sign_f20_twin": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Set MID in Past to cross. The",
+          "Future lever and LOW open the",
+          "left drawer."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Take the Future token. Set MID",
+          "again in Past to open the",
+          "arena stairs."
+        ]
+      }
+    ],
+    "spire_sign_f20_warn": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Tidebinder's Past & Future twins",
+          "take turns! Hit the solid twin;",
+          "Era Shift when a tide surges!"
+        ]
+      }
+    ],
+    "spire_sign_f20_before": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Fight the solid twin. Shift",
+          "eras when a tide surges."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Defeat both twins to unlock",
+          "this elevator stop."
+        ]
+      }
+    ],
+    "spire_sign_f20_after": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Wing II Express stop approved!",
+          "Franklin's new cat bed",
+          "delivered home."
+        ]
+      }
+    ],
+    "spire_tester_f15_intro": [
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "Hey again! Made it up to",
+          "Floor 15! The plumbing broke",
+          "in beta and Snowstorm called"
+        ]
+      },
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "it 'The Drowned Archive.'",
+          "Watch the Librarian\u2014every loud",
+          "hit raises Noise. Guard to hush!"
+        ]
+      }
+    ],
+    "spire_tester_f15_after": [
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "Quiet victory! Marking Floor 15",
+          "'Closed - By Design.' Rest up",
+          "by the brazier before F16-F20."
+        ]
+      },
+      {
+        "speaker": "The Last Tester",
+        "lines": [
+          "Fair warning on Floor 20:",
+          "Tidebinder splits into Past and",
+          "Future. Shift when a tide swells!"
+        ]
+      }
+    ],
+    "spire_librarian_intro": [
+      {
+        "speaker": "Overdue Librarian",
+        "lines": [
+          "SHHHHH! YOUR ACCOUNT IS",
+          "412 YEARS PAST DUE. KEEP YOUR",
+          "VOICES DOWN IN THE STACKS!"
+        ]
+      }
+    ],
+    "spire_librarian_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Overdue Librarian stamps",
+          "RETURNED and drifts away!",
+          "Got Spire Slippers (+5 DEF, Spire Set)!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Also found 40 Spire Shards!",
+          "Floor 15 Spire Key earned and",
+          "stairs to Floor 16 are open."
+        ]
+      }
+    ],
+    "spire_tidebinder_intro": [
+      {
+        "speaker": "Tidebinder",
+        "lines": [
+          "ONE TIDE IN YESTERDAY. ONE",
+          "TIDE IN TOMORROW. WE TAKE",
+          "TURNS — AND THE OTHER RISES!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Only the solid twin can be",
+          "targeted. Use ERA SHIFT when",
+          "the ghostly twin's tide surges!"
+        ]
+      }
+    ],
+    "spire_tidebinder_after": [
+      {
+        "speaker": "Tidebinder",
+        "lines": [
+          "BOTH TIDES... STILL AT LAST.",
+          "THE ARCHIVE WATERS RECEDE."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "WING II CLEARED! Got Tidebinder",
+          "Shawl (Waterys robe: +20% heal",
+          "& cleanses 1 ailment/turn)!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got 75 Spire Shards, Wing II",
+          "Elevator stop, AND a plush Cat",
+          "Bed for Franklin back at home!"
+        ]
+      }
+    ],
+    "spire_boss_locked_f15": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Floor 16 stairs are sealed.",
+          "Defeat The Overdue Librarian",
+          "to earn the Floor 15 Spire Key!"
+        ]
+      }
+    ],
+    "spire_boss_locked_f20": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Wing III is sealed by the Warden.",
+          "Defeat Tidebinder, the Twin Tide,",
+          "to complete Wing II!"
+        ]
+      }
+    ],
+    "spire_wing3_stub": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Stairs to Wing III: The Gearworks",
+          "(Floors 21-30). Preparing for",
+          "Wing III integration!"
+        ]
+      }
+    ]
+  }
+}

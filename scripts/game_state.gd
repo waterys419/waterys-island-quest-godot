@@ -7,12 +7,29 @@ extends Node
 ## an optional member id. Shellstone Ruins extras are bootstrapped here because this job's allowed edit
 ## list deliberately leaves DataStore untouched.
 
-const DEFAULT_SAVE_PATH := "user://waterys_quest_save.json"
+const LEGACY_SAVE_PATH := "user://waterys_quest_save.json"
+const DEFAULT_SAVE_PATH := "user://waterys_quest_save_1.json"
+const SLOT_COUNT := 3
 const WATERYS_MEMBER := 1
 const GAMER_MEMBER := 2
+const WARLOCK_MEMBER := 3
+const WARLOCK_CLASS := 4
 const COAT_NAMES := ["Brown", "Snowy White", "Sunset Gold"]
 
+const Leveling = preload("res://scripts/leveling_rules.gd")
+var xp_fractions: Dictionary = {}
+var known_level_skills: Dictionary = {}
+var last_level_rewards: Dictionary = {}
+
+const UltimateCharge = preload("res://scripts/ultimate_charge.gd")
+const SpireStateScript = preload("res://scripts/spire_state.gd")
+var spire := SpireStateScript.new()
+var ultimate_charge: Dictionary = {0:0,1:0,2:0}
+var debug_epoch := 0
 var god_mode := false # Any debug option active; normal saves stay paused.
+var debug_room_active := false # Inside the Debug Room: nothing is ever written (see debug_room.gd).
+# Only populated inside the Debug Room snapshot. Never part of a slot payload.
+var _spire_test_checkpoint: Dictionary = {}
 var debug_invincible := false
 var debug_damage := 1
 var debug_infinite_en := false
@@ -36,6 +53,7 @@ func set_debug_option(key: String, value: Variant) -> void:
 func set_god_mode(enabled: bool) -> void:
 	if enabled == god_mode: return
 	if enabled:
+		debug_epoch += 1
 		_debug_snapshot = _save_payload().duplicate(true)
 		_debug_foes = foes_dead.duplicate(true)
 		god_mode = true
@@ -50,7 +68,15 @@ func set_god_mode(enabled: bool) -> void:
 		_debug_snapshot.clear()
 		_debug_foes.clear()
 
-var save_path: String = DEFAULT_SAVE_PATH
+var active_slot := 1
+var play_seconds := 0.0
+var clock_min := 480.0 # visual time of day in minutes (scripts/day_night.gd); saved, never affects gameplay
+var _first_path := DEFAULT_SAVE_PATH
+var save_path: String:
+	get: return slot_path(active_slot)
+	set(value):
+		_first_path = value
+		active_slot = 1
 
 var hero_class: int = 0
 var custom_hero_name: String = ""
@@ -63,6 +89,8 @@ func clean_hero_name(value: String) -> String:
 			cleaned += character
 	return cleaned.left(HERO_NAME_LIMIT).strip_edges()
 
+# Content switch, never serialized. Retain old quest stages for relocation.
+var coldmountain_enabled := false
 var qstate: int = 0            # 0=start, 1=talked to Waterys, 2=Ruins clue, 3=finale seen, 4=coat picked + Waterys joined
 var gate_open: bool = false
 var foe_down: bool = false     # Quest Mossling defeated
@@ -99,10 +127,14 @@ var trail: Array[Vector2] = []
 
 
 func _ready() -> void:
+	if not migrate_legacy_save():
+		push_warning("Could not copy legacy progress to slot 1. Original save retained.")
 	_bootstrap_ruins_data()
+	for skill in Leveling.data.skills: DataStore.skills[int(skill.id)]=skill
 
 
 func _bootstrap_ruins_data() -> void:
+	preload("res://scripts/gearworks.gd").register_content()
 	## Job file list excludes data_store.gd, so merge the new data into the existing autoload here.
 	var extra := _read_json_dict("res://data/enemies.json")
 	if extra.has("enemies") and typeof(extra["enemies"]) == TYPE_DICTIONARY:
@@ -128,11 +160,12 @@ func _bootstrap_ruins_data() -> void:
 					break
 			if not exists:
 				DataStore.goals.append(g)
-	for extra_map in ["ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"]:
+	for extra_map in ["ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "locked_shrine_b1", "locked_shrine_b2", "locked_shrine_b3", "locked_shrine_b4", "frozen_coast", "spire_base", "spire_f01", "spire_f02", "spire_f03", "spire_f03_r2", "spire_f04", "spire_f05", "spire_f05_arena", "spire_f06", "spire_f06_r2", "spire_f07", "spire_f07_r2", "spire_f08", "spire_f09", "spire_f09_r2", "spire_f10", "spire_f10_arena", "spire_f11", "spire_f12", "spire_f13", "spire_f14", "spire_f15", "spire_f15_arena", "spire_f16", "spire_f17", "spire_f17_r2", "spire_f18", "spire_f19", "spire_f20", "spire_f20_arena", "debug_room"]:
 		var md := _read_json_dict("res://data/maps/%s.json" % extra_map)
 		if not md.is_empty():
 			DataStore.maps[extra_map] = md
-	for extra_dlg_path in ["res://data/dialogue_ruins.json", "res://data/dialogue_coast.json", "res://data/dialogue_ch2.json", "res://data/dialogue_future.json", "res://data/dialogue_past.json"]:
+	preload("res://scripts/spire_encounters.gd").register(_read_json_dict("res://data/spire_encounters.json"))
+	for extra_dlg_path in ["res://data/dialogue_ruins.json", "res://data/dialogue_coast.json", "res://data/dialogue_ch2.json", "res://data/dialogue_future.json", "res://data/dialogue_past.json", "res://data/dialogue_spire.json"]:
 		var edlg := _read_json_dict(extra_dlg_path)
 		if edlg.has("scenes") and typeof(edlg["scenes"]) == TYPE_DICTIONARY:
 			for sid in edlg["scenes"].keys():
@@ -174,8 +207,13 @@ func _ensure_member_slots(member_id: int) -> void:
 			equipped[member_id][str(slot_def["key"])] = -1
 
 
-func new_game(cls_id: int) -> void:
-	hero_class = clampi(cls_id, 0, 3)
+func new_game(cls_id: int, persist := true) -> void:
+	play_seconds = 0.0
+	clock_min = DayNight.START_MINUTES
+	spire.reset()
+	xp_fractions.clear();known_level_skills.clear();last_level_rewards.clear()
+	ultimate_charge = UltimateCharge.clean({})
+	hero_class = clampi(cls_id, 0, DataStore.classes.size() - 1)
 	custom_hero_name = ""
 	qstate = 0
 	gate_open = false
@@ -204,7 +242,8 @@ func new_game(cls_id: int) -> void:
 	banter_step = 0
 	heal_all()
 	reset_trail()
-	save_game()
+	if persist:
+		save_game()
 
 
 func reset_trail() -> void:
@@ -222,11 +261,27 @@ func push_trail(pos: Vector2) -> void:
 			trail.pop_back()
 
 
+# TODO(story): call this from the chosen pact scene. The Debug Room uses its own snapshot.
+func recruit_warlock() -> void:
+	flags["WARLOCK_JOINED"] = true
+	_ensure_member_slots(WARLOCK_MEMBER)
+	_ensure_member_state(WARLOCK_MEMBER)
+	if not ultimate_charge.has(WARLOCK_MEMBER):
+		ultimate_charge[WARLOCK_MEMBER] = 0
+	active_party_ids()
+
+
+func warlock_joined() -> bool:
+	return bool(flags.get("WARLOCK_JOINED", false))
+
+
 func active_party_ids() -> Array[int]:
 	var out: Array[int] = [0]
 	if waterys_joined:
 		out.append(WATERYS_MEMBER)
-	if gamersnacks_joined:
+	if warlock_joined():
+		out.append(WARLOCK_MEMBER)
+	elif gamersnacks_joined:
 		out.append(GAMER_MEMBER)
 	party_ids = out
 	return party_ids.duplicate()
@@ -239,6 +294,7 @@ func hero_name() -> String:
 
 
 func member_name(member_id: int) -> String:
+	if member_id == WARLOCK_MEMBER: return str(_member_template(member_id).recruit_name)
 	if member_id == WATERYS_MEMBER:
 		return str(waterys_template.get("name", "Waterys"))
 	if member_id == GAMER_MEMBER:
@@ -249,6 +305,7 @@ func member_name(member_id: int) -> String:
 
 
 func member_role(member_id: int) -> String:
+	if member_id == WARLOCK_MEMBER: return "warlock"
 	if member_id == WATERYS_MEMBER:
 		return "waterys"
 	if member_id == GAMER_MEMBER:
@@ -296,21 +353,21 @@ func _ensure_waterys_state() -> void:
 
 
 func member_lv(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
+	if member_id in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		_ensure_member_state(member_id)
 		return int(member_state[member_id].get("lv", maxi(1, lv)))
 	return lv
 
 
 func member_xp(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
+	if member_id in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		_ensure_member_state(member_id)
 		return int(member_state[member_id].get("xp", 0))
 	return xp
 
 
 func member_hp(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
+	if member_id in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		_ensure_member_state(member_id)
 		return clampi(int(member_state[member_id].get("hp", 0)), 0, member_max_hp(member_id))
 	return hp
@@ -318,58 +375,64 @@ func member_hp(member_id: int) -> int:
 
 func member_en(member_id: int) -> int:
 	if debug_infinite_en: return member_max_en(member_id)
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
+	if member_id in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		_ensure_member_state(member_id)
 		return clampi(int(member_state[member_id].get("en", 0)), 0, member_max_en(member_id))
 	return en
 
 
+func _member_template(member_id: int) -> Dictionary:
+	if member_id == WARLOCK_MEMBER: return DataStore.get_class_data(WARLOCK_CLASS)
+	return _waterys_data() if member_id==WATERYS_MEMBER else (_gamer_data() if member_id==GAMER_MEMBER else DataStore.get_class_data(hero_class))
+func _grown_stat(member_id: int, key: String) -> int:
+	return Leveling.stat(int(_member_template(member_id).get("base_"+key,0)),float(Leveling.data.growth[member_role(member_id)][key]),member_lv(member_id))
+func spire_set_pieces_equipped() -> int:
+	var count := 0
+	for mid in active_party_ids():
+		if not equipped.has(mid):
+			continue
+		for sk in equipped[mid].keys():
+			var gid := int(equipped[mid][sk])
+			if gid >= 0 and str(DataStore.get_gear(gid).get("set", "")) == "spire":
+				count += 1
+	return count
+
+
+func has_pocketwatch_equipped() -> bool:
+	for mid in active_party_ids():
+		if not equipped.has(mid):
+			continue
+		for sk in equipped[mid].keys():
+			if int(equipped[mid][sk]) == 25:
+				return true
+	return false
+
+
+func has_tidebinder_shawl_equipped() -> bool:
+	if not equipped.has(WATERYS_MEMBER):
+		return false
+	for sk in equipped[WATERYS_MEMBER].keys():
+		if int(equipped[WATERYS_MEMBER][sk]) == 28:
+			return true
+	return false
+
+
+func spire_timing_bonus() -> float:
+	return 0.08 if spire_set_pieces_equipped() >= 4 else 0.0
+
+
 func member_max_hp(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER:
-		var w := _waterys_data()
-		return int(w.get("base_hp", 24)) + int(w.get("gr_hp", 8)) * (member_lv(member_id) - 1) / 2
-	if member_id == GAMER_MEMBER:
-		var g := _gamer_data()
-		return int(g.get("base_hp", 38)) + int(g.get("gr_hp", 12)) * (member_lv(member_id) - 1) / 2
-	var c := DataStore.get_class_data(hero_class)
-	return int(c.get("base_hp", 25)) + int(c.get("gr_hp", 8)) * (lv - 1) / 2
-
-
-func member_max_en(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER:
-		var w := _waterys_data()
-		return int(w.get("base_en", 14)) + int(w.get("gr_en", 4)) * (member_lv(member_id) - 1) / 2
-	if member_id == GAMER_MEMBER:
-		var g := _gamer_data()
-		return int(g.get("base_en", 6)) + int(g.get("gr_en", 2)) * (member_lv(member_id) - 1) / 2
-	var c := DataStore.get_class_data(hero_class)
-	return int(c.get("base_en", 10)) + int(c.get("gr_en", 3)) * (lv - 1) / 2
-
-
-func member_atk(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER:
-		var w := _waterys_data()
-		return int(w.get("base_atk", 3)) + int(w.get("gr_atk", 2)) * (member_lv(member_id) - 1) / 2 + gear_bonus(0, member_id)
-	if member_id == GAMER_MEMBER:
-		var g := _gamer_data()
-		return int(g.get("base_atk", 5)) + int(g.get("gr_atk", 3)) * (member_lv(member_id) - 1) / 2 + gear_bonus(0, member_id)
-	var c := DataStore.get_class_data(hero_class)
-	return int(c.get("base_atk", 4)) + int(c.get("gr_atk", 3)) * (lv - 1) / 2 + gear_bonus(0, member_id)
-
-
-func member_def(member_id: int) -> int:
-	if member_id == WATERYS_MEMBER:
-		var w := _waterys_data()
-		return int(w.get("base_def", 1)) + int(w.get("gr_def", 1)) * (member_lv(member_id) - 1) / 2 + gear_bonus(1, member_id)
-	if member_id == GAMER_MEMBER:
-		var g := _gamer_data()
-		return int(g.get("base_def", 2)) + int(g.get("gr_def", 2)) * (member_lv(member_id) - 1) / 2 + gear_bonus(1, member_id)
-	var c := DataStore.get_class_data(hero_class)
-	return int(c.get("base_def", 1)) + int(c.get("gr_def", 1)) * (lv - 1) / 2 + gear_bonus(1, member_id)
+	var base_hp := _grown_stat(member_id, "hp")
+	if spire_set_pieces_equipped() >= 2:
+		base_hp += 15
+	return base_hp
+func member_max_en(member_id: int) -> int:return _grown_stat(member_id,"en")
+func member_atk(member_id: int) -> int:return _grown_stat(member_id,"atk")+gear_bonus(0,member_id)
+func member_def(member_id: int) -> int:return _grown_stat(member_id,"def")+gear_bonus(1,member_id)
 
 
 func member_set_hp(member_id: int, value: int) -> void:
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
+	if member_id in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		_ensure_member_state(member_id)
 		member_state[member_id]["hp"] = clampi(value, 0, member_max_hp(member_id))
 	else:
@@ -377,7 +440,7 @@ func member_set_hp(member_id: int, value: int) -> void:
 
 
 func member_set_en(member_id: int, value: int) -> void:
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
+	if member_id in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		_ensure_member_state(member_id)
 		member_state[member_id]["en"] = clampi(value, 0, member_max_en(member_id))
 	else:
@@ -390,6 +453,10 @@ func member_alive(member_id: int) -> bool:
 
 func member_learned_skills(member_id: int) -> Array[int]:
 	var out: Array[int] = []
+	if member_id == WARLOCK_MEMBER:
+		for sid in _member_template(member_id).skills:
+			out.append(int(sid))
+		return _with_level_skills(member_id, out)
 	if member_id == WATERYS_MEMBER:
 		var w := _waterys_data()
 		for sid in w.get("skills", []):
@@ -399,7 +466,7 @@ func member_learned_skills(member_id: int) -> Array[int]:
 				var sid := int(entry.get("skill", -1))
 				if sid >= 0 and not out.has(sid):
 					out.append(sid)
-		return out
+		return _with_level_skills(member_id,out)
 	if member_id == GAMER_MEMBER:
 		var g := _gamer_data()
 		for sid in g.get("skills", []):
@@ -409,7 +476,7 @@ func member_learned_skills(member_id: int) -> Array[int]:
 				var sid := int(entry.get("skill", -1))
 				if sid >= 0 and not out.has(sid):
 					out.append(sid)
-		return out
+		return _with_level_skills(member_id,out)
 	var c := DataStore.get_class_data(hero_class)
 	for sid in c.get("skills", []):
 		out.append(int(sid))
@@ -419,7 +486,7 @@ func member_learned_skills(member_id: int) -> Array[int]:
 		out.append(28)
 	if hero_class == 3 and flags.has("KIND_H") and not out.has(19):
 		out.append(19)
-	return out
+	return _with_level_skills(member_id,out)
 
 
 func get_equipped(member_id: int, slot_key: String) -> int:
@@ -525,14 +592,14 @@ func def_stat(member_id: int = 0) -> int:
 
 func need_xp(member_id: int = 0) -> int:
 	var level := member_lv(member_id)
-	return 8 + level * level * 4
+	return Leveling.threshold(level)
 
 
 func heal_all() -> void:
 	hp = max_hp()
 	en = max_en()
-	for mid in [WATERYS_MEMBER, GAMER_MEMBER]:
-		var joined := (waterys_joined if mid == WATERYS_MEMBER else gamersnacks_joined)
+	for mid in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
+		var joined := warlock_joined() if mid == WARLOCK_MEMBER else (waterys_joined if mid == WATERYS_MEMBER else gamersnacks_joined)
 		if joined or member_state.has(mid):
 			_ensure_member_state(mid)
 			member_state[mid]["hp"] = member_max_hp(mid)
@@ -540,9 +607,9 @@ func heal_all() -> void:
 
 
 func can_cast_field_skill(caster_id: int, skill_id: int) -> Dictionary:
-	var sk := DataStore.get_skill(skill_id)
-	if sk.is_empty():
-		return {"ok": false, "reason": "Unknown"}
+	var sk := skill_for_member(caster_id,skill_id)
+	if sk.is_empty() or not member_alive(caster_id):
+		return {"ok": false, "reason": "Unavailable"}
 	if not bool(sk.get("field", false)):
 		return {"ok": false, "reason": "Battle only"}
 	var cost := int(sk.get("cost", 0))
@@ -551,7 +618,7 @@ func can_cast_field_skill(caster_id: int, skill_id: int) -> Dictionary:
 	var kind := int(sk.get("kind", 0))
 	if kind == 1 or kind == 5 or kind == 10:
 		for mid in active_party_ids():
-			if member_hp(mid) < member_max_hp(mid):
+			if member_hp(mid) < member_max_hp(mid) and (kind==10 or member_alive(mid)):
 				return {"ok": true, "reason": ""}
 		return {"ok": false, "reason": "Full HP"}
 	if member_hp(caster_id) >= member_max_hp(caster_id):
@@ -563,18 +630,21 @@ func cast_field_skill(caster_id: int, skill_id: int, target_id: int) -> Dictiona
 	var chk := can_cast_field_skill(caster_id, skill_id)
 	if not bool(chk["ok"]):
 		return {"ok": false, "msg1": "Cannot cast.", "msg2": str(chk["reason"])}
-	var sk := DataStore.get_skill(skill_id)
+	var sk := skill_for_member(caster_id,skill_id)
+	if int(sk.get("kind",0))==1 and not member_alive(target_id):
+		return {"ok":false,"msg1":"Cannot cast.","msg2":"Choose a living ally."}
 	member_set_en(caster_id, member_en(caster_id) - int(sk.get("cost", 0)))
 	# Exact SNES healing formula (src/main.c:587,590): skPow[sk] + atkOf(m)/2
-	var heal_amt := int(sk.get("pow", 0)) + member_atk(caster_id) / 2
+	var heal_amt := skill_healing(caster_id,target_id if target_id>=0 else caster_id,sk)
 	var kind := int(sk.get("kind", 0))
 	var healed := 0
 	if kind == 5 or kind == 10:
 		for mid in active_party_ids():
+			if kind!=10 and not member_alive(mid):continue
 			var before := member_hp(mid)
 			if kind == 10 and before <= 0:
 				before = 0
-			member_set_hp(mid, before + heal_amt)
+			member_set_hp(mid, before + skill_healing(caster_id,mid,sk))
 			healed += member_hp(mid) - before
 		return {
 			"ok": true,
@@ -600,28 +670,71 @@ func damage_member(member_id: int, amount: int) -> int:
 
 
 func award_xp(member_id: int, amount: int) -> int:
-	var levelups := 0
-	if member_id == WATERYS_MEMBER or member_id == GAMER_MEMBER:
-		_ensure_member_state(member_id)
-		member_state[member_id]["xp"] = member_xp(member_id) + amount
-		while member_lv(member_id) < 40 and member_xp(member_id) >= need_xp(member_id):
-			member_state[member_id]["xp"] = member_xp(member_id) - need_xp(member_id)
-			member_state[member_id]["lv"] = member_lv(member_id) + 1
-			member_state[member_id]["hp"] = mini(member_max_hp(member_id), member_hp(member_id) + 2)
-			member_state[member_id]["en"] = mini(member_max_en(member_id), member_en(member_id) + 1)
-			levelups += 1
-	else:
-		xp += amount
-		while lv < 40 and xp >= need_xp():
-			xp -= need_xp()
-			lv += 1
-			hp = mini(max_hp(), hp + 2)
-			en = mini(max_en(), en + 1)
-			levelups += 1
-	return levelups
+	last_level_rewards.erase(member_id)
+	if not member_alive(member_id) or amount<=0 or member_lv(member_id)>=int(Leveling.data.cap): return 0
+	var before_level:=member_lv(member_id)
+	var before_stats: Array=[member_max_hp(member_id),member_max_en(member_id),member_atk(member_id),member_def(member_id)]
+	var before_skills:=member_learned_skills(member_id)
+	var progress:=float(member_xp(member_id))+float(xp_fractions.get(member_id,0.0))+amount
+	var level:=before_level
+	while level<int(Leveling.data.cap) and progress>=Leveling.threshold(level):
+		progress-=Leveling.threshold(level);level+=1
+	if level==int(Leveling.data.cap):progress=0
+	if member_id==0:lv=level;xp=int(progress)
+	else:member_state[member_id].lv=level;member_state[member_id].xp=int(progress)
+	xp_fractions[member_id]=progress-int(progress)
+	var gains:Array=[member_max_hp(member_id)-int(before_stats[0]),member_max_en(member_id)-int(before_stats[1]),member_atk(member_id)-int(before_stats[2]),member_def(member_id)-int(before_stats[3])]
+	member_set_hp(member_id,member_hp(member_id)+int(gains[0]))
+	member_set_en(member_id,member_en(member_id)+int(gains[1]))
+	var new_skills:Array=[]
+	for sid in member_learned_skills(member_id):
+		if sid not in before_skills:new_skills.append(sid)
+	var milestones:Array=[]
+	for gate in [5,10,15]:
+		if before_level<gate and level>=gate:milestones.append(gate)
+	if level>before_level:last_level_rewards[member_id]={"from":before_level,"level":level,"gains":gains,"skills":new_skills,"milestones":milestones,"next":Leveling.next_skill(member_role(member_id),level)}
+	return level-before_level
+
+func _with_level_skills(mid: int, skills: Array[int]) -> Array[int]:
+	for sid in Leveling.learned(member_role(mid),member_lv(mid))+known_level_skills.get(mid,[]):
+		if DataStore.skills.has(int(sid)) and int(sid) not in skills:skills.append(int(sid))
+	return skills
+
+func skill_for_member(mid: int, sid: int) -> Dictionary:
+	return Leveling.effective(DataStore.get_skill(sid),member_role(mid),member_lv(mid))
+
+func skill_healing(caster: int, target: int, sk: Dictionary) -> int:
+	var legacy:=int(sk.get("pow",0))+member_atk(caster)/2
+	var ratio:=float(sk.get("heal_ratio",Leveling.data.healing_ratio))
+	return maxi(legacy,roundi(member_max_hp(target)*ratio))
+
+func _migrate_leveling(raw: Dictionary) -> Dictionary:
+	var d:=raw.duplicate(true)
+	if int(d.get("leveling_version",0))>=1:return d
+	var cls:=clampi(int(d.get("hero_class",0)),0,DataStore.classes.size()-1)
+	var templates:Dictionary={0:DataStore.get_class_data(cls),1:_waterys_data(),2:_gamer_data()}
+	var fractions:Dictionary={}
+	var members:Dictionary=d.get("members",{})
+	for mid in [0,1,2]:
+		var row:Dictionary=d if mid==0 else members.get(str(mid),members.get(mid,{}))
+		if row.is_empty():continue
+		var level:=clampi(int(row.get("lv",1)),1,40)
+		var role:=str(templates[mid].get("key","mage")) if mid==0 else ("waterys" if mid==1 else "gamer")
+		var progress:=Leveling.migrated_progress(float(row.get("xp",0)),level) if level<40 else 0.0
+		row.xp=int(progress);fractions[str(mid)]=progress-int(progress)
+		for stat in ["hp","en"]:
+			var base:=int(templates[mid].get("base_"+stat,1))
+			var old_max:=base+int(int(templates[mid].get("gr_"+stat,0))*(level-1)/2)
+			var new_max:=Leveling.stat(base,float(Leveling.data.growth[role][stat]),level)
+			row[stat]=Leveling.proportional(int(row.get(stat,old_max)),old_max,new_max)
+		if mid!=0:members[str(mid)]=row
+	d.members=members;d.xp_fractions=fractions;d.leveling_version=1
+	return d
+
 
 
 func join_waterys(level_override: int = -1) -> void:
+	if not waterys_joined: ultimate_charge[WATERYS_MEMBER]=0
 	waterys_joined = true
 	var join_lv := level_override if level_override > 0 else maxi(1, lv)
 	member_state[WATERYS_MEMBER] = {
@@ -639,6 +752,7 @@ func join_waterys(level_override: int = -1) -> void:
 
 func join_gamersnacks(level_override: int = -1) -> void:
 	## Exact SNES main.c:1396 (act 20): hasG=1, lv=hero lv, xp=0, full HP/EN, levelup SFX.
+	if not gamersnacks_joined: ultimate_charge[GAMER_MEMBER]=0
 	gamersnacks_joined = true
 	var join_lv := level_override if level_override > 0 else maxi(1, lv)
 	member_state[GAMER_MEMBER] = {
@@ -656,6 +770,10 @@ func join_gamersnacks(level_override: int = -1) -> void:
 
 
 func next_banter_scene() -> String:
+	if map_id.begins_with("secret_"):
+		if flags.has("ISLE_BOAT"): return "isle_row_talk"
+		banter_step+=1
+		return "isle_talk" if banter_step%2==1 else "isle_quiet_talk"
 	## Exact SNES main.c:1209-1212 banter router (duo every 5th when both joined; else alternating).
 	if not waterys_joined and not gamersnacks_joined:
 		return ""
@@ -728,19 +846,38 @@ func give_gear(gear_id: int) -> void:
 
 
 func dog_shown() -> bool:
-	return qstate >= 1
+	return qstate >= 4 or (coldmountain_enabled and qstate >= 1)
 
+
+func island_missing() -> String:
+	var parts: Array[String] = []
+	for key in DataStore.island.parts:
+		if not flags.has("ISLE_"+key): parts.append(DataStore.island.parts[key])
+	return ", ".join(parts)
 
 func get_current_goal() -> Dictionary:
+	var goal := ""
+	if map_id.begins_with("secret_"):
+		if not flags.has("ISLE_CRABS"): goal = "shore"
+		elif not flags.has("ISLE_VIEW"): goal = "home"
+		elif island_missing() != "": goal = "parts"
+		elif not flags.has("ISLE_BOAT"): goal = "ready"
+		else: goal = "leave"
+	elif flags.has("ISLE_LANDED") and qstate==0 and (coldmountain_enabled or not gamersnacks_joined):
+		goal = "town" if gamersnacks_joined else "gamer"
+	if goal != "":
+		var text:Array = DataStore.island.goals[goal]
+		return {"line1":text[0],"line2":str(text[1]).replace("{parts}",island_missing())}
 	## Exact SNES main.c:378-390 goal progression (Turtle Town -> Mossback Woods -> Shellstone Ruins -> Waterys -> Snackwreck Beach -> Tuck -> Lantern -> Ember -> Foreman -> Portal).
-	if qstate == 0:
-		return {"line1": "Talk to Waterys in", "line2": "the middle of Turtle Town."}
-	if qstate == 1:
-		return {"line1": "Find Coldmountain in", "line2": "Mossback Woods (east exit)."}
-	if qstate == 2:
-		return {"line1": "Follow the clue to", "line2": "Shellstone Ruins (east of Mossback Woods)."}
-	if qstate == 3:
-		return {"line1": "Tell Waterys what", "line2": "happened (Turtle Town)."}
+	if coldmountain_enabled:
+		if qstate == 0:
+			return {"line1": "Talk to Waterys in", "line2": "the middle of Turtle Town."}
+		if qstate == 1:
+			return {"line1": "Find Coldmountain in", "line2": "Mossback Woods (east exit)."}
+		if qstate == 2:
+			return {"line1": "Follow the clue to", "line2": "Shellstone Ruins (east of Mossback Woods)."}
+		if qstate == 3:
+			return {"line1": "Tell Waterys what", "line2": "happened (Turtle Town)."}
 	if not waterys_joined:
 		return {"line1": "Talk to Waterys in", "line2": "Turtle Town."}
 	if not gamersnacks_joined:
@@ -796,11 +933,122 @@ func get_current_goal() -> Dictionary:
 	return {"line1": "Explore the Past and", "line2": "the Future (portal)."}
 
 
+func slot_path(slot: int) -> String:
+	if slot < 1 or slot > SLOT_COUNT:
+		return ""
+	if slot == 1:
+		return _first_path
+	if _first_path == DEFAULT_SAVE_PATH:
+		return "user://waterys_quest_save_%d.json" % slot
+	# Test scenes and captures supply their own isolated save path.
+	return _first_path.get_basename() + "_%d.json" % slot
+
+
+func migrate_legacy_save(legacy: String = LEGACY_SAVE_PATH) -> bool:
+	var target := slot_path(1)
+	if FileAccess.file_exists(target) or not FileAccess.file_exists(legacy):
+		return true
+	var temp := target + ".migrating"
+	if DirAccess.copy_absolute(legacy, temp) != OK:
+		return false
+	if FileAccess.get_sha256(legacy) != FileAccess.get_sha256(temp):
+		return false
+	if FileAccess.file_exists(target):
+		return true
+	return DirAccess.rename_absolute(temp, target) == OK
+
+
+func has_any_save() -> bool:
+	for slot in range(1, SLOT_COUNT + 1):
+		if FileAccess.file_exists(slot_path(slot)):
+			return true
+	return false
+
+
+func _read_slot(path: String) -> Dictionary:
+	if path.is_empty() or not FileAccess.file_exists(path):
+		return {}
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(path)) != OK or not json.data is Dictionary:
+		return {}
+	var data: Dictionary = json.data
+	if not data.has("hero_class") or not data.has("map_id"):
+		return {}
+	for key in ["hero_class", "lv", "xp", "hp", "en", "gold", "face", "px", "py", "qstate", "coat", "leveling_version"]:
+		if data.has(key) and typeof(data[key]) not in [TYPE_FLOAT, TYPE_INT]:
+			return {}
+	for key in ["members", "inv", "equipped", "xp_fractions", "known_skills"]:
+		if not data.get(key, {}) is Dictionary:
+			return {}
+	for key in ["members", "equipped"]:
+		for member in data.get(key, {}).values():
+			if not member is Dictionary:
+				return {}
+	for skills in data.get("known_skills", {}).values():
+		if not skills is Array:
+			return {}
+	for key in ["gear", "chests", "party_ids"]:
+		if not data.get(key, []) is Array:
+			return {}
+	return data
+
+
+func _play_seconds(data: Dictionary) -> float:
+	var seconds: Variant = data.get("play_seconds", data.get("play_time_seconds", data.get("play_time", 0)))
+	return maxf(0, float(seconds)) if typeof(seconds) in [TYPE_INT, TYPE_FLOAT] else 0.0
+
+
+func slot_summary(slot: int) -> Dictionary:
+	var path := slot_path(slot)
+	if path.is_empty() or not FileAccess.file_exists(path):
+		return {}
+	var data := _read_slot(path)
+	if data.is_empty():
+		return {"invalid": true}
+	var label := clean_hero_name(str(data.get("hero_name", "")))
+	if label.is_empty():
+		label = str(DataStore.get_class_data(int(data.hero_class)).get("name", "HERO"))
+	var area := str(DataStore.get_map(str(data.map_id)).get("name", "Turtle Town"))
+	var stamp := FileAccess.get_modified_time(path)
+	if slot == 1 and _first_path == DEFAULT_SAVE_PATH and FileAccess.file_exists(LEGACY_SAVE_PATH) and FileAccess.get_sha256(path) == FileAccess.get_sha256(LEGACY_SAVE_PATH):
+		stamp = FileAccess.get_modified_time(LEGACY_SAVE_PATH)
+	var date := Time.get_date_string_from_unix_time(stamp + int(Time.get_time_zone_from_system().bias) * 60)
+	var seconds := int(_play_seconds(data))
+	var elapsed := ""
+	if seconds > 0 or data.has("play_seconds"):
+		elapsed = "%02d:%02d" % [floori(seconds / 3600.0), floori(seconds / 60.0) % 60]
+	return {"name": label, "area": area, "level": int(data.get("lv", 1)), "date": date, "time": elapsed}
+
+
+func save_to_slot(slot: int) -> bool:
+	if god_mode or debug_room_active or slot_path(slot).is_empty():
+		return false
+	var previous := active_slot
+	active_slot = slot
+	if save_game():
+		return true
+	active_slot = previous
+	return false
+
+
+func load_slot(slot: int) -> bool:
+	var data := _read_slot(slot_path(slot))
+	if data.is_empty() or not _apply_save_payload(data):
+		return false
+	active_slot = slot
+	return true
+
+
 func has_save() -> bool:
 	return FileAccess.file_exists(save_path)
 
 
 func _save_payload() -> Dictionary:
+	var fractions_out:Dictionary={}
+	var known_out:Dictionary={}
+	for mid in [0,1,2,3]:
+		fractions_out[str(mid)]=float(xp_fractions.get(mid,0.0))
+		known_out[str(mid)]=member_learned_skills(mid) if mid in active_party_ids() else known_level_skills.get(mid,[]).duplicate()
 	var inv_str: Dictionary = {}
 	for k in inv.keys():
 		inv_str[str(k)] = int(inv[k])
@@ -814,12 +1062,18 @@ func _save_payload() -> Dictionary:
 	for mid in equipped.keys():
 		eq_out[str(mid)] = equipped[mid]
 	var members_out: Dictionary = {}
-	for mid in [WATERYS_MEMBER, GAMER_MEMBER]:
+	for mid in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
 		if member_state.has(mid):
 			members_out[str(mid)] = member_state[mid].duplicate()
 
 	var payload := {
-		"version": 4,
+		"version": 6,
+		"play_seconds": play_seconds,
+		"clock_min": clock_min,
+		"leveling_version": 1,
+		"xp_fractions": fractions_out,
+		"known_skills": known_out,
+		"ultimate_charge": UltimateCharge.clean(ultimate_charge),
 		"hero_class": hero_class,
 		"hero_name": custom_hero_name,
 		"qstate": qstate,
@@ -843,35 +1097,65 @@ func _save_payload() -> Dictionary:
 		"party_ids": active_party_ids(),
 		"coat": coat,
 		"flags": flags,
-		"members": members_out
+		"members": members_out,
+		"spire_expanded": true,
+		"spire": spire.serialize()
 	}
 	return payload
 
 
+func in_phase2_spire_puzzle() -> bool:
+	return map_id.begins_with("spire_f") and not map_id.ends_with("_arena") and int(DataStore.get_map(map_id).get("spire_floor",0)) in range(11,31)
+
+
+func in_spire_test() -> bool:
+	return debug_room_active and not _spire_test_checkpoint.is_empty()
+
+
+func checkpoint_spire_test() -> void:
+	if debug_room_active:
+		_spire_test_checkpoint = _save_payload().duplicate(true)
+
+
 func save_game() -> bool:
+	if in_phase2_spire_puzzle(): return false
+	if in_spire_test():
+		checkpoint_spire_test()
+		return true
 	if god_mode: return true # Testing never writes normal progression.
-	var payload := _save_payload()
-	var f := FileAccess.open(save_path, FileAccess.WRITE)
-	if f == null:
-		push_error("GameState: could not write save file %s" % save_path)
+	if debug_room_active: return true # Autosaves skip the Debug Room; the real game state is restored on leaving.
+	var path := save_path
+	if path.is_empty() or path == LEGACY_SAVE_PATH:
 		return false
-	f.store_string(JSON.stringify(payload, "\t"))
-	f.close()
-	return true
+	var temp := path + ".tmp"
+	var file := FileAccess.open(temp, FileAccess.WRITE)
+	if file == null:
+		return false
+	var contents := JSON.stringify(_save_payload(), "\t")
+	file.store_string(contents)
+	file.close()
+	if FileAccess.get_file_as_string(temp) != contents:
+		return false
+	return DirAccess.rename_absolute(temp, path) == OK
 
 
 func load_game() -> bool:
-	if not FileAccess.file_exists(save_path):
-		return false
-	var raw := FileAccess.get_file_as_string(save_path)
-	var parsed: Variant = JSON.parse_string(raw)
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return false
-	return _apply_save_payload(parsed)
+	if in_spire_test():
+		return _apply_save_payload(_spire_test_checkpoint.duplicate(true))
+	return load_slot(active_slot)
 
 
 func _apply_save_payload(d: Dictionary) -> bool:
-	hero_class = clampi(int(d.get("hero_class", 0)), 0, 3)
+	d=_migrate_leveling(d)
+	play_seconds = _play_seconds(d)
+	clock_min = DayNight.wrap_min(float(d.get("clock_min", DayNight.START_MINUTES))) if (d.get("clock_min", 0) is float or d.get("clock_min", 0) is int) else DayNight.START_MINUTES
+	spire.deserialize(d.get("spire", {}))
+	xp_fractions.clear();known_level_skills.clear();last_level_rewards.clear()
+	for mid in [0,1,2,3]:
+		xp_fractions[mid]=clampf(float(d.get("xp_fractions",{}).get(str(mid),d.get("xp_fractions",{}).get(mid,0))),0.0,0.999999999)
+		known_level_skills[mid]=d.get("known_skills",{}).get(str(mid),d.get("known_skills",{}).get(mid,[])).duplicate()
+	ultimate_charge = UltimateCharge.clean(d.get("ultimate_charge",{}))
+	hero_class = clampi(int(d.get("hero_class", 0)), 0, DataStore.classes.size() - 1)
 	custom_hero_name = clean_hero_name(str(d.get("hero_name", ""))) if d.get("hero_name", "") is String else ""
 	qstate = int(d.get("qstate", 0))
 	gate_open = bool(d.get("gate_open", false))
@@ -881,6 +1165,12 @@ func _apply_save_payload(d: Dictionary) -> bool:
 		map_id = "town_a"
 	px = float(d.get("px", 120.0))
 	py = float(d.get("py", 200.0))
+	if not d.get("spire_expanded", false) and map_id.begins_with("spire_f"):
+		var arena := DataStore.get_map(map_id)
+		if arena.has("spire_aisle"):
+			# Preserve the checkpoint's offset from the old sanctuary entrance.
+			px += 48
+			py += (int(arena.spire_aisle) - 8) * 8
 	face = clampi(int(d.get("face", 0)), 0, 3)
 	lv = clampi(int(d.get("lv", 1)), 1, 40)
 	xp = maxi(0, int(d.get("xp", 0)))
@@ -905,6 +1195,9 @@ func _apply_save_payload(d: Dictionary) -> bool:
 	if d.has("flags") and typeof(d["flags"]) == TYPE_DICTIONARY:
 		for k in d["flags"].keys():
 			flags[str(k)] = d["flags"][k]
+	# Older F30 victories predate the field lens. Never replay the gear/shard award.
+	if flags.has("SPIRE_F30_BOSS"):
+		flags["HORIZON_LENS"] = true
 	if flags.has("GAMER_JOINED"):
 		gamersnacks_joined = true
 	party_ids = [0]
@@ -928,10 +1221,11 @@ func _apply_save_payload(d: Dictionary) -> bool:
 			}
 	if waterys_joined and not member_state.has(WATERYS_MEMBER):
 		join_waterys()
+	if warlock_joined(): recruit_warlock()
 	if gamersnacks_joined and not member_state.has(GAMER_MEMBER):
 		join_gamersnacks()
-	for mid in [WATERYS_MEMBER, GAMER_MEMBER]:
-		var joined := (waterys_joined if mid == WATERYS_MEMBER else gamersnacks_joined)
+	for mid in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
+		var joined := warlock_joined() if mid == WARLOCK_MEMBER else (waterys_joined if mid == WATERYS_MEMBER else gamersnacks_joined)
 		if joined:
 			_ensure_member_slots(mid)
 			member_state[mid]["hp"] = clampi(member_hp(mid), 0, member_max_hp(mid))
@@ -956,7 +1250,7 @@ func _apply_save_payload(d: Dictionary) -> bool:
 	for cid in d.get("chests", []):
 		chests_open[int(cid)] = true
 
-	hp = clampi(int(d.get("hp", max_hp())), 1, max_hp())
+	hp = clampi(int(d.get("hp", max_hp())), 0, max_hp())
 	en = clampi(int(d.get("en", max_en())), 0, max_en())
 	foes_dead.clear()
 	reset_trail()

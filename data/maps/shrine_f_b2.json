@@ -1,7 +1,7 @@
 {
   "id": "shrine_f_b2",
-  "name": "Tortuga Temple — Reflecting Cloister",
-  "subtitle": "Reflecting Cloister · Floor 2 of 4",
+  "name": "Tortuga Temple \u2014 Reflecting Cloister",
+  "subtitle": "Reflecting Cloister \u00b7 Floor 2 of 4",
   "song": "dungeon",
   "width": 72,
   "height": 56,
@@ -179,5 +179,23 @@
       "guard_clear_boss": "WARDEN"
     }
   ],
-  "bosses": []
+  "bosses": [
+    {
+      "id": "frost_scout",
+      "enemy": "frost_scout",
+      "group": [
+        "frost_scout"
+      ],
+      "tile": [
+        34,
+        8
+      ],
+      "radius": 24,
+      "flag": "AKHIR_DRONE",
+      "when_flag": "AKHIR_QUEST",
+      "intro_scene": "frost_scout_intro",
+      "after_scene": "frost_scout_after",
+      "after_action": ""
+    }
+  ]
 }

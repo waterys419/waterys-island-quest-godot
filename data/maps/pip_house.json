@@ -1,0 +1,78 @@
+{
+  "id": "pip_house",
+  "name": "Pip’s Lookout",
+  "song": "town",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    120,
+    125
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOHHHHHHHHHHHHHHHHHHHHHHHHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHHHHHHHHHHHXXHHHHHHHHHHHOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {},
+  "pads": [
+    {
+      "id": "pip_house_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        15,
+        18,
+        2,
+        2
+      ],
+      "target": "town_a",
+      "spawn_px": [
+        68,
+        167
+      ]
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "pip",
+      "sprite": "pip",
+      "tile": [
+        16,
+        10
+      ],
+      "solid": true,
+      "interaction": "scene",
+      "scene": "pip_lookout"
+    }
+  ],
+  "signs": [],
+  "chests": [],
+  "foes": []
+}

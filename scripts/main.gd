@@ -15,6 +15,8 @@ var battle_stage: BattleStage
 var lighting_layer: HD2DLightingLayer
 var ui_layer: CanvasLayer
 var title_screen: TitleScreen
+var slot_menu: SaveSlots
+var _new_slot := 1
 var class_select: ClassSelect
 var hero_name_entry: HeroNameEntry
 var _pending_class := 0
@@ -36,7 +38,9 @@ var _coat_labels: Array[Label] = []
 var _coat_preview: TextureRect
 
 
+var discord_presence: Node
 var god_tag: Label
+var debug_room # scripts/debug_room.gd
 func _on_god_mode_changed(enabled: bool) -> void:
 	god_tag.text = GameState.debug_label()
 	god_tag.visible = enabled
@@ -48,7 +52,8 @@ func _on_god_mode_changed(enabled: bool) -> void:
 func _ready() -> void:
 	# Optional, source-only integration: absent addon is a supported configuration.
 	if ResourceLoader.exists("res://scripts/discord_presence.gd"):
-		add_child(load("res://scripts/discord_presence.gd").new())
+		discord_presence = load("res://scripts/discord_presence.gd").new()
+		add_child(discord_presence)
 	world_view = WorldView.new()
 	world_view.name = "WorldView"
 	world_view.visible = false
@@ -62,6 +67,16 @@ func _ready() -> void:
 	lighting_layer = HD2DLightingLayer.new()
 	lighting_layer.name = "HD2DLightingLayer"
 	add_child(lighting_layer)
+
+	# Keep the field HUD in the same native pixels as world labels, below modal UI.
+	var field_layer := CanvasLayer.new()
+	field_layer.name = "FieldLayer"
+	field_layer.layer = 1
+	add_child(field_layer)
+	var clock_badge := ClockBadge.new()
+	clock_badge.name = "ClockBadge"
+	clock_badge.main = self
+	field_layer.add_child(clock_badge)
 
 	ui_layer = CanvasLayer.new()
 	ui_layer.name = "UILayer"
@@ -112,8 +127,8 @@ func _ready() -> void:
 	ui_layer.add_child(dialogue_box)
 	_build_coat_picker()
 
-	title_screen.new_game_requested.connect(_on_new_game_requested)
-	title_screen.continue_requested.connect(_on_continue_requested)
+	title_screen.new_game_requested.connect(func(): slot_menu.open(SaveSlots.Purpose.NEW))
+	title_screen.continue_requested.connect(func(): slot_menu.open(SaveSlots.Purpose.LOAD))
 	title_screen.settings_requested.connect(_on_title_settings_requested)
 	class_select.class_chosen.connect(_on_class_chosen)
 	class_select.cancelled.connect(_show_title)
@@ -144,6 +159,8 @@ func _ready() -> void:
 	start_menu.request_dialogue.connect(_on_menu_dialogue)
 	start_menu.request_scene.connect(_on_menu_scene)
 	start_menu.request_settings.connect(_on_menu_settings_requested)
+	start_menu.request_title.connect(_confirm_return_to_title)
+	settings_menu.request_title.connect(_confirm_return_to_title)
 	start_menu.request_rename.connect(_on_rename_hero)
 	settings_menu.closed.connect(_on_settings_closed)
 	shop_menu.closed.connect(_on_shop_closed)
@@ -153,10 +170,59 @@ func _ready() -> void:
 
 	finale_card = preload("res://scripts/finale_card.gd").new()
 	ui_layer.add_child(finale_card)
+	slot_menu = SaveSlots.new()
+	ui_layer.add_child(slot_menu)
+	slot_menu.chosen.connect(_on_slot_chosen)
+	slot_menu.cancelled.connect(_on_slots_cancelled)
+	start_menu.request_save.connect(_on_save_requested)
+	debug_room = preload("res://scripts/debug_room.gd").new()
+	debug_room.name = "DebugRoom"
+	debug_room.main = self
+	add_child(debug_room)
+	start_menu.request_debug_room.connect(debug_room.menu_request)
+	start_menu.request_spire_test.connect(debug_room.start_spire_test)
+	title_screen.debug_room_requested.connect(func(): debug_room.enter(true))
+	world_view.debug_room_action.connect(debug_room.on_world_action)
+	_show_title()
+
+
+func _confirm_return_to_title() -> void:
+	var tag := "title_from_settings" if settings_menu.active else "title_from_pause"
+	settings_menu.active = false
+	settings_menu.hide()
+	start_menu.active = false
+	start_menu.hide()
+	choice_menu.open_choice("Return to the title screen?\nUnsaved progress will be lost.", ["Yes", "No"], tag, 1)
+
+
+func _return_to_title() -> void:
+	debug_room.abandon_session()
+	GameState.set_god_mode(false)
+	god_tag.hide()
+	# Discard the current run in memory only. Continue reads the selected slot.
+	GameState.new_game(0, false)
+	world_view.spire_room = SpireRoom.new()
+	world_view.lens = preload("res://scripts/horizon_lens.gd").new()
+	world_view.run_cool = 0.0
+	world_view.gear_floor.regroup()
+	_active_boss_def.clear()
+	_reopen_menu_after_dialogue = false
+	_settings_return = "title"
+	AudioManager.stop_effects()
 	_show_title()
 
 
 func _show_title() -> void:
+	if discord_presence: discord_presence.set_in_menu(true)
+	world_view.in_battle = false
+	battle_view.active = false
+	battle_stage.hide()
+	dialogue_box.active = false
+	start_menu.active = false
+	settings_menu.active = false
+	settings_menu.hide()
+	slot_menu.hide()
+	if world_view.secret.surf: world_view.secret.surf.stop()
 	hero_name_entry.visible = false
 	finale_card.visible=false
 	mode = Mode.TITLE
@@ -179,26 +245,59 @@ func _show_title() -> void:
 	AudioManager.play_music("title")
 
 
-func _on_new_game_requested() -> void:
+func _on_slots_cancelled() -> void:
+	if slot_menu.purpose == SaveSlots.Purpose.SAVE:
+		start_menu.open_menu()
+	else:
+		title_screen.refresh()
+
+
+func _on_save_requested() -> void:
+	if debug_room.handle_save_request():
+		return
+	if GameState.in_phase2_spire_puzzle():
+		_on_menu_dialogue("", ["Save at a sanctuary", "on F15, F20, F25 or F30."], true)
+		return
+	if GameState.god_mode:
+		_on_menu_dialogue("", ["Saves paused."], true)
+		return
+	slot_menu.open(SaveSlots.Purpose.SAVE)
+
+
+func _on_slot_chosen(slot: int) -> void:
+	match slot_menu.purpose:
+		SaveSlots.Purpose.LOAD:
+			if not GameState.load_slot(slot):
+				slot_menu.fail("Cannot load slot")
+				return
+			slot_menu.hide()
+			enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
+		SaveSlots.Purpose.NEW:
+			slot_menu.hide()
+			_on_new_game_requested(slot)
+		SaveSlots.Purpose.SAVE:
+			if not GameState.save_to_slot(slot):
+				slot_menu.fail("Could not save")
+				return
+			slot_menu.hide()
+			_on_menu_scene("game_saved", true)
+
+
+func _on_new_game_requested(slot: int = 1) -> void:
+	AudioManager.leave_opening()
+	_new_slot = slot
 	mode = Mode.CLASS_SELECT
 	title_screen.visible = false
 	class_select.visible = true
 	class_select.refresh()
 
 
-func _on_continue_requested() -> void:
-	if GameState.load_game():
-		enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
-	else:
-		_on_new_game_requested()
-
-
 func _on_class_chosen(cls_id: int) -> void:
 	_pending_class = cls_id
 	_renaming_hero = false
-	mode = Mode.NAME_ENTRY
 	class_select.visible = false
-	hero_name_entry.open_name("", str(DataStore.get_class_data(cls_id).get("name", "HERO")))
+	GameState.new_game(cls_id,false)
+	world_view.secret.begin(self)
 
 
 func _on_rename_hero() -> void:
@@ -210,15 +309,22 @@ func _on_rename_hero() -> void:
 func _on_hero_name_submitted(value: String) -> void:
 	_name_input_cooldown = true
 	if not _renaming_hero:
-		GameState.new_game(_pending_class)
+		GameState.join_waterys(1)
 	GameState.custom_hero_name = GameState.clean_hero_name(value)
-	GameState.save_game()
+	if not _renaming_hero and not GameState.save_to_slot(_new_slot):
+		hero_name_entry.message.text = "Could not save."
+		return
+	if _renaming_hero:
+		GameState.save_game()
 	hero_name_entry.visible = false
 	hero_name_entry.entry.release_focus()
 	if _renaming_hero:
 		start_menu.open_menu()
 	else:
 		enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
+		world_view.secret.follower = Vector2(GameState.px,GameState.py-21)
+		world_view.secret.location_time=4.0
+		world_view.secret.say(world_view,"join")
 
 
 func _on_hero_name_cancelled() -> void:
@@ -230,6 +336,10 @@ func _on_hero_name_cancelled() -> void:
 	else:
 		mode = Mode.CLASS_SELECT
 		class_select.visible = true
+		world_view.visible = false
+		world_view.secret.phase = ""
+		world_view.secret.surf.stop()
+		AudioManager.leave_opening()
 
 
 func enter_world(map_id: String, spawn_px: Vector2) -> void:
@@ -252,6 +362,7 @@ func enter_world(map_id: String, spawn_px: Vector2) -> void:
 	world_view.paused = false
 	world_view.in_battle = false
 	world_view.load_map(map_id, spawn_px)
+	if discord_presence: discord_presence.set_in_menu(false)
 
 
 func _on_world_scenes(scene_ids: Array, action_tag: String) -> void:
@@ -319,6 +430,19 @@ func _on_menu_scene(scene_id: String, reopen: bool) -> void:
 
 
 func _on_choice_chosen(tag: String, index: int) -> void:
+	if tag in ["title_from_pause", "title_from_settings"]:
+		if index == 0:
+			_return_to_title()
+		elif tag == "title_from_settings":
+			settings_menu.active = true
+			settings_menu.show()
+		else:
+			start_menu.active = true
+			start_menu.show()
+		return
+	if tag.begins_with("isle_"):
+		world_view.secret.choose(self,tag,index)
+		return
 	world_view.paused = true
 	if index < 0:
 		world_view.paused = shop_menu.active
@@ -380,8 +504,21 @@ func _on_choice_chosen(tag: String, index: int) -> void:
 				dialogue_box.start_scenes(["akhir_heal"], "akhir_heal")
 			elif index == 1:
 				choice_menu.open_choice("Learn healing", ["Mend", "Kind Light", "Back"], "akhir_learn")
-			else:
+			elif index == 2:
 				dialogue_box.start_scenes(["akhir_wisdom"], "akhir_wisdom")
+			else:
+				if not GameState.flags.has("WARDEN") and not GameState.flags.has("AKHIR_QUEST"):
+					dialogue_box.start_scenes(["akhir_before_warden"], "")
+				elif not GameState.flags.has("AKHIR_QUEST"):
+					dialogue_box.start_scenes(["akhir_quest_offer"], "akhir_accept_quest")
+				elif GameState.flags.has("AKHIR_DRONE") and not GameState.flags.has("AKHIR_TAPER"):
+					dialogue_box.start_scenes(["akhir_quest_complete"], "akhir_give_taper")
+				elif not GameState.flags.has("AKHIR_TAPER"):
+					dialogue_box.start_scenes(["akhir_quest_active"], "")
+				elif GameState.flags.has("CINDERKEEPER"):
+					dialogue_box.start_scenes(["akhir_quest_after_reliquary"], "")
+				else:
+					dialogue_box.start_scenes(["akhir_quest_after"], "")
 		"akhir_learn":
 			if index == 2:
 				_on_dialogue_finished("akhir_main")
@@ -396,9 +533,67 @@ func _on_choice_chosen(tag: String, index: int) -> void:
 				dialogue_box.start_scenes(["akhir_known"], "")
 			else:
 				dialogue_box.start_scenes(["akhir_kind"], "akhir_kind")
+		"spire_upper":
+			world_view.paused = false
+			if index in [0,1,2] and GameState.spire.unlocked_wing >= 3:
+				world_view.load_map(["spire_f20_arena","spire_f25_arena","spire_f30_arena"][index])
+		"spire_elevator":
+			if index == 0:
+				world_view.paused = false
+				var entry: Array = DataStore.get_map("spire_f01").spawn_px
+				world_view.load_map("spire_f01", Vector2(entry[0], entry[1]))
+			elif index == 1:
+				world_view.paused = false
+				world_view.load_map("spire_f05_arena")
+			elif index == 2:
+				world_view.paused = false
+				world_view.load_map("spire_f10_arena")
+			elif index == 3:
+				world_view.paused = false
+				if GameState.spire.unlocked_wing >= 3:
+					world_view.paused = true
+					choice_menu.open_choice("Upper stops", ["F20 Archive", "F25 Inspection", "F30 Release", "Stay in lobby"], "spire_upper")
+				elif GameState.flags.has("SPIRE_F20_BOSS"):
+					world_view.load_map("spire_f20_arena")
+				elif DataStore.maps.has("spire_f11"):
+					world_view.load_map("spire_f11")
+				else:
+					world_view.load_map("spire_f15_arena")
+			else:
+				world_view.paused = false
+		"spire_exchange":
+			var costs := [10, 15, 20]
+			var iids := [10, 11, 12]
+			var inames := ["Hot Cocoa", "Thermos Soup", "Reboot Kit"]
+			if index >= 0 and index < 3:
+				if int(GameState.inv.get(iids[index], 0)) >= 9:
+					dialogue_box.start_dynamic("Shard Exchange", ["Your bag can't hold more", "%s (9 max)." % inames[index]], "")
+				elif not GameState.spire.spend_shards(costs[index]):
+					dialogue_box.start_dynamic("Shard Exchange", ["Not enough Spire Shards.", "You have %d Shards." % GameState.spire.shards], "")
+				else:
+					GameState.give_item(iids[index], 1)
+					GameState.save_game()
+					AudioManager.play_sfx("confirm")
+					dialogue_box.start_dynamic("Shard Exchange", ["Exchanged %d Shards for" % costs[index], "%s! (%d Shards left)" % [inames[index], GameState.spire.shards]], "")
+			elif index == 3:
+				if GameState.gear_owned.has(27) or GameState.equipped.get(2, {}).values().has(27):
+					dialogue_box.start_dynamic("Shard Exchange", ["You already own the Spire", "Buckle (Spire Set ring)!"], "")
+				elif not GameState.spire.spend_shards(35):
+					dialogue_box.start_dynamic("Shard Exchange", ["Spire Buckle costs 35 Shards.", "You have %d Shards." % GameState.spire.shards], "")
+				else:
+					GameState.give_gear(27)
+					GameState.save_game()
+					AudioManager.play_sfx("chest")
+					dialogue_box.start_dynamic("Shard Exchange", ["Exchanged 35 Shards for", "Spire Buckle (+4 DEF, Spire Set)!", "(%d Shards left)" % GameState.spire.shards], "")
+			else:
+				world_view.paused = false
 
 
 func _on_dialogue_finished(action_tag: String) -> void:
+	world_view.king_bat_bowing = false
+	if action_tag.begins_with("isle_"):
+		world_view.secret.finish(self,action_tag)
+		return
 	if action_tag.begins_with("past_flag:"):
 		var flag := action_tag.trim_prefix("past_flag:")
 		GameState.flags[flag]=true
@@ -546,8 +741,60 @@ func _on_dialogue_finished(action_tag: String) -> void:
 			dialogue_box.start_dynamic("", ["You and Gamersnacks", "learned Sunder!"] if GameState.gamersnacks_joined else ["You learned Sunder!"], "")
 			return
 		"akhir_main":
-			choice_menu.open_choice("What would help today?", ["Heal the party", "Learn healing", "Hear wisdom"], "akhir_main")
+			var opts := ["Heal the party", "Learn healing", "Hear wisdom"]
+			if not GameState.flags.has("AKHIR_QUEST"):
+				opts.append("Temple trouble")
+			elif GameState.flags.has("AKHIR_DRONE") and not GameState.flags.has("AKHIR_TAPER"):
+				opts.append("Report back")
+			elif not GameState.flags.has("AKHIR_TAPER"):
+				opts.append("About the drone")
+			else:
+				opts.append("About the taper")
+			choice_menu.open_choice("What would help today?", opts, "akhir_main")
 			return
+		"akhir_accept_quest":
+			GameState.flags["AKHIR_QUEST"] = true
+			GameState.save_game()
+			world_view.paused = false
+		"akhir_give_taper":
+			GameState.flags["AKHIR_TAPER"] = true
+			AudioManager.play_sfx("chest")
+			GameState.save_game()
+			world_view.paused = false
+		"unlock_locked_shrine":
+			GameState.flags["LOCKED_SHRINE_OPEN"] = true
+			AudioManager.play_sfx("door")
+			GameState.save_game()
+			world_view.paused = false
+		"spire_elevator":
+			var stop4 := "Wing II: F20 Checkout" if GameState.flags.has("SPIRE_F20_BOSS") else "Wing II: F11 Archive"
+			if GameState.spire.unlocked_wing >= 3: stop4 = "Upper stops (F20–30)"
+			choice_menu.open_choice("Spire Elevator", ["Wing I: Floor 1 (Start)", "Wing I: F5 Sanctuary", "Wing I: F10 Checkout", stop4], "spire_elevator")
+			return
+		"spire_exchange":
+			var buckle_lbl := "Spire Buckle (OWNED)" if GameState.gear_owned.has(27) else "Spire Buckle [Ring] (35)"
+			choice_menu.open_choice("Shard Exchange (%d Shards)" % GameState.spire.shards, ["Hot Cocoa (10)", "Thermos Soup (15)", "Reboot Kit (20)", buckle_lbl], "spire_exchange")
+			return
+		"spire_f25_reward", "spire_f30_reward":
+			preload("res://scripts/gearworks.gd").award(25 if action_tag == "spire_f25_reward" else 30)
+			world_view.paused = false
+		"spire_placeholder_reward":
+			GameState.give_gear(26)
+			GameState.spire.add_shards(25)
+			GameState.spire.grant_key("spire_f05")
+			GameState.save_game()
+			world_view.paused = false
+		"spire_concierge_reward":
+			GameState.give_gear(25)
+			GameState.spire.add_shards(50)
+			GameState.spire.unlocked_wing = maxi(1, GameState.spire.unlocked_wing)
+			GameState.spire.grant_key("spire_f10")
+			GameState.flags["SPIRE_ELEVATOR_W1"] = true
+			GameState.save_game()
+			world_view.paused = false
+		"spire_librarian_reward", "spire_tidebinder_reward":
+			# Battle victory already saved the complete reward before this dialogue.
+			world_view.paused = false
 		"akhir_heal":
 			GameState.heal_all()
 			AudioManager.play_sfx("heal")
@@ -574,7 +821,7 @@ func _on_dialogue_finished(action_tag: String) -> void:
 			return
 		"waterys_joined":
 			GameState.join_waterys()
-			GameState.qstate = 4
+			if GameState.coldmountain_enabled: GameState.qstate = 4
 			GameState.save_game()
 			world_view.paused = false
 		"gamersnacks_joined":
@@ -677,24 +924,53 @@ func _on_battle_ended(outcome: String, _slot: int) -> void:
 	var boss_def := _active_boss_def.duplicate(true)
 	_active_boss_def.clear()
 	if outcome == "lose":
+		var retry_charge := GameState.ultimate_charge.duplicate()
 		if GameState.load_game():
+			# Restore the checkpoint, but keep the battle's settled ultimate spend.
+			GameState.ultimate_charge=retry_charge
+			GameState.save_game()
 			enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
 		else:
 			_show_title()
 		return
 	mode = Mode.WORLD
+	AudioManager.play_music(str(world_view.map_data.get("song", "field")))
+	if outcome=="win" and GameState.map_id=="secret_island":
+		GameState.flags["ISLE_CRABS"]=true
+		GameState.heal_all()
+		GameState.save_game()
+		world_view.secret.say(world_view,"crabs")
+		return
+	if outcome == "win":
+		GameState.spire.record_defeated_enemy(battle_view.enemy_key)
 	if outcome == "run":
 		world_view.run_cool = 1.5
-	AudioManager.play_music(str(world_view.map_data.get("song", "field")))
 	if outcome == "win" and not boss_def.is_empty():
 		var bflag := str(boss_def.get("flag", ""))
 		if not bflag.is_empty():
 			GameState.flags[bflag] = true
-		GameState.save_game()
+		# The victory flag and its key must survive quitting during the reward dialogue together.
+		if bflag in ["SPIRE_F15_BOSS", "SPIRE_F20_BOSS"]:
+			var tide := bflag == "SPIRE_F20_BOSS"
+			var floor_id := "spire_f20" if tide else "spire_f15"
+			if not GameState.spire.has_key(floor_id):
+				GameState.spire.grant_key(floor_id)
+				GameState.give_gear(28 if tide else 29)
+				GameState.spire.add_shards(75 if tide else 40)
+				if tide:
+					GameState.spire.unlocked_wing = maxi(2, GameState.spire.unlocked_wing)
+					GameState.flags["SPIRE_ELEVATOR_W2"] = true
+					GameState.flags["SPIRE_TROPHY_CATBED"] = true
+			GameState.save_game()
+		elif bflag in ["SPIRE_F25_BOSS", "SPIRE_F30_BOSS"]:
+			preload("res://scripts/gearworks.gd").award(25 if bflag == "SPIRE_F25_BOSS" else 30)
+		else:
+			GameState.save_game()
 		var after_scene := str(boss_def.get("after_scene", ""))
 		var after_action := str(boss_def.get("after_action", ""))
 		if not after_scene.is_empty():
 			world_view.paused = true
+			world_view.king_bat_bowing = after_scene == "kingbat_after"
 			dialogue_box.start_scenes([after_scene], after_action)
 			world_view.queue_redraw()
 			return
@@ -709,9 +985,9 @@ func _on_title_settings_requested() -> void:
 
 
 func _on_menu_settings_requested() -> void:
-	settings_menu.debug_allowed = true
+	settings_menu.debug_allowed = not GameState.debug_room_active # the room has its own snapshot; no nested debug snapshots
 	_settings_return = "start_menu"
-	settings_menu.open_settings()
+	settings_menu.open_settings(true)
 
 
 func _on_settings_closed() -> void:
@@ -818,7 +1094,10 @@ func _confirm_coat() -> void:
 	coat_picker.visible = false
 	AudioManager.play_sfx("confirm")
 	world_view.paused = true
-	dialogue_box.start_scenes(["end_card"], "end_card_done")
+	if GameState.flags.has("ISLE_LANDED"):
+		world_view.paused=false
+	else:
+		dialogue_box.start_scenes(["end_card"], "end_card_done")
 
 
 func toggle_fullscreen() -> void:
@@ -828,6 +1107,15 @@ func toggle_fullscreen() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_fullscreen"):
 		toggle_fullscreen()
+	if slot_menu.visible:
+		slot_menu.handle_input()
+		return
+	if debug_room.busy():
+		return # portal swirl: no input until the warp finishes
+	if mode in [Mode.WORLD, Mode.BATTLE] and not GameState.god_mode:
+		GameState.play_seconds += delta
+	if mode == Mode.WORLD and not GameState.debug_room_active:
+		GameState.clock_min = DayNight.advance(GameState.clock_min, delta)
 	if hero_name_entry.visible:
 		return
 	if _name_input_cooldown:
@@ -853,11 +1141,15 @@ func _process(delta: float) -> void:
 			mood = "town"
 		else:
 			mood = "battle"
+		var era:=str(DataStore.get_map(GameState.map_id).get("era",""))
+		if era in ["past","future"]:mood=preload("res://scripts/era_render_rules.gd").battle_mood(GameState.map_id,era)
 		focus_pos = Vector2.ZERO
 	elif mode == Mode.WORLD and world_view.visible and world_view._use_v2_world() and SettingsManager.high_quality():
 		use_hd_light = true
 		if GameState.map_id == "forest_b":
 			mood = "grove"
+		elif GameState.map_id == "debug_room":
+			mood = "era_cavern" # torch-lit stone room: sun almost off, no beams over the void
 		elif GameState.map_id in ["ruins_c", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4"]:
 			mood = "ruins"
 		else:
@@ -866,7 +1158,7 @@ func _process(delta: float) -> void:
 		if str(world_view.map_data.get("era", "")) in ["past", "future"]:
 			if GameState.map_id in ["past_cave", "deep_hollow", "hollow_b2", "hollow_b3", "ice_cave"]:
 				mood = "era_cavern"
-			elif str(world_view.map_data.get("era", "")) == "future" and GameState.map_id != "warming_hut":
+			elif str(world_view.map_data.get("era", "")) == "future" and GameState.map_id != "warming_hut" and not world_view.map_data.get("indoor",false):
 				mood = "era_snow"
 			elif GameState.map_id == "old_forest":
 				mood = "grove"
@@ -874,6 +1166,7 @@ func _process(delta: float) -> void:
 				mood = "ruins"
 		focus_pos = world_view.last_portal_screen_pos
 	lighting_layer.update_state(use_hd_light, delta, focus_pos, mood)
+	lighting_layer.set_daylight(world_view.ambient.daylight() if mode == Mode.WORLD and is_instance_valid(world_view.ambient) else 1.0)
 
 	if _coat_active:
 		_handle_coat_input()

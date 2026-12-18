@@ -1,0 +1,314 @@
+[
+  {
+    "file": "ps_cross_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "50f0d004bd8dede8783cf2b120c15e8f430d4e07558b6fdc2df9013f60efcc62"
+  },
+  {
+    "file": "ps_cross_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "ae7c55fd22f8a26bb794d7882372717d2dcc67700536acf54c2a47c27b92f804"
+  },
+  {
+    "file": "ps_circle_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "e21dd3d120cd3f829e8967277e115c5bf5e81815e955c421bae1a4b992c5bd68"
+  },
+  {
+    "file": "ps_circle_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "1750f00b23c27c127375c881f7d98654de1ec6cb839457d8bfda90b5bdb003ea"
+  },
+  {
+    "file": "ps_square_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "3e3b781bdf9371b0a24a68c18c9a544511dbe649794266461e75986ffef72cdb"
+  },
+  {
+    "file": "ps_square_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "7e4c2ba70b39ed033979c1d529bf1eb4604f8734fd881756aaaa9213416e26dc"
+  },
+  {
+    "file": "ps_triangle_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "12f59603891eeae0c23730d063c73925e156e4deebbf52f97a9733c797b2b2e4"
+  },
+  {
+    "file": "ps_triangle_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "2973f42eac5ac4989a2300b6000785da45dab58adf0072cdaebdf3e835c3b1f1"
+  },
+  {
+    "file": "xbox_a_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "a9f6cc68191a9c83b8a582e19a9cbfc0e7562a1539c277c4644794bf7fa93447"
+  },
+  {
+    "file": "xbox_a_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "9b4c9fb39b1628c5d7e1e681b786598dc5fdd50ed655321206b1f7a58c29457a"
+  },
+  {
+    "file": "xbox_b_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "0486b8e23f3cfa05fe19e76ad610c5a18cb605342104d9bc998096b15f9c910f"
+  },
+  {
+    "file": "xbox_b_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "eb630869021dba1f6193df1d3247fdc8d7ca0f5ee4eeafae0cce9ee5ec487a3f"
+  },
+  {
+    "file": "xbox_x_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "d4387910e741560459d987201927be43fc826426ffd4cff77d3bfa2ef972bdef"
+  },
+  {
+    "file": "xbox_x_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "eeee2199c3a4a1ad16ed15760d9cac0a2fe373a8ad465c9c0adcd0c3cd765a36"
+  },
+  {
+    "file": "xbox_y_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "f27e2fa47a77c3f70beb0c35d6f3bc60f468afcd056c121c341a6a5c92bc9145"
+  },
+  {
+    "file": "xbox_y_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "55351d347200f43bc77c14b8161907c6c11dfdf89d5dab8e97ea0893105ede93"
+  },
+  {
+    "file": "nintendo_south_b_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "11a233e514ca4fe58f5925f6e2e9d345c4531ab9675a3e3d1bb2e4241e071f58"
+  },
+  {
+    "file": "nintendo_south_b_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "595aa7131436c218100c361d71b65514da4264967c2b61948ec16d2642fa4196"
+  },
+  {
+    "file": "nintendo_east_a_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "a5cc57bc89e09a3351ea85357698f8419e15ffedee469046a834bae9e9074596"
+  },
+  {
+    "file": "nintendo_east_a_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "4df137f28b3bd213d5cd2471fddb86c9c4d7a3f47eec6479588b879d873a7468"
+  },
+  {
+    "file": "nintendo_west_y_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "23ff493b240a9db87b72916babafe15b21db5f1b173b173f1a567de66efe64ba"
+  },
+  {
+    "file": "nintendo_west_y_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "504bac6037dcfe346d412caf62a9494c823aa730f15ae82fe5a4001bca2ee16f"
+  },
+  {
+    "file": "nintendo_north_x_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "59b53a84204094be61988916ed4f06c1daa8e65a64325f1b92f015e15f973158"
+  },
+  {
+    "file": "nintendo_north_x_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "4cb977a56ba02b9828f2737032b8e1daea9cc4ab597d9035e86cf1c11064583e"
+  },
+  {
+    "file": "keyboard_z_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "2ea3c6f1e6f789321b739901647d97f72ddd0cca4a67e7bc9697a16eea8cd985"
+  },
+  {
+    "file": "keyboard_z_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "ea9d4fe0d23bd03cdb4be261ea6807204d49535efe56b705f3fe674d1a213bcd"
+  },
+  {
+    "file": "keyboard_x_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "75eee216e09739333d9cb80caff6e840d9534a75d8ceaf432700c7cf5e8f3da0"
+  },
+  {
+    "file": "keyboard_x_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "2d1f1bd3fabe7ad590360ab996329590e757b584131760de9e621f8982612a06"
+  },
+  {
+    "file": "keyboard_c_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "bd63fe3cd01dfc1bb3b145c7a6fdbfce3b5820cc4accf1234ebc42366c33d923"
+  },
+  {
+    "file": "keyboard_c_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "cf62ae72248f7ebf38ebe4cc50c297c1a90c49ff07773fed9d22e03b980143a5"
+  },
+  {
+    "file": "keyboard_v_64.png",
+    "width": 64,
+    "height": 64,
+    "alpha_min": 0,
+    "alpha_max": 254,
+    "sha256": "ec4cc3d18378382eea14907f0ecb6231fa52e15f8075d2e37394a4537f8a5ddb"
+  },
+  {
+    "file": "keyboard_v_128.png",
+    "width": 128,
+    "height": 128,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "2ee9f2ea0b0b1158aa3570d68c3798094286f3a7a4d58cae77db6eebadd59487"
+  },
+  {
+    "file": "ring_outer_192.png",
+    "width": 192,
+    "height": 192,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "14233264a44ff64f61ea856534cddcc3168cd2e5ea0fa3e34fd32821e973a512"
+  },
+  {
+    "file": "ring_target_192.png",
+    "width": 192,
+    "height": 192,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "9f1e58e8cc4ba76223bedcea4ae47b5ee9c64b915b26252507c7809e2b6a3c1c"
+  },
+  {
+    "file": "flash_miss_192.png",
+    "width": 192,
+    "height": 192,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "f81a796b826e01e5c5eaa9b453af37fe1b57104a5e9d320b3d02173760d90d02"
+  },
+  {
+    "file": "flash_good_192.png",
+    "width": 192,
+    "height": 192,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "2bb3ef9dcdd1255d7aa049388f42f610e9c9c6e665e2cec3f08862d044087196"
+  },
+  {
+    "file": "flash_perfect_192.png",
+    "width": 192,
+    "height": 192,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "1376140970ce46af7d1f138ea6675dde2435bc3c815c6fd7108ef2ff2f4c4dac"
+  },
+  {
+    "file": "flash_crit_192.png",
+    "width": 192,
+    "height": 192,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "b4b6412401c63707a1e15a3ec7bb134f5170e6187adc5dd1f49706a780e6dded"
+  },
+  {
+    "file": "flash_crit_256.png",
+    "width": 256,
+    "height": 256,
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "sha256": "f7ba90183281da2814b1ba3052e11791cd5da4db49c6604067386d80f4a01c0e"
+  }
+]

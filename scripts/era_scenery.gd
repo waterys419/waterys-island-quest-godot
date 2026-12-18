@@ -16,7 +16,41 @@ static func ground_texture(w: Node2D, ch: String, tx: int, ty: int, original: Te
 		return AssetStore.get_present_terrain("future/town/ground-variants.png", posmod(tx / 2 + ty / 2, 3))
 	return original
 
-static func draw_edges(w: Node2D, offset: Vector2, overworld: bool = false) -> void:
+# Mask bits match Present's 4x4 atlas: N=1, E=2, S=4, W=8.
+const TRAILS := {"village_a":"s.", "old_forest":".", "frozen_town":"mk", "frozen_forest":"k", "ow_past":".=", "ow_future":"m"}
+const SHORES := {"village_a":"~", "old_forest":"~", "past_cove":"~", "ow_past":"~", "frozen_coast":"I", "ow_future":"I"}
+const DIRECTIONS := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+
+static func mask_at(w: Node2D, x: int, y: int, neighbors: String) -> int:
+	var mask := 0
+	for i in range(4):
+		var dir: Vector2i = DIRECTIONS[i]
+		if w._tile_char(x + dir.x, y + dir.y) in neighbors:
+			mask |= 1 << i
+	return mask
+
+static func overlay(w: Node2D, x: int, y: int, pos: Vector2, ch: String, paths: String, shore: String) -> void:
+	var coast := ch == shore
+	if not coast and ch not in paths: return
+	var mask := mask_at(w, x, y, shore if coast else paths)
+	if coast and mask == 15: return # open water
+	var file := str(w.map_data.era) + ("/coast-overlay-atlas.png" if coast else "/path-overlay-atlas.png")
+	var sheet := AssetStore.get_v2_tex(file)
+	if sheet == null: return
+	var cell := Rect2(mask % 4 * 32, mask / 4 * 32, 32, 32)
+	w.draw_texture_rect_region(sheet, Rect2(pos, Vector2(16, 16)), cell)
+	if w.era_render_audit_enabled:
+		w.era_render_audit.modules[file] = int(w.era_render_audit.modules.get(file, 0)) + 1
+
+static func prop_file(id: String, file: String) -> String:
+	if file == "past/pillar.png":
+		if id == "past_cove": return "past/ship-mast.png"
+		if id in ["deep_hollow", "hollow_b2", "hollow_b3"]: return "past/hollow-pillar.png"
+	return file
+
+static func draw_edges(w: Node2D, offset: Vector2) -> void:
+	var paths: String = TRAILS.get(GameState.map_id, "")
+	var shore: String = SHORES.get(GameState.map_id, "")
 	var cold: bool = str(w.map_data.get("era", "")) == "future"
 	var cavern: bool = GameState.map_id in CAVES
 	var first_x := maxi(0, int(floorf(w.cam_offset.x / 8.0)) - 1)
@@ -27,7 +61,7 @@ static func draw_edges(w: Node2D, offset: Vector2, overworld: bool = false) -> v
 			var p := Vector2(x * 16, y * 16) + offset
 			var hash_value := posmod(x * 73 + y * 139 + x * y * 17, 101)
 			var wall: bool = is_wall(ch) and not (GameState.map_id in TOWNS and ch == "H")
-			if wall and not overworld:
+			if wall:
 				# Shadow the wall mass, leaving the walkable footprint unchanged.
 				w.draw_rect(Rect2(p, Vector2(16, 16)), Color(0.04, 0.06, 0.10, 0.28 if cavern else 0.16))
 				var rim := Color("8dadaf") if cold else Color("b39a72")
@@ -43,28 +77,13 @@ static func draw_edges(w: Node2D, offset: Vector2, overworld: bool = false) -> v
 				if not is_wall(w._tile_char(x + 1, y)):
 					w.draw_line(p + Vector2(15, 0), p + Vector2(15, 16), Color("26313e"), 2)
 				continue
-			if not overworld and ch not in ["R", "H", "D", "T", "f", "p", "~"]:
+			if ch not in ["R", "H", "D", "T", "f", "p", "~"]:
 				if is_wall(w._tile_char(x, y - 1)):
 					w.draw_rect(Rect2(p, Vector2(16, 4)), Color(0.05, 0.08, 0.13, 0.24))
 				if is_wall(w._tile_char(x - 1, y)):
 					w.draw_rect(Rect2(p, Vector2(3, 16)), Color(0.05, 0.08, 0.13, 0.18))
-			var water: bool = ch == "~" or (overworld and cold and ch == "I")
-			if water:
-				var edge := Color("b5d6df") if cold else Color("a4c6af")
-				for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-					var neighbor: String = w._tile_char(x + direction.x, y + direction.y)
-					if neighbor == "~" or (overworld and cold and neighbor == "I"): continue
-					var start := p + Vector2(0, 2)
-					var end := p + Vector2(16, 2)
-					if direction == Vector2i.DOWN: start = p + Vector2(0, 14); end = p + Vector2(16, 14)
-					elif direction == Vector2i.LEFT: start = p + Vector2(2, 0); end = p + Vector2(2, 16)
-					elif direction == Vector2i.RIGHT: start = p + Vector2(14, 0); end = p + Vector2(14, 16)
-					w.draw_line(start, end, Color(0.03, 0.15, 0.20, 0.55), 4)
-					w.draw_line(start, end, edge, 1)
-			if not overworld and ch in ["s", "m", "."] and GameState.map_id in TOWNS + ["old_forest", "frozen_forest"]:
-				var edge_color := Color(0.35, 0.46, 0.52, 0.4) if cold else Color(0.29, 0.32, 0.16, 0.38)
-				if w._tile_char(x - 1, y) in [",", "n"]: w.draw_line(p, p + Vector2(0, 16), edge_color, 2)
-				if w._tile_char(x + 1, y) in [",", "n"]: w.draw_line(p + Vector2(15, 0), p + Vector2(15, 16), edge_color, 2)
+			if not paths.is_empty() or not shore.is_empty():
+				overlay(w, x, y, p, ch, paths, shore)
 
 static func safe_detail(w: Node2D, center: Vector2) -> bool:
 	# Keep decorations away from interactive objects and source transition pads.
@@ -116,7 +135,9 @@ static func append_scenery(w: Node2D, drawables: Array, offset: Vector2) -> void
 					var tex := AssetStore.get_v2_tex("objects/house-1.png" if x < 15 else "objects/house-2.png")
 					drawables.append({"y": foot.y, "pos": foot - Vector2(56, 100), "size": Vector2(112, 100), "tex": tex})
 				else:
-					drawables.append({"y": foot.y, "pos": foot, "era_building": true})
+					var file := "future/house-1.png" if x < 15 else "future/house-2.png"
+					var size := Vector2(112, 82)
+					drawables.append({"y": foot.y, "pos": foot - Vector2(56, size.y), "size": size, "tex": AssetStore.get_v2_tex(file), "era_art": file})
 	var tree := AssetStore.get_v2_tex("future/tree.png")
 	for y in range(0, w.map_h, 2):
 		for x in range(0, w.map_w, 2):
@@ -129,25 +150,3 @@ static func append_scenery(w: Node2D, drawables: Array, offset: Vector2) -> void
 				size = Vector2(72, 84) if posmod(x * 7 + y * 3, 5) < 3 else Vector2(64, 78)
 			var foot := Vector2(x * 16 + 16, y * 16 + 32) + offset
 			if tex != null: drawables.append({"y": foot.y, "pos": foot - Vector2(size.x / 2, size.y - 8), "size": size, "tex": tex})
-
-static func draw_frozen_house(w: Node2D, foot: Vector2) -> void:
-	# Build depth from the delivered frozen-town stone and roof cells.
-	# The seven-tile footprint and doorway center remain exactly source-aligned.
-	var left := foot - Vector2(56, 0)
-	w.draw_rect(Rect2(left + Vector2(-2, -34), Vector2(116, 36)), Color("27333e"))
-	for col in range(7):
-		var wall := AssetStore.get_present_terrain("future/town/wall-variants.png", col % 3)
-		var roof := AssetStore.get_present_terrain("future/town/roof-variants.png", col % 3)
-		if wall != null: w.draw_texture_rect(wall, Rect2(left + Vector2(col * 16, -32), Vector2(16, 32)), false)
-		if roof != null: w.draw_texture_rect(roof, Rect2(left + Vector2(col * 16, -72), Vector2(16, 40)), false)
-		w.draw_rect(Rect2(left + Vector2(col * 16, -72), Vector2(16, 3 + col % 3)), Color("dbe9ed"))
-		if col % 2 == 0:
-			w.draw_rect(Rect2(left + Vector2(col * 16 + 3, -34), Vector2(3, 6 + col % 3)), Color("b6d3e3"))
-	w.draw_rect(Rect2(left + Vector2(-2, -34), Vector2(116, 3)), Color("4c6577"))
-	for wx in [16, 80]:
-		w.draw_rect(Rect2(left + Vector2(wx, -25), Vector2(16, 16)), Color("273746"))
-		w.draw_rect(Rect2(left + Vector2(wx + 2, -23), Vector2(12, 11)), Color("a7bbc5"))
-		w.draw_line(left + Vector2(wx + 8, -23), left + Vector2(wx + 8, -12), Color("4c6577"), 2)
-		w.draw_rect(Rect2(left + Vector2(wx - 1, -9), Vector2(18, 3)), Color("dbe9ed"))
-	var door := AssetStore.get_contract_frame("future/door.png")
-	if door != null: w.draw_texture_rect(door, Rect2(foot - Vector2(12, 32), Vector2(24, 32)), false)

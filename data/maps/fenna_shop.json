@@ -1,0 +1,81 @@
+{
+  "id": "fenna_shop",
+  "name": "Fenna’s Bakehouse",
+  "song": "past",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    120,
+    125
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOHHHHHHHHHHHHHHHHHHHHHHHHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwCCCCCCCCwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHHHHHHHHHHHXXHHHHHHHHHHHOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {},
+  "pads": [
+    {
+      "id": "fenna_shop_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        15,
+        18,
+        2,
+        2
+      ],
+      "target": "village_a",
+      "spawn_px": [
+        196,
+        31
+      ],
+      "threshold": true
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "fenna",
+      "sprite": "fenna",
+      "tile": [
+        16,
+        10
+      ],
+      "solid": true,
+      "interaction": "past:fenna"
+    }
+  ],
+  "signs": [],
+  "chests": [],
+  "foes": [],
+  "era": "past",
+  "indoor": true,
+  "counter": true
+}

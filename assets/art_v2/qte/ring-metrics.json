@@ -1,0 +1,10 @@
+{
+  "ring_outer": {
+    "stroke_radius": 71,
+    "canvas_size": 192
+  },
+  "ring_target": {
+    "stroke_radius": 72,
+    "canvas_size": 192
+  }
+}

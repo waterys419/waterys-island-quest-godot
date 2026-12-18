@@ -1,0 +1,350 @@
+{
+  "scenes": {
+    "memo_spire_f21": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Push the parcel right until",
+          "the belt drops it onto the",
+          "stamp. The lamp lights up."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Press Confirm beside the",
+          "mirror to turn the beam along",
+          "the bottom rail."
+        ]
+      }
+    ],
+    "memo_spire_f22": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Fit the fuse in Past. Flip the",
+          "middle relay in Present. Only",
+          "Future cables conduct."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cross the gaps in time order.",
+          "The key opens the PASS gate up",
+          "top."
+        ]
+      }
+    ],
+    "memo_spire_f23": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Prime the ink below the lamp.",
+          "Turn both mirrors to send the",
+          "light down, then right."
+        ]
+      }
+    ],
+    "memo_spire_f24": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Sign the payroll in the south",
+          "office. Push the parcel east",
+          "onto the belt. Its stamp and"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "your signature open the gate."
+        ]
+      }
+    ],
+    "memo_spire_f25": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The Past fuse powers the",
+          "Future lamp. Turn both mirrors",
+          "there, down then right."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Cross in time order. Take the",
+          "pass and use the right lane to",
+          "return."
+        ]
+      }
+    ],
+    "spire_f25_lock": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "No stamp, no stairs. Please",
+          "see the inspector."
+        ]
+      }
+    ],
+    "spire_f25_desk": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "QA doubles the cost of your",
+          "strongest skill. Guard once to",
+          "close the ticket and drop the"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "shield."
+        ]
+      }
+    ],
+    "spire_f25_intro": [
+      {
+        "speaker": "Quality Assurance",
+        "lines": [
+          "I filed a bug on your best",
+          "move. Guard to appeal. You",
+          "still owe the surcharge."
+        ]
+      }
+    ],
+    "spire_f25_after": [
+      {
+        "speaker": "Quality Assurance",
+        "lines": [
+          "Closed as intended. Take the",
+          "Spire Boots and 55 shards. You",
+          "earned the day off."
+        ]
+      }
+    ],
+    "memo_spire_f26": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Push the brass parcel right in",
+          "Past. After it drops, walk one",
+          "more step in Past."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Flip the return switch in",
+          "Past. Inspect the stamp and",
+          "cable in Future."
+        ]
+      }
+    ],
+    "memo_spire_f27": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Fit the Past fuse. Set the",
+          "Present night switch across",
+          "the Future ice. Beyond the"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "gate cross in Present, Past,",
+          "then Future."
+        ]
+      }
+    ],
+    "memo_spire_f28": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Send the draft from Past. Turn",
+          "three Future mirrors to aim",
+          "down, right, then down."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "After the gate, cross first in",
+          "Present. The key opens the",
+          "return lane on the right."
+        ]
+      }
+    ],
+    "memo_spire_f29": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Fit the fuse in Past. Approve",
+          "dispatch in Present. Push the",
+          "Future parcel right."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Walk one more step in Future",
+          "after the drop. Both belts",
+          "must deliver the stamp."
+        ]
+      }
+    ],
+    "memo_spire_f30": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Fit the Past fuse. Set the",
+          "Present night switch. Push the",
+          "Future parcel right."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Turn both Future mirrors to",
+          "light the receiver. Cross in",
+          "Past, Present, then Future."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Bring the pass back through",
+          "the same lanes in reverse. Use",
+          "the upper PASS gate."
+        ]
+      }
+    ],
+    "spire_f30_lock": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "No stamp, no stairs. Please",
+          "see the inspector."
+        ]
+      }
+    ],
+    "spire_f30_desk": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Read each update. Guard to",
+          "accept the second. The last",
+          "needs two good presses."
+        ]
+      }
+    ],
+    "spire_f30_intro": [
+      {
+        "speaker": "The Patch Notes",
+        "lines": [
+          "We heard your feedback. We",
+          "changed the feedback. Watch",
+          "the banner!"
+        ]
+      }
+    ],
+    "spire_f30_after": [
+      {
+        "speaker": "The Patch Notes",
+        "lines": [
+          "Known issue. Players keep",
+          "climbing. Take the Developer\u2019s",
+          "Lanyard and 100 shards. The"
+        ]
+      },
+      {
+        "speaker": "The Patch Notes",
+        "lines": [
+          "lift remembers you."
+        ]
+      },
+      {
+        "speaker": "The Patch Notes",
+        "lines": [
+          "One last fix. Your Era Lens",
+          "can see over the horizon now.",
+          "Got the Horizon Lens!"
+        ]
+      },
+      {
+        "speaker": "Horizon Lens",
+        "lines": [
+          "{era_pair} shift between",
+          "places in eras you've visited.",
+          "Wait two seconds to shift again."
+        ]
+      },
+      {
+        "speaker": "The Patch Notes",
+        "lines": [
+          "If an era is still new to you,",
+          "take the portal there first."
+        ]
+      }
+    ],
+    "tester25_intro": [
+      {
+        "speaker": "Last Tester",
+        "lines": [
+          "They gave me a desk by the",
+          "lift. I still take the stairs.",
+          "I know which ones creak."
+        ]
+      }
+    ],
+    "tester25_after": [
+      {
+        "speaker": "Last Tester",
+        "lines": [
+          "You heard it too? The little",
+          "chime when a bug closes. I",
+          "used to dream in that key."
+        ]
+      }
+    ]
+  },
+  "enemies": {
+    "quality_assurance": {
+      "id": "quality_assurance",
+      "name": "Quality Assurance",
+      "sprite": "quality_assurance",
+      "hp": 610,
+      "atk": 19,
+      "def": 7,
+      "xp": 420,
+      "gold": 170,
+      "drop_item": 0,
+      "drop_gear": -1,
+      "drop_pct": 0,
+      "behaviour": 31,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "neutral"
+    },
+    "the_patch_notes": {
+      "id": "the_patch_notes",
+      "name": "The Patch Notes",
+      "sprite": "the_patch_notes",
+      "hp": 840,
+      "atk": 21,
+      "def": 8,
+      "xp": 420,
+      "gold": 170,
+      "drop_item": 0,
+      "drop_gear": -1,
+      "drop_pct": 0,
+      "behaviour": 32,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "neutral"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "ps_cross",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-cde5a54b-4848-4562-8fcc-bc6cbcabe49e.png",
+    "prompt": "Use case: stylized-concept. Single production game UI sprite, one generic face-button icon: a bold cyan blue CROSS shape (two diagonal strokes, not plus) on a dark navy circular button. SNES pixel-art fantasy RPG style: crisp stepped pixels, chunky readable silhouette, cobalt shaded face, pale icy blue beveled edge, tiny restrained highlight. Fits a warm playful pixel RPG with navy/cobalt panels and pale blue borders. Minimal glyph only, no text, labels, logo, scenery, extra symbols or other buttons. Orthographic flat front view centered and perfectly circular. Transparent background and transparent outer margins. Design at 64x64 visual pixel grid, present as a square PNG with button occupying central 75% so edges and glow never clip; strong contrast even reduced to 32px. Accent cyan #78c9ff. No realistic glossy plastic or perspective."
+  },
+  {
+    "id": "ps_circle",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-4332afbe-cd2a-4f57-96aa-2d97e5b8b69e.png",
+    "prompt": "Single transparent PNG game face-button sprite. coral red #ff8a8a hollow CIRCLE centered on one dark navy circular button. Generic UI, no branding. Crisp chunky SNES pixel fantasy RPG art, stepped pixels, navy/cobalt shaded disc, icy pale blue beveled rim, tiny upper-left glint. Orthographic centered symmetrical front view. Ring/button glyph ONLY; no captions, decorations, other buttons. Generous 15% transparent margins on all sides. Glyph occupies 45% width, button 72%. Readable at 32px. Match the previously generated cyan-cross button's style."
+  },
+  {
+    "id": "ps_square",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-8f9ce76a-b9d3-40c4-83ce-5851a03fb79b.png",
+    "prompt": "Single transparent PNG game face-button sprite. lavender pink #d4a2f5 hollow SQUARE centered on one dark navy circular button. Generic UI, no branding. Crisp chunky SNES pixel fantasy RPG art, stepped pixels, navy/cobalt shaded disc, icy pale blue beveled rim, tiny upper-left glint. Orthographic centered symmetrical front view. Ring/button glyph ONLY; no captions, decorations, other buttons. Generous 15% transparent margins on all sides. Glyph occupies 45% width, button 72%. Readable at 32px. Match the previously generated cyan-cross button's style."
+  },
+  {
+    "id": "ps_triangle",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-2be0d749-a5fc-4431-abf6-bd7adcbc2e33.png",
+    "prompt": "Single transparent PNG game face-button sprite. mint green #78e38a hollow upward TRIANGLE centered on one dark navy circular button. Generic UI, no branding. Crisp chunky SNES pixel fantasy RPG art, stepped pixels, navy/cobalt shaded disc, icy pale blue beveled rim, tiny upper-left glint. Orthographic centered symmetrical front view. Ring/button glyph ONLY; no captions, decorations, other buttons. Generous 15% transparent margins on all sides. Glyph occupies 45% width, button 72%. Readable at 32px. Match the previously generated cyan-cross button's style."
+  },
+  {
+    "id": "xbox_a",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-8c4df824-019a-4452-b489-4219d34e2e11.png",
+    "prompt": "Single transparent PNG game face-button sprite. mint green #78e38a bold uppercase letter A centered on one dark navy circular button. Generic UI, no branding. Crisp chunky SNES pixel fantasy RPG art, stepped pixels, navy/cobalt shaded disc, icy pale blue beveled rim, tiny upper-left glint. Orthographic centered symmetrical front view. Ring/button glyph ONLY; no captions, decorations, other buttons. Generous 15% transparent margins on all sides. Glyph occupies 45% width, button 72%. Readable at 32px. Match the previously generated cyan-cross button's style."
+  },
+  {
+    "id": "xbox_b",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-755ca13f-d8d4-48b2-82c1-21767e675325.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"B\" in coral red #ff8a8a, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "xbox_x",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-05b2d3b1-05c9-4754-a6dc-31efae250179.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"X\" in cyan blue #78c9ff, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "xbox_y",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-32a8703e-0bbf-43c3-918d-c1216feb4166.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"Y\" in warm gold #f5d451, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "nintendo_south_b",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-ae7cea9d-abab-4d07-9310-5c77c9705d9e.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"B\" in warm gold #f5d451, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "nintendo_east_a",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-17616930-2598-4d4c-a806-e1e2fa71fdb3.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"A\" in coral red #ff8a8a, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "nintendo_west_y",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-0becd40d-45fc-4895-816d-d71111363786.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"Y\" in mint green #78e38a, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "nintendo_north_x",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-146d25fd-4692-417b-b9db-47244386fd7d.png",
+    "prompt": "One production game UI sprite, transparent PNG. Single bold uppercase \"X\" in cyan blue #78c9ff, centered on dark navy/cobalt circular face button with icy pale-blue chunky beveled rim and tiny upper-left highlight. Generic button, no logo. Crisp stepped pixel-art fantasy RPG style, minimal, front view, perfectly circular. Only ONE letter and its button, NO caption or other objects. Button fills central 72% of square canvas with clear transparent margins; glyph large and readable at 32px. Consistent SNES-style blue menu palette."
+  },
+  {
+    "id": "keyboard_z",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-809e9e65-a318-43f9-a244-33b030712bf3.png",
+    "prompt": "Single transparent game UI sprite: one KEYBOARD KEYCAP with uppercase \"Z\" in cyan blue #78c9ff. Chunky square navy/cobalt keycap, stepped rounded corners, icy pale-blue beveled border, small upper-left highlight. Flat front orthographic view, centered, no perspective. Bold simple pixel letter fills 45% width, keycap fills 72% canvas with transparent outside margins. SNES pixel fantasy RPG UI artwork matching dark-blue panels. Minimal: just the key and one letter. No captions, no other objects."
+  },
+  {
+    "id": "keyboard_x",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-19216767-2b36-4613-b759-3afe44743f3f.png",
+    "prompt": "Single transparent game UI sprite: one KEYBOARD KEYCAP with uppercase \"X\" in mint green #78e38a. Chunky square navy/cobalt keycap, stepped rounded corners, icy pale-blue beveled border, small upper-left highlight. Flat front orthographic view, centered, no perspective. Bold simple pixel letter fills 45% width, keycap fills 72% canvas with transparent outside margins. SNES pixel fantasy RPG UI artwork matching dark-blue panels. Minimal: just the key and one letter. No captions, no other objects."
+  },
+  {
+    "id": "keyboard_c",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-e72ea381-0b70-49ca-8458-39f380294c0b.png",
+    "prompt": "Single transparent game UI sprite: one KEYBOARD KEYCAP with uppercase \"C\" in warm gold #f5d451. Chunky square navy/cobalt keycap, stepped rounded corners, icy pale-blue beveled border, small upper-left highlight. Flat front orthographic view, centered, no perspective. Bold simple pixel letter fills 45% width, keycap fills 72% canvas with transparent outside margins. SNES pixel fantasy RPG UI artwork matching dark-blue panels. Minimal: just the key and one letter. No captions, no other objects."
+  },
+  {
+    "id": "keyboard_v",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-baf9a69d-c276-4111-8cce-2517a65a1061.png",
+    "prompt": "Single transparent game UI sprite: one KEYBOARD KEYCAP with uppercase \"V\" in coral pink #ff8a8a. Chunky square navy/cobalt keycap, stepped rounded corners, icy pale-blue beveled border, small upper-left highlight. Flat front orthographic view, centered, no perspective. Bold simple pixel letter fills 45% width, keycap fills 72% canvas with transparent outside margins. SNES pixel fantasy RPG UI artwork matching dark-blue panels. Minimal: just the key and one letter. No captions, no other objects."
+  },
+  {
+    "id": "ring_outer",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-f391ae8c-70df-4a88-9399-94dab45cc04a.png",
+    "prompt": "Single production game UI effect sprite on TRUE transparent background: one chunky cyan/icy-blue luminous circular outline, thickness about 5% of diameter, soft restrained blue glow, continuous intact ring, no ticks or sparkles. Interior completely transparent. Outer diameter 75% of canvas. This is a shrinking timing ring. Crisp SNES pixel-art fantasy RPG style, chunky stepped pixel edges; navy/cobalt UI palette companions. Front-on centered symmetrical composition, square canvas, all artwork and glow inside central 80%, empty transparent margins. Ring/effect ONLY, no words or button letters, no scenery, no labels, no watermark. Optimized to read clearly at 96-192 pixels."
+  },
+  {
+    "id": "ring_target",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-e30aaebc-28df-426a-a1e1-b9fb6c25520f.png",
+    "prompt": "Single production game UI effect sprite on TRUE transparent background: one slim pale gold #f5d451 circular outline, thickness 2% of diameter, restrained golden glow, continuous intact ring, no ticks or sparkles. Interior completely transparent. Outer diameter 75% of canvas. This is a stationary target ring. Crisp SNES pixel-art fantasy RPG style, chunky stepped pixel edges; navy/cobalt UI palette companions. Front-on centered symmetrical composition, square canvas, all artwork and glow inside central 80%, empty transparent margins. Ring/effect ONLY, no words or button letters, no scenery, no labels, no watermark. Optimized to read clearly at 96-192 pixels."
+  },
+  {
+    "id": "flash_miss",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-5a5c81e7-2fc1-46c4-89a1-6ed69de27bd5.png",
+    "prompt": "Single production game UI effect sprite on TRUE transparent background: one small soft grey-blue dust puff forming a loose broken wobbly halo, gentle rounded pixel-cloud wisps. Center transparent to leave a button visible. No letters, no symbols. Muted grey #a5adc0. No bright sparkles. Crisp SNES pixel-art fantasy RPG style, chunky stepped pixel edges; navy/cobalt UI palette companions. Front-on centered symmetrical composition, square canvas, all artwork and glow inside central 80%, empty transparent margins. Ring/effect ONLY, no words or button letters, no scenery, no labels, no watermark. Optimized to read clearly at 96-192 pixels."
+  },
+  {
+    "id": "flash_good",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-78a0ce57-e133-4e53-8ea9-45cd06c0d021.png",
+    "prompt": "Single production game UI effect sprite on TRUE transparent background: a sparse mint green #78e38a sparkle halo with four small crisp four-point star sparkles, center entirely transparent for a button. Restrained, clean, minimal, no ring or disc. Crisp SNES pixel-art fantasy RPG style, chunky stepped pixel edges; navy/cobalt UI palette companions. Front-on centered symmetrical composition, square canvas, all artwork and glow inside central 80%, empty transparent margins. Ring/effect ONLY, no words or button letters, no scenery, no labels, no watermark. Optimized to read clearly at 96-192 pixels."
+  },
+  {
+    "id": "flash_perfect",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-3ee7c35d-8483-4d11-8267-c590ad93ee5a.png",
+    "prompt": "Single production game UI effect sprite on TRUE transparent background: a compact golden #f5d451 radial burst, eight short chunky rays and tiny star sparkles around a clear transparent central opening for a button. Bright cream highlights. No disc or ring. Crisp SNES pixel-art fantasy RPG style, chunky stepped pixel edges; navy/cobalt UI palette companions. Front-on centered symmetrical composition, square canvas, all artwork and glow inside central 80%, empty transparent margins. Ring/effect ONLY, no words or button letters, no scenery, no labels, no watermark. Optimized to read clearly at 96-192 pixels."
+  },
+  {
+    "id": "flash_crit",
+    "source": "/home/waterys/.codex-pro/generated_images/01a1c18c-aac1-71a2-a0b5-6d7e83082614/exec-907e4adc-4aa5-492f-be7b-4341e7c29d20.png",
+    "prompt": "Single production game UI effect sprite on TRUE transparent background: a larger dramatic golden-white eight-point starburst with orange-gold tips, longer energetic rays and a few tiny sparkles, a transparent hole in its exact center for a button. Visibly larger and more energetic than a perfect-hit effect. No text, no disc. Crisp SNES pixel-art fantasy RPG style, chunky stepped pixel edges; navy/cobalt UI palette companions. Front-on centered symmetrical composition, square canvas, all artwork and glow inside central 80%, empty transparent margins. Ring/effect ONLY, no words or button letters, no scenery, no labels, no watermark. Optimized to read clearly at 96-192 pixels."
+  }
+]

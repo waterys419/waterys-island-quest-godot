@@ -259,6 +259,8 @@ func get_v2_char_frame(role: String, dir: int = 0, walk_step: int = 0, is_moving
 			file = "characters/hero.png"; multi = true
 		"mage":
 			file = "characters/mage.png"; multi = true
+		"warlock":
+			file = "characters/warlock.png"; multi = true
 		"rogue":
 			file = "characters/rogue.png"; multi = true
 		"priest":
@@ -362,6 +364,14 @@ func get_v2_drazkul_frame(frame: int = 0) -> Texture2D:
 	var tex := _atlas(sheet, Rect2(f * 80, 0, 80, 96))
 	_cache[key] = tex
 	return tex
+
+
+func warlock_battle_frame(phase: float) -> Texture2D:
+	var col := 0 if phase <= -0.94 or phase >= 0.66 else (1 if phase < -0.25 else 2)
+	var key := "morrow_cast_%d" % col
+	if not _cache.has(key):
+		_cache[key] = _atlas(get_v2_tex("characters/warlock_cast.png"), Rect2(col*48,0,48,64))
+	return _cache[key]
 
 
 func get_v2_waterys_battle_frame(is_casting: bool = false) -> Texture2D:
@@ -534,9 +544,51 @@ func get_v2_ruins_sand_edge_tile(mask: int, variant: int, sub_x: int = 0, sub_y:
 	return tex
 
 
-func get_v2_foe_frame(enemy_key: String, frame: int = 0) -> Texture2D:
-	## Auto-loads Besty's art-v2 overworld mossling/sprout/bat/crab/gull/captain sheets (32x32 forest|ruins|coast/*.png).
+func get_v2_foe_field_meta(enemy_key: String) -> Dictionary:
+	## Manifest entry of a monster's party-scale field sheet (field/<key>.png), or {} when it still uses the old 32x32 art.
+	if get_v2_tex("field/%s.png" % enemy_key) == null:
+		return {}
+	return get_v2_asset_meta("field/%s.png" % enemy_key)
+
+
+func get_v2_foe_foot(enemy_key: String, tex: Texture2D) -> Vector2:
+	## Where the feet sit inside a field frame: the manifest anchor of a field sheet; old 32x32 art keeps its 4 px drop.
+	var meta := get_v2_foe_field_meta(enemy_key)
+	if not meta.is_empty() and meta.has("anchor"):
+		var a: Array = meta["anchor"]
+		return Vector2(float(a[0]), float(a[1]))
+	var sz := Vector2(32.0, 32.0) if tex == null else Vector2(tex.get_width(), tex.get_height())
+	return Vector2(sz.x * 0.5, sz.y - 4.0)
+
+
+func get_v2_foe_frame(enemy_key: String, frame: int = 0, facing_right: bool = false, blink: bool = false) -> Texture2D:
+	## Auto-loads the field sheets: field/<key>.png (48x48 cells, row 0 faces left, row 1 right, 4 walk frames and a blink
+	## frame), else Besty's older art-v2 overworld sheets (32x32 forest|ruins|coast/*.png, one facing).
+	if enemy_key == "the_placeholder" and get_v2_tex("field/the_placeholder.png") == null:
+		var ph := get_v2_tex("spire/the_placeholder.png")
+		if ph != null:
+			return ph
+		var mim := GameState.spire.last_enemy if GameState != null and GameState.spire != null else "mossling"
+		if mim == "the_placeholder" or mim.is_empty():
+			mim = "mossling"
+		return get_v2_foe_frame(mim, frame, facing_right, blink)
+	if enemy_key == "clockwork_concierge" and get_v2_tex("field/clockwork_concierge.png") == null:
+		var cc := get_v2_tex("spire/clockwork_concierge.png")
+		if cc != null:
+			return cc
+		return get_v2_foe_frame("warden", frame, facing_right, blink)
+	if enemy_key == "overdue_librarian" and get_v2_tex("field/overdue_librarian.png") == null:
+		var ol := get_v2_tex("spire/wing2/overdue_librarian.png")
+		if ol != null:
+			return ol
+		return get_v2_foe_frame("hr_shade", frame, facing_right, blink)
+	if enemy_key == "tidebinder" and get_v2_tex("field/tidebinder.png") == null:
+		var tb_key := "tidebinder_future" if (GameState != null and GameState.spire != null and GameState.spire.era == 2) else "tidebinder_past"
+		if get_v2_tex("field/%s.png" % tb_key) != null:
+			return get_v2_foe_frame(tb_key, frame, facing_right, blink)
+		return get_v2_foe_frame("frost_wraith", frame, facing_right, blink)
 	var rels: Array[String] = [
+		"field/%s.png" % enemy_key,
 		"coast/%s.png" % enemy_key,
 		"dungeon/%s.png" % enemy_key,
 		"ruins/%s.png" % enemy_key,
@@ -562,10 +614,17 @@ func get_v2_foe_frame(enemy_key: String, frame: int = 0) -> Texture2D:
 			fw = sheet.get_height()
 			frames = maxi(1, sheet.get_width() / maxi(1, fw))
 		var col := posmod(frame, frames)
-		var key := "v2_foe:%s:%d" % [rel, col]
+		var row := 0
+		if not meta.is_empty():
+			if blink and meta.has("blink_frame"):
+				col = int(meta["blink_frame"])
+			var dirs: Array = meta.get("directions", [])
+			if facing_right and dirs.size() >= 2:
+				row = 1
+		var key := "v2_foe:%s:%d:%d" % [rel, col, row]
 		if _cache.has(key):
 			return _cache[key]
-		var tex := _atlas(sheet, Rect2(col * fw, 0, fw, fh))
+		var tex := _atlas(sheet, Rect2(col * fw, row * fh, fw, fh))
 		_cache[key] = tex
 		return tex
 	if enemy_key == "gull":
@@ -581,6 +640,14 @@ func get_v2_battle_foe_frame(enemy_key: String, is_hit: bool = false) -> Texture
 	## Auto-loads Besty's 64x64+ battle/*.png (frame 0=idle, 1=hit); falls back to clear Style-2 placeholders.
 	var rel := "battle/%s.png" % enemy_key
 	var sheet := get_v2_tex(rel)
+	if sheet == null:
+		if enemy_key == "overdue_librarian":
+			return get_v2_battle_foe_frame("hr_shade", is_hit)
+		if enemy_key in ["tidebinder", "tidebinder_past", "tidebinder_future"]:
+			var tb := get_v2_tex("battle/tidebinder.png")
+			if tb != null and enemy_key != "tidebinder":
+				return get_v2_battle_foe_frame("tidebinder", is_hit)
+			return get_v2_battle_foe_frame("frost_wraith", is_hit)
 	if sheet != null and sheet.get_width() >= 128 and sheet.get_height() >= 64:
 		var col := 1 if is_hit else 0
 		var key := "v2_bfoe:%s:%d" % [enemy_key, col]
@@ -609,7 +676,7 @@ func get_battle_dungeon_family(map_id: String) -> String:
 	# Expanded floors share their dungeon's indoor art and missing-art fallback.
 	if map_id == "cave_d" or map_id.begins_with("cave_d_"):
 		return "cave"
-	if map_id == "shrine_f" or map_id.begins_with("shrine_f_"):
+	if map_id == "shrine_f" or map_id.begins_with("shrine_f_") or map_id == "locked_shrine" or map_id.begins_with("locked_shrine_") or map_id.begins_with("spire_"):
 		return "shrine"
 	if map_id == "mine_e" or map_id == "mine_depths" or map_id.begins_with("mine_b"):
 		return "mine"
@@ -639,7 +706,7 @@ func get_v2_battle_bg_tex(map_id: String = "") -> Texture2D:
 		return get_v2_tex("battle/past-forest-background.png")
 	if map_id == "frozen_forest":
 		return get_v2_tex("battle/future-forest-background.png")
-	if map_id == "coast_g":
+	if map_id in ["coast_g","secret_island"]:
 		return get_v2_tex("battle/coast-background.png")
 	if map_id == "portal_hub":
 		return get_v2_tex("battle/hub-background.png")
@@ -1508,6 +1575,8 @@ func get_map_sheet_tile(map_id: String, tile_idx: int, sheet_rel: String, cols: 
 
 
 func get_character_frame(role: String, dir: int = 0, step: int = 0) -> Dictionary:
+	if role == "warlock":
+		return {"tex": get_v2_char_frame(role, dir, step, true), "flip_h": false}
 	# Prefer per-file exported SNES sprites when present (already oriented per direction!)
 	var dir_names: Array[String] = ["down", "up", "left", "right"]
 	var dir_name: String = dir_names[clampi(dir, 0, 3)]
@@ -2212,6 +2281,7 @@ func get_contract_frame(rel_file: String, state: int = 0) -> Texture2D:
 
 func get_inventory_icon(id: int, gear: bool = false) -> Texture2D:
 	if SettingsManager.art_style!="v2" or id<0: return null
+	if gear and id == 31: return get_v2_tex("spire/developers-lanyard-icon.png")
 	return get_v2_tex(("items/gear-%03d.png" if gear else "items/item-%02d.png") % id)
 
 

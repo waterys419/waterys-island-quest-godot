@@ -1,0 +1,197 @@
+{
+  "id": "locked_shrine_b3",
+  "name": "Frozen Reliquary \u2014 Silent Reliquary",
+  "subtitle": "Silent Reliquary \u00b7 Floor 3 of 4",
+  "song": "dungeon",
+  "width": 72,
+  "height": 56,
+  "border_tile": "O",
+  "spawn_px": [
+    64,
+    91
+  ],
+  "spawn_face": 3,
+  "dungeon_family": "locked_shrine",
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOO___________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOO___________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOO_P_______P_OOOO____________________OOOOOOOOOOOO",
+    "OOOO________________________________OOOO____________________OOOOOOOOOOOO",
+    "OOOO________________________________________________________OOOOOOOOOOOO",
+    "OOOO________________________________________________________OOOOOOOOOOOO",
+    "OOOO________________________________________________________OOOOOOOOOOOO",
+    "OOOO________________________________________________________OOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOO___________OOOO____________________OOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOO___________OOOO____________________OOOOOOOOOOOO",
+    "OOOO___________OOOOOOOOOO___________OOOO____________________OOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOO____________________OOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOO___________OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO___________OOOOOOOOO",
+    "OOOOO___________OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO___________OOOOOOOOO",
+    "OOOOO___________OOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOO___________OOOOOOOOO",
+    "OOOOO___________________________________________________________OOOOOOOO",
+    "OOOOO___________________________________________________________OOOOOOOO",
+    "OOOOO___________________________________________________________OOOOOOOO",
+    "OOOOO___________________________________________________________OOOOOOOO",
+    "OOOOO___________________________________________________________OOOOOOOO",
+    "OOOOO___________OOOOOOOOOOOO_____OOOOOOOOOOOO_____OO____________OOOOOOOO",
+    "OOOOO___________OOOOOOOOOOOO_____OOOOOOOOOOOO_____OO____________OOOOOOOO",
+    "OOOOO___________OOOOOOOOOOOO_____OOOOOOOOOOOO_____OO____________OOOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOOOO_____OOOOOOOOOOOO_____OOOOO_________OOOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOOOO_____OOOOOOO________________________OOOOOOOO",
+    "OOOOOOOO_____OOOOOOOOOOOOOOO_____OOOOOOO________________________OOOOOOOO",
+    "OOOOO___________OOOOOOOOO___________OOOO________________________OOOOOOOO",
+    "OOOOO___________OOOOOOOOO___________OOOO________________________OOOOOOOO",
+    "OOOOO___________OOOOOOOOO___________OOOO________________________OOOOOOOO",
+    "OOOOO_______________________________OOOO___________________________OOOOO",
+    "OOOOO_______________________________OOOO___________________________OOOOO",
+    "OOOOO_______________________________OOOO___________________________OOOOO",
+    "OOOOO_______________________________OOOO___________________________OOOOO",
+    "OOOOO_______________________________OOOO___________________________OOOOO",
+    "OOOOO___________OOOOOOOOO___________OOOOOOOOOOOOOOOOOOO____________OOOOO",
+    "OOOOO___________OOOOOOOOO___________OOOOOOOOOOOOOOOOOOO____________OOOOO",
+    "OOOOO___________OOOOOOOOO___________OOOOOOOOOOOOOOOOOOO____________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_P_________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________OOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "pads": [
+    {
+      "id": "reliquary_2_up",
+      "kind": "ladder",
+      "label": "UP",
+      "rect_tiles": [
+        8,
+        9,
+        3,
+        3
+      ],
+      "target": "locked_shrine_b2",
+      "spawn_px": [
+        448,
+        59
+      ]
+    },
+    {
+      "id": "reliquary_2_down",
+      "kind": "ladder",
+      "label": "DOWN",
+      "rect_tiles": [
+        60,
+        45,
+        3,
+        3
+      ],
+      "target": "locked_shrine_b4",
+      "spawn_px": [
+        64,
+        323
+      ],
+      "guard_slot": 830
+    }
+  ],
+  "exits": {},
+  "doors": [],
+  "npcs": [],
+  "signs": [],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 7203,
+      "tile": [
+        52,
+        12
+      ],
+      "kind": "item",
+      "item_id": 12,
+      "amount": 2,
+      "gold": 0
+    },
+    {
+      "id": 7204,
+      "tile": [
+        12,
+        42
+      ],
+      "kind": "gold",
+      "item_id": 1,
+      "amount": 90,
+      "gold": 90
+    }
+  ],
+  "foes": [
+    {
+      "slot": 831,
+      "tile": [
+        31,
+        11
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel",
+        "rimewisp"
+      ],
+      "stationary": true
+    },
+    {
+      "slot": 832,
+      "tile": [
+        31,
+        44
+      ],
+      "enemy": "ice_wolf",
+      "group": [
+        "ice_wolf",
+        "stone_sentinel"
+      ],
+      "stationary": true
+    },
+    {
+      "slot": 833,
+      "tile": [
+        58,
+        30
+      ],
+      "enemy": "rimewisp",
+      "group": [
+        "rimewisp",
+        "shade",
+        "frost_mite"
+      ],
+      "stationary": true
+    },
+    {
+      "slot": 830,
+      "tile": [
+        61,
+        44
+      ],
+      "enemy": "stone_sentinel",
+      "group": [
+        "stone_sentinel",
+        "rimewisp"
+      ],
+      "stationary": true,
+      "guard_flag": "RELIQUARY_GUARD_2",
+      "guard_clear_boss": "CINDERKEEPER"
+    }
+  ],
+  "bosses": [],
+  "era": "future",
+  "reliquary_floor": 2
+}

@@ -6,18 +6,29 @@ extends Control
 ## - Items: use consumables out of combat
 ## - Equip: view and change gear across the 9 approved equipment slots with live before -> after stat comparison
 ## - Status: view each character's full stats (HP, EN, ATK, DEF, Lv, XP to next, learned skills)
-## - Talk / Save / Close
+## - Talk / Save / Return to Main Menu / Close
 
 signal closed
 signal request_dialogue(speaker: String, lines: Array, reopen_menu: bool)
 signal request_scene(scene_id: String, reopen_menu: bool)
 signal request_settings
+signal request_title
 signal request_rename
+signal request_save
+signal request_debug_room
+signal request_spire_test(map_id: String, era: int)
+
+var warp := preload("res://scripts/spire_warp.gd").new()
 
 var active: bool = false
 var _mode: String = "main"
 # Modes: "main", "items", "magic_caster", "magic_skill", "magic_target",
-#        "equip_char", "equip_slot", "equip_pick", "status"
+#        "equip_char", "equip_slot", "equip_pick", "party_status", "status"
+
+const PartyStatus := preload("res://scripts/party_status.gd")
+var _status_list := PartyStatus.new()
+var _status_detail := preload("res://scripts/status_detail.gd").new()
+var _equip_from_status := false
 
 var _row_icons: Array[TextureRect] = []
 var _sel: int = 0
@@ -45,8 +56,8 @@ var _sub_title_lbl: Label
 var _sub_rows: Array[Label] = []
 var _sub_detail_lbl: Label
 
-const MAIN_OPTS := ["Magic", "Items", "Equip", "Status", "Settings", "Talk", "Save", "Rename", "Close"]
-const MAIN_ROWS := 5
+const MAIN_OPTS := ["Magic", "Items", "Key Items", "Equip", "Status", "Talk", "Settings", "Save", "Return to Main Menu", "Rename", "Debug Room", "Close"]
+const MAIN_ROWS := 6
 const COL_DISABLED := Color("#6f7ea3")
 
 
@@ -96,7 +107,7 @@ func _ready() -> void:
 		var lbl := UiTheme.make_label("", 8, UiTheme.COL_TEXT)
 		var col := i / MAIN_ROWS
 		var row := i % MAIN_ROWS
-		lbl.position = Vector2(18 + col * 136, 12 + row * 18)
+		lbl.position = Vector2(16 + col * 138, 10 + row * 16)
 		_bot_panel.add_child(lbl)
 		_main_labels.append(lbl)
 
@@ -117,6 +128,8 @@ func _ready() -> void:
 	_sub_detail_lbl.position = Vector2(10, 96)
 	_sub_detail_lbl.size = Vector2(292, 14)
 	_bot_panel.add_child(_sub_detail_lbl)
+	add_child(_status_list)
+	add_child(_status_detail)
 
 
 func open_menu() -> void:
@@ -149,7 +162,7 @@ func get_status_summary(member_id: int = 0) -> String:
 	var xp_left := maxi(0, GameState.need_xp(member_id) - GameState.member_xp(member_id))
 	var sk_names: Array[String] = []
 	for sid in GameState.member_learned_skills(member_id):
-		var sk := DataStore.get_skill(sid)
+		var sk := GameState.skill_for_member(member_id,sid)
 		sk_names.append("%s(%d)" % [str(sk.get("name", "")), int(sk.get("cost", 0))])
 	return "%s Lv %d | HP %d/%d EN %d/%d | ATK %d DEF %d | Next XP %d | Skills: %s" % [
 		GameState.member_name(member_id), GameState.member_lv(member_id),
@@ -160,6 +173,19 @@ func get_status_summary(member_id: int = 0) -> String:
 
 
 func _refresh() -> void:
+	var listing := _mode == "party_status"
+	_status_list.visible = listing
+	_status_detail.visible = _mode == "status"
+	_top_panel.visible = not (listing or _status_detail.visible)
+	_bot_panel.visible = _top_panel.visible
+	if listing or _status_detail.visible:
+		_party_ids = GameState.active_party_ids()
+		_char_sel = clampi(_char_sel, 0, _party_ids.size() - 1)
+		if listing:
+			_status_list.set_party(_party_ids.map(PartyStatus.member), _char_sel)
+		else:
+			_status_detail.set_member(_party_ids[_char_sel], _member_slots(), _party_ids.size() > 1)
+		return
 	var xp_left := maxi(0, GameState.need_xp() - GameState.xp)
 	_stats_lbl.text = "%s   Lv %d   Next XP %d\nHP %d/%d   EN %d/%d   ATK %d   DEF %d" % [
 		GameState.hero_name(), GameState.lv, xp_left,
@@ -167,6 +193,7 @@ func _refresh() -> void:
 		GameState.atk(), GameState.def_stat()
 	]
 	_gold_lbl.text = "Gold: %d" % GameState.gold
+	_goal_title_lbl.text = "NEXT:"
 	_goal_body_lbl.text = get_next_goal_text()
 
 	var is_main := (_mode == "main")
@@ -174,7 +201,7 @@ func _refresh() -> void:
 		_main_labels[i].visible = is_main
 		if is_main:
 			var mark := "> " if i == _sel else "  "
-			_main_labels[i].text = mark + MAIN_OPTS[i]
+			_main_labels[i].text = mark + main_label(i)
 			_main_labels[i].add_theme_color_override("font_color", UiTheme.COL_GOLD if i == _sel else UiTheme.COL_TEXT)
 
 	_sub_title_lbl.visible = not is_main
@@ -190,6 +217,24 @@ func _refresh() -> void:
 		return
 
 	match _mode:
+		"spire_test": warp.draw(self)
+		"keys":
+			_sub_title_lbl.text = "KEY ITEMS"
+			if GameState.flags.has("HORIZON_LENS"):
+				_set_row(0, "Horizon Lens", UiTheme.COL_GOLD)
+				_set_row(1, "Shift at matching landmarks.")
+				_set_row(2, "Visit each era by portal first.")
+				_set_row(3, "Q / LB    Previous era")
+				_set_row(4, "E / RB    Next era")
+				_set_row(5, "Recharges in 2 seconds.")
+			elif GameState.flags.has("ERA_LENS"):
+				_set_row(0, "Era Lens", UiTheme.COL_GOLD)
+				_set_row(1, "Shift inside the Spire.")
+				_set_row(3, "Q / LB    Previous era")
+				_set_row(4, "E / RB    Next era")
+			else:
+				_set_row(0, "No travel lenses yet.", UiTheme.COL_MUTED)
+			_sub_detail_lbl.text = "Cancel: back"
 		"items": _draw_items()
 		"item_target": _draw_item_target()
 		"magic_caster": _draw_magic_caster()
@@ -198,7 +243,6 @@ func _refresh() -> void:
 		"equip_char": _draw_equip_char()
 		"equip_slot": _draw_equip_slot()
 		"equip_pick": _draw_equip_pick()
-		"status": _draw_status()
 
 
 func _set_row(idx: int, text: String, color: Color = UiTheme.COL_TEXT) -> void:
@@ -244,7 +288,7 @@ func _draw_item_target() -> void:
 	var it := DataStore.get_item(iid)
 	var kind := int(it.get("kind", 0))
 	var amt := int(it.get("amt", 0))
-	_sub_title_lbl.text = "%s — Pick Target" % str(it.get("name", "Item"))
+	_sub_title_lbl.text = "%s - Pick Target" % str(it.get("name", "Item"))
 	_target_sel = clampi(_target_sel, 0, maxi(0, _party_ids.size() - 1))
 	for i in range(_party_ids.size()):
 		var tid := _party_ids[i]
@@ -273,7 +317,7 @@ func _draw_item_target() -> void:
 
 
 func _draw_magic_caster() -> void:
-	_sub_title_lbl.text = "FIELD MAGIC — Pick Caster"
+	_sub_title_lbl.text = "FIELD MAGIC - Pick Caster"
 	_party_ids = GameState.active_party_ids()
 	_char_sel = clampi(_char_sel, 0, _party_ids.size() - 1)
 	for i in range(_party_ids.size()):
@@ -289,34 +333,37 @@ func _draw_magic_caster() -> void:
 
 func _draw_magic_skill() -> void:
 	var caster := _party_ids[_char_sel]
-	_sub_title_lbl.text = "MAGIC (%s  EN %d/%d) — Pick Skill" % [GameState.member_name(caster), GameState.member_en(caster), GameState.member_max_en(caster)]
+	_sub_title_lbl.text = "MAGIC (%s  EN %d/%d) - Pick Skill" % [GameState.member_name(caster), GameState.member_en(caster), GameState.member_max_en(caster)]
 	_skill_ids = GameState.member_learned_skills(caster)
 	_skill_sel = clampi(_skill_sel, 0, maxi(0, _skill_ids.size() - 1))
-	for i in range(mini(6, _skill_ids.size())):
+	var top:=maxi(0,_skill_sel-5)
+	for row in range(mini(6, _skill_ids.size()-top)):
+		var i:=row+top
 		var sid := _skill_ids[i]
-		var sk := DataStore.get_skill(sid)
+		var sk := GameState.skill_for_member(caster,sid)
 		var chk := GameState.can_cast_field_skill(caster, sid)
 		var ok := bool(chk["ok"])
 		var sel := (i == _skill_sel)
 		var tag := "" if ok else " [%s]" % str(chk["reason"])
 		var col := (UiTheme.COL_GOLD if sel else UiTheme.COL_TEXT) if ok else COL_DISABLED
-		_set_row(i, "%s%-14s %2d EN%s" % ["> " if sel else "  ", str(sk.get("name", "")), int(sk.get("cost", 0)), tag], col)
+		_set_row(row, "%s%-14s %2d %s%s" % ["> " if sel else "  ", str(sk.name), int(sk.get("hp_cost", sk.cost)), "HP" if sk.has("hp_cost") else "EN", tag], col)
 	if not _skill_ids.is_empty():
-		var cur_sk := DataStore.get_skill(_skill_ids[_skill_sel])
+		var cur_sk := GameState.skill_for_member(caster,_skill_ids[_skill_sel])
 		_sub_detail_lbl.text = "%s  (Cancel: back)" % str(cur_sk.get("desc", ""))
 
 
 func _draw_magic_target() -> void:
 	var caster := _party_ids[_char_sel]
 	var sid := _skill_ids[_skill_sel]
-	var sk := DataStore.get_skill(sid)
-	var heal_amt := int(sk.get("pow", 0)) + GameState.member_atk(caster) / 2
-	_sub_title_lbl.text = "%s (%d EN) — Pick Target" % [str(sk.get("name", "")), int(sk.get("cost", 0))]
+	var sk := GameState.skill_for_member(caster,sid)
+	
+	_sub_title_lbl.text = "%s (%d EN) - Pick Target" % [str(sk.get("name", "")), int(sk.get("cost", 0))]
 	var targets := [caster] if int(sk.get("kind", 0)) == 8 else _party_ids
 	_target_sel = clampi(_target_sel, 0, targets.size() - 1)
 	for i in range(targets.size()):
 		var tid: int = targets[i]
-		var after_hp := mini(GameState.member_max_hp(tid), GameState.member_hp(tid) + heal_amt)
+		var after_hp := mini(GameState.member_max_hp(tid), GameState.member_hp(tid) + GameState.skill_healing(caster,tid,sk))
+		if not GameState.member_alive(tid) and int(sk.get("kind",0))!=10:after_hp=0
 		var sel := (i == _target_sel)
 		_set_row(i, "%s%-12s HP %d/%d -> %d/%d" % [
 			"> " if sel else "  ", GameState.member_name(tid),
@@ -326,7 +373,7 @@ func _draw_magic_target() -> void:
 
 
 func _draw_equip_char() -> void:
-	_sub_title_lbl.text = "EQUIP — Pick Character"
+	_sub_title_lbl.text = "EQUIP - Pick Character"
 	_party_ids = GameState.active_party_ids()
 	_char_sel = clampi(_char_sel, 0, _party_ids.size() - 1)
 	for i in range(_party_ids.size()):
@@ -339,9 +386,15 @@ func _draw_equip_char() -> void:
 	_sub_detail_lbl.text = "Confirm: view slots   Cancel: back"
 
 
+func _member_slots() -> Array:
+	if _party_ids[_char_sel] in [GameState.WATERYS_MEMBER, GameState.GAMER_MEMBER]:
+		return DataStore.equipment_slots.filter(func(slot): return slot.key != "weapon")
+	return DataStore.equipment_slots
+
+
 func _draw_equip_slot() -> void:
 	var mid := _party_ids[_char_sel]
-	var slots := DataStore.equipment_slots
+	var slots := _member_slots()
 	_slot_sel = clampi(_slot_sel, 0, maxi(0, slots.size() - 1))
 	_sub_title_lbl.text = "EQUIP (%s)  ATK %d  DEF %d   [%d/%d]" % [
 		GameState.member_name(mid), GameState.member_atk(mid), GameState.member_def(mid), _slot_sel + 1, slots.size()
@@ -362,11 +415,15 @@ func _draw_equip_slot() -> void:
 	var desc := str(DataStore.get_gear(cur_gid).get("desc", "Empty slot.")) if cur_gid >= 0 else "Empty slot. Confirm to equip."
 	_sub_detail_lbl.add_theme_color_override("font_color", UiTheme.COL_MUTED)
 	_sub_detail_lbl.text = "%s  (Confirm: change)" % desc
+	if cur_gid == 108:
+		_goal_title_lbl.text = DataStore.island.cog
+		_goal_body_lbl.text = "\n".join(UiTheme.wrap_display_lines([desc], 292.0))
+		_sub_detail_lbl.text = "DEF +2"
 
 
 func _draw_equip_pick() -> void:
 	var mid := _party_ids[_char_sel]
-	var sdef: Dictionary = DataStore.equipment_slots[_slot_sel]
+	var sdef: Dictionary = _member_slots()[_slot_sel]
 	var skey := str(sdef["key"])
 	var cur_gid := GameState.get_equipped(mid, skey)
 	_pick_gear_ids.clear()
@@ -402,36 +459,12 @@ func _draw_equip_pick() -> void:
 	]
 
 
-func _draw_status() -> void:
-	_party_ids = GameState.active_party_ids()
-	_char_sel = clampi(_char_sel, 0, _party_ids.size() - 1)
-	var mid := _party_ids[_char_sel]
-	var xp_left := maxi(0, GameState.need_xp(mid) - GameState.member_xp(mid))
-	_sub_title_lbl.text = "STATUS — %s (Lv %d)" % [GameState.member_name(mid), GameState.member_lv(mid)]
-	_set_row(0, "HP:  %d / %d      EN:  %d / %d" % [
-		GameState.member_hp(mid), GameState.member_max_hp(mid), GameState.member_en(mid), GameState.member_max_en(mid)
-	])
-	_set_row(1, "ATK: %d (base %d + gear %d)   DEF: %d (base %d + gear %d)" % [
-		GameState.member_atk(mid), GameState.base_atk_val(mid), GameState.gear_bonus(0, mid),
-		GameState.member_def(mid), GameState.base_def_val(mid), GameState.gear_bonus(1, mid)
-	])
-	_set_row(2, "XP:  %d / %d  (Next Lv: %d XP)" % [
-		GameState.member_xp(mid), GameState.need_xp(mid), xp_left
-	], UiTheme.COL_GOLD)
-	var sids := GameState.member_learned_skills(mid)
-	_set_row(3, "Learned Skills:", UiTheme.COL_ACCENT)
-	var row1: Array[String] = []
-	var row2: Array[String] = []
-	for i in range(sids.size()):
-		var sk := DataStore.get_skill(sids[i])
-		var tag := "%s (%d EN)" % [str(sk.get("name", "")), int(sk.get("cost", 0))]
-		if i < 2:
-			row1.append(tag)
-		else:
-			row2.append(tag)
-	_set_row(4, "  " + "   |   ".join(row1))
-	_set_row(5, "  " + "   |   ".join(row2))
-	_sub_detail_lbl.text = "Left/Right: switch character   Cancel: back"
+func main_label(i: int) -> String:
+	if GameState.debug_room_active:
+		if MAIN_OPTS[i] == "Rename": return "Spire Test"
+		if MAIN_OPTS[i] == "Debug Room":
+			return "Leave Test" if GameState.in_spire_test() else "Leave Room"
+	return MAIN_OPTS[i]
 
 
 func select_main_option(index: int) -> void:
@@ -440,9 +473,10 @@ func select_main_option(index: int) -> void:
 
 
 func select_main_by_name(opt_name: String) -> void:
-	var idx := MAIN_OPTS.find(opt_name)
-	if idx >= 0:
-		select_main_option(idx)
+	for i in MAIN_OPTS.size():
+		if main_label(i) == opt_name:
+			select_main_option(i)
+			return
 
 
 func get_mode() -> String:
@@ -458,6 +492,10 @@ func step_confirm() -> void:
 		return
 	match _mode:
 		"main": _activate_main()
+		"spire_test":
+			active = false
+			hide()
+			request_spire_test.emit(warp.map_id(), warp.era)
 		"items": _use_selected_item()
 		"item_target": _confirm_item_target()
 		"magic_caster":
@@ -472,12 +510,12 @@ func step_confirm() -> void:
 		"magic_target":
 			var caster := _party_ids[_char_sel]
 			var sid := _skill_ids[_skill_sel]
-			var sk := DataStore.get_skill(sid)
+			var sk := GameState.skill_for_member(caster,sid)
 			var targets: Array[int] = [caster] if int(sk.get("kind", 0)) == 8 else _party_ids
 			var tid: int = targets[clampi(_target_sel, 0, targets.size() - 1)]
 			var res := GameState.cast_field_skill(caster, sid, tid)
 			if bool(res["ok"]):
-				AudioManager.play_sfx("heal"); active = false; visible = false
+				AudioManager.play_battle("skill_%d" % sid); active = false; visible = false
 				request_dialogue.emit("", [str(res["msg1"]), str(res["msg2"])], true)
 		"equip_char":
 			AudioManager.play_sfx("confirm"); _slot_sel = 0; _mode = "equip_slot"; _refresh()
@@ -486,16 +524,25 @@ func step_confirm() -> void:
 		"equip_pick":
 			if not _pick_gear_ids.is_empty():
 				var mid := _party_ids[_char_sel]
-				var skey := str(DataStore.equipment_slots[_slot_sel]["key"])
+				var skey := str(_member_slots()[_slot_sel]["key"])
 				GameState.equip_gear(mid, skey, _pick_gear_ids[_pick_sel])
 				AudioManager.play_sfx("confirm"); _mode = "equip_slot"; _refresh()
+		"party_status":
+			AudioManager.play_sfx("confirm")
+			_mode = "status"
+			_refresh()
 		"status":
-			AudioManager.play_sfx("cancel"); _mode = "main"; _refresh()
+			AudioManager.play_sfx("confirm")
+			_equip_from_status = true
+			_slot_sel = 0
+			_mode = "equip_slot"
+			_refresh()
 
 
 func select_equip_slot_by_key(slot_key: String) -> void:
-	for i in range(DataStore.equipment_slots.size()):
-		if str(DataStore.equipment_slots[i].get("key", "")) == slot_key:
+	var slots := _member_slots()
+	for i in range(slots.size()):
+		if str(slots[i].get("key", "")) == slot_key:
 			_slot_sel = i
 			_refresh()
 			return
@@ -521,21 +568,25 @@ func select_target_index(idx: int) -> void:
 
 func _activate_main() -> void:
 	AudioManager.play_sfx("confirm")
-	match MAIN_OPTS[_sel]:
+	match main_label(_sel):
 		"Magic":
 			_mode = "magic_caster"
 			_char_sel = 0
+			_refresh()
+		"Key Items":
+			_mode = "keys"
 			_refresh()
 		"Items":
 			_mode = "items"
 			_item_sel = 0
 			_refresh()
 		"Equip":
+			_equip_from_status = false
 			_mode = "equip_char"
 			_char_sel = 0
 			_refresh()
 		"Status":
-			_mode = "status"
+			_mode = "party_status"
 			_char_sel = 0
 			_refresh()
 		"Settings":
@@ -553,12 +604,21 @@ func _activate_main() -> void:
 			else:
 				request_dialogue.emit("", ["No one to talk with yet."], false)
 		"Save":
-			GameState.save_game()
 			active = false
 			visible = false
-			request_scene.emit("game_saved", true)
+			request_save.emit()
+		"Return to Main Menu":
+			request_title.emit()
 		"Close":
 			close_menu()
+		"Spire Test":
+			_mode = "spire_test"
+			warp.row = 0
+			_refresh()
+		"Debug Room", "Leave Room", "Leave Test":
+			active = false
+			visible = false
+			request_debug_room.emit()
 		"Rename":
 			active = false
 			visible = false
@@ -573,6 +633,12 @@ func _use_selected_item() -> void:
 	var it := DataStore.get_item(iid)
 	var kind := int(it.get("kind", 0))
 	var amt := int(it.get("amt", 0))
+	if kind == 6:
+		AudioManager.play_sfx("cancel")
+		active = false
+		visible = false
+		request_dialogue.emit("", ["Lens Leaves work in battle."], true)
+		return
 	if kind == 5:
 		AudioManager.play_sfx("cancel")
 		active = false
@@ -597,7 +663,7 @@ func _use_selected_item() -> void:
 			_sub_detail_lbl.text = "Everyone is already at full HP."
 			return
 		GameState.consume_item(iid)
-		AudioManager.play_sfx("heal")
+		AudioManager.play_battle("item_%d" % iid)
 		var healed_total := 0
 		for mid in _party_ids:
 			if not GameState.member_alive(mid): continue
@@ -646,7 +712,7 @@ func _confirm_item_target() -> void:
 		GameState.consume_item(iid)
 		var after := mini(mx, before + amt)
 		GameState.member_set_hp(tid, after)
-		AudioManager.play_sfx("heal")
+		AudioManager.play_battle("item_%d" % iid)
 		active = false
 		visible = false
 		request_dialogue.emit("", ["Used %s." % str(it.get("name", "Item")), "%d HP to %s." % [after - before, GameState.member_name(tid)]], true)
@@ -660,7 +726,7 @@ func _confirm_item_target() -> void:
 		GameState.consume_item(iid)
 		var after := mini(mx, before + amt)
 		GameState.member_set_en(tid, after)
-		AudioManager.play_sfx("heal")
+		AudioManager.play_battle("item_%d" % iid)
 		active = false
 		visible = false
 		request_dialogue.emit("", ["Used %s." % str(it.get("name", "Item")), "%s gets %d EN." % [GameState.member_name(tid), after - before]], true)
@@ -670,6 +736,22 @@ func handle_input() -> bool:
 	if not active:
 		return false
 	match _mode:
+		"spire_test":
+			if Input.is_action_just_pressed("cancel"):
+				_mode = "main"
+				AudioManager.play_sfx("cancel")
+			elif Input.is_action_just_pressed("confirm"):
+				step_confirm()
+				return true
+			elif Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("move_down"):
+				warp.move(-1 if Input.is_action_just_pressed("move_up") else 1)
+				AudioManager.play_sfx("move")
+			elif Input.is_action_just_pressed("move_left") or Input.is_action_just_pressed("move_right"):
+				warp.change(-1 if Input.is_action_just_pressed("move_left") else 1)
+				AudioManager.play_sfx("move")
+			else:
+				return true
+			_refresh()
 		"main":
 			if Input.is_action_just_pressed("move_up") and _sel > 0:
 				_sel -= 1; AudioManager.play_sfx("move"); _refresh()
@@ -683,6 +765,11 @@ func handle_input() -> bool:
 				AudioManager.play_sfx("cancel"); close_menu()
 			elif Input.is_action_just_pressed("confirm"):
 				_activate_main()
+		"keys":
+			if Input.is_action_just_pressed("cancel"):
+				AudioManager.play_sfx("cancel")
+				_mode = "main"
+				_refresh()
 		"items":
 			if Input.is_action_just_pressed("move_up") and _item_sel > 0:
 				_item_sel -= 1; AudioManager.play_sfx("move"); _refresh()
@@ -725,7 +812,7 @@ func handle_input() -> bool:
 					AudioManager.play_sfx("cancel")
 		"magic_target":
 			var m_caster := _party_ids[_char_sel]
-			var m_sk := DataStore.get_skill(_skill_ids[_skill_sel])
+			var m_sk := GameState.skill_for_member(m_caster,_skill_ids[_skill_sel])
 			var m_targets := [m_caster] if int(m_sk.get("kind", 0)) == 8 else _party_ids
 			if Input.is_action_just_pressed("move_up") and _target_sel > 0:
 				_target_sel -= 1; AudioManager.play_sfx("move"); _refresh()
@@ -738,7 +825,7 @@ func handle_input() -> bool:
 				var tid: int = m_targets[clampi(_target_sel, 0, m_targets.size() - 1)]
 				var res := GameState.cast_field_skill(m_caster, sid, tid)
 				if bool(res["ok"]):
-					AudioManager.play_sfx("heal")
+					AudioManager.play_battle("skill_%d" % sid)
 					active = false
 					visible = false
 					request_dialogue.emit("", [str(res["msg1"]), str(res["msg2"])], true)
@@ -756,10 +843,12 @@ func handle_input() -> bool:
 		"equip_slot":
 			if Input.is_action_just_pressed("move_up") and _slot_sel > 0:
 				_slot_sel -= 1; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_down") and _slot_sel + 1 < DataStore.equipment_slots.size():
+			elif Input.is_action_just_pressed("move_down") and _slot_sel + 1 < _member_slots().size():
 				_slot_sel += 1; AudioManager.play_sfx("move"); _refresh()
 			elif Input.is_action_just_pressed("cancel"):
-				AudioManager.play_sfx("cancel"); _mode = "equip_char"; _refresh()
+				AudioManager.play_sfx("cancel")
+				_mode = "status" if _equip_from_status else "equip_char"
+				_refresh()
 			elif Input.is_action_just_pressed("confirm"):
 				AudioManager.play_sfx("confirm"); _pick_sel = 0; _mode = "equip_pick"; _refresh()
 		"equip_pick":
@@ -770,20 +859,21 @@ func handle_input() -> bool:
 			elif Input.is_action_just_pressed("cancel"):
 				AudioManager.play_sfx("cancel"); _mode = "equip_slot"; _refresh()
 			elif Input.is_action_just_pressed("confirm") and not _pick_gear_ids.is_empty():
-				var mid := _party_ids[_char_sel]
-				var skey := str(DataStore.equipment_slots[_slot_sel]["key"])
-				var gid := _pick_gear_ids[_pick_sel]
-				GameState.equip_gear(mid, skey, gid)
-				AudioManager.play_sfx("confirm")
-				_mode = "equip_slot"
+				step_confirm()
+		"party_status", "status":
+			var previous := Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("move_left")
+			var following := Input.is_action_just_pressed("move_down") or Input.is_action_just_pressed("move_right")
+			if (previous and _char_sel > 0) or (following and _char_sel+1 < _party_ids.size()):
+				_char_sel += -1 if previous and _char_sel > 0 else 1
+				AudioManager.play_sfx("move")
+				if _mode == "party_status": _status_list.select(_char_sel)
+				else: _refresh()
+			elif Input.is_action_just_pressed("confirm"):
+				step_confirm()
+			elif Input.is_action_just_pressed("cancel"):
+				AudioManager.play_sfx("cancel")
+				_mode = "main" if _mode == "party_status" else "party_status"
 				_refresh()
-		"status":
-			if Input.is_action_just_pressed("move_left") and _char_sel > 0:
-				_char_sel -= 1; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_right") and _char_sel + 1 < _party_ids.size():
-				_char_sel += 1; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("confirm"):
-				AudioManager.play_sfx("cancel"); _mode = "main"; _refresh()
 	return true
 
 

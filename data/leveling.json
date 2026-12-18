@@ -1,0 +1,1147 @@
+{
+  "version": 1,
+  "cap": 40,
+  "ending_target": 20,
+  "xp_thresholds": [
+    12,
+    20,
+    32,
+    48,
+    68,
+    92,
+    120,
+    152,
+    188,
+    228,
+    272,
+    320,
+    372,
+    428,
+    488,
+    552,
+    620,
+    692,
+    768,
+    848,
+    932,
+    1020,
+    1112,
+    1208,
+    1308,
+    1412,
+    1520,
+    1632,
+    1748,
+    1868,
+    1992,
+    2120,
+    2252,
+    2388,
+    2528,
+    2672,
+    2820,
+    2972,
+    3128,
+    3288
+  ],
+  "growth": {
+    "mage": {
+      "hp": 4,
+      "en": 2,
+      "atk": 2,
+      "def": 0.5
+    },
+    "warrior": {
+      "hp": 6,
+      "en": 1,
+      "atk": 2,
+      "def": 1
+    },
+    "rogue": {
+      "hp": 5,
+      "en": 1.5,
+      "atk": 2,
+      "def": 0.5
+    },
+    "priest": {
+      "hp": 5,
+      "en": 2,
+      "atk": 1,
+      "def": 0.5
+    },
+    "waterys": {
+      "hp": 5,
+      "en": 2,
+      "atk": 1,
+      "def": 0.5
+    },
+    "gamer": {
+      "hp": 7,
+      "en": 1,
+      "atk": 2,
+      "def": 1
+    },
+    "warlock": {
+      "hp": 4,
+      "en": 2,
+      "atk": 1.75,
+      "def": 0.5
+    }
+  },
+  "healing_ratio": 0.35,
+  "party_healing_ratio": 0.25,
+  "learning": {
+    "mage": [
+      {
+        "level": 3,
+        "skill": 1000
+      },
+      {
+        "level": 6,
+        "skill": 1001
+      },
+      {
+        "level": 9,
+        "skill": 1002
+      },
+      {
+        "level": 12,
+        "skill": 1003
+      },
+      {
+        "level": 15,
+        "skill": 1004
+      },
+      {
+        "level": 18,
+        "skill": 1005
+      }
+    ],
+    "warrior": [
+      {
+        "level": 3,
+        "skill": 1006
+      },
+      {
+        "level": 6,
+        "skill": 1007
+      },
+      {
+        "level": 9,
+        "skill": 1008
+      },
+      {
+        "level": 12,
+        "skill": 1009
+      },
+      {
+        "level": 15,
+        "skill": 1010
+      },
+      {
+        "level": 18,
+        "skill": 1011
+      }
+    ],
+    "rogue": [
+      {
+        "level": 3,
+        "skill": 1012
+      },
+      {
+        "level": 6,
+        "skill": 1013
+      },
+      {
+        "level": 9,
+        "skill": 1014
+      },
+      {
+        "level": 12,
+        "skill": 1015
+      },
+      {
+        "level": 15,
+        "skill": 1016
+      },
+      {
+        "level": 18,
+        "skill": 1017
+      }
+    ],
+    "priest": [
+      {
+        "level": 3,
+        "skill": 1018
+      },
+      {
+        "level": 6,
+        "skill": 1019
+      },
+      {
+        "level": 9,
+        "skill": 1020
+      },
+      {
+        "level": 12,
+        "skill": 1021
+      },
+      {
+        "level": 15,
+        "skill": 1022
+      },
+      {
+        "level": 18,
+        "skill": 1023
+      }
+    ],
+    "waterys": [
+      {
+        "level": 3,
+        "skill": 1024
+      },
+      {
+        "level": 6,
+        "skill": 1025
+      },
+      {
+        "level": 9,
+        "skill": 1026
+      },
+      {
+        "level": 12,
+        "skill": 1027
+      },
+      {
+        "level": 15,
+        "skill": 1028
+      },
+      {
+        "level": 18,
+        "skill": 1029
+      }
+    ],
+    "gamer": [
+      {
+        "level": 3,
+        "skill": 1030
+      },
+      {
+        "level": 6,
+        "skill": 1031
+      },
+      {
+        "level": 9,
+        "skill": 1032
+      },
+      {
+        "level": 12,
+        "skill": 1033
+      },
+      {
+        "level": 15,
+        "skill": 1034
+      },
+      {
+        "level": 18,
+        "skill": 1035
+      }
+    ],
+    "warlock": [
+      {
+        "level": 2,
+        "skill": 1105
+      },
+      {
+        "level": 3,
+        "skill": 1106
+      },
+      {
+        "level": 6,
+        "skill": 1103
+      },
+      {
+        "level": 8,
+        "skill": 1104
+      },
+      {
+        "level": 9,
+        "skill": 1107
+      },
+      {
+        "level": 12,
+        "skill": 1109
+      },
+      {
+        "level": 15,
+        "skill": 1111
+      },
+      {
+        "level": 18,
+        "skill": 1110
+      }
+    ]
+  },
+  "milestones": {
+    "mage": {
+      "5": {
+        "skill": 3,
+        "discount": 1
+      },
+      "10": {
+        "skill": 2,
+        "party_heal": true
+      },
+      "15": {
+        "skill": 1002,
+        "ally_guard": true
+      }
+    },
+    "warrior": {
+      "5": {
+        "skill": 6,
+        "discount": 1
+      },
+      "10": {
+        "skill": 7,
+        "party_heal": true
+      },
+      "15": {
+        "skill": 5,
+        "ally_guard": true
+      }
+    },
+    "rogue": {
+      "5": {
+        "skill": 9,
+        "discount": 1
+      },
+      "10": {
+        "skill": 11,
+        "party_heal": true
+      },
+      "15": {
+        "skill": 10,
+        "ally_guard": true
+      }
+    },
+    "priest": {
+      "5": {
+        "skill": 15,
+        "discount": 1
+      },
+      "10": {
+        "skill": 13,
+        "party_heal": true
+      },
+      "15": {
+        "skill": 1020,
+        "ally_guard": true
+      }
+    },
+    "waterys": {
+      "5": {
+        "skill": 17,
+        "discount": 1
+      },
+      "10": {
+        "skill": 17,
+        "party_heal": true
+      },
+      "15": {
+        "skill": 1026,
+        "ally_guard": true
+      }
+    },
+    "gamer": {
+      "5": {
+        "skill": 21,
+        "discount": 1
+      },
+      "10": {
+        "skill": 21,
+        "party_heal": true
+      },
+      "15": {
+        "skill": 1034,
+        "ally_guard": true
+      }
+    },
+    "warlock": {
+      "5": {
+        "skill": 1101,
+        "discount": 1
+      },
+      "10": {
+        "skill": 1104,
+        "discount": 1
+      },
+      "15": {
+        "skill": 1109,
+        "discount": 1
+      }
+    }
+  },
+  "skills": [
+    {
+      "id": 1000,
+      "name": "Ember Darts",
+      "kind": 0,
+      "pow": 7,
+      "cost": 2,
+      "magic": true,
+      "field": false,
+      "desc": "Strike one foe",
+      "element": "fire",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1001,
+      "name": "Arc Spark",
+      "kind": 7,
+      "pow": 8,
+      "cost": 4,
+      "magic": true,
+      "field": false,
+      "desc": "Strike all foes",
+      "element": "lightning",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1002,
+      "name": "Bubble Ward",
+      "kind": 2,
+      "pow": 1,
+      "cost": 2,
+      "magic": true,
+      "field": false,
+      "desc": "Protect self",
+      "element": "neutral",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1003,
+      "name": "Prism Bolt",
+      "kind": 0,
+      "pow": 18,
+      "cost": 5,
+      "magic": true,
+      "field": false,
+      "desc": "Strike one foe",
+      "element": "light",
+      "target": "foe",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1004,
+      "name": "Ether Sip",
+      "kind": 13,
+      "pow": 0,
+      "cost": 4,
+      "magic": true,
+      "field": false,
+      "desc": "Restore EN to living party",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "energy_ratio": 0.2,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1005,
+      "name": "Ice Crown",
+      "kind": 7,
+      "pow": 13,
+      "cost": 6,
+      "magic": true,
+      "field": false,
+      "desc": "Strike all foes; weaken survivors",
+      "element": "frost",
+      "target": "all",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "weaken": 2,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1006,
+      "name": "Shield Bash",
+      "kind": 3,
+      "pow": 8,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Strike one foe; weaken survivors",
+      "element": "neutral",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1007,
+      "name": "Cleave",
+      "kind": 7,
+      "pow": 9,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Strike all foes",
+      "element": "neutral",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1008,
+      "name": "Hold Fast",
+      "kind": 13,
+      "pow": 0,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Party damage -25% this round",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "ward": 0.25,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1009,
+      "name": "Reprisal",
+      "kind": 13,
+      "pow": 0,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Return half the next hit",
+      "element": "neutral",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "counter": 0.5,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1010,
+      "name": "Rally",
+      "kind": 5,
+      "pow": 0,
+      "cost": 4,
+      "magic": false,
+      "field": true,
+      "desc": "Restore 25% HP",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "heal_ratio": 0.25,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1011,
+      "name": "Armor Breaker",
+      "kind": 0,
+      "pow": 16,
+      "cost": 5,
+      "magic": false,
+      "field": false,
+      "desc": "Ignore half of foe defence",
+      "element": "neutral",
+      "target": "foe",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "ignore_def": 0.5,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1012,
+      "name": "Ankle Tap",
+      "kind": 3,
+      "pow": 6,
+      "cost": 1,
+      "magic": false,
+      "field": false,
+      "desc": "Strike one foe; weaken survivors",
+      "element": "neutral",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1013,
+      "name": "Flare Knife",
+      "kind": 0,
+      "pow": 11,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Strike one foe",
+      "element": "fire",
+      "target": "foe",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1014,
+      "name": "Smoke Screen",
+      "kind": 13,
+      "pow": 0,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Party damage -25% this round",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "ward": 0.25,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1015,
+      "name": "Opener",
+      "kind": 0,
+      "pow": 16,
+      "cost": 4,
+      "magic": false,
+      "field": false,
+      "desc": "Bonus against full-HP foes",
+      "element": "neutral",
+      "target": "foe",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "full_hp_bonus": 1.5,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1016,
+      "name": "Scavenge",
+      "kind": 13,
+      "pow": 0,
+      "cost": 1,
+      "magic": false,
+      "field": false,
+      "desc": "Restore EN to self",
+      "element": "neutral",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "energy_ratio": 0.3,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1017,
+      "name": "Finish Line",
+      "kind": 0,
+      "pow": 18,
+      "cost": 5,
+      "magic": false,
+      "field": false,
+      "desc": "Double vs foes below 25% HP",
+      "element": "neutral",
+      "target": "foe",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "execute_bonus": 2.0,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1018,
+      "name": "Renew",
+      "kind": 1,
+      "pow": 0,
+      "cost": 2,
+      "magic": true,
+      "field": true,
+      "desc": "Restore 35% HP",
+      "element": "neutral",
+      "target": "ally",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "heal_ratio": 0.35,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1019,
+      "name": "Sunbeam",
+      "kind": 7,
+      "pow": 9,
+      "cost": 3,
+      "magic": true,
+      "field": false,
+      "desc": "Strike all foes",
+      "element": "light",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1020,
+      "name": "Shelter",
+      "kind": 2,
+      "pow": 1,
+      "cost": 2,
+      "magic": true,
+      "field": false,
+      "desc": "Protect self",
+      "element": "neutral",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1021,
+      "name": "Wake Up",
+      "kind": 14,
+      "pow": 0,
+      "cost": 5,
+      "magic": true,
+      "field": false,
+      "desc": "Restore 30% HP",
+      "element": "neutral",
+      "target": "fallen",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "heal_ratio": 0.3,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1022,
+      "name": "Calm Waters",
+      "kind": 13,
+      "pow": 0,
+      "cost": 5,
+      "magic": true,
+      "field": false,
+      "desc": "Restore EN to living party",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "energy_ratio": 0.2,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1023,
+      "name": "Lasting Light",
+      "kind": 5,
+      "pow": 0,
+      "cost": 6,
+      "magic": true,
+      "field": true,
+      "desc": "Party damage -25% this round",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "heal_ratio": 0.25,
+      "ward": 0.25,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1024,
+      "name": "Brew Mist",
+      "kind": 1,
+      "pow": 0,
+      "cost": 2,
+      "magic": true,
+      "field": true,
+      "desc": "Restore 35% HP",
+      "element": "neutral",
+      "target": "ally",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "heal_ratio": 0.35,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1025,
+      "name": "Tidal Spark",
+      "kind": 7,
+      "pow": 8,
+      "cost": 3,
+      "magic": true,
+      "field": false,
+      "desc": "Strike all foes",
+      "element": "lightning",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1026,
+      "name": "Tide Guard",
+      "kind": 2,
+      "pow": 1,
+      "cost": 2,
+      "magic": true,
+      "field": false,
+      "desc": "Protect self",
+      "element": "neutral",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1027,
+      "name": "Ebb Flow",
+      "kind": 0,
+      "pow": 15,
+      "cost": 4,
+      "magic": true,
+      "field": false,
+      "desc": "Hit and heal self 20%",
+      "element": "light",
+      "target": "foe",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "self_heal_ratio": 0.2,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1028,
+      "name": "Clear Tea",
+      "kind": 13,
+      "pow": 0,
+      "cost": 5,
+      "magic": true,
+      "field": false,
+      "desc": "Restore EN to living party",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "energy_ratio": 0.2,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1029,
+      "name": "Moon Tide",
+      "kind": 7,
+      "pow": 13,
+      "cost": 6,
+      "magic": true,
+      "field": false,
+      "desc": "Strike all foes; weaken survivors",
+      "element": "frost",
+      "target": "all",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "weaken": 2,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1030,
+      "name": "Pepper Bite",
+      "kind": 0,
+      "pow": 9,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Strike one foe",
+      "element": "fire",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1031,
+      "name": "Crumb Trail",
+      "kind": 7,
+      "pow": 8,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Strike all foes; weaken survivors",
+      "element": "neutral",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "weaken": 1,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1032,
+      "name": "Share Snacks",
+      "kind": 5,
+      "pow": 0,
+      "cost": 3,
+      "magic": false,
+      "field": true,
+      "desc": "Restore 25% HP",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "heal_ratio": 0.25,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1033,
+      "name": "Crunch Counter",
+      "kind": 13,
+      "pow": 0,
+      "cost": 3,
+      "magic": false,
+      "field": false,
+      "desc": "Return half the next hit",
+      "element": "neutral",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "counter": 0.5,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1034,
+      "name": "Boulder Guard",
+      "kind": 2,
+      "pow": 1,
+      "cost": 2,
+      "magic": false,
+      "field": false,
+      "desc": "Help one ally",
+      "element": "neutral",
+      "target": "ally",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1035,
+      "name": "Feast Fuel",
+      "kind": 13,
+      "pow": 0,
+      "cost": 5,
+      "magic": false,
+      "field": false,
+      "desc": "Restore EN to living party",
+      "element": "neutral",
+      "target": "party",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "energy_ratio": 0.25,
+      "menu_category": "skills"
+    },
+    {
+      "id": 1100,
+      "name": "Imp Smack",
+      "kind": 0,
+      "pow": 6,
+      "cost": 0,
+      "magic": true,
+      "field": false,
+      "desc": "An imp bats one foe.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
+    },
+    {
+      "id": 1101,
+      "name": "Succubus Whip",
+      "kind": 0,
+      "pow": 7,
+      "cost": 3,
+      "magic": true,
+      "field": false,
+      "desc": "35% charm. Lose one turn.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "control": "Charm",
+      "chance": 0.35
+    },
+    {
+      "id": 1102,
+      "name": "Hound Bite",
+      "kind": 0,
+      "pow": 4,
+      "cost": 0,
+      "magic": true,
+      "field": false,
+      "desc": "Spend 3 HP. Steal up to 4 EN.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "hp_cost": 3,
+      "drain": 4
+    },
+    {
+      "id": 1103,
+      "name": "Gargoyle Drop",
+      "kind": 0,
+      "pow": 19,
+      "cost": 6,
+      "magic": true,
+      "field": false,
+      "desc": "Slow, crushing shadow strike.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
+    },
+    {
+      "id": 1104,
+      "name": "Wraith Wail",
+      "kind": 7,
+      "pow": 4,
+      "cost": 6,
+      "magic": true,
+      "field": false,
+      "desc": "Halve the next attack of each foe.",
+      "element": "shadow",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "weaken": 1
+    },
+    {
+      "id": 1105,
+      "name": "Bat Swarm",
+      "kind": 7,
+      "pow": 8,
+      "cost": 4,
+      "magic": true,
+      "field": false,
+      "desc": "Four bites at random foes.",
+      "element": "shadow",
+      "target": "all",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "bites": 4,
+      "hit_scale": 0.32
+    },
+    {
+      "id": 1106,
+      "name": "Leech Fiend",
+      "kind": 0,
+      "pow": 5,
+      "cost": 4,
+      "magic": true,
+      "field": false,
+      "desc": "Heal for half the damage dealt.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "leech": 0.5
+    },
+    {
+      "id": 1107,
+      "name": "Shade Grip",
+      "kind": 0,
+      "pow": 2,
+      "cost": 5,
+      "magic": true,
+      "field": false,
+      "desc": "Hold one foe for one turn.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "control": "Hold",
+      "chance": 1.0
+    },
+    {
+      "id": 1108,
+      "name": "Pact Price",
+      "kind": 13,
+      "pow": 0,
+      "cost": 0,
+      "magic": true,
+      "field": false,
+      "desc": "Trade 5 HP for 8 EN.",
+      "element": "shadow",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic",
+      "hp_cost": 5,
+      "exchange": 8
+    },
+    {
+      "id": 1109,
+      "name": "Ritual Circle",
+      "kind": 13,
+      "pow": 0,
+      "cost": 3,
+      "magic": true,
+      "field": false,
+      "desc": "Double the next attack summon.",
+      "element": "shadow",
+      "target": "self",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic",
+      "ritual": true
+    },
+    {
+      "id": 1110,
+      "name": "Brimstone Rain",
+      "kind": 7,
+      "pow": 17,
+      "cost": 0,
+      "magic": true,
+      "field": false,
+      "desc": "Spend 8 HP. Fire and shadow hit all.",
+      "element": "shadow",
+      "target": "all",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "hp_cost": 8,
+      "secondary": "fire"
+    },
+    {
+      "id": 1111,
+      "name": "Fear Mask",
+      "kind": 0,
+      "pow": 4,
+      "cost": 2,
+      "magic": true,
+      "field": false,
+      "desc": "60% fear. Lose one turn.",
+      "element": "shadow",
+      "target": "foe",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "magic",
+      "control": "Fear",
+      "chance": 0.6
+    }
+  ]
+}

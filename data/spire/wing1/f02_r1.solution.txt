@@ -1,0 +1,39 @@
+PASS f02_r1
+States: 86563
+Shortest solution: 34 actions
+1. move right
+2. move right
+3. move right
+4. move right
+5. move right
+6. move right
+7. move down
+8. move down
+9. move right
+10. move right
+11. move right
+12. move up
+13. move up
+14. move right
+15. move right
+16. move right
+17. move down
+18. move down
+19. move left
+20. move left
+21. move left
+22. move left
+23. move left
+24. move left
+25. move left
+26. move down
+27. move down
+28. move down
+29. move left
+30. move left
+31. move right
+32. move right
+33. move down
+34. move down
+Unrecoverable states: 0
+Reset rescues: 18746

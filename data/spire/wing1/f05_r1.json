@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "id": "f05_r1",
+  "title": "The Placeholder's Greenroom",
+  "intent": "Weight the door, cross the old bridge, sign off the costume, and return with approval for the arena.",
+  "floor": 5,
+  "eras": {
+    "past": [
+      "#########################",
+      "####....###...ooo...#####",
+      "##........#...ooo......##",
+      "#.........#...ooo.......#",
+      "##........#...ooo......##",
+      "#......##.#...ooo.......#",
+      "#........##...ooo.......#",
+      "#......##.#...===.......#",
+      "#.........#...ooo.......#",
+      "#.............ooo.......#",
+      "##........#...ooo......##",
+      "#.........#...ooo.......#",
+      "##........#...ooo......##",
+      "####....###...ooo...#####",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "####....###...ooo...#####",
+      "##........#...ooo......##",
+      "#.........#...ooo.......#",
+      "##........#...ooo......##",
+      "#......##.#...ooo.......#",
+      "#........##...ooo.......#",
+      "#......##.#...ooo.......#",
+      "#.........#...ooo.......#",
+      "#.............ooo.......#",
+      "##........#...ooo......##",
+      "#.........#...ooo.......#",
+      "##........#...ooo......##",
+      "####....###...ooo...#####",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "####....###...ooo...#####",
+      "##........#...ooo......##",
+      "#.........#...ooo.......#",
+      "##........#...ooo......##",
+      "#......##.#...ooo.......#",
+      "#........##...ooo.......#",
+      "#......##.#...ooo.......#",
+      "#.........#...ooo.......#",
+      "#.............ooo.......#",
+      "##........#...ooo......##",
+      "#.........#...ooo.......#",
+      "##........#...ooo......##",
+      "####....###...ooo...#####",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      8
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [
+    {
+      "id": "crate",
+      "at": [
+        7,
+        6
+      ],
+      "born": "past"
+    }
+  ],
+  "plates": [
+    {
+      "id": "weight",
+      "at": [
+        8,
+        6
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "greenroom_door",
+      "at": [
+        10,
+        9
+      ],
+      "open_when": {
+        "plate": "weight"
+      }
+    },
+    {
+      "id": "rail_end",
+      "at": [
+        6,
+        6
+      ],
+      "open_when": true
+    }
+  ],
+  "switches": [
+    {
+      "id": "costume_approved",
+      "at": [
+        20,
+        4
+      ],
+      "eras": [
+        "past"
+      ]
+    }
+  ],
+  "seeds": [],
+  "key": {
+    "at": [
+      20,
+      9
+    ],
+    "eras": [
+      "past"
+    ]
+  },
+  "stairs": {
+    "at": [
+      4,
+      3
+    ],
+    "eras": [
+      "future"
+    ],
+    "open_when": {
+      "all": [
+        {
+          "plate": "weight"
+        },
+        {
+          "switch": "costume_approved"
+        }
+      ]
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      9
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Weight the door, cross the old bridge, sign off the costume, and return with approval for the arena. Floor routing and boss guards remain in the map wrapper."
+}

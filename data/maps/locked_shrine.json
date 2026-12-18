@@ -15,7 +15,7 @@
     "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
     "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
     "LnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnL",
-    "LnnnnnnnLLLLLLL__LLLLLLLnnnnnnnL",
+    "LnnnnnnnLLLLLLLGGLLLLLLLnnnnnnnL",
     "Lnnnnnnn_K____________K_nnnnnnnL",
     "Lnnnnnnn________________nnnnnnnL",
     "Lnnnnnnn________________nnnnnnnL",
@@ -55,6 +55,23 @@
       "spawn_px": [
         252,
         79
+      ]
+    },
+    {
+      "id": "locked_shrine_down",
+      "kind": "ladder",
+      "label": "RELIQUARY",
+      "rect_tiles": [
+        15,
+        4,
+        2,
+        2
+      ],
+      "when": "flag:LOCKED_SHRINE_OPEN",
+      "target": "locked_shrine_b1",
+      "spawn_px": [
+        28,
+        95
       ]
     }
   ],

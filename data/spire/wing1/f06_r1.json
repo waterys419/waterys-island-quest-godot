@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "id": "f06_r1",
+  "title": "The Nursery Budget",
+  "intent": "Grow a Present root bridge, park a Future weight across it, and carry its signal back through Present.",
+  "floor": 6,
+  "eras": {
+    "past": [
+      "#########################",
+      "###....##.ooo##....##.###",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "#.........ooo...........#",
+      "#.........ooo...###.....#",
+      "#.........ooo......#....#",
+      "#.........ooo...###.....#",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "##........ooo..........##",
+      "###....##.ooo##....##.###",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "###....##.ooo##....##.###",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "#.........ooo...........#",
+      "#.........ooo...###.....#",
+      "#.........ooo......#....#",
+      "#.........ooo...###.....#",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "##........ooo..........##",
+      "###....##.ooo##....##.###",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "###....##.ooo##....##.###",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "#.........ooo...........#",
+      "#.........ooo...###.....#",
+      "#.........ooo......#....#",
+      "#.........ooo...###.....#",
+      "##........ooo..........##",
+      "#.........ooo...........#",
+      "##........ooo..........##",
+      "###....##.ooo##....##.###",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      8
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [
+    {
+      "id": "archive_weight",
+      "at": [
+        16,
+        8
+      ],
+      "born": "future"
+    }
+  ],
+  "plates": [
+    {
+      "id": "return_weight",
+      "at": [
+        18,
+        8
+      ],
+      "eras": [
+        "future"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "rail_end",
+      "at": [
+        15,
+        8
+      ],
+      "open_when": true
+    }
+  ],
+  "switches": [],
+  "seeds": [
+    {
+      "id": "nursery",
+      "at": [
+        6,
+        10
+      ],
+      "bridge": [
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    }
+  ],
+  "key": {
+    "at": [
+      20,
+      4
+    ],
+    "eras": [
+      "future"
+    ]
+  },
+  "stairs": {
+    "at": [
+      5,
+      4
+    ],
+    "eras": [
+      "future"
+    ],
+    "open_when": {
+      "all": [
+        {
+          "seed": "nursery"
+        },
+        {
+          "plate": "return_weight"
+        }
+      ]
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      9
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Grow a Present root bridge, park a Future weight across it, and carry its signal back through Present. Floor routing and boss guards remain in the map wrapper."
+}

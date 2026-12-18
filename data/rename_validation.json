@@ -3947,20 +3947,46 @@
     {
       "speaker": "System",
       "lines": [
-        "A huge bat hangs over",
-        "the passage, hugging a",
-        "lantern. It won't share."
+        "A huge bat hugs Tuck's lantern.",
+        "A tiny crown hangs upside down",
+        "from one ear."
       ],
       "source": "data/dialogue_ch2.json/scenes/kingbat_intro/0"
     },
     {
+      "speaker": "King Bat",
+      "lines": [
+        "I am King Bat, vampire lord",
+        "of this grotto! And yes, I",
+        "sleep with a night-light."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/kingbat_intro/1"
+    },
+    {
       "speaker": "System",
       "lines": [
-        "The King Bat flaps away.",
-        "Tuck's lantern lies in",
-        "the chest up north."
+        "The last little bat flaps away.",
+        "The vampire lord straightens",
+        "his cravat and bows."
       ],
       "source": "data/dialogue_ch2.json/scenes/kingbat_after/0"
+    },
+    {
+      "speaker": "King Bat",
+      "lines": [
+        "Tuck's lantern is in the",
+        "chest up north. I shall",
+        "return to my old ways."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/kingbat_after/1"
+    },
+    {
+      "speaker": "King Bat",
+      "lines": [
+        "A glowworm on the dresser.",
+        "Two if it's stormy."
+      ],
+      "source": "data/dialogue_ch2.json/scenes/kingbat_after/2"
     },
     {
       "speaker": "System",
@@ -4091,9 +4117,9 @@
     {
       "speaker": "Sign",
       "lines": [
-        "Present era.",
-        "Place name: placeholder.",
-        "[AUDREY NAMES IT]"
+        "Quiet, please.",
+        "Our vampire lord sleeps",
+        "until the moon clocks in."
       ],
       "source": "data/dialogue_ch2.json/scenes/sign_14/1"
     },
@@ -5154,20 +5180,46 @@
     {
       "speaker": "System",
       "lines": [
-        "A huge bat hangs over",
-        "the passage, hugging a",
-        "lantern. It won't share."
+        "A huge bat hugs Tuck's lantern.",
+        "A tiny crown hangs upside down",
+        "from one ear."
       ],
       "source": "assets/dialogue.json/kingbat_intro/0"
     },
     {
+      "speaker": "King Bat",
+      "lines": [
+        "I am King Bat, vampire lord",
+        "of this grotto! And yes, I",
+        "sleep with a night-light."
+      ],
+      "source": "assets/dialogue.json/kingbat_intro/1"
+    },
+    {
       "speaker": "System",
       "lines": [
-        "The King Bat flaps away.",
-        "Tuck's lantern lies in",
-        "the chest up north."
+        "The last little bat flaps away.",
+        "The vampire lord straightens",
+        "his cravat and bows."
       ],
       "source": "assets/dialogue.json/kingbat_after/0"
+    },
+    {
+      "speaker": "King Bat",
+      "lines": [
+        "Tuck's lantern is in the",
+        "chest up north. I shall",
+        "return to my old ways."
+      ],
+      "source": "assets/dialogue.json/kingbat_after/1"
+    },
+    {
+      "speaker": "King Bat",
+      "lines": [
+        "A glowworm on the dresser.",
+        "Two if it's stormy."
+      ],
+      "source": "assets/dialogue.json/kingbat_after/2"
     },
     {
       "speaker": "System",
@@ -5648,9 +5700,9 @@
     {
       "speaker": "Sign",
       "lines": [
-        "Present era.",
-        "Place name: placeholder.",
-        "[AUDREY NAMES IT]"
+        "Quiet, please.",
+        "Our vampire lord sleeps",
+        "until the moon clocks in."
       ],
       "source": "assets/dialogue.json/sign_14/1"
     },

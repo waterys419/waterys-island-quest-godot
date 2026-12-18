@@ -7,8 +7,22 @@ extends Node2D
 
 const ALLY_FEET: Array[Vector2] = [Vector2(228.0, 212.0), Vector2(310.0, 222.0), Vector2(160.0, 222.0)]
 const FOE_FEET: Array[Vector2] = [Vector2(496.0, 210.0), Vector2(586.0, 184.0), Vector2(648.0, 222.0)]
+const TIDEBINDER_PAST_FOOT := Vector2(492.0, 214.0)
+const TIDEBINDER_FUTURE_FOOT := Vector2(616.0, 190.0)
 
 var battle_view: BattleView = null
+
+
+static func foe_frame(key: String, hit: bool, era: int) -> Texture2D:
+	if key == "tidebinder":
+		key = "tidebinder_past" if era == 0 else "tidebinder_future"
+	return AssetStore.get_v2_battle_foe_frame(key, hit)
+
+
+func _ally_foot(slot: int) -> Vector2:
+	if slot == 2 and battle_view.party_ids.size() > 2 and battle_view.party_ids[2] == GameState.WARLOCK_MEMBER:
+		return ALLY_FEET[slot] - Vector2(32,0)
+	return ALLY_FEET[slot]
 
 
 func get_target_arrow_rect() -> Rect2:
@@ -27,13 +41,15 @@ func get_target_arrow_rect() -> Rect2:
 		var f: Dictionary = battle_view.foes[slot_idx]
 		var foot: Vector2 = FOE_FEET[slot_idx]
 		var fkey := str(f.get("key", "mossling"))
-		var ftex := AssetStore.get_v2_battle_foe_frame(fkey, false)
+		if fkey == "tidebinder":
+			foot = TIDEBINDER_PAST_FOOT if battle_view.tidebinder_era == 0 else TIDEBINDER_FUTURE_FOOT
+		var ftex := foe_frame(fkey, false, battle_view.tidebinder_era)
 		var fh := float(ftex.get_height()) if ftex != null else 64.0
 		var sprite_top := foot.y - (fh - 4.0)
 		return Rect2(foot.x - 16.0, maxf(4.0, sprite_top - 36.0 + arrow_bob), 32.0, 32.0)
 	if slot_idx < 0 or slot_idx >= ALLY_FEET.size():
 		return Rect2()
-	var afoot: Vector2 = ALLY_FEET[slot_idx]
+	var afoot := _ally_foot(slot_idx)
 	return Rect2(afoot.x - 16.0, maxf(4.0, afoot.y - 140.0 + arrow_bob), 32.0, 32.0)
 
 
@@ -193,19 +209,35 @@ func _draw() -> void:
 			draw_rect(Rect2(px.x - 3, px.y, 24, 8), Color("#b98b52"))
 
 	# 3. Party: every living member gets a clean formation slot above the 96px battle panel; Waterys uses her new art-v2 battle poses!
+	var motion := battle_view.motion
+	var origin := Vector2.ZERO
+	var ends := PackedVector2Array()
+	if motion != null and motion.phase > -1:
+		origin = _ally_foot(motion.actor) * 0.5 - Vector2(0, 28)
+		for i in range(3):
+			var foe_pt := FOE_FEET[i]
+			if i == 0 and battle_view.is_tidebinder_battle():
+				foe_pt = TIDEBINDER_PAST_FOOT if battle_view.tidebinder_era == 0 else TIDEBINDER_FUTURE_FOOT
+			ends.append(foe_pt * 0.5 - Vector2(0, 16) if motion.hostile else _ally_foot(i) * 0.5 - Vector2(0, 28))
 	for i in range(mini(battle_view.party_ids.size(), 3)):
 		var mid := battle_view.party_ids[i]
 		if not GameState.member_alive(mid):
 			continue
 		var role := GameState.member_role(mid)
-		var foot: Vector2 = ALLY_FEET[i]
+		var foot := _ally_foot(i)
+		var acting := not ends.is_empty() and motion.actor == i
+		if not ends.is_empty(): foot += motion.party_offset(i) * 2
+		if acting: foot += motion.offset(origin, ends[motion.targets[0]]) * 2
+		var posing := acting and motion.phase > -0.94 and motion.phase < 0.66
 		var step_v2 := int(anim_t * 3.0) % 4
 		var htex: Texture2D = null
-		if role == "waterys":
+		if role == "warlock":
+			htex = AssetStore.warlock_battle_frame(motion.phase if acting else -1.0)
+		elif role == "waterys":
 			var is_cast := (battle_view.actor_mid == mid and battle_view.bstate == "target") or (int(anim_t * 2.0) % 4 == 3 and battle_view.bstate == "msg")
-			htex = AssetStore.get_v2_waterys_battle_frame(is_cast)
+			htex = AssetStore.get_v2_waterys_battle_frame(posing if acting else is_cast)
 		if htex == null:
-			htex = AssetStore.get_v2_char_frame(role, 3, step_v2, false)
+			htex = AssetStore.get_v2_char_frame(role, 3, 0 if posing else step_v2, posing)
 		var hsz := Vector2(96.0, 128.0)
 		var hanc := Vector2(48.0, 120.0)
 		if htex == null:
@@ -231,23 +263,152 @@ func _draw() -> void:
 	# 4. Foe groups (up to 3) cleanly staggered on the right above the battle UI panel.
 	for i in range(mini(battle_view.foes.size(), 3)):
 		var f: Dictionary = battle_view.foes[i]
-		if int(f.get("hp", 0)) <= 0:
-			continue
+		var affected := not ends.is_empty() and motion.hostile and i in motion.targets
+		var defeated := int(f.get("hp", 0)) <= 0
+		if defeated and not affected: continue
 		var is_hit := float(f.get("flash", 0.0)) > 0.0
-		var show_foe := (not is_hit) or (int(anim_t * 24.0) % 2 == 0)
-		if not show_foe:
-			continue
+		var shouting := affected and motion.spell_id == 6
+		var show_foe := shouting or (not is_hit) or (int(anim_t * 24.0) % 2 == 0)
+		if not show_foe and not affected: continue
 		var foot: Vector2 = FOE_FEET[i]
 		var bob := 2.0 if (int(anim_t * 3.5) % 2 == 1 and not is_hit) else 0.0
 		var fkey := str(f.get("key", "mossling"))
-		var ftex := AssetStore.get_v2_battle_foe_frame(fkey, is_hit)
+		# The Placeholder copies an attack, never the previous enemy's body.
+		if fkey == "tidebinder":
+			# Tidebinder, the Twin Tide (F20): BOTH bodies always on screen, taking turns!
+			# The acting/targetable twin is 100% opaque; the off-turn twin fades to ~35% ghostly.
+			var facing_past: bool = (battle_view.tidebinder_era == 0)
+			var active_foot: Vector2 = TIDEBINDER_PAST_FOOT if facing_past else TIDEBINDER_FUTURE_FOOT
+			var ptex := foe_frame(fkey, is_hit and facing_past, 0)
+			var ftex_fut := foe_frame(fkey, is_hit and not facing_past, 2)
+			if ptex == null:
+				ptex = AssetStore.get_prop_sprite("tidebinder_past", int(anim_t * 4.0) % 2)
+			if ftex_fut == null:
+				ftex_fut = AssetStore.get_prop_sprite("tidebinder_future", int(anim_t * 4.0) % 2)
+			var psz := Vector2(ptex.get_width(), ptex.get_height()) if ptex != null else Vector2(64.0, 64.0)
+			var fsz_fut := Vector2(ftex_fut.get_width(), ftex_fut.get_height()) if ftex_fut != null else Vector2(64.0, 64.0)
+			if affected:
+				ends[i] = Vector2(active_foot.x * 0.5, (active_foot.y - (psz.y if facing_past else fsz_fut.y) * 0.5 + 4.0) * 0.5)
+			if defeated or not show_foe:
+				continue
+			var past_a: float = battle_view.get_tidebinder_twin_alpha("past")
+			var fut_a: float = battle_view.get_tidebinder_twin_alpha("future")
+			var p_bob: float = bob if facing_past else sin(anim_t * 2.2 + 1.5) * 2.0
+			var f_bob: float = bob if not facing_past else sin(anim_t * 2.2) * 2.0
+			var p_draw_foot := TIDEBINDER_PAST_FOOT
+			var f_draw_foot := TIDEBINDER_FUTURE_FOOT
+			if affected and (is_hit or shouting):
+				if facing_past:
+					p_draw_foot += motion.recoil(i) * 2.0
+				else:
+					f_draw_foot += motion.recoil(i) * 2.0
+			# 1. Back-right: Future Twin
+			if high_fx and shadow_tex != null:
+				draw_texture_rect(shadow_tex, Rect2(TIDEBINDER_FUTURE_FOOT.x - 24.0, TIDEBINDER_FUTURE_FOOT.y - 8.0, 66.0, 20.0), false, Color(1, 1, 1, fut_a))
+			var f_col := Color.WHITE if not facing_past else Color(0.60, 0.88, 1.0, fut_a)
+			if not facing_past and affected and is_hit:
+				f_col = f_col.lerp(motion.tint, 0.4)
+			else:
+				f_col.a = fut_a
+			if ftex_fut != null:
+				draw_texture_rect(ftex_fut, Rect2(f_draw_foot - Vector2(fsz_fut.x * 0.5, fsz_fut.y - 4.0 - f_bob), fsz_fut), false, f_col)
+			if battle_view.tidebinder_frost_shield > 0 and not facing_past:
+				draw_arc(f_draw_foot - Vector2(0.0, fsz_fut.y * 0.45), 42.0, 0.0, TAU, 24, Color(0.55, 0.92, 1.0, 0.78), 2.5)
+			draw_string(ThemeDB.fallback_font, TIDEBINDER_FUTURE_FOOT + Vector2(-34.0, 14.0), "FUTURE" + (" *" if not facing_past else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#7be4ff") if not facing_past else Color(0.55, 0.78, 0.92, 0.55))
+			# 2. Front-left: Past Twin
+			if high_fx and shadow_tex != null:
+				draw_texture_rect(shadow_tex, Rect2(TIDEBINDER_PAST_FOOT.x - 24.0, TIDEBINDER_PAST_FOOT.y - 8.0, 66.0, 20.0), false, Color(1, 1, 1, past_a))
+			var p_col := Color.WHITE if facing_past else Color(1.0, 0.80, 0.48, past_a)
+			if facing_past and affected and is_hit:
+				p_col = p_col.lerp(motion.tint, 0.4)
+			else:
+				p_col.a = past_a
+			if ptex != null:
+				draw_texture_rect(ptex, Rect2(p_draw_foot - Vector2(psz.x * 0.5, psz.y - 4.0 - p_bob), psz), false, p_col)
+			draw_string(ThemeDB.fallback_font, TIDEBINDER_PAST_FOOT + Vector2(-24.0, 14.0), "PAST" + (" *" if facing_past else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#f5c458") if facing_past else Color(0.90, 0.75, 0.48, 0.55))
+			# 3. Twin Tide Meter HUD (showing active/visible twin + ghostly twin surge meter!)
+			var pt: int = battle_view.tidebinder_past_tide
+			var ft: int = battle_view.tidebinder_future_tide
+			var unfaced_t: int = ft if facing_past else pt
+			draw_rect(Rect2(14, 10, 368, 40), Color(0.05, 0.08, 0.14, 0.92))
+			var alert := " · SHIFT NOW!" if unfaced_t >= 60 else (" · ICE SHIELD" if battle_view.tidebinder_frost_shield > 0 else "")
+			var hdr := ("ACTIVE: PAST TWIN · FUTURE PHASED%s" % alert) if facing_past else ("ACTIVE: FUTURE TWIN · PAST PHASED%s" % alert)
+			draw_string(ThemeDB.fallback_font, Vector2(22, 25), hdr, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ff7878") if unfaced_t >= 60 else Color("#9cf2ff"))
+			draw_string(ThemeDB.fallback_font, Vector2(22, 42), "PAST %d%%" % pt, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#f5c458"))
+			draw_rect(Rect2(88, 34, 84, 8), Color("#1e2533"))
+			draw_rect(Rect2(88, 34, 84.0 * (float(pt) / 100.0), 8), Color("#f5c458"))
+			draw_string(ThemeDB.fallback_font, Vector2(184, 42), "FUTURE %d%%" % ft, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#7be4ff"))
+			draw_rect(Rect2(264, 34, 84, 8), Color("#1e2533"))
+			draw_rect(Rect2(264, 34, 84.0 * (float(ft) / 100.0), 8), Color("#7be4ff"))
+			continue
+		var human := bool(f.get("vampire", false)) and not f.has("reveal")
+		var ftex := BattleView.KingBat.frame(f, is_hit) if human else foe_frame(fkey, is_hit, battle_view.tidebinder_era)
 		var fsz := Vector2(ftex.get_width(), ftex.get_height()) if ftex != null else Vector2(64.0, 64.0)
+		# Keep the impact anchored even on blink frames and lethal hits.
+		if affected: ends[i].y = (foot.y - fsz.y * 0.5 + 4) * 0.5
+		if defeated or not show_foe: continue
 		if ftex == null:
 			ftex = AssetStore.get_prop_sprite(fkey, int(anim_t * 4.0) % 2)
 			fsz = Vector2(64.0, 64.0)
 		if high_fx and shadow_tex != null:
 			draw_texture_rect(shadow_tex, Rect2(foot.x - 20.0, foot.y - 8.0, 66.0, 20.0), false)
-		draw_texture_rect(ftex, Rect2(foot - Vector2(fsz.x * 0.5, fsz.y - 4.0 - bob), fsz), false)
+		# Overdue Librarian (F15): Noise Meter HUD bar!
+		if fkey == "overdue_librarian":
+			var n: int = battle_view.librarian_noise
+			draw_rect(Rect2(16, 12, 276, 26), Color(0.05, 0.08, 0.14, 0.90))
+			var n_col := Color("#78f09c") if n <= 1 else (Color("#ffd06b") if n <= 3 else Color("#ff6666"))
+			var n_state := "QUIET" if n <= 1 else ("SHUSH! GUARD!" if n <= 3 else "OVERDUE RAGE!")
+			draw_string(ThemeDB.fallback_font, Vector2(24, 29), "NOISE: %d/5 · %s" % [n, n_state], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, n_col)
+		# Clockwork Concierge: draw orbiting spinning Gear-Pylons & Era banner!
+		if fkey == "clockwork_concierge":
+			var py_cnt: int = battle_view.concierge_pylons
+			var in_past: bool = (battle_view.concierge_era == 0)
+			var py_texs := [
+				AssetStore.get_v2_tex("spire/gear-pylon.png"),
+				AssetStore.get_v2_tex("spire/gear-pylon-2.png"),
+				AssetStore.get_v2_tex("spire/gear-pylon-3.png"),
+			]
+			for p_idx in range(py_cnt):
+				var ang := anim_t * (1.2 if in_past else 3.2) + float(p_idx) * (TAU / 3.0)
+				var ppos := foot + Vector2(cos(ang) * 58.0, -48.0 + sin(ang) * 18.0)
+				var ptex: Texture2D = py_texs[p_idx % 3] if py_texs[p_idx % 3] != null else py_texs[0]
+				if ptex != null:
+					draw_texture_rect(ptex, Rect2(ppos - Vector2(14, 14), Vector2(28, 28)), false, Color(0.65, 0.85, 1.0, 0.72) if in_past else Color.WHITE)
+				else:
+					draw_circle(ppos, 11.0, Color(0.55, 0.82, 1.0, 0.65) if in_past else Color("#e6b23c"))
+					draw_circle(ppos, 5.0, Color("#243347") if in_past else Color("#5c3d14"))
+			draw_rect(Rect2(16, 12, 290, 24), Color(0.05, 0.08, 0.14, 0.88))
+			var b_lbl := ("ERA: PAST · PYLONS EXPOSED (%d/3)" % py_cnt) if in_past else (("ERA: PRESENT · IMMUNE (%d/3 PYLONS)" % py_cnt) if py_cnt > 0 else "ALL PYLONS SHATTERED · VULNERABLE!")
+			draw_string(ThemeDB.fallback_font, Vector2(24, 29), b_lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#8ce0ff") if in_past else (Color("#ffd06b") if py_cnt > 0 else Color("#78f09c")))
+		if fkey in ["quality_assurance", "the_patch_notes"]:
+			var notice: String = battle_view.workshop.banner(battle_view.actor_mid)
+			if fkey == "the_patch_notes":
+				var frame := AssetStore.get_v2_tex("spire/patch-banner.png")
+				draw_texture_rect(frame, Rect2(12, 2, 356, 56), false)
+				draw_string(ThemeDB.fallback_font, Vector2(30, 40), notice, HORIZONTAL_ALIGNMENT_CENTER, 320, 13, Color("#281d2e"))
+			else:
+				draw_rect(Rect2(12, 10, 354, 28), Color("#efbd67"))
+				draw_rect(Rect2(14, 12, 350, 24), Color("#232138"))
+				draw_string(ThemeDB.fallback_font, Vector2(22, 29), notice, HORIZONTAL_ALIGNMENT_LEFT, 338, 13, Color("#fff0b9"))
+		var color := Color.WHITE
+		if affected and (is_hit or shouting):
+			foot += motion.recoil(i) * 2
+			if not shouting: color = color.lerp(motion.tint, 0.4)
+		var pos := foot - Vector2(fsz.x * 0.5, fsz.y - 4.0 - bob)
+		if human:
+			var remaining := float(f.get("swirl", 0.0)) / BattleView.KingBat.DURATION
+			# Gather inside the cape, then step forward as the swarm clears.
+			pos.x += roundf(14 * sin(PI * remaining))
+			if f.get("lunging", false): pos.x -= 16
+		draw_texture_rect(ftex, Rect2(pos, fsz), false, color)
+		if f.get("swirl", 0.0) > 0:
+			BattleView.KingBat.draw_swarm(self, foot - Vector2(0, 36), 80, f.swirl)
+	if battle_view.spring_rain != null:
+		var allies := PackedVector2Array()
+		for i in ALLY_FEET.size():
+			allies.append(_ally_foot(i) * 0.5 - Vector2(0, 28))
+		battle_view.spring_rain.draw(self, Vector2.ZERO, allies, 2.0)
+	if not ends.is_empty(): motion.draw(self, origin, ends, 2.0)
 
 	# 5. Live animated target arrow directly above whichever foe, boss, or ally is currently targeted!
 	var arrow_rect := get_target_arrow_rect()

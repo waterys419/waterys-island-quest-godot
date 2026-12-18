@@ -1,0 +1,338 @@
+{
+	"_doc": "Ambient layer for OUTDOOR maps only (scripts/ambient_layer.gd). Maps not listed here have no ambient effects; indoor, dungeon and Spire maps are always excluded even if listed. A map entry names a biome and may override any biome field. Fields: clouds (count of drifting cloud shadows), cloud_bodies (also draw the translucent clouds themselves, world maps), cloud_alpha (modulate; the wispy cloud sheet peaks at 0.57 alpha, so 1.0 gives about 0.57 at the densest core and less at the rims; clouds thin to a quarter of that over the hero and place labels), cloud_tint, wind [x,y] (cloud drift and flock heading), wind_speed (world px/s), flock (bird kind for passing flocks: songbird = bluebird, gull, finch = slate snow finch, or \"\"), flock_every [min,max] seconds, flock_size [min,max], gulls (circling seagulls), butterflies, water (tile chars that shimmer), foam (foam laps at shorelines of those tiles), glint_rate (share of visible water cells sparkling at once). bird_px: screen pixels per bird art pixel (1 on world maps, 2 on local maps). Weather/day-night (weather-brief Dec 16): \"weather\" = spell weights (rain, storm, snow, leaves, petals, fog, mist), \"calm\" = weight of a clear spell; \"dawn_fog\" 0..1 morning fog; \"night_windows\" lights door lamps/windows at night; \"fireflies\" count; \"tide\" glowing surf at night; \"stars\" starlight on the sea; \"shimmer\" heat haze over sand (s) at noon; \"lamps\" [[x,y]] extra night lights in world px. Clouds (addendum 1): \"clouds\" total per screen-space sky, \"wisp_share\" (default 0.4) are small fast high wisps, the rest big slow low puffs; each re-enters only fully off screen, with a new look and a random clear-sky gap.",
+	"biomes": {
+		"overworld": {
+			"clouds": 18,
+			"cloud_bodies": true,
+			"cloud_alpha": 1.0,
+			"cloud_tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"wind": [
+				1.0,
+				0.18
+			],
+			"wind_speed": 7.0,
+			"flock": "gull",
+			"flock_every": [
+				8.0,
+				15.0
+			],
+			"flock_size": [
+				3,
+				5
+			],
+			"gulls": 3,
+			"butterflies": 0,
+			"water": "~",
+			"foam": true,
+			"glint_rate": 0.045,
+			"bird_px": 1,
+			"weather": {
+				"rain": 2,
+				"storm": 1
+			},
+			"calm": 3,
+			"stars": true,
+			"tide": true,
+			"dawn_fog": 0.3
+		},
+		"town": {
+			"clouds": 10,
+			"cloud_bodies": true,
+			"cloud_alpha": 1.0,
+			"cloud_tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"wind": [
+				1.0,
+				0.12
+			],
+			"wind_speed": 5.0,
+			"flock": "songbird",
+			"flock_every": [
+				13.0,
+				22.0
+			],
+			"flock_size": [
+				2,
+				4
+			],
+			"gulls": 0,
+			"butterflies": 2,
+			"water": "~",
+			"foam": true,
+			"glint_rate": 0.06,
+			"bird_px": 2,
+			"weather": {
+				"rain": 3,
+				"fog": 1,
+				"petals": 1
+			},
+			"calm": 4,
+			"night_windows": true,
+			"fireflies": 6,
+			"dawn_fog": 0.35
+		},
+		"forest": {
+			"clouds": 10,
+			"cloud_bodies": true,
+			"cloud_alpha": 1.0,
+			"cloud_tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"wind": [
+				1.0,
+				0.1
+			],
+			"wind_speed": 4.0,
+			"flock": "songbird",
+			"flock_every": [
+				15.0,
+				26.0
+			],
+			"flock_size": [
+				2,
+				4
+			],
+			"gulls": 0,
+			"butterflies": 3,
+			"water": "~",
+			"foam": true,
+			"glint_rate": 0.06,
+			"bird_px": 2,
+			"weather": {
+				"rain": 2,
+				"fog": 3
+			},
+			"calm": 3,
+			"fireflies": 12,
+			"dawn_fog": 0.8
+		},
+		"coast": {
+			"clouds": 12,
+			"cloud_bodies": true,
+			"cloud_alpha": 1.0,
+			"cloud_tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"wind": [
+				-1.0,
+				0.15
+			],
+			"wind_speed": 6.0,
+			"flock": "gull",
+			"flock_every": [
+				14.0,
+				24.0
+			],
+			"flock_size": [
+				2,
+				3
+			],
+			"gulls": 2,
+			"butterflies": 0,
+			"water": "~",
+			"foam": true,
+			"glint_rate": 0.05,
+			"bird_px": 2,
+			"weather": {
+				"rain": 2,
+				"storm": 2,
+				"mist": 3
+			},
+			"calm": 3,
+			"tide": true,
+			"shimmer": true,
+			"dawn_fog": 0.45
+		},
+		"ruins": {
+			"clouds": 10,
+			"cloud_bodies": true,
+			"cloud_alpha": 1.0,
+			"cloud_tint": [
+				1.0,
+				1.0,
+				1.0
+			],
+			"wind": [
+				1.0,
+				0.2
+			],
+			"wind_speed": 5.0,
+			"flock": "songbird",
+			"flock_every": [
+				16.0,
+				28.0
+			],
+			"flock_size": [
+				2,
+				3
+			],
+			"gulls": 0,
+			"butterflies": 1,
+			"water": "~",
+			"foam": true,
+			"glint_rate": 0.05,
+			"bird_px": 2,
+			"weather": {
+				"rain": 2,
+				"fog": 2
+			},
+			"calm": 3,
+			"fireflies": 4,
+			"dawn_fog": 0.5
+		},
+		"frozen": {
+			"clouds": 12,
+			"cloud_bodies": true,
+			"cloud_alpha": 1.0,
+			"cloud_tint": [
+				0.86,
+				0.9,
+				1.0
+			],
+			"wind": [
+				1.0,
+				0.25
+			],
+			"wind_speed": 8.0,
+			"flock": "finch",
+			"flock_every": [
+				18.0,
+				30.0
+			],
+			"flock_size": [
+				2,
+				4
+			],
+			"gulls": 0,
+			"butterflies": 0,
+			"water": "I",
+			"foam": false,
+			"glint_rate": 0.025,
+			"bird_px": 2,
+			"weather": {
+				"snow": 4,
+				"fog": 1
+			},
+			"calm": 2,
+			"dawn_fog": 0.3
+		},
+		"frozen_world": {
+			"clouds": 18,
+			"cloud_bodies": true,
+			"cloud_alpha": 0.92,
+			"cloud_tint": [
+				0.82,
+				0.86,
+				0.94
+			],
+			"wind": [
+				1.0,
+				0.3
+			],
+			"wind_speed": 9.0,
+			"flock": "finch",
+			"flock_every": [
+				14.0,
+				24.0
+			],
+			"flock_size": [
+				3,
+				4
+			],
+			"gulls": 0,
+			"butterflies": 0,
+			"water": "I",
+			"foam": false,
+			"glint_rate": 0.02,
+			"bird_px": 1,
+			"weather": {
+				"snow": 3
+			},
+			"calm": 2,
+			"stars": true
+		}
+	},
+	"maps": {
+		"ow_present": {
+			"biome": "overworld"
+		},
+		"ow_past": {
+			"biome": "overworld",
+			"cloud_alpha": 0.96,
+			"gulls": 2
+		},
+		"ow_future": {
+			"biome": "frozen_world"
+		},
+		"town_a": {
+			"biome": "town"
+		},
+		"village_a": {
+			"biome": "town"
+		},
+		"forest_b": {
+			"biome": "forest",
+			"weather": {
+				"rain": 2,
+				"fog": 3,
+				"leaves": 3
+			}
+		},
+		"old_forest": {
+			"biome": "forest"
+		},
+		"coast_g": {
+			"biome": "coast",
+			"foam": false
+		},
+		"past_cove": {
+			"biome": "coast"
+		},
+		"secret_island": {
+			"biome": "coast",
+			"butterflies": 2,
+			"flock": "songbird",
+			"fireflies": 4
+		},
+		"ruins_c": {
+			"biome": "ruins",
+			"gulls": 1
+		},
+		"past_shrine": {
+			"biome": "ruins",
+			"butterflies": 2,
+			"weather": {
+				"rain": 2,
+				"fog": 1,
+				"petals": 2
+			}
+		},
+		"frozen_town": {
+			"biome": "frozen",
+			"night_windows": true
+		},
+		"frozen_forest": {
+			"biome": "frozen"
+		},
+		"frozen_coast": {
+			"biome": "frozen"
+		},
+		"buried_ruins": {
+			"biome": "frozen"
+		},
+		"locked_shrine": {
+			"biome": "frozen"
+		}
+	}
+}

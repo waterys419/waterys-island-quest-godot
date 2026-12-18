@@ -1,0 +1,298 @@
+{
+  "spire_f01": [
+    {"slot": 0, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [400, 43], "stationary": true},
+    {"slot": 1, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [32, 187], "stationary": true},
+    {"slot": 2, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad"], "px": [240, 187], "stationary": true},
+    {"slot": 3, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [400, 203], "stationary": true},
+    {"slot": 4, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [64, 59], "stationary": true}
+  ],
+  "spire_f02": [
+    {"slot": 0, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [416, 171], "stationary": true},
+    {"slot": 1, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad"], "px": [32, 59], "stationary": true},
+    {"slot": 2, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [240, 187], "stationary": true},
+    {"slot": 3, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [96, 187], "stationary": true},
+    {"slot": 4, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [384, 43], "stationary": true},
+    {"slot": 5, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad"], "px": [336, 139], "stationary": true}
+  ],
+  "spire_f03": [
+    {"slot": 0, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [240, 187], "stationary": true},
+    {"slot": 1, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [160, 59], "stationary": true},
+    {"slot": 3, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [96, 187], "stationary": true}
+  ],
+  "spire_f03_r2": [
+    {"slot": 4, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [352, 59], "stationary": true},
+    {"slot": 5, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [32, 187], "stationary": true},
+    {"slot": 6, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [224, 187], "stationary": true},
+    {"slot": 7, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [48, 59], "stationary": true},
+    {"slot": 8, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [224, 59], "stationary": true}
+  ],
+  "spire_f04": [
+    {"slot": 0, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [144, 187], "stationary": true},
+    {"slot": 1, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [352, 59], "stationary": true},
+    {"slot": 2, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [16, 91], "stationary": true},
+    {"slot": 3, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [192, 59], "stationary": true},
+    {"slot": 4, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [272, 171], "stationary": true},
+    {"slot": 5, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [352, 139], "stationary": true},
+    {"slot": 6, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [160, 123], "stationary": true},
+    {"slot": 7, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [192, 171], "stationary": true},
+    {"slot": 8, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [144, 59], "stationary": true}
+  ],
+  "spire_f06": [
+    {"slot": 0, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [208, 187], "stationary": true},
+    {"slot": 1, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [32, 59], "stationary": true},
+    {"slot": 2, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [352, 59], "stationary": true},
+    {"slot": 3, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [64, 187], "stationary": true}
+  ],
+  "spire_f06_r2": [
+    {"slot": 4, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [32, 187], "stationary": true},
+    {"slot": 5, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [352, 59], "stationary": true},
+    {"slot": 6, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [224, 187], "stationary": true},
+    {"slot": 7, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [192, 59], "stationary": true},
+    {"slot": 8, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [128, 155], "stationary": true}
+  ],
+  "spire_f07": [
+    {"slot": 0, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [128, 187], "stationary": true},
+    {"slot": 1, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [352, 59], "stationary": true},
+    {"slot": 2, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [272, 187], "stationary": true},
+    {"slot": 3, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [240, 107], "stationary": true}
+  ],
+  "spire_f07_r2": [
+    {"slot": 4, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [240, 187], "stationary": true},
+    {"slot": 5, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [16, 75], "stationary": true},
+    {"slot": 6, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [352, 59], "stationary": true},
+    {"slot": 7, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [176, 59], "stationary": true},
+    {"slot": 8, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [48, 171], "stationary": true}
+  ],
+  "spire_f08": [
+    {"slot": 0, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [32, 187], "stationary": true},
+    {"slot": 1, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [272, 59], "stationary": true},
+    {"slot": 2, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [192, 187], "stationary": true},
+    {"slot": 3, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [112, 171], "stationary": true},
+    {"slot": 4, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [272, 171], "stationary": true},
+    {"slot": 5, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [192, 59], "stationary": true},
+    {"slot": 6, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [240, 187], "stationary": true},
+    {"slot": 7, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [80, 187], "stationary": true},
+    {"slot": 8, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [240, 59], "stationary": true}
+  ],
+  "spire_f09": [
+    {"slot": 0, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [128, 187], "stationary": true},
+    {"slot": 1, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [352, 59], "stationary": true},
+    {"slot": 2, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [272, 187], "stationary": true},
+    {"slot": 3, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [32, 187], "stationary": true},
+    {"slot": 4, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [240, 107], "stationary": true}
+  ],
+  "spire_f09_r2": [
+    {"slot": 5, "enemy": "snowstorm_intern", "group": ["snowstorm_intern", "pop_up_ad"], "px": [32, 187], "stationary": true},
+    {"slot": 6, "enemy": "loot_box", "group": ["loot_box", "pop_up_ad", "snowstorm_intern"], "px": [352, 59], "stationary": true},
+    {"slot": 7, "enemy": "loot_box", "group": ["loot_box", "snowstorm_intern"], "px": [224, 187], "stationary": true},
+    {"slot": 8, "enemy": "pop_up_ad", "group": ["pop_up_ad", "loot_box"], "px": [128, 155], "stationary": true}
+  ],
+  "spire_f11": [
+    {"slot": 0, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [16, 75], "stationary": true},
+    {"slot": 1, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [384, 155], "stationary": true},
+    {"slot": 2, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [256, 59], "stationary": true},
+    {"slot": 3, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [128, 187], "stationary": true},
+    {"slot": 4, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [256, 187], "stationary": true},
+    {"slot": 5, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [128, 59], "stationary": true},
+    {"slot": 6, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [352, 59], "stationary": true},
+    {"slot": 7, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [16, 155], "stationary": true},
+    {"slot": 8, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [64, 59], "stationary": true},
+    {"slot": 9, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [304, 75], "stationary": true}
+  ],
+  "spire_f12": [
+    {"slot": 0, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [384, 155], "stationary": true},
+    {"slot": 1, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [160, 187], "stationary": true},
+    {"slot": 3, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [144, 59], "stationary": true},
+    {"slot": 4, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [32, 187], "stationary": true},
+    {"slot": 5, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [272, 171], "stationary": true},
+    {"slot": 6, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [384, 75], "stationary": true},
+    {"slot": 7, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [96, 187], "stationary": true},
+    {"slot": 8, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [80, 59], "stationary": true},
+    {"slot": 9, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [336, 123], "stationary": true}
+  ],
+  "spire_f13": [
+    {"slot": 0, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [96, 59], "stationary": true},
+    {"slot": 1, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [384, 155], "stationary": true},
+    {"slot": 2, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [208, 187], "stationary": true},
+    {"slot": 3, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [16, 107], "stationary": true},
+    {"slot": 4, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [304, 107], "stationary": true},
+    {"slot": 5, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [384, 75], "stationary": true},
+    {"slot": 6, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [32, 59], "stationary": true},
+    {"slot": 7, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [64, 91], "stationary": true},
+    {"slot": 8, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [64, 59], "stationary": true},
+    {"slot": 9, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [96, 91], "stationary": true}
+  ],
+  "spire_f14": [
+    {"slot": 0, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [384, 155], "stationary": true},
+    {"slot": 1, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [176, 187], "stationary": true},
+    {"slot": 3, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [272, 59], "stationary": true},
+    {"slot": 4, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [48, 187], "stationary": true},
+    {"slot": 5, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [272, 171], "stationary": true},
+    {"slot": 6, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [112, 59], "stationary": true},
+    {"slot": 7, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [352, 75], "stationary": true},
+    {"slot": 8, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [112, 187], "stationary": true},
+    {"slot": 9, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [208, 59], "stationary": true}
+  ],
+  "spire_f16": [
+    {"slot": 0, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [384, 155], "stationary": true},
+    {"slot": 1, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [176, 187], "stationary": true},
+    {"slot": 3, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [240, 59], "stationary": true},
+    {"slot": 4, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [48, 187], "stationary": true},
+    {"slot": 5, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [352, 59], "stationary": true},
+    {"slot": 6, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [240, 171], "stationary": true},
+    {"slot": 7, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [16, 139], "stationary": true},
+    {"slot": 8, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [336, 139], "stationary": true},
+    {"slot": 9, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [64, 59], "stationary": true}
+  ],
+  "spire_f17": [
+    {"slot": 0, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [384, 155], "stationary": true},
+    {"slot": 1, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [176, 187], "stationary": true},
+    {"slot": 3, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [384, 75], "stationary": true}
+  ],
+  "spire_f17_r2": [
+    {"slot": 4, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [384, 155], "stationary": true},
+    {"slot": 5, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [16, 75], "stationary": true},
+    {"slot": 6, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [272, 91], "stationary": true},
+    {"slot": 7, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [272, 187], "stationary": true},
+    {"slot": 8, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [16, 155], "stationary": true},
+    {"slot": 9, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [384, 75], "stationary": true}
+  ],
+  "spire_f18": [
+    {"slot": 0, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [384, 155], "stationary": true},
+    {"slot": 1, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [176, 187], "stationary": true},
+    {"slot": 3, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [288, 59], "stationary": true},
+    {"slot": 4, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [48, 187], "stationary": true},
+    {"slot": 5, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [176, 59], "stationary": true},
+    {"slot": 6, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [384, 75], "stationary": true},
+    {"slot": 7, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [240, 155], "stationary": true},
+    {"slot": 8, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [112, 187], "stationary": true},
+    {"slot": 9, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [16, 139], "stationary": true}
+  ],
+  "spire_f19": [
+    {"slot": 0, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [16, 75], "stationary": true},
+    {"slot": 1, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [384, 155], "stationary": true},
+    {"slot": 2, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [176, 187], "stationary": true},
+    {"slot": 3, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [32, 187], "stationary": true},
+    {"slot": 4, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [384, 75], "stationary": true},
+    {"slot": 5, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [224, 123], "stationary": true},
+    {"slot": 6, "enemy": "rimewisp", "group": ["rimewisp", "wisp"], "px": [80, 59], "stationary": true},
+    {"slot": 7, "enemy": "deckhand", "group": ["deckhand", "reef_crab"], "px": [128, 187], "stationary": true},
+    {"slot": 8, "enemy": "wisp", "group": ["wisp", "rimewisp", "reef_crab"], "px": [384, 123], "stationary": true},
+    {"slot": 9, "enemy": "reef_crab", "group": ["reef_crab", "rimewisp"], "px": [48, 59], "stationary": true}
+  ],
+  "spire_f21": [
+    {"slot": 0, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [208, 139], "stationary": true},
+    {"slot": 1, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [416, 75], "stationary": true},
+    {"slot": 2, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [16, 75], "stationary": true},
+    {"slot": 3, "enemy": "drone", "group": ["drone", "secbot"], "px": [320, 123], "stationary": true},
+    {"slot": 4, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [112, 171], "stationary": true},
+    {"slot": 5, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [416, 171], "stationary": true},
+    {"slot": 6, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [16, 171], "stationary": true},
+    {"slot": 7, "enemy": "drone", "group": ["drone", "secbot"], "px": [224, 75], "stationary": true},
+    {"slot": 8, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [128, 107], "stationary": true},
+    {"slot": 9, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [256, 171], "stationary": true},
+    {"slot": 10, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [160, 155], "stationary": true},
+    {"slot": 11, "enemy": "drone", "group": ["drone", "secbot"], "px": [416, 123], "stationary": true}
+  ],
+  "spire_f22": [
+    {"slot": 0, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [176, 187], "stationary": true},
+    {"slot": 1, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [400, 27], "stationary": true},
+    {"slot": 2, "enemy": "drone", "group": ["drone", "secbot"], "px": [16, 75], "stationary": true},
+    {"slot": 3, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [224, 75], "stationary": true},
+    {"slot": 4, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [32, 187], "stationary": true},
+    {"slot": 5, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [128, 107], "stationary": true},
+    {"slot": 6, "enemy": "drone", "group": ["drone", "secbot"], "px": [112, 171], "stationary": true},
+    {"slot": 7, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [224, 139], "stationary": true},
+    {"slot": 8, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [176, 123], "stationary": true},
+    {"slot": 9, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [224, 187], "stationary": true},
+    {"slot": 10, "enemy": "drone", "group": ["drone", "secbot"], "px": [144, 155], "stationary": true},
+    {"slot": 11, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [192, 155], "stationary": true}
+  ],
+  "spire_f23": [
+    {"slot": 0, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [256, 139], "stationary": true},
+    {"slot": 1, "enemy": "drone", "group": ["drone", "secbot"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [416, 75], "stationary": true},
+    {"slot": 3, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [128, 139], "stationary": true},
+    {"slot": 4, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [416, 171], "stationary": true},
+    {"slot": 5, "enemy": "drone", "group": ["drone", "secbot"], "px": [336, 123], "stationary": true},
+    {"slot": 6, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [208, 107], "stationary": true},
+    {"slot": 7, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [144, 91], "stationary": true},
+    {"slot": 8, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [416, 123], "stationary": true},
+    {"slot": 9, "enemy": "drone", "group": ["drone", "secbot"], "px": [208, 155], "stationary": true},
+    {"slot": 10, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [288, 123], "stationary": true},
+    {"slot": 11, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [32, 219], "stationary": true}
+  ],
+  "spire_f24": [
+    {"slot": 0, "enemy": "drone", "group": ["drone", "secbot"], "px": [256, 187], "stationary": true},
+    {"slot": 1, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [416, 75], "stationary": true},
+    {"slot": 3, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [208, 59], "stationary": true},
+    {"slot": 4, "enemy": "drone", "group": ["drone", "secbot"], "px": [128, 171], "stationary": true},
+    {"slot": 5, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [32, 187], "stationary": true},
+    {"slot": 6, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [416, 171], "stationary": true},
+    {"slot": 7, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [336, 123], "stationary": true},
+    {"slot": 8, "enemy": "drone", "group": ["drone", "secbot"], "px": [192, 139], "stationary": true},
+    {"slot": 9, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [256, 123], "stationary": true},
+    {"slot": 10, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [176, 187], "stationary": true},
+    {"slot": 11, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [64, 59], "stationary": true}
+  ],
+  "spire_f26": [
+    {"slot": 0, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [128, 187], "stationary": true},
+    {"slot": 1, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [416, 75], "stationary": true},
+    {"slot": 2, "enemy": "drone", "group": ["drone", "secbot"], "px": [240, 59], "stationary": true},
+    {"slot": 3, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [32, 59], "stationary": true},
+    {"slot": 4, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [256, 187], "stationary": true},
+    {"slot": 5, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [16, 171], "stationary": true},
+    {"slot": 6, "enemy": "drone", "group": ["drone", "secbot"], "px": [416, 171], "stationary": true},
+    {"slot": 7, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [128, 91], "stationary": true},
+    {"slot": 8, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [336, 123], "stationary": true},
+    {"slot": 9, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [176, 139], "stationary": true},
+    {"slot": 10, "enemy": "drone", "group": ["drone", "secbot"], "px": [256, 123], "stationary": true},
+    {"slot": 11, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [64, 187], "stationary": true}
+  ],
+  "spire_f27": [
+    {"slot": 0, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [256, 187], "stationary": true},
+    {"slot": 1, "enemy": "drone", "group": ["drone", "secbot"], "px": [16, 75], "stationary": true},
+    {"slot": 2, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [416, 91], "stationary": true},
+    {"slot": 3, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [32, 187], "stationary": true},
+    {"slot": 4, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [224, 107], "stationary": true},
+    {"slot": 5, "enemy": "drone", "group": ["drone", "secbot"], "px": [96, 59], "stationary": true},
+    {"slot": 6, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [416, 155], "stationary": true},
+    {"slot": 7, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [224, 155], "stationary": true},
+    {"slot": 8, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [48, 59], "stationary": true},
+    {"slot": 9, "enemy": "drone", "group": ["drone", "secbot"], "px": [224, 187], "stationary": true},
+    {"slot": 10, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [352, 219], "stationary": true},
+    {"slot": 11, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [96, 219], "stationary": true}
+  ],
+  "spire_f28": [
+    {"slot": 0, "enemy": "drone", "group": ["drone", "secbot"], "px": [16, 75], "stationary": true},
+    {"slot": 1, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [256, 139], "stationary": true},
+    {"slot": 2, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [112, 187], "stationary": true},
+    {"slot": 3, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [112, 75], "stationary": true},
+    {"slot": 4, "enemy": "drone", "group": ["drone", "secbot"], "px": [176, 187], "stationary": true},
+    {"slot": 5, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [144, 187], "stationary": true},
+    {"slot": 6, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [128, 219], "stationary": true},
+    {"slot": 7, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [160, 219], "stationary": true},
+    {"slot": 8, "enemy": "drone", "group": ["drone", "secbot"], "px": [96, 219], "stationary": true}
+  ],
+  "spire_f29": [
+    {"slot": 0, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [160, 187], "stationary": true},
+    {"slot": 1, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [416, 75], "stationary": true},
+    {"slot": 2, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [16, 75], "stationary": true},
+    {"slot": 3, "enemy": "drone", "group": ["drone", "secbot"], "px": [256, 59], "stationary": true},
+    {"slot": 4, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [32, 187], "stationary": true},
+    {"slot": 5, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [256, 171], "stationary": true},
+    {"slot": 6, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [112, 59], "stationary": true},
+    {"slot": 7, "enemy": "drone", "group": ["drone", "secbot"], "px": [416, 171], "stationary": true},
+    {"slot": 8, "enemy": "secbot", "group": ["secbot", "drone", "drone"], "px": [336, 123], "stationary": true},
+    {"slot": 9, "enemy": "stone_sentinel", "group": ["stone_sentinel", "drone"], "px": [96, 187], "stationary": true},
+    {"slot": 10, "enemy": "secbot", "group": ["secbot", "stone_sentinel"], "px": [192, 139], "stationary": true},
+    {"slot": 11, "enemy": "drone", "group": ["drone", "secbot"], "px": [416, 123], "stationary": true}
+  ]
+}

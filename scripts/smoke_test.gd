@@ -126,10 +126,19 @@ func _run_smoke() -> void:
 	main._on_new_game_requested()
 	_assert(main.mode == MainController.Mode.CLASS_SELECT, "expected CLASS_SELECT mode")
 	main._on_class_chosen(1) # WARRIOR (HP 30, EN 6, ATK 5, DEF 2)
+	main.world_view.secret.tick(main.world_view, 5.0)
+	while main.dialogue_box.active: main.dialogue_box.advance()
 	_assert(main.mode == MainController.Mode.NAME_ENTRY, "name entry follows class selection")
 	main._on_hero_name_submitted("") # Class label remains the optional default.
 	await get_tree().process_frame
 	_assert(main.mode == MainController.Mode.WORLD, "expected WORLD mode after class select")
+	_assert(GameState.map_id == "secret_island" and GameState.waterys_joined, "new game starts on the shore")
+	_drain_dialogue(main.dialogue_box)
+	# Opt into the archived town-start campaign for its original coverage.
+	# test_secret_island and test_quest_pull exercise the shipping default.
+	GameState.coldmountain_enabled = true
+	GameState.new_game(1)
+	main.enter_world(GameState.map_id, Vector2(GameState.px, GameState.py))
 	_assert(GameState.map_id == "town_a", "expected spawn in town_a")
 	_assert(GameState.qstate == 0, "expected qstate == 0 at start")
 	_assert(not GameState.dog_shown(), "Coldmountain should not follow before Waterys dialogue")
@@ -155,15 +164,15 @@ func _run_smoke() -> void:
 		"Facing directly against a blocking tree should trigger 'A sturdy tree'")
 	_drain_dialogue(main.dialogue_box)
 
-	# 1c. Verify nudged Turtle Town Smith, Chest 106, Signpost, and visible overworld X pad all work cleanly
-	GameState.px = 124.0
-	GameState.py = 52.0
+	# 1c. Verify indoor Turtle Town Smith, Chest 106, Signpost, and visible overworld X pad all work cleanly
+	main.world_view.load_map("smithy",Vector2(120,89))
 	GameState.face = 1
 	var smith_hit := main.world_view.try_interact()
-	_assert(smith_hit and main.dialogue_box.active, "Smith at nudged open-grass position [16,6] should be interactable")
+	_assert(smith_hit and main.dialogue_box.active, "Smith at indoor counter should be interactable")
 	_drain_dialogue(main.dialogue_box)
-	GameState.px = 196.0
-	GameState.py = 76.0
+	main.shop_menu.close_shop()
+	_drain_dialogue(main.dialogue_box)
+	main.world_view.load_map("town_a",Vector2(196,76))
 	GameState.face = 1
 	var chest_hit := main.world_view.try_interact()
 	_assert(chest_hit and main.dialogue_box.active and GameState.chests_open.has(106),
@@ -204,6 +213,11 @@ func _run_smoke() -> void:
 	_assert("WARRIOR" in status_txt and "HP 30/30" in status_txt and "Second Wind(2)" in status_txt,
 		"Status summary missing expected Warrior stats/skills: " + status_txt)
 	main.start_menu.select_main_by_name("Save")
+	_assert(main.slot_menu.visible, "Save opens the slot picker")
+	main.slot_menu.accept()
+	_assert(main.slot_menu.confirming and not main.slot_menu.overwrite, "Overwrite defaults to No")
+	main.slot_menu.move(1)
+	main.slot_menu.accept()
 	_assert(main.dialogue_box.active, "Save should show 'Game saved.' dialogue")
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.start_menu.active, "StartMenu should reopen after Save dialogue")
@@ -301,7 +315,9 @@ func _run_smoke() -> void:
 	_assert(main.battle_view.enemy_name == "Soggy Mossling", "expected Soggy Mossling enemy")
 	var turns := 0
 	while main.battle_view.active and turns < 60:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0) # Slam (0 EN)
 		else:
 			main.battle_view.step_confirm()
@@ -328,7 +344,7 @@ func _run_smoke() -> void:
 
 	# 8. Equipment slots (9 approved slots from gear.json) + auto-equip + exclusivity + before/after preview
 	_assert(DataStore.equipment_slots.size() == 9, "expected 9 approved equipment slots (incl trinket x2, ring x2)")
-	_assert(DataStore.gear.size() == 32, "expected 32 gear items loaded from res://data/gear.json, got %d" % DataStore.gear.size())
+	_assert(DataStore.gear.size() == 41 and DataStore.gear.has(108) and DataStore.gear.has(24) and DataStore.gear.has(25) and DataStore.gear.has(28) and DataStore.gear.has(29) and DataStore.gear.has(30) and DataStore.gear.has(31), "expected 41 gear items loaded from res://data/gear.json, got %d" % DataStore.gear.size())
 	var def_base := GameState.def_stat()
 	GameState.give_gear(7) # Sturdy Boots (shoes, DEF +1) -> auto-equips
 	_assert(GameState.get_equipped(0, "shoes") == 7, "Sturdy Boots should auto-equip into shoes slot")
@@ -432,23 +448,23 @@ func _run_smoke() -> void:
 	_assert(GameState.get_equipped(0, "weapon") == 6 and GameState.get_equipped(0, "shoes") == 7,
 		"loaded save should restore equipped weapon & shoes")
 
-	# 11. Verify all 4 classes & exported SNES assets (including per-file NPC sprites)
+	# 11. Verify all starting classes & exported SNES assets (including per-file NPC sprites)
 	var seen_gates: Dictionary = {}
-	for cid in range(4):
+	for cid in DataStore.classes.size():
 		var sid := str(DataStore.get_class_data(cid).get("gate_scene", ""))
 		_assert(not DataStore.get_scene(sid).is_empty(), "class %d missing gate scene %s" % [cid, sid])
 		seen_gates[sid] = true
-	_assert(seen_gates.size() == 4, "all 4 classes should have distinct gate scenes")
+	_assert(seen_gates.size() == DataStore.classes.size(), "all classes should have distinct gate scenes")
 	_assert(AssetStore.using_external_assets, "expected real exported SNES assets from res://assets/ to be active")
 	_assert(AssetStore.has_art_v2, "expected Besty's art-v2 assets to be loaded from res://assets/art_v2/")
 	_assert(AssetStore.get_v2_char_frame("hero", 3, 1, true) != null, "expected hero art-v2 walk animation frame")
 	_assert(AssetStore.get_v2_tex("objects/house-1.png") != null and AssetStore.get_v2_tex("objects/portal-pad.png") != null,
 		"expected Turtle Town art-v2 cottages and portal pad")
-	# Verify Mossback Woods art-v2, closed/open vine gate art, all 4 classes, Coldmountain, foes, BattleStage, and Art Style switch
+	# Verify Mossback Woods art-v2, closed/open vine gate art, all starting classes, Coldmountain, foes, BattleStage, and Art Style switch
 	_assert(AssetStore.get_v2_vine_gate_tex(false, 0) != null and AssetStore.get_v2_vine_gate_tex(true, 0) != null,
 		"expected Mossback Woods art-v2 closed and open vine gate textures")
-	_assert(AssetStore.get_v2_char_frame("mage", 0, 1, true) != null and AssetStore.get_v2_char_frame("rogue", 0, 1, true) != null and AssetStore.get_v2_char_frame("priest", 0, 1, true) != null,
-		"expected art-v2 Mage, Rogue, and Priest character sheets")
+	for cls in DataStore.classes:
+		_assert(AssetStore.get_v2_char_frame(cls.key, 0, 1, true) != null, "expected walk frames for " + cls.key)
 	_assert(AssetStore.get_v2_dog_frame(3, 1, true) != null, "expected art-v2 Coldmountain companion sheet")
 	_assert(AssetStore.get_v2_foe_frame("mossling", 0) != null and AssetStore.get_v2_foe_frame("sprout", 0) != null,
 		"expected art-v2 Mossback Woods Mossling and Sprout sprites")
@@ -505,7 +521,7 @@ func _run_smoke() -> void:
 		"missing all battle tracks must return empty string without failing")
 	# Post-battle map music resume & music volume check
 	main._on_battle_ended("win", 255)
-	_assert(AudioManager.get_current_song() == prev_map_song and AudioManager.get_current_track_path() == "res://assets/audio/forest.wav",
+	_assert(AudioManager.get_current_song() == prev_map_song and AudioManager.get_current_track_path() == "res://assets/audio/sail_on.ogg",
 		"expected previous map music (%s) to resume after battle" % prev_map_song)
 	AudioManager.set_music_volume(0)
 	_assert(AudioManager._music_player.volume_db <= -79.0, "music volume 0%% should mute player")
@@ -595,6 +611,7 @@ func _run_smoke() -> void:
 	_drain_dialogue(main.dialogue_box) # end_card -> waterys_join
 	_drain_dialogue(main.dialogue_box) # waterys_join -> join action
 	_assert(GameState.waterys_joined, "Waterys must join after the end card")
+	GameState.coldmountain_enabled = false
 	_assert(GameState.active_party_ids() == [0, 1], "Party must include Waterys after joining")
 	_assert(GameState.member_hp(1) == GameState.member_max_hp(1) and GameState.member_learned_skills(1).has(16),
 		"Waterys must join at full HP with Holy Splash")
@@ -719,7 +736,9 @@ func _run_smoke() -> void:
 		"battle must hold two allies and three foes")
 	var pturns := 0
 	while main.battle_view.active and pturns < 120:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0)
 		else:
 			main.battle_view.step_confirm()
@@ -731,6 +750,7 @@ func _run_smoke() -> void:
 	main._on_start_battle("crab", 4, Vector2.ZERO, ["crab"])
 	if main.battle_view.bstate == "msg":
 		main.battle_view.step_confirm()
+	main.battle_view.choose_menu_index(1)
 	var sunder_idx := -1
 	for i in range(main.battle_view.menu_list.size()):
 		if main.battle_view.menu_list[i] == 22:
@@ -743,7 +763,9 @@ func _run_smoke() -> void:
 		main.battle_view.step_confirm()
 		_assert(int(main.battle_view.foes[0].get("sunder_turns", 0)) == 6, "Sunder must mark the foe for 6 turns")
 		while main.battle_view.active and pturns < 180:
-			if main.battle_view.bstate == "menu":
+			if main.battle_view.bstate == "timing":
+				main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+			elif main.battle_view.bstate == "menu":
 				main.battle_view.choose_menu_index(0)
 			else:
 				main.battle_view.step_confirm()
@@ -769,7 +791,7 @@ func _run_smoke() -> void:
 	_assert(c0 != null and c1 != null and c2 != null and c0 != c1 and c1 != c2,
 		"expected all 3 distinct Coldmountain coat sheets (Brown, Snowy White, Sunset Gold)")
 
-	# Verify spacious Battle Menu layout (no overlap/clipping) across all 4 classes (+Sunder = 8 choices),
+	# Verify spacious Battle Menu layout (no overlap/clipping) across all starting classes (+Sunder = 8 choices),
 	# fully-learned Waterys (10 choices with scrolling!), 6+ item list, and 3-foe target list!
 	GameState.flags["SUNDER"] = true
 	GameState.flags["MEND_W"] = true
@@ -777,13 +799,13 @@ func _run_smoke() -> void:
 	GameState.flags["RECORDS"] = true
 	GameState.flags["HRSHADE"] = true
 	GameState.flags["WRAITH"] = true
-	for cid in range(4):
+	for cid in DataStore.classes.size():
 		GameState.hero_class = cid
 		main.battle_view.begin_battle_group(["bat", "crab", "bat"], 99)
 		main.battle_view.step_confirm()
 		var aud := main.battle_view.get_layout_audit()
-		_assert(bool(aud["ok"]) and int(aud["total_choices"]) >= 8,
-			"class %d battle menu (8+ choices) must pass zero-overlap layout audit (got %s)" % [cid, str(aud)])
+		_assert(bool(aud["ok"]) and int(aud["total_choices"]) == 6,
+			"class %d battle menu (six commands) must pass zero-overlap layout audit (got %s)" % [cid, str(aud)])
 	# Advance to Waterys turn (10 choices -> scroll_down true, scrolling to bottom shows scroll_up true!)
 	main.battle_view.choose_menu_index(0) # Hero Slam -> target
 	main.battle_view.step_confirm()       # confirm foe 0 -> advances to Waterys!
@@ -794,14 +816,16 @@ func _run_smoke() -> void:
 	main.battle_view._build_menu()
 	main.battle_view.menu_sel = 0
 	main.battle_view._refresh_ui()
+	main.battle_view.choose_menu_index(2)
 	var w_aud := main.battle_view.get_layout_audit()
-	_assert(bool(w_aud["ok"]) and int(w_aud["total_choices"]) >= 10 and bool(w_aud["scroll_down"]),
-		"Waterys 10-choice battle menu must show clean scroll-down indicator with zero overlap (got %s)" % str(w_aud))
+	_assert(bool(w_aud["ok"]) and int(w_aud["total_choices"]) >= 6 and bool(w_aud["scroll_down"]),
+		"Waterys Magic list must show clean scroll-down indicator with zero overlap (got %s)" % str(w_aud))
 	main.battle_view.menu_sel = main.battle_view.menu_list.size() - 1
 	main.battle_view._refresh_ui()
 	var w_aud2 := main.battle_view.get_layout_audit()
 	_assert(bool(w_aud2["ok"]) and bool(w_aud2["scroll_up"]),
-		"Scrolling Waterys battle menu to bottom must reveal choices 9-10 cleanly (got %s)" % str(w_aud2))
+		"Scrolling Waterys battle menu to bottom must reveal final spells cleanly (got %s)" % str(w_aud2))
+	main.battle_view._cancel_current()
 	# Item list & 3-foe target list layout checks
 	for iid in range(1, 7):
 		GameState.give_item(iid, 2)
@@ -854,8 +878,8 @@ func _run_smoke() -> void:
 	_assert(Vector2(GameState.px, GameState.py) == Vector2(28, 95) and main.world_view.can_stand(GameState.px, GameState.py), "Coast arrival must stand safely at source spawn [28,95]; no-bounce is checked next")
 	main.world_view.check_world_events()
 	_assert(GameState.map_id == "coast_g", "Latched coast_exit_pad must NOT bounce back to Turtle Town")
-	_assert(AudioManager.get_current_track_path() == "res://assets/audio/forest.wav",
-		"Snackwreck Beach must play field music (forest.wav)")
+	_assert(AudioManager.get_current_track_path() == "res://assets/audio/sail_on.ogg",
+		"Snackwreck Beach must play field music (sail_on.ogg)")
 
 	# Flood-fill reachability on Snackwreck Beach: sign, both chests, Gamersnacks, Gulls boss, and field foes reachable!
 	var coast_reach := _flood_fill_forest(main.world_view, Vector2(16.0, 96.0))
@@ -948,7 +972,9 @@ func _run_smoke() -> void:
 	main.battle_view.foes[2]["hp"] = 0
 	var gturns := 0
 	while main.battle_view.active and gturns < 40:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0)
 		else:
 			main.battle_view.step_confirm()
@@ -992,7 +1018,9 @@ func _run_smoke() -> void:
 	_assert(bool(c_aud["ok"]), "3-ally Coast battle menu must pass zero-overlap layout audit (got %s)" % str(c_aud))
 	var ct := 0
 	while main.battle_view.active and ct < 120:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0)
 		else:
 			main.battle_view.step_confirm()
@@ -1091,7 +1119,8 @@ func _run_smoke() -> void:
 	# Ally targeting via Heal skill (Waterys Tea Time id 17) + cancel hides arrow!
 	main.battle_view._cancel_current()
 	main.battle_view.actor_mid = GameState.WATERYS_MEMBER
-	main.battle_view._build_menu()
+	main.battle_view._show_menu()
+	main.battle_view.choose_menu_index(1)
 	var tt_idx := main.battle_view.menu_list.find(17)
 	_assert(tt_idx >= 0, "Waterys must have Tea Time (17) for ally heal target check")
 	if tt_idx >= 0:
@@ -1143,8 +1172,7 @@ func _run_smoke() -> void:
 		"After Tuck intro, goal must point to King Bat's Grotto lantern (got: %s)" % main.start_menu.get_next_goal_text())
 
 	# 19b. Brindle's Smithy shop: open, poor check, buy gear, owned check, close -> smith_bye
-	GameState.px = 124.0
-	GameState.py = 56.0
+	main.world_view.load_map("smithy",Vector2(120,89))
 	GameState.face = 1
 	_assert(main.world_view.try_interact() and main.dialogue_box.active and "brindle" in main.dialogue_box._full_text.to_lower(),
 		"Talking to Brindle must play smith_hello")
@@ -1171,6 +1199,7 @@ func _run_smoke() -> void:
 		"Closing Brindle shop must play smith_bye")
 	_drain_dialogue(main.dialogue_box)
 
+	main.world_view.load_map("town_a",Vector2(172,31))
 	# 19c. Turtle Town X waystone pad opens TravelMenu once Gamersnacks/Tuck active -> Frostcopper Mine dark bounce-out!
 	GameState.px = 12.0
 	GameState.py = 199.0
@@ -1342,7 +1371,9 @@ func _run_smoke() -> void:
 	main.battle_view.foes[1]["hp"] = 0
 	var kturns := 0
 	while main.battle_view.active and kturns < 30:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0)
 		else:
 			main.battle_view.step_confirm()
@@ -1374,7 +1405,9 @@ func _run_smoke() -> void:
 	main.battle_view.foes[1]["hp"] = 0
 	var wturns := 0
 	while main.battle_view.active and wturns < 30:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0)
 		else:
 			main.battle_view.step_confirm()
@@ -1438,7 +1471,9 @@ func _run_smoke() -> void:
 		main.battle_view.foes[1]["hp"] = 0
 	var fturns := 0
 	while main.battle_view.active and fturns < 40:
-		if main.battle_view.bstate == "menu":
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate == "menu":
 			main.battle_view.choose_menu_index(0)
 		else:
 			main.battle_view.step_confirm()
@@ -1594,7 +1629,7 @@ func _run_smoke() -> void:
 	main.world_view.try_interact()
 	_drain_dialogue(main.dialogue_box)
 	main.choice_menu.choose(1)
-	_assert(main.shop_menu.active and main.shop_menu.stock_ids == [1, 2, 3], "Tea shop must stock the three source consumables")
+	_assert(main.shop_menu.active and main.shop_menu.stock_ids == [1, 2, 3, 16], "Tea shop retains source consumables and stocks Lens Leaf")
 	GameState.inv[1] = 0
 	main.shop_menu.select_index(0)
 	main.shop_menu.buy_requested.emit()
@@ -1938,7 +1973,13 @@ func _check_future_chunk(main) -> void:
 	_talk_reachable_npc(main,"pipold",town_reach)
 	_assert("heat coil" in main.dialogue_box._full_text.to_lower(), "Repeat Pip talk advances to wait1")
 	_drain_dialogue(main.dialogue_box)
-	_talk_reachable_npc(main,"nell",town_reach)
+	_assert(_reach_near(town_reach,Vector2(116,31),8),"Reach nell door")
+	GameState.px=116
+	GameState.py=31
+	main.world_view.check_world_events()
+	_assert(GameState.map_id=="nell_shop","Enter nell shop")
+	var nell_reach := _flood_fill_forest(main.world_view,Vector2(120,125))
+	_talk_reachable_npc(main,"nell",nell_reach)
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.choice_menu.active and main.choice_menu.tag=="nell", "Nell real talk opens source choice")
 	main.choice_menu.choose(1)
@@ -1952,13 +1993,14 @@ func _check_future_chunk(main) -> void:
 	main.shop_menu.close_shop()
 	_assert(main.dialogue_box.active and "stay warm" in main.dialogue_box._full_text.to_lower(),"Both Nell shelves close with source farewell")
 	_drain_dialogue(main.dialogue_box)
-	_talk_reachable_npc(main,"nell",town_reach)
+	_talk_reachable_npc(main,"nell",nell_reach)
 	main.choice_menu.choose(0)
 	_assert(main.shop_menu.is_gear_shop and not main.shop_menu.stock_ids.is_empty(), "Nell repeat talk opens Future gear")
 	for gid in main.shop_menu.stock_ids: _assert(gid>=8 and gid<16 and int(DataStore.get_gear(gid).price)>0,"Nell sells only priced Future gear")
 	main.shop_menu.close_shop()
 	_assert(main.dialogue_box.active and "stay warm" in main.dialogue_box._full_text.to_lower(),"Both Nell shelves close with source farewell")
 	_drain_dialogue(main.dialogue_box)
+	main.world_view.load_map("frozen_town", Vector2(116,31))
 	_assert(_reach_near(town_reach,Vector2(196,31),8), "Warming Hut door reachable")
 	GameState.px=196; GameState.py=31
 	main.world_view.check_world_events()
@@ -2036,7 +2078,9 @@ func _check_frozen_forest(main) -> void:
 	main.battle_view.foes[1].hp=0
 	var turns := 0
 	while main.battle_view.active and turns<40:
-		if main.battle_view.bstate=="menu": main.battle_view.choose_menu_index(0)
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate=="menu": main.battle_view.choose_menu_index(0)
 		else: main.battle_view.step_confirm()
 		turns+=1
 	_assert(not main.battle_view.active and GameState.flags.has("OVERSEER"),"Overseer real victory grants source flag")
@@ -2070,7 +2114,9 @@ func _win_future_fixture(main, boss_id: String) -> void:
 	for i in range(1,main.battle_view.foes.size()): main.battle_view.foes[i].hp=0
 	for step in range(40):
 		if not main.battle_view.active: break
-		if main.battle_view.bstate=="menu": main.battle_view.choose_menu_index(0)
+		if main.battle_view.bstate == "timing":
+			main.battle_view.advance_attack_timing(1.2) # No-press baseline, no wall-clock wait.
+		elif main.battle_view.bstate=="menu": main.battle_view.choose_menu_index(0)
 		else: main.battle_view.step_confirm()
 	_assert(not main.battle_view.active,"Future boss victory completes: "+boss_id)
 	_drain_dialogue(main.dialogue_box)
@@ -2349,7 +2395,13 @@ func _check_past_starter(main) -> void:
 	_talk_reachable_npc(main,"rowan",village)
 	_drain_dialogue(main.dialogue_box)
 	_assert(GameState.flags.has("CONTRACT") and GameState.load_game() and GameState.flags.has("CONTRACT"),"Three shards grant saved First Contract")
-	_talk_reachable_npc(main,"fenna",village)
+	_assert(_reach_near(village,Vector2(196,31),8),"Reach fenna door")
+	GameState.px=196
+	GameState.py=31
+	main.world_view.check_world_events()
+	_assert(GameState.map_id=="fenna_shop","Enter fenna shop")
+	var fenna_reach := _flood_fill_forest(main.world_view,Vector2(120,125))
+	_talk_reachable_npc(main,"fenna",fenna_reach)
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.choice_menu.active and main.choice_menu.tag=="fenna","Fenna source choices")
 	main.choice_menu.choose(1)
@@ -2360,10 +2412,11 @@ func _check_past_starter(main) -> void:
 	main.shop_menu.close_shop()
 	_assert(main.dialogue_box.active and "come back" in main.dialogue_box._full_text.to_lower(),"Fenna shelf farewell")
 	_drain_dialogue(main.dialogue_box)
-	_talk_reachable_npc(main,"fenna",village);main.choice_menu.choose(0)
+	_talk_reachable_npc(main,"fenna",fenna_reach);main.choice_menu.choose(0)
 	for gid in main.shop_menu.stock_ids:
 		_assert(gid>=16 and gid<24 and int(DataStore.get_gear(gid).price)>0,"Fenna sells only priced Past gear")
 	main.shop_menu.close_shop();_drain_dialogue(main.dialogue_box)
+	main.world_view.load_map("village_a", Vector2(196,31))
 	_talk_reachable_npc(main,"moss",village);_drain_dialogue(main.dialogue_box)
 	GameState.hp=1;GameState.member_set_hp(1,0);GameState.en=0
 	gold_before=GameState.gold

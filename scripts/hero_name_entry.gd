@@ -5,6 +5,7 @@ signal submitted(hero_name: String)
 signal cancelled
 var entry: LineEdit
 var message: Label
+var title: Label
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -18,7 +19,7 @@ func _ready() -> void:
 	panel.size = Vector2(312, 136)
 	panel.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
 	add_child(panel)
-	var title := UiTheme.make_label("Name your hero", 10, UiTheme.COL_GOLD)
+	title = UiTheme.make_label("Name your hero", 10, UiTheme.COL_GOLD)
 	title.position = Vector2(16, 12)
 	panel.add_child(title)
 	entry = LineEdit.new()
@@ -49,6 +50,7 @@ func _ready() -> void:
 		panel.add_child(button)
 
 func open_name(value: String, fallback: String) -> void:
+	title.text = "Name your hero"
 	entry.text = value
 	entry.placeholder_text = fallback
 	message.text = "7 letters/numbers; spaces, ' and - allowed."

@@ -14,6 +14,7 @@ uniform float time_sec = 0.0;
 uniform vec2 portal_uv = vec2(0.76, 0.77);
 uniform float portal_active = 1.0;
 uniform vec3 portal_tint = vec3(0.62, 0.22, 1.0);
+uniform float era_cool_mix = 0.0;
 uniform float grove_mix = 0.0; // 0.0 = warm Turtle Town, 1.0 = cooler dappled Mossback Woods
 uniform float ruins_mix = 0.0; // 1.0 = sunlit old stone Shellstone Ruins (warm torch/sun contrast vs cool slate shadows)
 uniform float sun_strength = 1.0;
@@ -144,6 +145,7 @@ void fragment() {
 	// Mild specular highlight bloom
 	float portal_dist_raw = length((uv - portal_uv) * vec2(1.777, 1.0));
 	float portal_mask = smoothstep(0.05, 0.12, portal_dist_raw);
+	graded = mix(graded, col * vec3(0.94, 0.99, 1.05), era_cool_mix);
 	vec3 bloom_col = mix(vec3(1.10, 0.96, 0.74), vec3(0.88, 1.06, 0.92), grove_mix);
 	bloom_col = mix(bloom_col, vec3(1.10, 0.92, 0.68), ruins_mix);
 	graded += bloom * bloom_col * bloom_strength * (0.25 + 0.75 * portal_mask);
@@ -188,6 +190,7 @@ class _AdditiveParticlesNode extends Node2D:
 	var active_fx: bool = false
 	var is_grove: bool = false
 	var is_ruins: bool = false
+	var is_cold: bool = false
 
 	func _ready() -> void:
 		var mat := CanvasItemMaterial.new()
@@ -210,7 +213,9 @@ class _AdditiveParticlesNode extends Node2D:
 			var sun_w := clampf(1.32 - Vector2(mx / 768.0, my / 432.0).length() * 0.76, 0.38, 1.32) if (not is_grove and not is_ruins) else 1.0
 			var a := tw * sun_w
 			var r := 1.8 if (i % 4 == 0) else 1.2
-			if is_ruins:
+			if is_cold:
+				draw_circle(Vector2(mx,my),r,Color(0.7,0.85,1.0,a*0.5))
+			elif is_ruins:
 				var halo := Color(1.0, 0.62, 0.20, a * 0.28) if (i % 3 == 0) else Color(0.98, 0.84, 0.48, a * 0.22)
 				var core := Color(1.0, 0.88, 0.56, a * 0.86)
 				draw_circle(Vector2(mx, my), r * 2.6, halo)
@@ -261,16 +266,30 @@ func _ready() -> void:
 	add_child(_fx_node)
 
 
+var _sun_base := 1.0
+var _daylight := 1.0
+
+
+func set_daylight(f: float) -> void:
+	## Day/night: the god rays and sun corona fade out at night (1 = full day).
+	if absf(f - _daylight) < 0.005: return
+	_daylight = f
+	if _mat != null: _mat.set_shader_parameter("sun_strength", _sun_base * _daylight)
+
+
 func set_mood(mood: String) -> void:
 	_mood = mood
 	var is_r := mood in ["ruins", "ruins_battle", "era_cavern"]
-	var is_g := mood in ["grove", "battle", "era_snow"]
-	_mat.set_shader_parameter("sun_strength", 0.08 if mood == "era_cavern" else (0.35 if mood == "era_snow" else 1.0))
+	var is_g := mood in ["grove", "battle"]
+	_mat.set_shader_parameter("era_cool_mix",1.0 if mood=="era_snow" else 0.0)
+	_sun_base = 0.08 if mood == "era_cavern" else (0.35 if mood == "era_snow" else 1.0)
+	_mat.set_shader_parameter("sun_strength", _sun_base * _daylight)
 	_mat.set_shader_parameter("bloom_strength", 0.12 if mood in ["era_cavern", "era_snow"] else 0.24)
 	_mat.set_shader_parameter("grove_mix", 1.0 if is_g else 0.0)
 	_mat.set_shader_parameter("ruins_mix", 1.0 if is_r else 0.0)
 	var ptint := Vector3(1.0, 0.58, 0.18) if is_r else (Vector3(0.65, 0.96, 0.52) if is_g else Vector3(0.62, 0.22, 1.0))
 	_mat.set_shader_parameter("portal_tint", ptint)
+	_fx_node.is_cold = mood=="era_snow"
 	_fx_node.is_grove = is_g
 	_fx_node.is_ruins = is_r
 

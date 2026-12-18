@@ -4,6 +4,8 @@ extends Control
 
 signal finished(action_tag: String)
 
+const KING_PORTRAIT := preload("res://assets/art_v2/portraits/kingbat_lord.png")
+var _portrait := TextureRect.new()
 var _panel: Panel
 var _speaker_lbl: Label
 var _body_lbl: Label
@@ -31,6 +33,13 @@ func _ready() -> void:
 	_panel.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
 	add_child(_panel)
 
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_portrait.position = Vector2(5, 4)
+	_portrait.size = Vector2(56, 56)
+	_portrait.hide()
+	_panel.add_child(_portrait)
+
 	_speaker_lbl = UiTheme.make_label("", 8, UiTheme.COL_GOLD)
 	_speaker_lbl.position = Vector2(10, 6)
 	_speaker_lbl.size = Vector2(290, 13)
@@ -51,6 +60,10 @@ func start_scenes(scene_ids: Array, action_tag: String = "") -> void:
 	_boxes.clear()
 	for sid in scene_ids:
 		for box in DataStore.get_scene(str(sid)):
+			if str(sid).begins_with("isle_"):
+				box = box.duplicate(true)
+				for index in box.lines.size():
+					box.lines[index] = str(box.lines[index]).replace("{name}",GameState.hero_name()).replace("{parts}",GameState.island_missing())
 			_boxes.append(box)
 	if _boxes.is_empty():
 		finished.emit(action_tag)
@@ -64,9 +77,11 @@ func start_dynamic(speaker: String, lines: Array, action_tag: String = "") -> vo
 
 
 func _begin(action_tag: String) -> void:
+	_panel.position.y = 8 if GameState.map_id in ["secret_home","secret_loft"] and GameState.py >= 132 else 144
 	var fitted: Array = []
 	for box in _boxes:
-		var lines := UiTheme.wrap_display_lines(box.get("lines", []), 300.0)
+		var width := 246.0 if box.get("portrait", "") == "kingbat_lord" else 300.0
+		var lines := UiTheme.wrap_display_lines(box.get("lines", []), width)
 		for start in range(0, maxi(1, lines.size()), 3):
 			var page: Dictionary = box.duplicate()
 			page["lines"] = lines.slice(start, start + 3)
@@ -81,8 +96,15 @@ func _begin(action_tag: String) -> void:
 
 func _load_current_box() -> void:
 	var box: Dictionary = _boxes[_box_idx]
+	var inset := 54 if box.get("portrait", "") == "kingbat_lord" else 0
+	_portrait.visible = inset > 0
+	_portrait.texture = KING_PORTRAIT if inset else null
+	_speaker_lbl.position.x = 10 + inset
+	_speaker_lbl.size.x = 290 - inset
+	_body_lbl.position.x = 12 + inset
+	_body_lbl.size.x = 300 - inset
 	var speaker := str(box.get("speaker", ""))
-	if not GameState.custom_hero_name.is_empty() and speaker in ["You", "MAGE", "WARRIOR", "ROGUE", "PRIEST"]:
+	if not GameState.custom_hero_name.is_empty() and speaker in ["You", "MAGE", "WARRIOR", "ROGUE", "PRIEST", "WARLOCK"]:
 		speaker = GameState.hero_name()
 	var spk := speaker.to_upper()
 	_speaker_lbl.text = spk
@@ -92,6 +114,11 @@ func _load_current_box() -> void:
 		if i > 0:
 			joined += "\n"
 		joined += str(lines[i])
+	# Resolve each page when opened so switching devices mid-scene works.
+	if "{era_" in joined:
+		joined = joined.replace("{era_next}", InputPrompts.era_glyph(true))
+		joined = joined.replace("{era_prev}", InputPrompts.era_glyph(false))
+		joined = joined.replace("{era_pair}", InputPrompts.era_pair())
 	_full_text = joined
 	_shown_chars = 0.0
 	_body_lbl.text = ""

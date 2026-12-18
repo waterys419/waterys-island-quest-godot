@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "id": "f08_r1",
+  "title": "Please Do Not Unbuild",
+  "intent": "Turn the marked Past approval lever ON, leave weight across the Present bridge, and bring the Future key back with both signals intact.",
+  "floor": 8,
+  "eras": {
+    "past": [
+      "#########################",
+      "###..##..ooo#....##...###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "#........ooo..##..#.....#",
+      "#........ooo....#.#.....#",
+      "#........ooo..##..#.....#",
+      "#........ooo......#.....#",
+      "#........ooo............#",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "###..##..ooo#....##...###",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "###..##..ooo#....##...###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "#........ooo..##..#.....#",
+      "#........ooo....#.#.....#",
+      "#........ooo..##..#.....#",
+      "#........ooo......#.....#",
+      "#........===............#",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "###..##..ooo#....##...###",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "###..##..ooo#....##...###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "#........ooo..##..#.....#",
+      "#........ooo....#.#.....#",
+      "#........ooo..##..#.....#",
+      "#........ooo......#.....#",
+      "#........ooo............#",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "###..##..ooo#....##...###",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      8
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [
+    {
+      "id": "checkout_crate",
+      "at": [
+        14,
+        6
+      ],
+      "born": "past"
+    }
+  ],
+  "plates": [
+    {
+      "id": "checkout_weight",
+      "at": [
+        15,
+        6
+      ],
+      "eras": [
+        "present",
+        "future"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "future_checkout",
+      "at": [
+        18,
+        9
+      ],
+      "eras": [
+        "future"
+      ],
+      "open_when": {
+        "all": [
+          {
+            "switch": "approval"
+          },
+          {
+            "plate": "checkout_weight"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail_end",
+      "at": [
+        13,
+        6
+      ],
+      "open_when": true
+    }
+  ],
+  "switches": [
+    {
+      "id": "approval",
+      "at": [
+        6,
+        4
+      ],
+      "eras": [
+        "past"
+      ]
+    }
+  ],
+  "seeds": [],
+  "key": {
+    "at": [
+      21,
+      4
+    ],
+    "eras": [
+      "future"
+    ]
+  },
+  "stairs": {
+    "at": [
+      4,
+      3
+    ],
+    "eras": [
+      "future"
+    ],
+    "open_when": {
+      "all": [
+        {
+          "switch": "approval"
+        },
+        {
+          "plate": "checkout_weight"
+        }
+      ]
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      9
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present",
+    "future"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Turn the marked Past approval lever ON, leave weight across the Present bridge, and bring the Future key back with both signals intact. Floor routing and boss guards remain in the map wrapper."
+}

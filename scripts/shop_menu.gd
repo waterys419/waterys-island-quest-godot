@@ -106,7 +106,7 @@ func open_shop(p_shop_id: String = "brindle") -> void:
 	elif shop_id == "mabel":
 		is_gear_shop = false
 		_title_lbl.text = "TEA HOUSE"
-		stock_ids.assign([1, 2, 3])
+		stock_ids.assign([1, 2, 3, 16])
 	elif shop_id == "meril":
 		is_gear_shop = false
 		_title_lbl.text = "MERIL'S SEA SHELLS"

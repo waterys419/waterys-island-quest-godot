@@ -12,7 +12,8 @@
       "drop_item": 0,
       "drop_gear": -1,
       "drop_pct": 0,
-      "behaviour": 0
+      "behaviour": 0,
+      "weak_to": "light"
     },
     "crab": {
       "id": "crab",
@@ -26,7 +27,8 @@
       "drop_item": 1,
       "drop_gear": -1,
       "drop_pct": 15,
-      "behaviour": 0
+      "behaviour": 0,
+      "weak_to": "lightning"
     },
     "gull": {
       "id": "gull",
@@ -40,7 +42,8 @@
       "drop_item": 0,
       "drop_gear": -1,
       "drop_pct": 0,
-      "behaviour": 1
+      "behaviour": 1,
+      "weak_to": "frost"
     },
     "captain": {
       "id": "captain",
@@ -56,7 +59,8 @@
       "drop_pct": 100,
       "behaviour": 4,
       "big": 1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "shade": {
       "id": "shade",
@@ -70,7 +74,8 @@
       "drop_item": 3,
       "drop_gear": -1,
       "drop_pct": 20,
-      "behaviour": 2
+      "behaviour": 2,
+      "weak_to": "light"
     },
     "mole": {
       "id": "mole",
@@ -84,7 +89,8 @@
       "drop_item": 1,
       "drop_gear": -1,
       "drop_pct": 20,
-      "behaviour": 0
+      "behaviour": 0,
+      "weak_to": "frost"
     },
     "drone": {
       "id": "drone",
@@ -98,7 +104,8 @@
       "drop_item": 3,
       "drop_gear": -1,
       "drop_pct": 20,
-      "behaviour": 0
+      "behaviour": 0,
+      "weak_to": "fire"
     },
     "wisp": {
       "id": "wisp",
@@ -112,7 +119,8 @@
       "drop_item": 3,
       "drop_gear": -1,
       "drop_pct": 20,
-      "behaviour": 3
+      "behaviour": 3,
+      "weak_to": "frost"
     },
     "kingbat": {
       "id": "kingbat",
@@ -128,7 +136,8 @@
       "drop_pct": 100,
       "behaviour": 2,
       "big": 1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "warden": {
       "id": "warden",
@@ -144,7 +153,8 @@
       "drop_pct": 100,
       "behaviour": 7,
       "big": 1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "foreman": {
       "id": "foreman",
@@ -160,7 +170,8 @@
       "drop_pct": 100,
       "behaviour": 5,
       "big": 2,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "snowstorm_intern": {
       "name": "Snowstorm Intern",
@@ -177,7 +188,8 @@
       "sprite": "snowstorm_intern",
       "source_id": 5,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "ice_wolf": {
       "name": "Ice Wolf",
@@ -194,7 +206,8 @@
       "sprite": "ice_wolf",
       "source_id": 14,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "frost_mite": {
       "name": "Frost Mite",
@@ -211,7 +224,8 @@
       "sprite": "frost_mite",
       "source_id": 15,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "loot_box": {
       "name": "Loot Box",
@@ -228,7 +242,8 @@
       "sprite": "loot_box",
       "source_id": 16,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "pop_up_ad": {
       "name": "Pop-up Ad",
@@ -245,7 +260,8 @@
       "sprite": "pop_up_ad",
       "source_id": 17,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "manager": {
       "name": "Middle Manager",
@@ -262,7 +278,8 @@
       "sprite": "manager",
       "source_id": 18,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "secbot": {
       "name": "Security Bot",
@@ -279,7 +296,8 @@
       "sprite": "secbot",
       "source_id": 19,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "frost_overseer": {
       "name": "Frost Overseer",
@@ -296,7 +314,8 @@
       "sprite": "frost_overseer",
       "source_id": 20,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "season_golem": {
       "name": "Season Golem",
@@ -313,7 +332,8 @@
       "sprite": "season_golem",
       "source_id": 21,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "hr_shade": {
       "name": "HR Shade",
@@ -330,7 +350,8 @@
       "sprite": "hr_shade",
       "source_id": 22,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "vp_frostbyte": {
       "name": "VP Frostbyte",
@@ -347,7 +368,8 @@
       "sprite": "vp_frostbyte",
       "source_id": 23,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "frostbyte_ex": {
       "name": "Frostbyte EX",
@@ -364,7 +386,8 @@
       "sprite": "frostbyte_ex",
       "source_id": 24,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "thornling": {
       "name": "Frost Thornling",
@@ -381,7 +404,8 @@
       "sprite": "thornling",
       "source_id": 25,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "wild_boarlet": {
       "name": "Wild Boarlet",
@@ -398,7 +422,8 @@
       "sprite": "wild_boarlet",
       "source_id": 26,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "deckhand": {
       "name": "Deckhand",
@@ -415,7 +440,8 @@
       "sprite": "deckhand",
       "source_id": 27,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "reef_crab": {
       "name": "Reef Crab",
@@ -432,7 +458,8 @@
       "sprite": "reef_crab",
       "source_id": 28,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "rimewisp": {
       "name": "Rime Wisp",
@@ -449,7 +476,8 @@
       "sprite": "rimewisp",
       "source_id": 29,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "stone_sentinel": {
       "name": "Stone Sentinel",
@@ -466,7 +494,8 @@
       "sprite": "stone_sentinel",
       "source_id": 30,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "root_crawler": {
       "name": "Root Crawler",
@@ -483,7 +512,8 @@
       "sprite": "root_crawler",
       "source_id": 31,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "frost_seedling": {
       "name": "Frost Seedling",
@@ -500,7 +530,8 @@
       "sprite": "frost_seedling",
       "source_id": 32,
       "drop_gear": -1,
-      "no_run": false
+      "no_run": false,
+      "weak_to": "neutral"
     },
     "thornhorn": {
       "name": "Thornhorn",
@@ -517,7 +548,8 @@
       "sprite": "thornhorn",
       "source_id": 33,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "first_mate_grudge": {
       "name": "First Mate Grudge",
@@ -534,7 +566,8 @@
       "sprite": "first_mate_grudge",
       "source_id": 34,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "frost_wraith": {
       "name": "Frost Wraith",
@@ -551,7 +584,8 @@
       "sprite": "frost_wraith",
       "source_id": 35,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "founder_frost": {
       "name": "Founder Frost",
@@ -568,7 +602,8 @@
       "sprite": "founder_frost",
       "source_id": 36,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
     },
     "the_winter_root": {
       "name": "The Winter Root",
@@ -585,7 +620,110 @@
       "sprite": "the_winter_root",
       "source_id": 37,
       "drop_gear": -1,
-      "no_run": true
+      "no_run": true,
+      "weak_to": "neutral"
+    },
+    "frost_scout": {
+      "id": "frost_scout",
+      "name": "Frost Scout",
+      "sprite": "frost_scout",
+      "hp": 150,
+      "atk": 11,
+      "def": 4,
+      "xp": 65,
+      "gold": 40,
+      "drop_item": 3,
+      "drop_gear": -1,
+      "drop_pct": 100,
+      "behaviour": 18,
+      "big": 0,
+      "no_run": true,
+      "weak_to": "fire"
+    },
+    "cinderkeeper": {
+      "id": "cinderkeeper",
+      "name": "Cinderkeeper",
+      "sprite": "cinderkeeper",
+      "hp": 430,
+      "atk": 17,
+      "def": 7,
+      "xp": 260,
+      "gold": 95,
+      "drop_item": 14,
+      "drop_gear": -1,
+      "drop_pct": 100,
+      "behaviour": 19,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "fire"
+    },
+    "the_placeholder": {
+      "id": "the_placeholder",
+      "name": "The Placeholder",
+      "sprite": "the_placeholder",
+      "hp": 260,
+      "atk": 13,
+      "def": 4,
+      "xp": 130,
+      "gold": 55,
+      "drop_item": 10,
+      "drop_gear": -1,
+      "drop_pct": 100,
+      "behaviour": 20,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "neutral"
+    },
+    "clockwork_concierge": {
+      "id": "clockwork_concierge",
+      "name": "Clockwork Concierge",
+      "sprite": "clockwork_concierge",
+      "hp": 480,
+      "atk": 16,
+      "def": 6,
+      "xp": 300,
+      "gold": 120,
+      "drop_item": 14,
+      "drop_gear": -1,
+      "drop_pct": 100,
+      "behaviour": 21,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "neutral"
+    },
+    "overdue_librarian": {
+      "id": "overdue_librarian",
+      "name": "The Overdue Librarian",
+      "sprite": "overdue_librarian",
+      "hp": 640,
+      "atk": 18,
+      "def": 6,
+      "xp": 220,
+      "gold": 110,
+      "drop_item": 11,
+      "drop_gear": -1,
+      "drop_pct": 100,
+      "behaviour": 22,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "fire"
+    },
+    "tidebinder": {
+      "id": "tidebinder",
+      "name": "Tidebinder, the Twin Tide",
+      "sprite": "tidebinder",
+      "hp": 620,
+      "atk": 19,
+      "def": 6,
+      "xp": 420,
+      "gold": 200,
+      "drop_item": 14,
+      "drop_gear": -1,
+      "drop_pct": 100,
+      "behaviour": 23,
+      "big": 1,
+      "no_run": true,
+      "weak_to": "lightning"
     }
   },
   "skills": [
@@ -597,7 +735,11 @@
       "cost": 0,
       "magic": true,
       "field": false,
-      "desc": "Magic hit (one foe)."
+      "desc": "Magic hit (one foe).",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
     },
     {
       "id": 17,
@@ -607,7 +749,11 @@
       "cost": 3,
       "magic": false,
       "field": true,
-      "desc": "Heals one ally."
+      "desc": "Heals one ally.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 18,
@@ -617,7 +763,11 @@
       "cost": 4,
       "magic": false,
       "field": true,
-      "desc": "Heals one ally."
+      "desc": "Heals one ally.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
     },
     {
       "id": 19,
@@ -627,7 +777,11 @@
       "cost": 6,
       "magic": false,
       "field": true,
-      "desc": "Heals all allies."
+      "desc": "Heals all allies.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
     },
     {
       "id": 20,
@@ -637,7 +791,11 @@
       "cost": 0,
       "magic": false,
       "field": false,
-      "desc": "Weapon hit (one foe)."
+      "desc": "Weapon hit (one foe).",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.08,
+      "menu_category": "attack"
     },
     {
       "id": 21,
@@ -647,7 +805,11 @@
       "cost": 2,
       "magic": false,
       "field": true,
-      "desc": "Heals self."
+      "desc": "Heals self.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 22,
@@ -657,7 +819,11 @@
       "cost": 1,
       "magic": false,
       "field": false,
-      "desc": "Foe must attack the user for 6 of its turns."
+      "desc": "Foe must attack the user for 6 of its turns.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 24,
@@ -667,7 +833,11 @@
       "cost": 5,
       "magic": true,
       "field": false,
-      "desc": "Magic hit (all foes)."
+      "desc": "Magic hit (all foes).",
+      "element": "neutral",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "magic"
     },
     {
       "id": 25,
@@ -677,7 +847,11 @@
       "cost": 8,
       "magic": false,
       "field": true,
-      "desc": "Heals all allies and wakes fallen allies."
+      "desc": "Heals all allies and wakes fallen allies.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
     },
     {
       "id": 26,
@@ -687,7 +861,11 @@
       "cost": 4,
       "magic": false,
       "field": false,
-      "desc": "Weapon hit (all foes)."
+      "desc": "Weapon hit (all foes).",
+      "element": "neutral",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
     },
     {
       "id": 27,
@@ -697,7 +875,11 @@
       "cost": 5,
       "magic": false,
       "field": false,
-      "desc": "Huge weapon hit (one foe)."
+      "desc": "Huge weapon hit (one foe).",
+      "element": "neutral",
+      "qte_buttons": 3,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
     },
     {
       "id": 29,
@@ -707,7 +889,11 @@
       "cost": 5,
       "magic": false,
       "field": false,
-      "desc": "Party takes half damage for a round."
+      "desc": "Party takes half damage for a round.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "magic"
     },
     {
       "id": 30,
@@ -717,7 +903,11 @@
       "cost": 6,
       "magic": false,
       "field": true,
-      "desc": "Heals all allies."
+      "desc": "Heals all allies.",
+      "element": "neutral",
+      "qte_buttons": 1,
+      "crit_chance": 0.0,
+      "menu_category": "skills"
     },
     {
       "id": 31,
@@ -727,7 +917,11 @@
       "cost": 4,
       "magic": false,
       "field": false,
-      "desc": "Hit + weaken foe (2 turns)."
+      "desc": "Hit + weaken foe (2 turns).",
+      "element": "neutral",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
     },
     {
       "id": 28,
@@ -735,7 +929,11 @@
       "kind": 0,
       "pow": 22,
       "cost": 6,
-      "magic": false
+      "magic": false,
+      "element": "neutral",
+      "qte_buttons": 2,
+      "crit_chance": 0.08,
+      "menu_category": "skills"
     }
   ],
   "waterys": {

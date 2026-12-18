@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/capture_clouds3.gd" id="1"]
+[node name="CaptureClouds3" type="Node"]
+script = ExtResource("1")

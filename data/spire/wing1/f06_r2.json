@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "id": "f06_r2",
+  "title": "Return on Growth",
+  "intent": "Grow the crossing, plant the throat tree, release its Future seal, and return by Present roots with the key.",
+  "floor": 6,
+  "eras": {
+    "past": [
+      "#########################",
+      "###....##ooo.##...###.###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo.....##.....#",
+      "##.......ooo...........##",
+      "#........ooo.....##.....#",
+      "##.......ooo......#....##",
+      "###....##ooo.##...###.###",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "###....##ooo.##...###.###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo.....##.....#",
+      "##.......ooo...........##",
+      "#........ooo.....##.....#",
+      "##.......ooo......#....##",
+      "###....##ooo.##...###.###",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "###....##ooo.##...###.###",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "##.......ooo......#....##",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo......#.....#",
+      "#........ooo.....##.....#",
+      "##.......ooo...........##",
+      "#........ooo.....##.....#",
+      "##.......ooo......#....##",
+      "###....##ooo.##...###.###",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      7
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [],
+  "plates": [],
+  "doors": [
+    {
+      "id": "nursery_seal",
+      "at": [
+        18,
+        10
+      ],
+      "open_when": {
+        "all": [
+          {
+            "seed": "oak"
+          },
+          {
+            "switch": "future_release"
+          }
+        ]
+      }
+    }
+  ],
+  "switches": [
+    {
+      "id": "future_release",
+      "at": [
+        14,
+        5
+      ],
+      "eras": [
+        "future"
+      ]
+    }
+  ],
+  "seeds": [
+    {
+      "id": "roots",
+      "at": [
+        6,
+        11
+      ],
+      "bridge": [
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "oak",
+      "at": [
+        17,
+        10
+      ],
+      "bridge": []
+    }
+  ],
+  "key": {
+    "at": [
+      20,
+      5
+    ],
+    "eras": [
+      "future"
+    ]
+  },
+  "stairs": {
+    "at": [
+      5,
+      3
+    ],
+    "eras": [
+      "future"
+    ],
+    "open_when": {
+      "all": [
+        {
+          "seed": "roots"
+        },
+        {
+          "seed": "oak"
+        },
+        {
+          "switch": "future_release"
+        }
+      ]
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      8
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present",
+    "future"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Grow the crossing, plant the throat tree, release its Future seal, and return by Present roots with the key. Floor routing and boss guards remain in the map wrapper."
+}

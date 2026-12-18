@@ -18,6 +18,8 @@ const WINDOW_MODES: Array[String] = ["windowed", "borderless", "fullscreen"]
 const SCALING_MODES: Array[String] = ["integer", "fit"]
 const FILTER_MODES: Array[String] = ["sharp", "smooth"]
 const QUALITY_MODES: Array[String] = ["high", "low"]
+const ATTACK_TIMING_MODES: Array[String] = ["normal", "wide", "auto"]
+const BATTLE_ANIMATIONS: Array[String] = ["off", "quick", "heavy"]
 const ART_STYLES: Array[String] = ["v2", "classic"]
 
 var resolution_index: int = 1 # 1152x648 safe default
@@ -29,6 +31,24 @@ var music_volume: int = 80 # 0..100
 var sfx_volume: int = 80   # 0..100
 var graphics_quality: String = "high" # "high" (lighting/shadows/particles/glow) or "low"
 var art_style: String = "v2"          # "v2" (art-v2 when present) or "classic" (SNES)
+var ambient_effects: bool = true      # clouds, birds and water life on outdoor maps (master switch for the three below)
+var weather_effects: bool = true      # rain, storms, snow, leaves, fog, mist, heat shimmer
+var day_night: bool = true            # visual day/night cycle outdoors
+var lightning_flashes: bool = true    # soft distant flashes in storms
+
+# A launch preview only applies until the player chooses a style, including Off.
+# Keep it out of the config when unrelated settings are saved.
+var _battle_animation_choice := ""
+var battle_animation: String:
+	get:
+		if _battle_animation_choice != "":
+			return _battle_animation_choice
+		var preview := OS.get_environment("WQ_BATTLE_MOTION")
+		return preview if preview in BATTLE_ANIMATIONS else "off"
+	set(value):
+		_battle_animation_choice = value if value in BATTLE_ANIMATIONS else "off"
+
+var attack_timing := "normal"
 
 var _cfg_path: String = CFG_PATH
 var _revert_snapshot: Dictionary = {}
@@ -53,6 +73,12 @@ func reset_defaults() -> void:
 	sfx_volume = 80
 	graphics_quality = "high"
 	art_style = "v2"
+	ambient_effects = true
+	weather_effects = true
+	day_night = true
+	lightning_flashes = true
+	battle_animation = "off"
+	attack_timing = "normal"
 	apply_all()
 	save_settings()
 
@@ -87,6 +113,7 @@ func confirm_display_snapshot() -> void:
 
 func load_settings() -> void:
 	var cfg := ConfigFile.new()
+	_battle_animation_choice = ""
 	if cfg.load(_cfg_path) != OK:
 		return
 	resolution_index = clampi(int(cfg.get_value("video", "resolution_index", 1)), 0, RESOLUTIONS.size() - 1)
@@ -99,6 +126,14 @@ func load_settings() -> void:
 	vsync = bool(cfg.get_value("video", "vsync", true))
 	var gq := str(cfg.get_value("graphics", "quality", "high"))
 	graphics_quality = gq if QUALITY_MODES.has(gq) else "high"
+	ambient_effects = bool(cfg.get_value("graphics", "ambient_effects", true))
+	weather_effects = bool(cfg.get_value("graphics", "weather_effects", true))
+	day_night = bool(cfg.get_value("graphics", "day_night", true))
+	lightning_flashes = bool(cfg.get_value("graphics", "lightning_flashes", true))
+	var timing := str(cfg.get_value("combat", "attack_timing", "normal"))
+	attack_timing = timing if timing in ATTACK_TIMING_MODES else "normal"
+	if cfg.has_section_key("graphics", "battle_animation"):
+		battle_animation = str(cfg.get_value("graphics", "battle_animation"))
 	var ast := str(cfg.get_value("graphics", "art_style", "v2"))
 	art_style = ast if ART_STYLES.has(ast) else "v2"
 	music_volume = clampi(int(cfg.get_value("audio", "music_volume", 80)), 0, 100)
@@ -113,7 +148,14 @@ func save_settings() -> bool:
 	cfg.set_value("video", "pixel_filter", pixel_filter)
 	cfg.set_value("video", "vsync", vsync)
 	cfg.set_value("graphics", "quality", graphics_quality)
+	cfg.set_value("graphics", "ambient_effects", ambient_effects)
+	cfg.set_value("graphics", "weather_effects", weather_effects)
+	cfg.set_value("graphics", "day_night", day_night)
+	cfg.set_value("graphics", "lightning_flashes", lightning_flashes)
 	cfg.set_value("graphics", "art_style", art_style)
+	if _battle_animation_choice != "":
+		cfg.set_value("graphics", "battle_animation", _battle_animation_choice)
+	cfg.set_value("combat", "attack_timing", attack_timing)
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "sfx_volume", sfx_volume)
 	return cfg.save(_cfg_path) == OK

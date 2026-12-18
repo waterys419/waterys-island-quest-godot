@@ -1,0 +1,4 @@
+[gd_scene load_steps=2 format=3]
+[ext_resource type="Script" path="res://scripts/capture_mine_expansion.gd" id="1"]
+[node name="CaveCapture" type="Node"]
+script = ExtResource("1")

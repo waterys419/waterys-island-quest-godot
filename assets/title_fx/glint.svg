@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<defs><radialGradient id="halo"><stop stop-color="#ffffee"/><stop offset=".21" stop-color="#fff499" stop-opacity=".9"/><stop offset=".52" stop-color="#ffba42" stop-opacity=".39"/><stop offset="1" stop-color="#ff9021" stop-opacity="0"/></radialGradient></defs>
+<circle cx="64" cy="64" r="64" fill="url(#halo)"/>
+<path d="M35 35 L64 57 93 35 71 64 93 93 64 71 35 93 57 64Z" fill="#ffde78" fill-opacity=".83"/>
+<path d="M64 0 C70 52 70 55 121 64 C70 72 70 77 64 128 C57 76 57 72 7 64 C57 56 57 51 64 0" fill="#ffed9c"/>
+<path d="M64 18 Q66 61 106 64 Q66 67 64 110 Q60 68 22 64 Q60 60 64 18" fill="#fff"/>
+</svg>

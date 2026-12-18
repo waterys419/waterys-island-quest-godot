@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "f03_r2",
+  "title": "Yesterday's Shortcut",
+  "intent": "Cross the Past bridge, leave weight for Present, and bring the key back across yesterday.",
+  "floor": 3,
+  "eras": {
+    "past": [
+      "#########################",
+      "###.##....oooo..##....###",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "#.........oooo..##......#",
+      "#.........====....#.....#",
+      "#.........oooo..##......#",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "###.##....oooo..##....###",
+      "#########################"
+    ],
+    "present": [
+      "#########################",
+      "###.##....oooo..##....###",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "#.........oooo..##......#",
+      "#.........oooo....#.....#",
+      "#.........oooo..##......#",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "###.##....oooo..##....###",
+      "#########################"
+    ],
+    "future": [
+      "#########################",
+      "###.##....oooo..##....###",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "#.........oooo..##......#",
+      "#.........oooo....#.....#",
+      "#.........oooo..##......#",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "#.........oooo..........#",
+      "##........oooo.........##",
+      "###.##....oooo..##....###",
+      "#########################"
+    ]
+  },
+  "entry": {
+    "at": [
+      4,
+      8
+    ],
+    "era": "present",
+    "lens": true
+  },
+  "era_locked": false,
+  "blocks": [
+    {
+      "id": "crate",
+      "at": [
+        16,
+        7
+      ],
+      "born": "past"
+    }
+  ],
+  "plates": [
+    {
+      "id": "return_weight",
+      "at": [
+        17,
+        7
+      ],
+      "eras": [
+        "present"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "rail_end",
+      "at": [
+        15,
+        7
+      ],
+      "open_when": true
+    }
+  ],
+  "switches": [],
+  "seeds": [],
+  "key": {
+    "at": [
+      20,
+      9
+    ],
+    "eras": [
+      "present"
+    ]
+  },
+  "stairs": {
+    "at": [
+      5,
+      4
+    ],
+    "eras": [
+      "present"
+    ],
+    "open_when": {
+      "plate": "return_weight"
+    }
+  },
+  "reset": {
+    "at": [
+      4,
+      9
+    ]
+  },
+  "remixable": false,
+  "required_eras": [
+    "past",
+    "present"
+  ],
+  "notes": "V3 Wing I. Untimed. Entry reset is visible and uses the solver's adjacent-only rule. Cross the Past bridge, leave weight for Present, and bring the key back across yesterday. Floor routing and boss guards remain in the map wrapper."
+}

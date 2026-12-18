@@ -1444,6 +1444,14 @@
           "sticker on it says: PRAYER",
           "IS A PREMIUM FEATURE."
         ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Behind it, a sealed stone",
+          "archway hums\u2014waiting for a",
+          "light from Tortuga Temple."
+        ]
       }
     ],
     "altar_future_warm": [
@@ -1453,6 +1461,90 @@
           "The ice on the altar is",
           "thawing. It feels peaceful",
           "again."
+        ]
+      }
+    ],
+    "locked_shrine_unlock": [
+      {
+        "speaker": "System",
+        "lines": [
+          "You hold up Akhir's Taper.",
+          "Snowstorm's sticker curls away,",
+          "and the frost sighs off."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Behind the altar, an old stone",
+          "passage grinds open into the",
+          "Frozen Reliquary!"
+        ]
+      }
+    ],
+    "altar_future_brazier": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The altar glows with Akhir's",
+          "quiet flame. HP and EN are",
+          "full. Game saved."
+        ]
+      }
+    ],
+    "cinderkeeper_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Ice cracks off a towering",
+          "stone tortoise shell. Deep",
+          "amber embers wake beneath!"
+        ]
+      },
+      {
+        "speaker": "Cinderkeeper",
+        "lines": [
+          "WHO STILL CARRIES THE",
+          "TEMPLE'S FLAME? SHOW ME",
+          "YOUR VIGIL."
+        ]
+      }
+    ],
+    "cinderkeeper_after": [
+      {
+        "speaker": "Cinderkeeper",
+        "lines": [
+          "...WARM. THE HEARTH IS",
+          "REMEMBERED. REST IN PEACE,",
+          "KEEPERS."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The Ash Sanctum brazier",
+          "bursts into golden flame!",
+          "A chest glows beside it."
+        ]
+      }
+    ],
+    "reliquary_brazier_cold": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An ancient stone brazier,",
+          "buried in cold ash. A faint",
+          "ember sleeps beneath."
+        ]
+      }
+    ],
+    "reliquary_brazier_warm": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The sanctuary brazier burns",
+          "steady and warm. HP and EN",
+          "are full. Game saved."
         ]
       }
     ]

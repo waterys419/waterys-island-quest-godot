@@ -1,0 +1,71 @@
+{
+  "id": "rowan_home",
+  "name": "Rowan’s House",
+  "song": "past",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    120,
+    125
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOHHHHHHHHHHHHHHHHHHHHHHHHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwCCCCwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHHHHHHHHHHHXXHHHHHHHHHHHOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {},
+  "pads": [
+    {
+      "id": "rowan_home_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        15,
+        18,
+        2,
+        2
+      ],
+      "target": "village_a",
+      "spawn_px": [
+        44,
+        31
+      ],
+      "threshold": true
+    }
+  ],
+  "doors": [],
+  "npcs": [],
+  "signs": [],
+  "chests": [],
+  "foes": [],
+  "era": "past",
+  "indoor": true,
+  "counter": false,
+  "display_flag": ""
+}

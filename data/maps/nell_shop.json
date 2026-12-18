@@ -1,0 +1,81 @@
+{
+  "id": "nell_shop",
+  "name": "Nell’s Salvage",
+  "song": "future",
+  "width": 32,
+  "height": 28,
+  "border_tile": "O",
+  "spawn_px": [
+    120,
+    125
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOHHHHHHHHHHHHHHHHHHHHHHHHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCCCCCCCCCCCCCCCCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwCCCCCCCCwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHCCCCwwwwwwwwwwwwwwCCCCHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHwwwwwwwwwwwwwwwwwwwwwwHOOOO",
+    "OOOOHHHHHHHHHHHXXHHHHHHHHHHHOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+  ],
+  "exits": {},
+  "pads": [
+    {
+      "id": "nell_shop_exit",
+      "kind": "transition",
+      "rect_tiles": [
+        15,
+        18,
+        2,
+        2
+      ],
+      "target": "frozen_town",
+      "spawn_px": [
+        116,
+        31
+      ],
+      "threshold": true
+    }
+  ],
+  "doors": [],
+  "npcs": [
+    {
+      "id": "nell",
+      "sprite": "nell",
+      "tile": [
+        16,
+        10
+      ],
+      "solid": true,
+      "interaction": "future:nell"
+    }
+  ],
+  "signs": [],
+  "chests": [],
+  "foes": [],
+  "era": "future",
+  "indoor": true,
+  "counter": true
+}

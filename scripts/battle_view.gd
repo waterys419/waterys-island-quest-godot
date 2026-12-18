@@ -6,9 +6,46 @@ extends Control
 
 signal battle_ended(outcome: String, slot: int) # "win", "run", "lose"
 
+const UltimateCharge = preload("res://scripts/ultimate_charge.gd")
+var ultimate_ledger = UltimateCharge.new()
+const UltimateEffects = preload("res://scripts/ultimate_effects.gd")
+var ultimate_protection := 0.0
+var ultimate_protection_rounds := 0
+var ultimate_last_result: Dictionary = {}
+
+const KingBat = preload("res://scripts/king_bat.gd")
+const CombatRules = preload("res://scripts/combat_rules.gd")
+
+const AttackTiming = preload("res://scripts/attack_timing.gd")
+const AttackTimingPrompt = preload("res://scripts/attack_timing_prompt.gd")
+var _crit_random := RandomNumberGenerator.new()
+var _qte_random := RandomNumberGenerator.new()
+var _last_qte_button := -1
+var attack_timing: RefCounted
+var _timing_prompt: Control
+var _timed_skill: Dictionary = {}
+var _timed_target := -1
+var _attack_multiplier := 1.0
+var _attack_grade := ""
+var _timing_last_usec := 0
+var _timing_input_blocked := false
+var _timing_resolved_frame := -1
+var _focus_paused := false
+
+var _weakness_badges: Control
+
 const GUARD_CODE := 23
 const ITEM_CODE := 100
 const RUN_CODE := 101
+const ULTIMATE_CODE := 102
+const ERA_SHIFT_CODE := 103
+const TIDE_SURGE_HEAL := 240
+const SKILLS_CODE := -10
+const MAGIC_CODE := -11
+const CATEGORY_NAMES := {SKILLS_CODE:"Skills", MAGIC_CODE:"Magic"}
+var menu_layer := 0
+var _cursors := {}
+var _return_state := "menu"
 
 var active: bool = false
 var party_ids: Array[int] = [0]
@@ -17,7 +54,27 @@ var enemy_slot: int = 255 # 255 = quest Mossling, 254 = story boss
 var _item_icons: Array[TextureRect] = []
 var active_boss_id: String = ""
 var exec_phase_two: bool = false
+var pocketwatch_free_round: bool = false
+const Gearworks = preload("res://scripts/gearworks.gd")
+var workshop := Gearworks.new()
+var concierge_pylons: int = 0
+var concierge_era: int = 1 # 0=Past (pylons unbuilt/vulnerable), 1=Present (pylons spinning/immune)
+var concierge_shifted_this_turn: bool = false
+var librarian_noise: int = 0 # 0..5 (Overdue Librarian F15: unguarded damage raises Noise, Guard lowers it)
+var tidebinder_era: int = 0 # 0=Past Twin active/visible, 2=Future Twin active/visible (F20 Warden)
+var tidebinder_past_tide: int = 0 # 0..100
+var tidebinder_future_tide: int = 0 # 0..100
+var tidebinder_shifted_this_turn: bool = false
+var tidebinder_past_acts: int = 0
+var tidebinder_future_acts: int = 0
+var tidebinder_frost_shield: int = 0
+var tidebinder_vis_blend: float = 0.0 # 0.0=Past solid / Future 35%, 1.0=Future solid / Past 35%
+var tidebinder_pending_swap: bool = false
+var tidebinder_last_move: String = ""
+var ailment_by: Dictionary = {} # member_id -> String ("silenced", "soaked", etc.)
+var shawl_cleansed_count: int = 0
 var no_run: bool = false
+var force_classic := false # the Debug Room practice arena draws classic sprites without touching the saved art style
 var b_turn: int = 0
 
 # Legacy single-foe mirrors (kept for BattleStage/smoke and for the primary visual).
@@ -40,6 +97,8 @@ var pep_by: Dictionary = {}
 var shell_by: Dictionary = {}
 var shell_turns_by: Dictionary = {}
 var sanctuary_turns: int = 0
+var counter_by: Dictionary = {}
+var ritual_by: Dictionary = {}
 
 # State machine: "msg", "menu", "target", "items", "win", "lose", "run"
 var bstate: String = "msg"
@@ -57,12 +116,16 @@ var actor_mid: int = 0
 var turn_pos: int = 0
 var enemy_turn_pos: int = 0
 var win_step: int = 0
+var _victory_card: Control
 var drop_item_won: int = 0
 var drop_gear_won: int = -1
 
 var msg1: String = ""
 var msg2: String = ""
 var anim_t: float = 0.0
+const BattleMotion = preload("res://scripts/battle_motion.gd")
+var motion: BattleMotion
+var spring_rain: BattleMotion
 var enemy_flash: float = 0.0
 var hero_flash: float = 0.0
 var enemy_draw_pos: Vector2 = Vector2(236, 84)
@@ -78,25 +141,45 @@ const MENU_COLS := 2
 const MENU_VISIBLE_ROWS := 3
 const MENU_VISIBLE_SLOTS := 6
 
+const UltimateSliver = preload("res://scripts/ultimate_sliver.gd")
+var _ultimate_meters: Array[Control] = []
+var _ultimate_pending: Array[Control] = []
+const UltimateSliverLabel = preload("res://scripts/ultimate_sliver_label.gd")
+var _ultimate_labels: Array[Control] = []
+var _ultimate_stats: Array[Control] = []
+const CommandLabel = preload("res://scripts/battle_command_label.gd")
+var _ultimate_caption: CommandLabel
+
 var _panel: Panel
 var _party_lbl: Label
 var _foe_lbl: Label
 var _content_lbl: Label
-var _opt_labels: Array[Label] = []
-var _scroll_up_lbl: Label
-var _scroll_dn_lbl: Label
+var _opt_labels: Array[CommandLabel] = []
+var _scroll_up_lbl: CommandLabel
+var _scroll_dn_lbl: CommandLabel
 var _menu_scroll_row: int = 0
 var _item_scroll_row: int = 0
 
 
 func _ready() -> void:
+	_qte_random.randomize()
+	_crit_random.randomize()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	visible = false
+	_weakness_badges = preload("res://scripts/weakness_badges.gd").new()
+	_weakness_badges.battle = self
+	add_child(_weakness_badges)
 
 	_panel = Panel.new()
 	_panel.position = Vector2(10, 114)
 	_panel.size = Vector2(364, 98)
-	_panel.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
+	var frame := StyleBoxFlat.new()
+	frame.bg_color = Color("091d2c")
+	frame.border_color = Color("679997")
+	frame.set_border_width_all(1)
+	frame.set_corner_radius_all(4)
+	_panel.add_theme_stylebox_override("panel", frame)
+	_panel.draw.connect(_draw_party_cards)
 	add_child(_panel)
 
 	_party_lbl = UiTheme.make_label("", 8, UiTheme.COL_GOLD)
@@ -107,7 +190,7 @@ func _ready() -> void:
 	_panel.add_child(_party_lbl)
 
 	_foe_lbl = UiTheme.make_label("", 8, UiTheme.COL_ACCENT)
-	_foe_lbl.position = Vector2(198, 3)
+	_foe_lbl.position = Vector2(198, -104)
 	_foe_lbl.size = Vector2(158, 37)
 	_foe_lbl.add_theme_constant_override("line_spacing", 0)
 	_foe_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -117,7 +200,7 @@ func _ready() -> void:
 	var sep := ColorRect.new()
 	sep.position = Vector2(8, 42)
 	sep.size = Vector2(348, 1)
-	sep.color = Color("#8fb0f0", 0.6)
+	sep.color = Color("977c4b")
 	_panel.add_child(sep)
 
 	_content_lbl = UiTheme.make_label("", 8, UiTheme.COL_TEXT)
@@ -128,27 +211,46 @@ func _ready() -> void:
 
 	# Spacious 2-col x 3-row scrollable option grid (native 8px bitmap font = 12px height, 16px row pitch = 4px clear gap!)
 	for i in range(MENU_VISIBLE_SLOTS):
-		var lbl := UiTheme.make_label("", 8, UiTheme.COL_TEXT)
+		var lbl := CommandLabel.new()
 		var row := i / MENU_COLS
 		var col := i % MENU_COLS
 		lbl.position = Vector2(12 + col * 168, 46 + row * 16)
 		lbl.size = Vector2(162, 13)
-		lbl.clip_text = true
 		_panel.add_child(lbl)
 		_opt_labels.append(lbl)
 		_item_icons.append(UiTheme.make_inventory_icon(_panel,Vector2(12+col*168,46+row*16)))
 
-	_scroll_up_lbl = UiTheme.make_label("^", 8, UiTheme.COL_GOLD)
+	_scroll_up_lbl = CommandLabel.new()
+	_scroll_up_lbl.text = "^"
 	_scroll_up_lbl.position = Vector2(348, 46)
 	_scroll_up_lbl.size = Vector2(10, 13)
 	_scroll_up_lbl.visible = false
 	_panel.add_child(_scroll_up_lbl)
 
-	_scroll_dn_lbl = UiTheme.make_label("v", 8, UiTheme.COL_GOLD)
+	_scroll_dn_lbl = CommandLabel.new()
+	_scroll_dn_lbl.text = "v"
 	_scroll_dn_lbl.position = Vector2(348, 78)
 	_scroll_dn_lbl.size = Vector2(10, 13)
 	_scroll_dn_lbl.visible = false
 	_panel.add_child(_scroll_dn_lbl)
+	for i in range(3):
+		var stats := preload("res://scripts/battle_status_row.gd").new()
+		stats.position=Vector2(6,3+i*13);stats.size=Vector2(258,12)
+		_panel.add_child(stats);_ultimate_stats.append(stats)
+		var label := UltimateSliverLabel.new()
+		label.position=Vector2(316,3+i*13);label.size=Vector2(42,12)
+		_panel.add_child(label);_ultimate_labels.append(label)
+		var pending := UltimateSliver.new()
+		pending.position=Vector2(264,8+i*13);pending.size=Vector2(48,3)
+		pending.background_color=Color("#172139");pending.fill_color=Color("#7798b8")
+		_panel.add_child(pending);_ultimate_pending.append(pending)
+		var meter := UltimateSliver.new()
+		meter.position=pending.position;meter.size=pending.size;meter.fill_color=UiTheme.COL_GOLD
+		_panel.add_child(meter);_ultimate_meters.append(meter)
+	_ultimate_caption=CommandLabel.new()
+	_ultimate_caption.position=Vector2(12,78);_ultimate_caption.size=Vector2(334,13)
+	_panel.add_child(_ultimate_caption)
+
 
 
 func begin_battle(key: String, slot: int) -> void:
@@ -156,13 +258,46 @@ func begin_battle(key: String, slot: int) -> void:
 
 
 func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
+	motion = null
+	spring_rain = null
+	attack_timing = null
+	_attack_multiplier = 1.0
+	_attack_grade = ""
+	_timing_input_blocked = false
+	if is_instance_valid(_timing_prompt): _timing_prompt.hide()
 	foes.clear()
 	active_boss_id = boss_id
 	exec_phase_two = false
-	b_turn = 0
 	var keys_use: Array = keys.duplicate()
 	if keys_use.is_empty():
 		keys_use = ["mossling"]
+	pocketwatch_free_round = GameState.has_pocketwatch_equipped()
+	concierge_pylons = 3 if ("clockwork_concierge" in keys_use) else 0
+	concierge_era = 1
+	concierge_shifted_this_turn = false
+	librarian_noise = 0
+	tidebinder_era = 0
+	tidebinder_past_tide = 0
+	tidebinder_future_tide = 0
+	tidebinder_shifted_this_turn = false
+	tidebinder_past_acts = 0
+	tidebinder_future_acts = 0
+	tidebinder_frost_shield = 0
+	tidebinder_vis_blend = 0.0
+	tidebinder_pending_swap = false
+	tidebinder_last_move = ""
+	ailment_by.clear()
+	shawl_cleansed_count = 0
+	b_turn = 0
+	const Patrol = preload("res://scripts/spire_encounters.gd")
+	var location := DataStore.get_map(GameState.map_id)
+	var spire_floor := int(location.get("spire_floor", 0))
+	var patrol := false
+	if spire_floor > 0 and spire_floor <= 30 and spire_floor % 5 != 0 and boss_id.is_empty():
+		for pack in location.get("foes", []):
+			if int(pack.slot) == slot and pack.group == keys_use:
+				patrol = true
+				break
 	var counts: Dictionary = {}
 	for k in keys_use:
 		var ks := str(k)
@@ -171,6 +306,11 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 	for k in keys_use:
 		var ks := str(k)
 		var edata := DataStore.get_enemy(ks)
+		if patrol and Patrol.NAMES.has(ks) and not edata.is_empty():
+			edata = Patrol.variant(edata, ks, spire_floor, keys_use.size())
+		if GameState.map_id == "secret_island" and ks == "crab":
+			edata = edata.duplicate()
+			edata.merge({"hp":6,"atk":2,"def":0,"no_run":true,"drop_pct":0},true)
 		if edata.is_empty():
 			edata = DataStore.get_enemy("mossling")
 			ks = "mossling"
@@ -185,6 +325,7 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 			"name": label,
 			"hp": starting_hp,
 			"max_hp": starting_hp,
+			"phase_max_hp": starting_hp,
 			"atk": int(edata.get("atk", 4)),
 			"def": int(edata.get("def", 0)),
 			"xp": int(edata.get("xp", 5)),
@@ -196,6 +337,7 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 			"big": int(edata.get("big", 0)),
 			"no_run": bool(edata.get("no_run", false)),
 			"weak": 0,
+		"weakness_revealed": false,
 			"sunder_user": -1,
 			"sunder_turns": 0,
 			"flash": 0.0
@@ -210,12 +352,29 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 	party_ids = GameState.active_party_ids()
 	if party_ids.is_empty():
 		party_ids = [0]
+	var entered: Array = []
+	for mid in party_ids:
+		if GameState.member_alive(mid): entered.append(mid)
+	workshop = Gearworks.new()
+	workshop.begin(keys_use, party_ids)
+	if workshop.phase > 0:
+		workshop.phase_changed.connect(AudioManager.fade_boss_phase)
+	ultimate_ledger.begin(GameState.ultimate_charge,entered,GameState.debug_epoch,GameState.god_mode)
 	guard_by.clear()
 	pep_by.clear()
 	shell_by.clear()
 	shell_turns_by.clear()
+	counter_by.clear()
+	ritual_by.clear()
 	sanctuary_turns = 0
+	ultimate_protection=0.0
+	ultimate_protection_rounds=0
+	ultimate_last_result.clear()
 	win_step = 0
+	_cursors.clear()
+	menu_layer = 0
+	_return_state = "menu"
+	if is_instance_valid(_victory_card):_victory_card.hide()
 	drop_item_won = 0
 	drop_gear_won = -1
 	enemy_flash = 0.0
@@ -226,7 +385,8 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 	turn_pos = 0
 	enemy_turn_pos = 0
 	bstate = "msg"
-	AudioManager.play_music("battle")
+	var final_boss := boss_id == "founder" or workshop.phase > 0
+	AudioManager.play_music("final_boss" if final_boss else "battle")
 	AudioManager.play_sfx("hit")
 	_show_msg(_foe_intro(), "", "begin_party")
 
@@ -263,13 +423,174 @@ func _actor_hp() -> int:
 	return GameState.member_hp(actor_mid)
 
 
-func _build_menu() -> void:
-	menu_list.clear()
+func _category_entries(layer: int) -> Array[int]:
+	var entries: Array[int] = []
+	var category := str(CATEGORY_NAMES[layer]).to_lower()
+	if ultimate_ability().get("menu_category") == category:
+		entries.append(ULTIMATE_CODE)
 	for sid in GameState.member_learned_skills(actor_mid):
-		menu_list.append(int(sid))
-	menu_list.append(GUARD_CODE)
-	menu_list.append(ITEM_CODE)
-	menu_list.append(RUN_CODE)
+		if sid == GUARD_CODE or sid == int(ultimate_ability().base_skill):
+			continue
+		if DataStore.get_skill(sid).get("menu_category", "skills") == category:
+			entries.append(sid)
+	return entries
+
+
+func is_concierge_battle() -> bool:
+	for f in foes:
+		if str(f.get("key", "")) == "clockwork_concierge" and int(f.get("hp", 0)) > 0:
+			return true
+	return false
+
+
+func is_librarian_battle() -> bool:
+	for f in foes:
+		if str(f.get("key", "")) == "overdue_librarian" and int(f.get("hp", 0)) > 0:
+			return true
+	return false
+
+
+func is_tidebinder_battle() -> bool:
+	for f in foes:
+		if str(f.get("key", "")) == "tidebinder" and int(f.get("hp", 0)) > 0:
+			return true
+	return false
+
+
+func get_tidebinder_active_twin() -> String:
+	return "past" if tidebinder_era == 0 else "future"
+
+
+func is_tidebinder_twin_targetable(twin: String) -> bool:
+	return is_tidebinder_battle() and twin == get_tidebinder_active_twin()
+
+
+func get_tidebinder_twin_alpha(twin: String) -> float:
+	var b := clampf(tidebinder_vis_blend, 0.0, 1.0)
+	if twin == "past":
+		return lerpf(1.0, 0.35, b)
+	return lerpf(0.35, 1.0, b)
+
+
+func tidebinder_active_display_name() -> String:
+	return "Past Twin" if tidebinder_era == 0 else "Future Twin"
+
+
+func has_battle_era_shift() -> bool:
+	return is_concierge_battle() or is_tidebinder_battle()
+
+
+func try_battle_era_shift() -> bool:
+	if is_concierge_battle():
+		return try_concierge_era_shift()
+	if is_tidebinder_battle():
+		return try_tidebinder_era_shift()
+	return false
+
+
+func try_tidebinder_era_shift() -> bool:
+	if not is_tidebinder_battle():
+		return false
+	if tidebinder_shifted_this_turn:
+		AudioManager.play_sfx("cancel")
+		_show_msg("Era Lens is cooling down!", "Once per turn as a free action.", "menu")
+		return false
+	tidebinder_shifted_this_turn = true
+	tidebinder_pending_swap = false
+	var broke_shield := tidebinder_frost_shield > 0
+	tidebinder_frost_shield = 0
+	if tidebinder_era == 0:
+		tidebinder_era = 2
+		tidebinder_future_tide = 0
+		tidebinder_past_tide = maxi(0, tidebinder_past_tide - 25)
+		AudioManager.play_battle("future")
+		_show_msg("Era Lens -> FUTURE TWIN!", ("Future surge & Ice Shield broken! Strike!" if broke_shield else "Future Twin is now solid (0% surge)!"), "menu")
+	else:
+		tidebinder_era = 0
+		tidebinder_past_tide = 0
+		tidebinder_future_tide = maxi(0, tidebinder_future_tide - 25)
+		AudioManager.play_battle("past")
+		_show_msg("Era Lens -> PAST TWIN!", ("Past surge & Ice Shield broken! Strike!" if broke_shield else "Past Twin is now solid (0% surge)!"), "menu")
+	return true
+
+
+func try_concierge_era_shift() -> bool:
+	if not is_concierge_battle():
+		return false
+	if concierge_shifted_this_turn:
+		AudioManager.play_sfx("cancel")
+		_show_msg("Era Lens is cooling down!", "Once per turn as a free action.", "menu")
+		return false
+	concierge_shifted_this_turn = true
+	concierge_era = 0 if concierge_era != 0 else 1
+	# DESIGN §4: shifting mid-fight heals the Concierge a little (shifting is a resource!)
+	for f in foes:
+		if str(f.get("key", "")) == "clockwork_concierge" and int(f.get("hp", 0)) > 0:
+			f["hp"] = mini(int(f.get("max_hp", 1)), int(f.get("hp", 0)) + 35)
+			_sync_primary_foe()
+	AudioManager.play_battle("shift")
+	if concierge_era == 0:
+		_show_msg("Era Lens -> PAST! (+35 HP to boss)", "Unbuilt Gear-Pylons exposed! Strike!", "menu")
+	else:
+		_show_msg("Era Lens -> PRESENT! (+35 HP)", "The clockwork chimes back.", "menu")
+	return true
+
+
+func _build_menu() -> void:
+	menu_layer = 0
+	_return_state = "menu"
+	_menu_scroll_row = 0
+	menu_sel = 0
+	var last_code := ERA_SHIFT_CODE if has_battle_era_shift() else RUN_CODE
+	menu_list.assign([int(ultimate_ability().base_skill), SKILLS_CODE, MAGIC_CODE, ITEM_CODE, GUARD_CODE, last_code])
+
+
+func _remember_selection() -> void:
+	if bstate == "items" and not item_ids.is_empty():
+		_cursors[Vector2i(actor_mid, ITEM_CODE)] = [item_ids[item_sel], _item_scroll_row]
+	elif bstate == "menu" and menu_layer != 0:
+		_cursors[Vector2i(actor_mid, menu_layer)] = [menu_list[menu_sel], _menu_scroll_row]
+
+
+func _unavailable(code: int) -> String:
+	if CATEGORY_NAMES.has(code):
+		return "No abilities learned" if _category_entries(code).is_empty() else ""
+	if code == ULTIMATE_CODE:
+		if ultimate_ledger.spent.has(actor_mid): return "Used"
+		return "" if ultimate_ledger.can_spend(actor_mid) else "Charging"
+	if code == ERA_SHIFT_CODE:
+		if is_concierge_battle():
+			return "Used" if concierge_shifted_this_turn else ""
+		if is_tidebinder_battle():
+			return "Used" if tidebinder_shifted_this_turn else ""
+		return ""
+	if code in [GUARD_CODE, ITEM_CODE, RUN_CODE]: return ""
+	var sk := GameState.skill_for_member(actor_mid, code)
+	if sk.has("hp_cost") and int(sk.hp_cost) >= GameState.member_hp(actor_mid): return "Low HP"
+	if workshop.cost(actor_mid, sk) > GameState.member_en(actor_mid): return "Low EN"
+	if sk.get("target") == "fallen" and not party_ids.any(func(mid): return not GameState.member_alive(mid)):
+		return "Nobody down"
+	return ""
+
+
+func _cost_text(sk: Dictionary) -> String:
+	if sk.has("hp_cost"): return "%d HP" % int(sk.hp_cost)
+	return "%d EN" % workshop.cost(actor_mid, sk)
+
+
+func _show_detail(code: int) -> void:
+	var category := str(CATEGORY_NAMES[menu_layer])
+	if code == ULTIMATE_CODE:
+		var ability := ultimate_ability()
+		_ultimate_caption.set_entry(ability.name, str(ability.target).capitalize() + "    0 EN", false, false, true, category)
+		return
+	var sk := GameState.skill_for_member(actor_mid, code)
+	var target := str(sk.get("target", {1:"ally",2:"self",4:"ally",5:"party",7:"all",8:"self",10:"party",11:"party"}.get(int(sk.kind),"foe")))
+	var element := CombatRules.element(sk.get("element","neutral"))
+	var hint := _unavailable(code)
+	if hint.is_empty():
+		hint = (element.capitalize()+" " if element!="neutral" else "") + target.capitalize()
+	_ultimate_caption.set_entry(sk.name, "%s    %s" % [hint, _cost_text(sk)], false, false, true, category)
 
 
 func _show_msg(a: String, b: String, after: String) -> void:
@@ -295,7 +616,20 @@ func _sync_actor_legacy() -> void:
 	shell_turns = int(shell_turns_by.get(actor_mid, 0))
 
 
+func _draw_party_cards() -> void:
+	for i in range(party_ids.size()):
+		var active_row := party_ids[i] == actor_mid
+		var rect := Rect2(4, 3 + i * 13, 356, 12)
+		_panel.draw_rect(rect, Color("245056") if active_row else Color("102f3b"))
+		_panel.draw_rect(Rect2(4,rect.position.y,2,12), CommandLabel.GOLD if active_row else Color("33616b"))
+		for x in [110,184,259,313]:
+			_panel.draw_rect(Rect2(x,rect.position.y+2,1,8),Color("3a6365"))
+
+
 func _refresh_ui() -> void:
+	_panel.queue_redraw()
+	_weakness_badges.queue_redraw()
+	_panel.visible = bstate not in ["timing","win"]
 	var plines: Array[String] = []
 	for mid in party_ids:
 		var alive := GameState.member_alive(mid)
@@ -306,13 +640,19 @@ func _refresh_ui() -> void:
 		elif plines.size() < 3:
 			plines.append("%s%-7s %s" % [mark, GameState.member_name(mid).left(7), hp_txt])
 	_party_lbl.text = "\n".join(plines)
+	_party_lbl.visible=false
+	_refresh_ultimate_ui()
 
 	var flines: Array[String] = []
 	for i in range(foes.size()):
 		var f: Dictionary = foes[i]
 		var hp := int(f.get("hp", 0))
 		if hp > 0:
-			flines.append("%s %d" % [str(f.get("name", "Foe")).left(15), hp])
+			if str(f.get("key", "")) == "tidebinder":
+				var sh := " [ICE]" if tidebinder_frost_shield > 0 else ""
+				flines.append("%s %d%s" % [tidebinder_active_display_name(), hp, sh])
+			else:
+				flines.append("%s %d" % [str(f.get("name", "Foe")).left(15), hp])
 	_foe_lbl.text = "\n".join(flines)
 
 	var is_list := (bstate == "menu" or bstate == "items" or bstate == "target")
@@ -326,37 +666,51 @@ func _refresh_ui() -> void:
 		_item_icons[i].visible=false
 
 	if bstate == "menu":
+		var rows_visible := 3 if menu_layer == 0 else 2
 		var total_rows := (menu_list.size() + MENU_COLS - 1) / MENU_COLS
 		var sel_row := menu_sel / MENU_COLS
 		if sel_row < _menu_scroll_row:
 			_menu_scroll_row = sel_row
-		elif sel_row >= _menu_scroll_row + MENU_VISIBLE_ROWS:
-			_menu_scroll_row = sel_row - MENU_VISIBLE_ROWS + 1
-		_menu_scroll_row = clampi(_menu_scroll_row, 0, maxi(0, total_rows - MENU_VISIBLE_ROWS))
+		elif sel_row >= _menu_scroll_row + rows_visible:
+			_menu_scroll_row = sel_row - rows_visible + 1
+		_menu_scroll_row = clampi(_menu_scroll_row, 0, maxi(0, total_rows - rows_visible))
 		_scroll_up_lbl.visible = _menu_scroll_row > 0
-		_scroll_dn_lbl.visible = (_menu_scroll_row + MENU_VISIBLE_ROWS) < total_rows
-		for slot in range(MENU_VISIBLE_SLOTS):
+		_scroll_dn_lbl.visible = (_menu_scroll_row + rows_visible) < total_rows
+		for slot in range(rows_visible * MENU_COLS):
 			var idx := _menu_scroll_row * MENU_COLS + slot
 			if idx >= menu_list.size():
 				continue
 			var code := menu_list[idx]
 			var txt := ""
-			if code == ITEM_CODE:
-				txt = "Item"
+			var hint := ""
+			if CATEGORY_NAMES.has(code):
+				txt = CATEGORY_NAMES[code]
+				if _category_entries(code).is_empty(): hint = "None"
+				elif ultimate_ledger.can_spend(actor_mid) and ULTIMATE_CODE in _category_entries(code): hint = "ULT Ready"
+			elif code == ULTIMATE_CODE:
+				txt = "ULT READY" if ultimate_ledger.can_spend(actor_mid) else ("ULT USED" if ultimate_ledger.spent.has(actor_mid) else "ULT %d/%d"%[int(ultimate_ledger.bank.get(actor_mid,0)),int(UltimateCharge.data.charge.maximum)])
+			elif code == ITEM_CODE:
+				txt = "Items"
+			elif code == ERA_SHIFT_CODE:
+				txt = "Era Shift"
+				if is_tidebinder_battle():
+					hint = "Used" if tidebinder_shifted_this_turn else ("To Future" if tidebinder_era == 0 else "To Past")
+				else:
+					hint = "Used" if concierge_shifted_this_turn else ("To Past" if concierge_era != 0 else "To Present")
 			elif code == RUN_CODE:
 				txt = "Run"
 			elif code == GUARD_CODE:
 				txt = "Guard"
 			else:
-				var sk := DataStore.get_skill(code)
-				var cost := int(sk.get("cost", 0))
-				txt = str(sk.get("name", ""))
-				if cost > 0:
-					txt += " (%d)" % cost
-			var mark := "> " if idx == menu_sel else "  "
+				var sk := GameState.skill_for_member(actor_mid,code)
+				txt = "Attack" if menu_layer == 0 else str(sk.name)
+				if menu_layer == 0:
+					hint = str(sk.name)
+				else:
+					hint = _cost_text(sk)
+			var disabled := not _unavailable(code).is_empty()
 			_opt_labels[slot].visible = true
-			_opt_labels[slot].text = mark + txt
-			_opt_labels[slot].add_theme_color_override("font_color", UiTheme.COL_GOLD if idx == menu_sel else UiTheme.COL_TEXT)
+			_opt_labels[slot].set_entry(txt, hint, idx == menu_sel, disabled, menu_layer == 0)
 	elif bstate == "items":
 		if item_ids.is_empty():
 			_content_lbl.visible = true
@@ -383,27 +737,28 @@ func _refresh_ui() -> void:
 					_opt_labels[slot].position.x+=14
 					_opt_labels[slot].size.x-=14
 				var it := DataStore.get_item(iid)
-				var mark := "" if icon_tex!=null else ("> " if idx == item_sel else "  ")
 				_opt_labels[slot].visible = true
-				_opt_labels[slot].text = "%s%s x%d" % [mark, str(it.get("name", "")), int(GameState.inv.get(iid, 0))]
-				_opt_labels[slot].add_theme_color_override("font_color", UiTheme.COL_GOLD if idx == item_sel else UiTheme.COL_TEXT)
+				_opt_labels[slot].set_entry(it.name, str(GameState.inv[iid]), idx == item_sel, false, false, "", true)
 	elif bstate == "target":
 		# Crisp 1-column spacious target list (row 0 = prompt hint, rows 1..3 = up to 3 foes/allies, or 2-col if >3)
 		for idx in range(mini(target_ids.size(), MENU_VISIBLE_SLOTS)):
 			var slot := (idx * MENU_COLS) if target_ids.size() <= MENU_VISIBLE_ROWS else idx
-			var mark := "> " if idx == target_sel else "  "
+			var mark := ""
 			var label_txt := ""
 			if target_mode == "foe":
 				var f: Dictionary = foes[target_ids[idx]]
-				label_txt = "%s%s  HP %d" % [mark, str(f.get("name", "Foe")), int(f.get("hp", 0))]
+				if str(f.get("key", "")) == "tidebinder":
+					label_txt = "%s%s (Visible)  HP %d" % [mark, tidebinder_active_display_name(), int(f.get("hp", 0))]
+				else:
+					label_txt = "%s%s  HP %d" % [mark, str(f.get("name", "Foe")), int(f.get("hp", 0))]
 			else:
 				var mid := target_ids[idx]
 				var hp := GameState.member_hp(mid)
 				var hp_s := "DOWN" if hp <= 0 else "%d/%d" % [hp, GameState.member_max_hp(mid)]
 				label_txt = "%s%s  HP %s" % [mark, GameState.member_name(mid), hp_s]
 			_opt_labels[slot].visible = true
-			_opt_labels[slot].text = label_txt
-			_opt_labels[slot].add_theme_color_override("font_color", UiTheme.COL_GOLD if idx == target_sel else UiTheme.COL_TEXT)
+			if target_ids.size() <= MENU_VISIBLE_ROWS: _opt_labels[slot].size.x = 334
+			_opt_labels[slot].set_entry(label_txt, "", idx == target_sel)
 	else:
 		_content_lbl.text = msg1 if msg2.is_empty() else (msg1 + "\n" + msg2)
 	queue_redraw()
@@ -416,16 +771,17 @@ func get_layout_audit() -> Dictionary:
 	var reason := ""
 	var rects: Array[Rect2] = []
 	var panel_rect := Rect2(Vector2.ZERO, _panel.size)
-	var font := UiTheme.get_pixel_font()
-	var line_h := font.get_height(8) if font != null else 12.0
 	for lbl in _opt_labels:
 		if not lbl.visible:
 			continue
-		var txt_w := font.get_string_size(lbl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x if font != null else float(lbl.text.length() * 8)
-		if txt_w > lbl.size.x:
-			ok = false
-			reason = "clip_x:'%s' w=%.1f > %.1f" % [lbl.text, txt_w, lbl.size.x]
-		var r := Rect2(lbl.position, Vector2(lbl.size.x, line_h))
+		var end_x := 0.0
+		for part in lbl.runs():
+			var bounds := lbl.run_rect(part)
+			if not Rect2(Vector2.ZERO,lbl.size).encloses(bounds) or bounds.position.x < end_x:
+				ok = false
+				reason = "Clipped command: " + lbl.text
+			end_x = bounds.end.x
+		var r := lbl.get_rect()
 		if not panel_rect.encloses(r):
 			ok = false
 			reason = "overflow:%s in %s" % [str(r), str(panel_rect)]
@@ -447,7 +803,7 @@ func get_layout_audit() -> Dictionary:
 
 
 func choose_menu_index(idx: int) -> void:
-	if bstate != "menu":
+	if bstate != "menu" or idx < 0 or idx >= menu_list.size():
 		return
 	menu_sel = clampi(idx, 0, menu_list.size() - 1)
 	_activate_menu()
@@ -490,8 +846,13 @@ func get_classic_target_arrow_rect() -> Rect2:
 		if slot_idx < 0 or slot_idx >= foe_xs.size() or slot_idx >= foes.size():
 			return Rect2()
 		var fsize := 24.0 if int(foes[slot_idx].get("big", 0)) > 0 else 20.0
-		var ax: float = foe_xs[slot_idx] + fsize * 0.5 - 8.0
-		var ay: float = maxf(2.0, foe_ys[slot_idx] - 18.0 + arrow_bob)
+		var fx: float = foe_xs[slot_idx]
+		var fy: float = foe_ys[slot_idx]
+		if str(foes[slot_idx].get("key", "")) == "tidebinder":
+			fx = 246.0 if tidebinder_era == 0 else 304.0
+			fy = 86.0 if tidebinder_era == 0 else 72.0
+		var ax: float = fx + fsize * 0.5 - 8.0
+		var ay: float = maxf(2.0, fy - 18.0 + arrow_bob)
 		return Rect2(ax, ay, 16.0, 16.0)
 	var slots: Array[Vector2] = [Vector2(76, 84), Vector2(124, 88), Vector2(168, 82)]
 	if slot_idx < 0 or slot_idx >= slots.size():
@@ -502,6 +863,21 @@ func get_classic_target_arrow_rect() -> Rect2:
 
 func _activate_menu() -> void:
 	var code := menu_list[menu_sel]
+	_return_state = "menu"
+	if CATEGORY_NAMES.has(code):
+		var entries := _category_entries(code)
+		if entries.is_empty():
+			_show_msg("No abilities learned", "", "menu")
+			return
+		menu_layer = code
+		menu_list = entries
+		var cursor: Array = _cursors.get(Vector2i(actor_mid, code), [entries[0], 0])
+		menu_sel = maxi(0, entries.find(cursor[0]))
+		_menu_scroll_row = int(cursor[1])
+		AudioManager.play_sfx("confirm")
+		_refresh_ui()
+		return
+	_remember_selection()
 	if code == ITEM_CODE:
 		item_ids.clear()
 		var keys := GameState.inv.keys()
@@ -511,14 +887,27 @@ func _activate_menu() -> void:
 				item_ids.append(int(k))
 		if item_ids.is_empty():
 			AudioManager.play_sfx("cancel")
-			_show_msg("The bag is empty.", "", "after_ally")
+			_show_msg("The bag is empty.", "", "menu")
 			return
-		item_sel = 0
+		var cursor: Array = _cursors.get(Vector2i(actor_mid, ITEM_CODE), [item_ids[0], 0])
+		item_sel = maxi(0, item_ids.find(cursor[0]))
+		_item_scroll_row = int(cursor[1])
 		bstate = "items"
 		AudioManager.play_sfx("confirm")
 		_refresh_ui()
 		return
 
+	if code == ULTIMATE_CODE:
+		if not ultimate_ledger.can_spend(actor_mid):
+			_show_msg("Ultimate not ready.","Charge carries between battles.","menu")
+			return
+		if str(ultimate_ability().get("target",""))=="foe": _begin_target("foe",ULTIMATE_CODE,-1)
+		else: _queue_ultimate(-1)
+		return
+
+	if code == ERA_SHIFT_CODE:
+		try_battle_era_shift()
+		return
 	if code == RUN_CODE:
 		if no_run:
 			AudioManager.play_sfx("cancel")
@@ -528,6 +917,7 @@ func _activate_menu() -> void:
 			AudioManager.play_sfx("confirm")
 			msg1 = "You got away!"
 			msg2 = ""
+			_settle_ultimate_charge(false)
 			bstate = "run"
 			_refresh_ui()
 			return
@@ -536,13 +926,21 @@ func _activate_menu() -> void:
 		return
 
 	if code == GUARD_CODE:
+		workshop.guard()
 		guard_by[actor_mid] = 1
-		_show_msg("%s guards." % _actor_name(), "Half damage this round.", "after_ally")
+		AudioManager.play_battle("skill_%d" % GUARD_CODE)
+		if SettingsManager.battle_animation != "off": _start_motion(DataStore.get_skill(GUARD_CODE), actor_mid)
+		_record_charge(true, false, true)
+		var g_detail := "Half damage this round."
+		if is_librarian_battle() and librarian_noise > 0:
+			librarian_noise = maxi(0, librarian_noise - 2)
+			g_detail = "Quiet stance! Noise calms to %d/5." % librarian_noise
+		_show_msg("%s guards." % _actor_name(), g_detail, "after_ally")
 		AudioManager.play_sfx("confirm")
 		return
 
-	var sk := DataStore.get_skill(code)
-	var cost := int(sk.get("cost", 0))
+	var sk := GameState.skill_for_member(actor_mid,code)
+	var cost := workshop.cost(actor_mid, sk)
 	if GameState.member_en(actor_mid) < cost:
 		AudioManager.play_sfx("cancel")
 		_show_msg("Not enough EN!", "Pick something else.", "menu")
@@ -552,11 +950,24 @@ func _activate_menu() -> void:
 
 
 func _begin_skill_action(sk: Dictionary) -> void:
+	if sk.has("hp_cost") and int(sk.hp_cost) >= GameState.member_hp(actor_mid):
+		_show_msg("Not enough HP!", "Keep at least 1 HP.", "menu")
+		return
+	var destination:=str(sk.get("target",""))
+	if destination == "fallen" and not party_ids.any(func(mid): return not GameState.member_alive(mid)):
+		_show_msg("Nobody is down right now.", "", "menu")
+		return
+	if destination in ["ally","fallen"]:
+		_begin_target("ally",int(sk.id),-1,destination=="fallen")
+		return
+	if destination in ["party","self"]:
+		_execute_skill(sk,actor_mid if destination=="self" else -1)
+		return
 	var kind := int(sk.get("kind", 0))
 	if kind == 7 or kind == 5 or kind == 10 or kind == 11:
-		_execute_skill(sk, -1)
+		_queue_skill(sk, -1)
 		return
-	if kind == 6:
+	if kind == 6 or kind == 12:
 		_begin_target("foe", int(sk.get("id", 0)), -1)
 		return
 	if kind == 0 or kind == 3:
@@ -569,7 +980,7 @@ func _begin_skill_action(sk: Dictionary) -> void:
 	_execute_skill(sk, actor_mid)
 
 
-func _begin_target(mode: String, code: int, item_id: int) -> void:
+func _begin_target(mode: String, code: int, item_id: int, fallen_only: bool = false) -> void:
 	target_mode = mode
 	pending_code = code
 	pending_item = item_id
@@ -583,7 +994,7 @@ func _begin_target(mode: String, code: int, item_id: int) -> void:
 			return
 	else:
 		for mid in party_ids:
-			if GameState.member_alive(mid):
+			if GameState.member_alive(mid)!=fallen_only:
 				target_ids.append(mid)
 		if target_ids.is_empty():
 			_after_ally()
@@ -602,11 +1013,16 @@ func _confirm_target() -> void:
 	if pending_item >= 0:
 		_execute_item(pending_item, target)
 		return
-	var sk := DataStore.get_skill(pending_code)
-	_execute_skill(sk, target)
+	if pending_code==ULTIMATE_CODE:
+		_queue_ultimate(target)
+		return
+	var sk := GameState.skill_for_member(actor_mid,pending_code)
+	_queue_skill(sk, target)
 
 
 func _select_item() -> void:
+	_return_state = "items"
+	_remember_selection()
 	if item_ids.is_empty():
 		bstate = "menu"
 		_refresh_ui()
@@ -614,6 +1030,9 @@ func _select_item() -> void:
 	var iid := item_ids[item_sel]
 	var it := DataStore.get_item(iid)
 	var kind := int(it.get("kind", 0))
+	if kind == 6:
+		_begin_target("foe", ITEM_CODE, iid)
+		return
 	if kind == 5:
 		for mid in party_ids:
 			if not GameState.member_alive(mid):
@@ -630,12 +1049,193 @@ func _select_item() -> void:
 	_execute_item(iid, actor_mid)
 
 
+func _start_motion(move: Dictionary, target: int, role := "", item := false) -> void:
+	var style := SettingsManager.battle_animation
+	if style == "off": return
+	var slot := party_ids.find(actor_mid)
+	if slot < 0 or slot >= 3: return
+	var recipients: Array[int] = []
+	motion = BattleMotion.new(style, slot, recipients, move, role, item)
+	var kind := int(move.get("kind", 0))
+	if motion.hostile:
+		if kind == 7 or move.get("target") == "all":
+			for i in range(mini(3, foes.size())):
+				if int(foes[i].hp) > 0: recipients.append(i)
+		elif target >= 0 and target < mini(3, foes.size()):
+			recipients.append(target)
+	elif target < 0 or move.get("target") == "party":
+		for i in range(mini(3, party_ids.size())):
+			if GameState.member_alive(party_ids[i]) or (not item and kind == 10):
+				recipients.append(i)
+	else:
+		var ally := party_ids.find(target)
+		if ally >= 0 and ally < 3: recipients.append(ally)
+	if recipients.is_empty():
+		motion = null
+	elif motion.spell_id == 25:
+		# Weather outlives the message. Never hold the actor, turn or next cast.
+		spring_rain = motion
+		motion = null
+	elif item:
+		var texture := AssetStore.get_inventory_icon(int(move.id))
+		if texture != null:
+			motion.icon = texture.get_image()
+			if motion.icon != null:
+				motion.icon.convert(Image.FORMAT_RGBA8)
+				motion.icon.resize(20, 20, Image.INTERPOLATE_NEAREST)
+
+
+func _advance_motion(delta: float) -> void:
+	if motion == null or _focus_paused: return
+	advance_visual(motion, delta)
+	if motion.phase >= 1: motion = null
+
+func advance_visual(effect: BattleMotion, delta: float) -> void:
+	var remaining := delta
+	if effect.phase < 0:
+		remaining += effect.phase * effect.windup
+		effect.phase = minf(0.0, remaining / effect.windup)
+	if remaining > 0: effect.phase += remaining / effect.recovery
+
+
+
+func _queue_skill(sk: Dictionary, target: int) -> void:
+	if int(sk.get("kind", 0)) not in [0, 3, 7]:
+		_execute_skill(sk, target)
+		return
+	# Cost and targets commit once, when the timing closes. Menu time is unlimited.
+	_timed_skill = sk.duplicate(true)
+	_timed_target = target
+	attack_timing = AttackTiming.new()
+	attack_timing.ring_judged.connect(_on_qte_ring_judged)
+	attack_timing.configure(2 if workshop.phase == 3 else 1 if GameState.map_id=="secret_island" else int(sk.get("qte_buttons", 1)), _last_qte_button, _qte_random)
+	attack_timing.ultimate=bool(sk.get("ultimate",false))
+	if attack_timing.ultimate:
+		if SettingsManager.battle_animation != "off": _start_motion(ultimate_ability(), target, ultimate_role())
+	else:
+		_start_motion(sk, target)
+	_last_qte_button = attack_timing.button
+	attack_timing.mode = SettingsManager.attack_timing
+	# Luck's former random mighty chance becomes the same explicit timing assist.
+	if attack_timing.mode == "normal" and int(shell_by.get(actor_mid, 0)) == 9 and int(shell_turns_by.get(actor_mid, 0)) > 0:
+		attack_timing.mode = "wide"
+	attack_timing.set_paused(_focus_paused)
+	_timing_last_usec = Time.get_ticks_usec()
+	bstate = "timing"
+	if not is_instance_valid(_timing_prompt):
+		_timing_prompt = AttackTimingPrompt.new()
+		add_child(_timing_prompt)
+	_timing_prompt.critical_left=0.0
+	_timing_prompt.flash_left=0.0
+	_timing_prompt.timing = attack_timing
+	_timing_prompt.show()
+	msg1 = ""
+	msg2 = ""
+	_refresh_ui()
+
+
+func advance_attack_timing(delta: float) -> void:
+	if not active or bstate != "timing" or attack_timing == null: return
+	attack_timing.advance(delta)
+	_last_qte_button = attack_timing.button
+	_timing_prompt.queue_redraw()
+	# Read the final ring's deadline; animation never gates resolution or input.
+	var previous_phase := motion.phase if motion != null else -1.0
+	if motion != null and attack_timing.results.size() == attack_timing.count - 1 and attack_timing.gap_left <= 0:
+		var deadline: float = AttackTiming.IMPACT
+		if attack_timing.mode != "auto": deadline += attack_timing.good_window()
+		motion.phase = clampf((attack_timing.elapsed - deadline) / motion.windup, -1.0, 0.0)
+		if previous_phase <= -1.0 and motion.phase > -1.0 and not attack_timing.finished:
+			var travel := "cast" if _timed_skill.get("magic", false) else "swing"
+			AudioManager.play_battle("charge" if motion.ultimate else travel)
+	if not attack_timing.finished: return
+	if motion != null: motion.phase = 0.0
+	_timing_prompt.hide()
+	_attack_multiplier = attack_timing.multiplier()
+	_attack_grade = attack_timing.summary()
+	workshop.double_press = attack_timing.results.size() == 2 and attack_timing.results.all(func(g): return g in ["Good","Perfect"])
+	_timing_input_blocked = true
+	_timing_resolved_frame = Engine.get_process_frames()
+	# Change state before executing so callbacks cannot resolve this command twice.
+	bstate = "resolving"
+	if bool(_timed_skill.get("ultimate",false)): _execute_ultimate(_timed_target,_attack_multiplier)
+	else: _execute_skill(_timed_skill, _timed_target)
+	_attack_multiplier = 1.0
+	_attack_grade = ""
+	workshop.double_press = false
+
+
+func _on_qte_ring_judged(grade: String) -> void:
+	if is_instance_valid(_timing_prompt): _timing_prompt.show_grade(grade)
+	var key := AttackTiming.sound_key(grade, attack_timing.results, false, attack_timing.mode == "auto")
+	if not key.is_empty(): AudioManager.play_sfx(key, AudioManager.perfect_step(attack_timing.results))
+
+
+func _sync_attack_clock() -> void:
+	var now := Time.get_ticks_usec()
+	advance_attack_timing(float(now - _timing_last_usec) / 1000000.0)
+	_timing_last_usec = now
+
+
+func _notification(what: int) -> void:
+	if what not in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_IN]: return
+	var lost := what == NOTIFICATION_APPLICATION_FOCUS_OUT
+	if lost == _focus_paused: return
+	if lost and bstate == "timing": _sync_attack_clock()
+	_focus_paused = lost
+	if not active or bstate != "timing": return
+	_timing_last_usec = Time.get_ticks_usec()
+	attack_timing.set_paused(lost)
+	# Give the player the entire unanswered ring back. Never reroll a button,
+	# replay a judgement, or erase an earlier ring in a chain.
+	if not lost and not attack_timing.used and attack_timing.gap_left <= 0:
+		attack_timing.elapsed = 0.0
+		if motion != null: motion.phase = -1.0
+	_timing_prompt.queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if not active or bstate != "timing" or _focus_paused: return
+	# Observe before consuming: viewport input visits child controls before autoloads.
+	InputPrompts._input(event)
+	_sync_attack_clock()
+	if bstate != "timing": return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		# The click restoring focus arrives before the fresh ring is armed.
+		if event.pressed: attack_timing.press()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventKey or event is InputEventJoypadButton:
+		if not event.is_pressed() and not InputPrompts.any_qte_pressed(): attack_timing.release()
+		elif event.is_pressed(): attack_timing.press_button(InputPrompts.qte_button(event),event.is_echo())
+		get_viewport().set_input_as_handled()
+	_timing_prompt.queue_redraw()
+
+
+
 func _execute_skill(sk: Dictionary, target: int) -> void:
-	var cost := int(sk.get("cost", 0))
+	sk=GameState.Leveling.effective(sk,GameState.member_role(actor_mid),GameState.member_lv(actor_mid))
+	if sk.is_empty():return
+	var destination:=str(sk.get("target",""))
+	if destination in ["ally","fallen"] and (target not in party_ids or GameState.member_alive(target)==(destination=="fallen")):
+		_show_msg("No valid target.","","menu");return
+	var before := _charge_snapshot()
+	var real_crit := false
+	var cost := workshop.cost(actor_mid, sk)
 	if GameState.member_en(actor_mid) < cost:
 		_show_msg("Not enough EN!", "", "menu")
 		return
+	var price := int(sk.get("hp_cost", 0))
+	if price > 0:
+		if GameState.member_hp(actor_mid) <= price:
+			_show_msg("Not enough HP!", "Keep at least 1 HP.", "menu")
+			return
+		GameState.member_set_hp(actor_mid, GameState.member_hp(actor_mid) - price)
 	GameState.member_set_en(actor_mid, GameState.member_en(actor_mid) - cost)
+	if bstate != "resolving": _start_motion(sk, target)
+	if sk.has("id"):
+		AudioManager.play_battle("skill_%d" % int(sk.id))
+	else:
+		AudioManager.play_sfx("hit")
 	var kind := int(sk.get("kind", 0))
 	var spow := int(sk.get("pow", 0))
 	var magic := bool(sk.get("magic", false))
@@ -643,6 +1243,8 @@ func _execute_skill(sk: Dictionary, target: int) -> void:
 	var detail := ""
 
 	match kind:
+		12:
+			detail = _reveal_weakness(target)
 		0, 3, 7:
 			var targets: Array[int] = []
 			if kind == 7:
@@ -651,127 +1253,185 @@ func _execute_skill(sk: Dictionary, target: int) -> void:
 						targets.append(i)
 			else:
 				targets = [target]
+			var critical := CombatRules.roll_crit(sk, _crit_random) if not targets.is_empty() else false
+			var echo: bool = sk.get("element") == "shadow" and ritual_by.erase(actor_mid)
+			var hits := int(sk.get("bites", targets.size())) * (2 if echo else 1)
+			if echo: detail = " Echo!"
 			var total := 0
-			for ti in targets:
-				var res := _damage_foe(ti, spow, magic)
+			var pylon_msg := ""
+			for hit in hits:
+				if targets.is_empty(): break
+				var ti: int = targets.pick_random() if sk.has("bites") else targets[hit % targets.size()]
+				if not pylon_msg.is_empty() and foes[ti].key == "clockwork_concierge": continue
+				var res := _damage_foe(ti, spow, magic, str(sk.get("element", "neutral")), critical,sk)
 				total += int(res["dmg"])
+				if bool(res.get("pylon_broken", false)):
+					pylon_msg = " Pylon smashed! (%d left)" % int(res.get("pylons_left", 0)) if int(res.get("pylons_left", 0)) > 0 else " ALL PYLONS SHATTERED!"
+				elif bool(res.get("pylon_blocked", false)):
+					pylon_msg = " IMMUNE! Shift to Past!"
+				if bool(res.get("weakness", false)) and not "Weak!" in detail: detail += " Weak!"
 				if bool(res["killed"]):
+					if sk.has("bites"): targets.erase(ti)
 					detail += " Down!"
-				elif kind == 3:
-					foes[ti]["weak"] = 2
-					detail += " Sluggish!"
-			detail = ("%d damage!" % total) + detail
-			AudioManager.play_sfx("hit")
+				elif int(res.dmg) > 0 and sk.has("control"):
+					var foe: Dictionary = foes[ti]
+					if not foe.get("no_run", false) and not foe.has("skip") and randf() < float(sk.chance):
+						foe.skip = sk.control
+						detail += " %s!" % sk.control
+				elif kind == 3 or sk.has("weaken"):
+					foes[ti]["weak"] = int(sk.get("weaken",2))
+					if not "Sluggish!" in detail: detail += " Sluggish!"
+			if total > 0 and sk.has("leech"):
+				detail += " +%d HP" % _heal_hp(actor_mid, ceili(total * float(sk.leech)))
+			if total > 0 and sk.has("drain"):
+				var foe: Dictionary = foes[target]
+				# Enemies have no casting meter. Give each one a finite siphon reserve.
+				var reserve := int(foe.get("en", 8))
+				var stolen := mini(reserve, mini(int(sk.drain) * (2 if echo else 1), GameState.member_max_en(actor_mid) - GameState.member_en(actor_mid)))
+				foe.en = reserve - stolen
+				GameState.member_set_en(actor_mid, GameState.member_en(actor_mid) + stolen)
+				detail += " +%d EN" % stolen
+			detail = (pylon_msg.strip_edges() if not pylon_msg.is_empty() else ("%d damage!" % total)) + detail
+			real_crit = critical and total > 0
+			if critical and total > 0:
+				detail = "Critical! " + detail
+				_show_critical_art()
+				AudioManager.play_sfx(AttackTiming.sound_key("", [], true, false, true))
 		1, 8:
-			var healed := _heal_hp(target, spow + GameState.member_atk(actor_mid) / 2)
+			var healed := _heal_hp(target, GameState.skill_healing(actor_mid,target,sk))
 			detail = "%d HP to %s." % [healed, GameState.member_name(target)]
-			AudioManager.play_sfx("heal")
 		2:
-			guard_by[actor_mid] = spow
+			guard_by[target if target in party_ids else actor_mid] = spow
 			detail = "Vanishes in smoke!" if spow == 2 else "Braces for the next hit."
-			AudioManager.play_sfx("confirm")
 		4:
 			pep_by[target] = true
 			detail = "%s feels pumped!" % GameState.member_name(target)
-			AudioManager.play_sfx("confirm")
 		5:
 			var healed := 0
 			for mid in party_ids:
 				if GameState.member_alive(mid):
 					var before5 := GameState.member_hp(mid)
-					GameState.member_set_hp(mid, before5 + spow + GameState.member_atk(actor_mid) / 2)
+					_heal_hp(mid,GameState.skill_healing(actor_mid,mid,sk))
 					healed += GameState.member_hp(mid) - before5
 			detail = "The party recovers %d HP." % healed
-			AudioManager.play_sfx("heal")
 		6:
 			if target >= 0 and target < foes.size():
 				foes[target]["sunder_user"] = actor_mid
 				foes[target]["sunder_turns"] = 6
 				detail = "%s must attack %s for 6 turns." % [foes[target]["name"], _actor_name()]
-			AudioManager.play_sfx("confirm")
 		9:
 			guard_by[actor_mid] = 1
 			detail = "Guards. Half damage."
-			AudioManager.play_sfx("confirm")
 		10:
 			var revived := 0
 			for mid in party_ids:
 				var before10 := GameState.member_hp(mid)
 				if before10 <= 0:
 					revived += 1
-				GameState.member_set_hp(mid, before10 + spow + GameState.member_atk(actor_mid) / 2)
+				_heal_hp(mid,GameState.skill_healing(actor_mid,mid,sk))
 			detail = "Spring rain heals all.%s" % (" %d revived!" % revived if revived > 0 else "")
-			AudioManager.play_sfx("heal")
 		11:
 			sanctuary_turns = 1
 			detail = "A gentle ward covers the party."
-			AudioManager.play_sfx("confirm")
 
+		13:
+			if sk.has("ritual"):
+				ritual_by[actor_mid] = true
+				detail = "Next attack summon strikes twice."
+			elif sk.has("exchange"):
+				var old := GameState.member_en(actor_mid)
+				GameState.member_set_en(actor_mid, old + int(sk.exchange))
+				detail = "-%d HP, +%d EN" % [price, GameState.member_en(actor_mid) - old]
+			else:
+				detail="Support ready."
+		14:
+			if target in party_ids and not GameState.member_alive(target):
+				GameState.member_set_hp(target,roundi(GameState.member_max_hp(target)*float(sk.get("heal_ratio",0.3))))
+				detail="%s returns!"%GameState.member_name(target)
+	_apply_level_extras(sk,target)
+	_record_charge(_charge_changed(before),real_crit,kind in [2,9])
+	if not _attack_grade.is_empty():
+		detail = _attack_grade + "! " + detail
 	_after_skill_message(title, detail)
 
 
-func _damage_foe(fi: int, spow: int, magic: bool) -> Dictionary:
+func _damage_foe(fi: int, spow: int, magic: bool, element: String = "neutral", critical: bool = false, skill: Dictionary = {}) -> Dictionary:
 	if fi < 0 or fi >= foes.size():
 		return {"dmg": 0, "killed": false}
 	var f: Dictionary = foes[fi]
 	if int(f.get("hp", 0)) <= 0:
 		return {"dmg": 0, "killed": false}
-	var dmg := spow + GameState.member_atk(actor_mid) + (randi() % 3)
-	if int(shell_turns_by.get(actor_mid, 0)) > 0:
-		if int(shell_by.get(actor_mid, 0)) == 4 and magic:
-			dmg += 4
-		if int(shell_by.get(actor_mid, 0)) == 6 and not magic:
-			dmg += 4
-	if bool(pep_by.get(actor_mid, false)):
-		dmg += dmg / 2
-		pep_by[actor_mid] = false
-	var mighty := (randi() % 16 == 0) or (int(shell_turns_by.get(actor_mid, 0)) > 0 and int(shell_by.get(actor_mid, 0)) == 9 and randi() % 10 < 3)
-	if mighty:
-		dmg += dmg / 2
-	dmg = maxi(1, dmg - int(f.get("def", 0)))
-	dmg *= GameState.debug_damage
-	dmg = mini(dmg, int(f.get("hp", 0)))
+	# Clockwork Concierge puzzle rule (DESIGN §4):
+	# Immune while gear-pylons turn in Present; in Past, attacking dismantles one unbuilt pylon!
+	if str(f.get("key", "")) == "clockwork_concierge" and concierge_pylons > 0:
+		f["flash"] = 0.25
+		enemy_flash = 0.25
+		if concierge_era == 0:
+			concierge_pylons = maxi(0, concierge_pylons - 1)
+			return {"dmg": 0, "killed": false, "pylon_broken": true, "pylons_left": concierge_pylons}
+		return {"dmg": 0, "killed": false, "pylon_blocked": true}
+	var weak_to: Variant = DataStore.get_enemy(str(f.get("key", ""))).get("weak_to", "neutral")
+	var weakness := CombatRules.hits_weakness(element, weak_to) or CombatRules.hits_weakness(skill.get("secondary"), weak_to)
+	var bonus:=float(skill.get("full_hp_bonus",1.0)) if int(f.hp)==int(f.max_hp) else 1.0
+	if int(f.hp)*4<=int(f.max_hp):bonus*=float(skill.get("execute_bonus",1.0))
+	bonus *= float(skill.get("hit_scale", 1.0))
+	var dmg := CombatRules.ally_damage(spow, GameState.member_atk(actor_mid),
+		int(int(f.get("def",0))*(1.0-float(skill.get("ignore_def",0.0)))), int(f.get("hp", 0)), magic,
+		int(shell_by.get(actor_mid, 0)), int(shell_turns_by.get(actor_mid, 0)) > 0,
+		bool(pep_by.get(actor_mid, false)), GameState.debug_damage, _attack_multiplier*bonus, weakness, critical)
+	# Overdue Librarian (F15): high Noise (>= 3) wraps the Librarian in a Noise Shield (-65% damage taken)!
+	if str(f.get("key", "")) == "overdue_librarian" and librarian_noise >= 3:
+		dmg = maxi(1, int(round(float(dmg) * 0.35)))
+	# Tidebinder Future Twin's Glacial Barrier: -30% non-lightning damage; Lightning shatters it!
+	if str(f.get("key", "")) == "tidebinder" and tidebinder_frost_shield > 0:
+		if CombatRules.element(element) == "lightning":
+			tidebinder_frost_shield = 0
+		else:
+			dmg = maxi(1, int(round(float(dmg) * 0.70)))
+	pep_by[actor_mid] = false
+	dmg = KingBat.limit_damage(f, workshop.damage(f, dmg, element, true))
 	f["hp"] = int(f.get("hp", 0)) - dmg
 	f["flash"] = 0.25
 	enemy_flash = 0.25
 	_sync_primary_foe()
-	return {"dmg": dmg, "killed": int(f.get("hp", 0)) <= 0}
+	return {"dmg": dmg, "killed": int(f.get("hp", 0)) <= 0, "weakness": weakness}
 
 
 func _execute_item(iid: int, target: int) -> void:
+	var before := _charge_snapshot()
 	var it := DataStore.get_item(iid)
 	if int(GameState.inv.get(iid, 0)) <= 0:
-		_show_msg("The bag is empty.", "", "after_ally")
+		_show_msg("The bag is empty.", "", "menu")
 		return
 	GameState.consume_item(iid)
+	AudioManager.play_battle("item_%d" % iid)
+	_start_motion(it, target, "", true)
 	var kind := int(it.get("kind", 0))
 	var amt := int(it.get("amt", 0))
 	var title := "Used %s." % str(it.get("name", "Item"))
 	var detail := ""
-	if kind == 1 and target >= 0:
+	if kind == 6:
+		detail = _reveal_weakness(target)
+	elif kind == 1 and target >= 0:
 		var healed := _heal_hp(target, amt)
 		detail = "%d HP to %s." % [healed, GameState.member_name(target)]
-		AudioManager.play_sfx("heal")
 	elif kind == 2:
 		var healed := 0
 		for mid in party_ids:
 			if GameState.member_alive(mid):
 				healed += _heal_hp(mid, amt)
 		detail = "Everyone recovers %d HP." % healed
-		AudioManager.play_sfx("heal")
 	elif kind == 3 and target >= 0:
 		GameState.member_set_en(target, GameState.member_en(target) + amt)
 		detail = "%s gets %d EN." % [GameState.member_name(target), amt]
-		AudioManager.play_sfx("heal")
 	elif kind == 5 and target >= 0:
 		_heal_hp(target, amt)
 		detail = "%s is back up!" % GameState.member_name(target)
-		AudioManager.play_sfx("heal")
 	elif kind == 4 and target >= 0:
 		shell_by[target] = iid
 		shell_turns_by[target] = 4
 		detail = "The shell glows! (4 turns)"
-		AudioManager.play_sfx("chest")
+	_record_charge(_charge_changed(before))
 	_after_skill_message(title, detail)
 
 
@@ -785,13 +1445,16 @@ func _after_skill_message(title: String, detail: String) -> void:
 
 
 func _start_round() -> void:
+	concierge_shifted_this_turn = false
+	tidebinder_shifted_this_turn = false
 	turn_pos = 0
 	_start_ally_turn()
 
 
 func _start_ally_turn() -> void:
-	while turn_pos < party_ids.size() and not GameState.member_alive(party_ids[turn_pos]):
-		turn_pos += 1
+	var hp: Array = []
+	for mid in party_ids: hp.append(GameState.member_hp(mid))
+	turn_pos = CombatRules.next_living(hp, turn_pos)
 	if turn_pos >= party_ids.size():
 		if _all_party_down():
 			_lose_battle()
@@ -799,11 +1462,31 @@ func _start_ally_turn() -> void:
 			_start_enemy_phase()
 		return
 	actor_mid = party_ids[turn_pos]
+	# Tidebinder Shawl (Gear #28): Waterys cleanses one ailment at the start of her turn!
+	if actor_mid == GameState.WATERYS_MEMBER and GameState.has_tidebinder_shawl_equipped() and not ailment_by.is_empty():
+		var cleanse_id: int = GameState.WATERYS_MEMBER if ailment_by.has(GameState.WATERYS_MEMBER) else int(ailment_by.keys()[0])
+		ailment_by.erase(cleanse_id)
+		shawl_cleansed_count += 1
 	_sync_actor_legacy()
 	_show_menu()
 
 
+# Show the reveal after the damage message, then resume exactly that turn.
+func _reveal_king(resume: String) -> bool:
+	for foe in foes:
+		if not foe.get("vampire", false) or not foe.erase("reveal"): continue
+		foe.name = "Vampire Lord"
+		foe.flash = 0.0
+		foe.swirl = KingBat.DURATION
+		_sync_primary_foe()
+		AudioManager.play_battle("enemy_roost")
+		_show_msg("King Bat is a vampire lord!", "A swirl of bats. A very fine cape.", resume)
+		return true
+	return false
+
+
 func _after_ally() -> void:
+	if _reveal_king("after_ally"): return
 	if _begin_exec_transform(): return
 	if _all_foes_dead():
 		_advance_win()
@@ -816,6 +1499,11 @@ func _after_ally() -> void:
 
 
 func _start_enemy_phase() -> void:
+	if pocketwatch_free_round:
+		pocketwatch_free_round = false
+		AudioManager.play_battle("pocketwatch")
+		_show_msg("Concierge's Pocketwatch chimes!", "Party strikes first on Turn 1!", "begin_party")
+		return
 	enemy_turn_pos = 0
 	_enemy_step()
 
@@ -824,10 +1512,16 @@ func _enemy_step() -> void:
 	if _all_party_down():
 		_lose_battle()
 		return
-	while enemy_turn_pos < foes.size() and int(foes[enemy_turn_pos].get("hp", 0)) <= 0:
-		enemy_turn_pos += 1
+	var hp: Array = []
+	for foe in foes: hp.append(int(foe.get("hp", 0)))
+	enemy_turn_pos = CombatRules.next_living(hp, enemy_turn_pos)
 	if enemy_turn_pos >= foes.size():
 		_end_round()
+		return
+	var current: Dictionary = foes[enemy_turn_pos]
+	if current.has("skip"):
+		_show_msg("%s: %s!" % [current.name, current.skip], "Misses one turn.", "next_enemy")
+		current.erase("skip")
 		return
 	_enemy_act()
 
@@ -850,6 +1544,7 @@ func _summon_foe(ekey: String) -> bool:
 		"name": str(edata.get("name", "Foe")),
 		"hp": starting_hp,
 		"max_hp": starting_hp,
+		"phase_max_hp": starting_hp,
 		"atk": int(edata.get("atk", 4)),
 		"def": int(edata.get("def", 0)),
 		"xp": int(edata.get("xp", 5)),
@@ -861,6 +1556,7 @@ func _summon_foe(ekey: String) -> bool:
 		"big": int(edata.get("big", 0)),
 		"no_run": bool(edata.get("no_run", false)),
 		"weak": 0,
+		"weakness_revealed": false,
 		"sunder_user": -1,
 		"sunder_turns": 0,
 		"flash": 0.0
@@ -875,20 +1571,20 @@ func _summon_foe(ekey: String) -> bool:
 # Return actual HP lost, or -1 for a dodge. Multi-target moves consume one
 # weakening charge per living target, in the same order as ordinary hits.
 func _hurt_member(foe: Dictionary, mid: int, extra: int = 0) -> int:
-	var damage := int(foe.get("atk", 4)) + extra + (randi() % 3)
-	if int(foe.get("weak", 0)) > 0:
-		damage = damage / 2
-		foe["weak"] = int(foe["weak"]) - 1
-	var shell := int(shell_by.get(mid, 0))
-	var shell_active := int(shell_turns_by.get(mid, 0)) > 0
-	if shell_active and shell == 7:
-		damage = maxi(1, damage - 3)
-	damage = maxi(1, damage - (GameState.member_def(mid) / 2))
-	if int(guard_by.get(mid, 0)) == 2 or (shell_active and shell == 8 and randi() % 10 < 3):
-		return -1
-	if int(guard_by.get(mid, 0)) == 1 or sanctuary_turns > 0:
-		damage = (damage + 1) / 2
-	return GameState.damage_member(mid, maxi(1, damage))
+	var hit := CombatRules.enemy_hit(int(foe.get("atk", 4)), extra,
+		GameState.member_def(mid), int(foe.get("weak", 0)), int(shell_by.get(mid, 0)),
+		int(shell_turns_by.get(mid, 0)) > 0, int(guard_by.get(mid, 0)), sanctuary_turns > 0, ultimate_protection if ultimate_protection_rounds>0 else 0.0)
+	foe["weak"] = hit.weak
+	if hit.damage<0:return -1
+	var loss:=GameState.damage_member(mid,hit.damage)
+	if loss > 0 and workshop.rescue(mid):
+		AudioManager.play_battle("rescue")
+	if loss>0 and GameState.member_alive(mid) and counter_by.has(mid):
+		AudioManager.play_battle("counter")
+		var counter := workshop.damage(foe, roundi(loss*float(counter_by[mid])), "neutral", false)
+		foe.hp = maxi(0, int(foe.hp) - KingBat.limit_damage(foe, counter))
+		counter_by.erase(mid)
+	return loss
 
 
 func _enemy_act() -> void:
@@ -899,8 +1595,29 @@ func _enemy_act() -> void:
 		return
 	if str(f.get("key","")) == "kingbat":
 		var phase := b_turn % 4
+		# Keep the warning/Guard pair even if he changes shape mid-cycle.
+		if f.get("vampire", false):
+			if phase == 0:
+				f.lunging = true
+				var target := _pick_enemy_target(f)
+				var loss := _hurt_member(f, target, 1)
+				var healed := mini(3, maxi(0, loss / 2)) if f.hp > 0 else 0
+				f.hp = mini(int(f.max_hp), f.hp + healed)
+				_sync_primary_foe()
+				if loss > 0: hero_flash = 0.25
+				AudioManager.play_battle("enemy_drain" if loss >= 0 else "enemy_dodge")
+				var who := GameState.member_name(target)
+				var detail := who + " dodges!" if loss < 0 else "%d to %s. Drained %d HP." % [loss, who, healed]
+				_show_msg("Vampire Lord: Velvet Bite!", detail, "next_enemy")
+				return
+			if phase == 3:
+				f.cape = true
+				AudioManager.play_battle("enemy_shell_glow")
+				_show_msg("Vampire Lord: Cape Guard!", "Next hit loses up to 3 damage.", "next_enemy")
+				return
 		if phase == 1:
-			_show_msg("King Bat draws a deep breath!", "Sonic Shriek next turn — Guard!", "next_enemy")
+			AudioManager.play_battle("enemy_inhale")
+			_show_msg("King Bat draws a deep breath!", "Sonic Shriek next turn - Guard!", "next_enemy")
 			return
 		if phase == 2:
 			var total := 0
@@ -908,7 +1625,7 @@ func _enemy_act() -> void:
 				if GameState.member_alive(mid):
 					var braced := int(guard_by.get(mid,0)) == 1 or sanctuary_turns > 0
 					total += maxi(0,_hurt_member(f,mid,-2 if braced else 10))
-			AudioManager.play_sfx("hit")
+			AudioManager.play_battle("enemy_sonic_shriek")
 			_show_msg("King Bat unleashes Sonic Shriek!", "%d party damage. Guard muffles the blast." % total, "next_enemy")
 			return
 		if phase == 3:
@@ -916,17 +1633,17 @@ func _enemy_act() -> void:
 			for helper in foes:
 				if str(helper.get("key",""))=="bat" and int(helper.get("hp",0))>0: helpers+=1
 			if helpers<2 and _summon_foe("bat"):
-				AudioManager.play_sfx("move")
+				AudioManager.play_battle("enemy_roost")
 				_show_msg("King Bat calls the roost!", "A Grumpy Bat joins the fight.", "next_enemy")
 				return
 	# Exact SNES main.c:800: Gull Captain (beh 4) whistles for another Sky Gull every 3rd turn when a slot is free!
 	if beh == 4 and (b_turn % 3) == 2 and _summon_foe("gull"):
-		AudioManager.play_sfx("move")
+		AudioManager.play_battle("enemy_whistle")
 		_show_msg("%s whistles!" % fname, "Another gull dives in.", "next_enemy")
 		return
 	# Exact SNES main.c:800: Shade Warden (beh 7) summons a Candle Wisp every 3rd turn when a slot is free!
 	if beh == 7 and (b_turn % 3) == 2 and _summon_foe("wisp"):
-		AudioManager.play_sfx("move")
+		AudioManager.play_battle("enemy_candle_wisp")
 		_show_msg("%s calls a wisp!" % fname, "A Candle Wisp floats in.", "next_enemy")
 		return
 	# Exact SNES main.c:693-711: Drill Foreman (beh 5) 4-turn boss pattern!
@@ -934,7 +1651,7 @@ func _enemy_act() -> void:
 	if beh == 5:
 		var phase := b_turn & 3
 		if phase == 1:
-			AudioManager.play_sfx("move")
+			AudioManager.play_battle("enemy_wind_up")
 			_show_msg("%s winds up!" % fname, "(Guard now!)", "next_enemy")
 			return
 		elif phase == 2:
@@ -949,11 +1666,11 @@ func _enemy_act() -> void:
 					hit_any = true
 			if hit_any:
 				hero_flash = 0.28
-				AudioManager.play_sfx("hit")
+			AudioManager.play_battle("enemy_mega_drill")
 			_show_msg("MEGA DRILL!", "Hits everyone! (%d total)" % total_dmg, "next_enemy")
 			return
 		elif phase == 3 and _summon_foe("drone"):
-			AudioManager.play_sfx("move")
+			AudioManager.play_battle("enemy_deploy_drone")
 			_show_msg("%s deploys a drone!" % fname, "A Frost Drone hovers in.", "next_enemy")
 			return
 		foreman_drill = true
@@ -962,7 +1679,7 @@ func _enemy_act() -> void:
 		for j in range(foes.size()):
 			if j != enemy_turn_pos and int(foes[j].get("hp", 0)) > 0 and int(foes[j].get("hp", 0)) < int(foes[j].get("max_hp", 1)) / 2:
 				foes[j]["hp"] = mini(int(foes[j].get("max_hp", 1)), int(foes[j].get("hp", 0)) + 10)
-				AudioManager.play_sfx("heal")
+				AudioManager.play_battle("enemy_heal_friend")
 				_show_msg("%s heals a friend!" % fname, "%s +10 HP." % str(foes[j].get("name", "Foe")), "next_enemy")
 				return
 
@@ -972,6 +1689,7 @@ func _enemy_act() -> void:
 		return
 	if beh == 6 and randi() % 10 < 3:
 		GameState.member_set_en(target_mid, maxi(0, GameState.member_en(target_mid) - 2))
+		AudioManager.play_battle("enemy_complaint")
 		_show_msg(fname + " files a complaint!", GameState.member_name(target_mid) + " loses 2 EN.", "next_enemy")
 		return
 
@@ -979,18 +1697,19 @@ func _enemy_act() -> void:
 	if beh == 1 and GameState.gold > 0 and (randi() % 10) < 3:
 		var stolen := mini(GameState.gold, 2 + (randi() % 4))
 		GameState.gold -= stolen
-		AudioManager.play_sfx("cancel")
+		AudioManager.play_battle("enemy_snatch")
 		_show_msg("%s snatches gold!" % fname, "It took %d gold!" % stolen, "next_enemy")
 		return
 
 	var dmg := _hurt_member(f, target_mid, 4 if foreman_drill else 0)
 	if dmg < 0:
+		AudioManager.play_battle("enemy_dodge")
 		_show_msg("%s attacks!" % fname, "%s dodges!" % GameState.member_name(target_mid), "next_enemy")
 		return
 	if target_mid == 0:
 		hero_flash = 0.25
-	AudioManager.play_sfx("hit")
 
+	AudioManager.play_battle("enemy_drill" if foreman_drill else ("enemy_drain" if beh in [2, 7] else "enemy_attack"))
 	var suffix := "." if GameState.member_hp(target_mid) > 0 else "! Down!"
 	if (beh == 2 or beh == 7) and dmg > 0:
 		f["hp"] = mini(int(f.get("max_hp", 1)), int(f.get("hp", 0)) + dmg / 2)
@@ -1003,6 +1722,11 @@ func _enemy_after() -> void:
 	if _all_party_down():
 		_lose_battle()
 		return
+	if _reveal_king("next_enemy"): return
+	if _begin_exec_transform():return
+	if _all_foes_dead():
+		_advance_win()
+		return
 	enemy_turn_pos += 1
 	if enemy_turn_pos >= foes.size():
 		_end_round()
@@ -1013,15 +1737,19 @@ func _enemy_after() -> void:
 func _end_round() -> void:
 	b_turn += 1
 	for mid in party_ids:
-		guard_by[mid] = 0
-		if GameState.member_alive(mid) and GameState.member_en(mid) < GameState.member_max_en(mid):
-			GameState.member_set_en(mid, GameState.member_en(mid) + 1)
-		if int(shell_turns_by.get(mid, 0)) > 0:
-			shell_turns_by[mid] = int(shell_turns_by.get(mid, 0)) - 1
+		var tick := CombatRules.round_member(GameState.member_alive(mid), GameState.member_en(mid),
+			GameState.member_max_en(mid), int(shell_turns_by.get(mid, 0)))
+		guard_by[mid] = tick.guard
+		GameState.member_set_en(mid, tick.energy)
+		shell_turns_by[mid] = tick.shell_turns
+	ultimate_protection_rounds=maxi(0,ultimate_protection_rounds-1)
+	if ultimate_protection_rounds==0: ultimate_protection=0.0
 	if sanctuary_turns > 0:
 		sanctuary_turns -= 1
-	turn_pos = 0
-	_start_ally_turn()
+	if is_tidebinder_battle() and tidebinder_pending_swap:
+		tidebinder_pending_swap = false
+		tidebinder_era = 2 if tidebinder_era == 0 else 0
+	_start_round()
 
 
 func _all_foes_dead() -> bool:
@@ -1039,6 +1767,7 @@ func _all_party_down() -> bool:
 
 
 func _lose_battle() -> void:
+	_settle_ultimate_charge(false)
 	AudioManager.play_sfx("cancel")
 	msg1 = "The party is worn out..."
 	msg2 = "Confirm: retry from last save"
@@ -1047,57 +1776,44 @@ func _lose_battle() -> void:
 
 
 func _advance_win() -> void:
-	if win_step == 0:
-		msg1 = "Victory!"
-		msg2 = ""
-		win_step = 1
-		bstate = "win"
-		AudioManager.play_sfx("levelup")
-		_refresh_ui()
-		return
-	if win_step == 1:
-		var total_xp := 0
-		var total_gold := 0
-		drop_item_won = 0
-		drop_gear_won = -1
-		for f in foes:
-			total_xp += int(f.get("xp", 0))
-			total_gold += int(f.get("gold", 0))
-			if (randi() % 100) < int(f.get("drop_pct", 0)):
-				var dg := int(f.get("drop_gear", -1))
-				var di := int(f.get("drop_item", 0))
-				if dg >= 0 and not GameState.gear_owned.has(dg):
-					drop_gear_won = dg
-				elif di > 0:
-					drop_item_won = di
-		GameState.gold = mini(9999, GameState.gold + total_gold)
+	if win_step>=2:return
+	if win_step==0:
+		win_step=1 # Mark before any reward callbacks: exactly one payout/card.
+		_settle_ultimate_charge(true)
+		var total_xp:=0;var total_gold:=0;var rewards:Dictionary={};var living:Array=[];var loot:Array=[]
+		drop_item_won=0;drop_gear_won=-1
+		for foe in foes:
+			total_xp+=int(foe.get("xp",0));total_gold+=int(foe.get("gold",0))
+			if randi()%100<int(foe.get("drop_pct",0)):
+				var gear:=int(foe.get("drop_gear",-1));var item:=int(foe.get("drop_item",0))
+				if gear>=0 and not GameState.gear_owned.has(gear):
+					drop_gear_won=gear
+				elif item>0 and int(GameState.inv.get(item,0))<9:
+					drop_item_won=item
+		if drop_gear_won>=0:
+			GameState.give_gear(drop_gear_won);loot.append("Found "+str(DataStore.get_gear(drop_gear_won).get("name","Gear")))
+		elif drop_item_won>0:
+			GameState.give_item(drop_item_won,1);loot.append("Found "+str(DataStore.get_item(drop_item_won).get("name","Item")))
+		GameState.gold=mini(9999,GameState.gold+total_gold)
 		for mid in party_ids:
-			if GameState.member_alive(mid):
-				GameState.award_xp(mid, total_xp)
-		GameState.revive_party_after_win()
-		msg1 = "Got %d XP and %d gold." % [total_xp, total_gold]
-		msg2 = ""
-		win_step = 2
-		AudioManager.play_sfx("levelup")
+			if not GameState.member_alive(mid):continue
+			living.append(mid)
+			GameState.award_xp(mid,total_xp)
+			if GameState.last_level_rewards.has(mid):rewards[mid]=GameState.last_level_rewards[mid].duplicate(true)
+		GameState.revive_party_after_win() # Deliberately AFTER the living-XP check.
+		if not is_instance_valid(_victory_card):
+			_victory_card=preload("res://scripts/level_victory_card.gd").new();add_child(_victory_card)
+		_victory_card.configure(total_xp,total_gold,rewards,party_ids,living,loot)
+		msg1="Victory!";msg2="Got %d XP and %d gold."%[total_xp,total_gold]
+		bstate="win"
+		AudioManager.play_victory()
 		_refresh_ui()
 		return
-	if win_step == 2:
-		win_step = 3
-		if drop_gear_won >= 0:
-			GameState.give_gear(drop_gear_won)
-			var gd := DataStore.get_gear(drop_gear_won)
-			msg1 = "The foe dropped"
-			msg2 = "%s!" % str(gd.get("name", "Gear"))
-			AudioManager.play_sfx("chest")
-			_refresh_ui()
-			return
-		if drop_item_won > 0 and int(GameState.inv.get(drop_item_won, 0)) < 9:
-			GameState.give_item(drop_item_won, 1)
-			msg1 = "The foe dropped"
-			msg2 = "%s!" % str(DataStore.get_item(drop_item_won).get("name", "Item"))
-			AudioManager.play_sfx("chest")
-			_refresh_ui()
-			return
+	if is_instance_valid(_victory_card):
+		if _victory_card.advance(): return
+		_victory_card.hide()
+	AudioManager.leave_victory()
+	win_step=2
 	# Done -> back to world
 	if enemy_slot == 255:
 		GameState.foe_down = true
@@ -1122,6 +1838,11 @@ func step_confirm() -> void:
 	elif bstate == "target":
 		_confirm_target()
 	elif bstate == "msg":
+		motion = null
+		for foe in foes:
+			if not foe.get("vampire", false): continue
+			foe.erase("swirl")
+			foe.erase("lunging")
 		match b_after:
 			"exec_transform":
 				_summon_foe("the_winter_root" if active_boss_id=="founder" else "frostbyte_ex")
@@ -1131,7 +1852,8 @@ func step_confirm() -> void:
 			"begin_party":
 				_start_round()
 			"menu":
-				_show_menu()
+				bstate = _return_state
+				_refresh_ui()
 			"after_ally":
 				_after_ally()
 			"next_enemy":
@@ -1153,44 +1875,78 @@ func step_confirm() -> void:
 
 
 func _cancel_current() -> void:
-	if bstate == "target":
+	if bstate == "target" or (bstate == "msg" and b_after == "menu"):
+		bstate = _return_state
+	elif bstate == "items" or (bstate == "menu" and menu_layer != 0):
+		_remember_selection()
+		var origin := ITEM_CODE if bstate == "items" else menu_layer
 		bstate = "menu"
-		AudioManager.play_sfx("cancel")
-		_refresh_ui()
-	elif bstate == "items":
-		bstate = "menu"
-		AudioManager.play_sfx("cancel")
-		_refresh_ui()
-	elif bstate == "msg" and b_after == "menu":
-		bstate = "menu"
-		_refresh_ui()
+		_build_menu()
+		menu_sel = menu_list.find(origin)
+	else:
+		return
+	AudioManager.play_sfx("cancel")
+	_refresh_ui()
 
 
 func _process(delta: float) -> void:
 	if not active:
 		return
+	if bstate == "timing":
+		if _focus_paused: return
+		_sync_attack_clock()
+		if not InputPrompts.any_qte_pressed(): attack_timing.release()
+	elif motion != null:
+		_advance_motion(delta)
+	if spring_rain != null and not _focus_paused:
+		advance_visual(spring_rain, delta)
+		if spring_rain.phase >= 1 or SettingsManager.battle_animation == "off":
+			spring_rain = null
 	anim_t += delta
+	if is_tidebinder_battle():
+		var target_blend := 0.0 if tidebinder_era == 0 else 1.0
+		tidebinder_vis_blend = move_toward(tidebinder_vis_blend, target_blend, delta * 4.5)
 	if enemy_flash > 0.0:
 		enemy_flash = maxf(0.0, enemy_flash - delta)
 	if hero_flash > 0.0:
 		hero_flash = maxf(0.0, hero_flash - delta)
 	for f in foes:
+		if f.has("swirl") and not _focus_paused:
+			f.swirl = maxf(0.0, f.swirl - delta)
 		if float(f.get("flash", 0.0)) > 0.0:
 			f["flash"] = maxf(0.0, float(f["flash"]) - delta)
 	queue_redraw()
+
+
+func modern_art() -> bool:
+	return not force_classic and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
+
+
+func _classic_foe_frame(key: String, hit: bool) -> Texture2D:
+	if DataStore.get_map(GameState.map_id).has("spire_floor"):
+		return AssetStore.get_v2_battle_foe_frame(key, hit)
+	return AssetStore.get_prop_sprite(key, int(anim_t * 4.0) % 2)
 
 
 func _draw() -> void:
 	if not active:
 		return
 	# When Modern Pixel v2 BattleStage is active on layer 0, BattleView only renders the crisp UI panel on UILayer!
-	if SettingsManager.art_style == "v2" and AssetStore.has_art_v2:
+	if modern_art():
 		return
 	# Subtle battle arena tint over the live classic field
 	draw_rect(Rect2(0, 0, 384, 126), Color(0.04, 0.08, 0.14, 0.25))
 
 	# Party on the left, facing right.
 	var slots := [Vector2(76, 84), Vector2(124, 88), Vector2(168, 82)]
+	var foe_xs := [248.0, 292.0, 334.0]
+	var foe_ys := [84.0, 70.0, 98.0]
+	var origin := Vector2.ZERO
+	var ends := PackedVector2Array()
+	if motion != null and motion.phase > -1:
+		origin = slots[motion.actor] + Vector2(8, 0)
+		for i in range(3):
+			ends.append(Vector2(foe_xs[i]+10, foe_ys[i]+10) if motion.hostile else slots[i]+Vector2(8,0))
 	for i in range(mini(party_ids.size(), 3)):
 		var mid := party_ids[i]
 		if not GameState.member_alive(mid):
@@ -1199,26 +1955,59 @@ func _draw() -> void:
 		if flash > 0.0 and int(anim_t * 24.0) % 2 == 0:
 			continue
 		var posv: Vector2 = slots[i]
+		if not ends.is_empty(): posv += motion.party_offset(i)
+		if not ends.is_empty() and motion.actor == i:
+			posv += motion.offset(origin, ends[motion.targets[0]])
 		var fi := AssetStore.get_character_frame(GameState.member_role(mid), 3, int(anim_t * 3.0) % 2)
+		if GameState.member_role(mid) == "warlock":
+			fi.tex = AssetStore.warlock_battle_frame(motion.phase if motion != null and motion.actor == i else -1.0)
 		draw_texture_rect(fi["tex"], Rect2(posv.x, posv.y - 16.0, 16.0, 32.0), false)
 	if GameState.dog_shown():
 		var dtex := AssetStore.get_prop_sprite("dog", int(anim_t * 4.0) % 2)
 		draw_texture_rect(dtex, Rect2(52, 90, 16, 16), false)
 
 	# Foe groups on the right.
-	var foe_xs := [248.0, 292.0, 334.0]
-	var foe_ys := [84.0, 70.0, 98.0]
 	for i in range(mini(foes.size(), 3)):
 		var f: Dictionary = foes[i]
 		if int(f.get("hp", 0)) <= 0:
 			continue
 		var is_hit := float(f.get("flash", 0.0)) > 0.0
-		if is_hit and int(anim_t * 24.0) % 2 == 0:
+		var shouting := not ends.is_empty() and motion.spell_id == 6 and i in motion.targets
+		if is_hit and not shouting and int(anim_t * 24.0) % 2 == 0:
 			continue
 		var bob := 2.0 if (int(anim_t * 4.0) % 2 == 1 and not is_hit) else 0.0
 		var fsize := 24.0 if int(f.get("big", 0)) > 0 else 20.0
-		var ftex := AssetStore.get_prop_sprite(str(f.get("key", "mossling")), int(anim_t * 4.0) % 2)
-		draw_texture_rect(ftex, Rect2(foe_xs[i], foe_ys[i] + bob, fsize, fsize), false)
+		if str(f.get("key", "")) == "tidebinder":
+			var ptex := _classic_foe_frame("tidebinder_past", is_hit and tidebinder_era == 0)
+			var ftex2 := _classic_foe_frame("tidebinder_future", is_hit and tidebinder_era == 2)
+			var pa := get_tidebinder_twin_alpha("past")
+			var fa := get_tidebinder_twin_alpha("future")
+			var ppos := Vector2(246.0, 86.0 + (bob if tidebinder_era == 0 else 0.0))
+			var fpos := Vector2(304.0, 72.0 + (bob if tidebinder_era == 2 else 0.0))
+			if shouting:
+				if tidebinder_era == 0: ppos += motion.recoil(i)
+				else: fpos += motion.recoil(i)
+			var pcol := Color(1.0, 0.85, 0.58, pa) if tidebinder_era != 0 else Color(1.0, 1.0, 1.0, pa)
+			var fcol := Color(0.65, 0.88, 1.0, fa) if tidebinder_era != 2 else Color(1.0, 1.0, 1.0, fa)
+			draw_texture_rect(ftex2, Rect2(fpos, Vector2(fsize, fsize)), false, fcol)
+			draw_texture_rect(ptex, Rect2(ppos, Vector2(fsize, fsize)), false, pcol)
+			continue
+		var human := bool(f.get("vampire", false)) and not f.has("reveal")
+		var ftex := KingBat.frame(f, is_hit) if human else _classic_foe_frame(str(f.get("key", "mossling")), is_hit)
+		var posv := Vector2(foe_xs[i], foe_ys[i] + bob)
+		var color := Color.WHITE
+		if not ends.is_empty() and motion.hostile and i in motion.targets and (is_hit or motion.spell_id == 6):
+			posv += motion.recoil(i)
+			if motion.spell_id != 6: color = color.lerp(motion.tint, 0.4)
+		draw_texture_rect(ftex, Rect2(posv, Vector2(fsize, fsize)), false, color)
+		if f.get("swirl", 0.0) > 0:
+			KingBat.draw_swarm(self, posv + Vector2.ONE * fsize * 0.5, fsize, f.swirl)
+	if spring_rain != null:
+		var allies := PackedVector2Array()
+		for slot in slots:
+			allies.append(slot + Vector2(8,0))
+		spring_rain.draw(self, Vector2.ZERO, allies, 1.0)
+	if not ends.is_empty(): motion.draw(self, origin, ends, 1.0)
 
 	# Live animated target arrow over whoever is currently targeted on the Classic stage (foes, bosses, or allies!)
 	var arrow_rect := get_classic_target_arrow_rect()
@@ -1232,8 +2021,18 @@ func _draw() -> void:
 func handle_input() -> bool:
 	if not active:
 		return false
+	if bstate == "timing": return true
+	if _timing_input_blocked:
+		if not InputPrompts.any_qte_pressed() and not Input.is_action_pressed("cancel") and Engine.get_process_frames() > _timing_resolved_frame:
+			_timing_input_blocked = false
+		return true
+	if bstate == "win":
+		if Input.is_action_just_pressed("confirm"): step_confirm()
+		return true
 	if bstate == "menu":
-		if Input.is_action_just_pressed("move_up") and menu_sel >= MENU_COLS:
+		if Input.is_action_just_pressed("cancel"):
+			_cancel_current()
+		elif Input.is_action_just_pressed("move_up") and menu_sel >= MENU_COLS:
 			menu_sel -= MENU_COLS
 			AudioManager.play_sfx("move")
 			_refresh_ui()
@@ -1293,95 +2092,245 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 	var phase3 := b_turn % 3
 	var phase4 := b_turn & 3
 	match beh:
+		31:
+			if phase3 == 2: _pattern_party_hit("enemy_regression", f, "QA: Regression suite!", 0)
+			else: _pattern_hit("enemy_cannot_reproduce", f, "QA: Cannot reproduce!", 3)
+		32:
+			if phase3 == 1: _pattern_party_hit("enemy_update", f, "Mandatory update!", 1)
+			else: _pattern_hit("enemy_downtime", f, "Unscheduled downtime!", 3)
 		8:
 			if phase3 == 0:
 				var mid := _pick_enemy_target(f)
 				f["marked_member"] = mid
+				AudioManager.play_battle("enemy_scan")
 				_show_msg(name + " scans...", GameState.member_name(mid) + " is locked on!", "next_enemy")
 			elif phase3 == 1:
 				var mid := int(f.get("marked_member", -1))
 				if mid not in party_ids or not GameState.member_alive(mid):
 					mid = _pick_enemy_target(f)
 				f.erase("marked_member")
-				_pattern_hit(f, name + ": LASER!", 8, mid)
-			elif not _pattern_summon("drone", name + ": backup!", "A Frost Drone flies in."):
+				_pattern_hit("enemy_laser", f, name + ": LASER!", 8, mid)
+			elif not _pattern_summon("enemy_backup", "drone", name + ": backup!", "A Frost Drone flies in."):
 				return false
 		9:
 			if phase4 == 1 and int(f.hp) < int(f.max_hp):
 				f.hp = mini(int(f.max_hp), int(f.hp) + 30)
-				AudioManager.play_sfx("heal")
+				AudioManager.play_battle("enemy_buy_pass")
 				_show_msg(name + " buys a Pass!", "It heals 30 HP.", "next_enemy")
 			elif phase4 == 2:
+				AudioManager.play_battle("enemy_finale_warning")
 				_show_msg(name + ": FINALE soon!", "(Guard now!)", "next_enemy")
 			elif phase4 == 3:
-				_pattern_party_hit(f, name + ": SEASON FINALE!", 6)
+				_pattern_party_hit("enemy_season_finale", f, name + ": SEASON FINALE!", 6)
 			else:
-				_pattern_hit(f, name + ": Gift Slam!", 2)
+				_pattern_hit("enemy_gift_slam", f, name + ": Gift Slam!", 2)
 		10:
 			if phase3 == 1:
-				_pattern_party_hit(f, name + ": REVIEW TIME!", 0, 3, true)
-			elif phase3 != 2 or not _pattern_summon("manager", name + " calls a manager!", "A Middle Manager joins."):
-				_pattern_hit(f, name + ": Cold Memo!", 2, -1, true)
+				_pattern_party_hit("enemy_review", f, name + ": REVIEW TIME!", 0, 3, true)
+			elif phase3 != 2 or not _pattern_summon("enemy_manager", "manager", name + " calls a manager!", "A Middle Manager joins."):
+				_pattern_hit("enemy_cold_memo", f, name + ": Cold Memo!", 2, -1, true)
 		11:
 			if phase3 == 0:
-				_pattern_hit(f, name + ": Cost Cutting!", 3, -1, false, true)
+				_pattern_hit("enemy_cost_cutting", f, name + ": Cost Cutting!", 3, -1, false, true)
 			elif phase3 == 2:
-				if not _pattern_summon("secbot", name + ": Security!", "A Security Bot rolls in."):
-					_pattern_party_hit(f, name + ": Q3 FREEZE!", 0)
+				if not _pattern_summon("enemy_security", "secbot", name + ": Security!", "A Security Bot rolls in."):
+					_pattern_party_hit("enemy_q3_freeze", f, name + ": Q3 FREEZE!", 0)
 			else:
 				return false
 		12:
 			if phase4 == 1:
+				AudioManager.play_battle("enemy_charge_up")
 				_show_msg(name + " charges up!", "Q4 PROJECTION next! Guard!", "next_enemy")
 			elif phase4 == 2:
-				_pattern_party_hit(f, name + ": Q4 PROJECTION!", 8)
+				_pattern_party_hit("enemy_projection", f, name + ": Q4 PROJECTION!", 8)
 			elif phase4 == 3:
-				_pattern_hit(f, name + ": Layoff Laser!", 4, _weakest_enemy_target(f))
+				_pattern_hit("enemy_layoff_laser", f, name + ": Layoff Laser!", 4, _weakest_enemy_target(f))
 			else:
-				_pattern_hit(f, name + ": Takeover!", 5)
+				_pattern_hit("enemy_takeover", f, name + ": Takeover!", 5)
 		13:
 			if phase4 == 1:
+				AudioManager.play_battle("enemy_paw_ground")
 				_show_msg(name + " paws the ground!", "STAMPEDE next! Guard!", "next_enemy")
 			elif phase4 == 2:
-				_pattern_party_hit(f, name + ": STAMPEDE!", 7)
-			elif phase4 != 3 or not _pattern_summon("thornling", name + " roars!", "A Frost Thornling sprouts."):
-				_pattern_hit(f, name + ": Gore!", 5)
+				_pattern_party_hit("enemy_stampede", f, name + ": STAMPEDE!", 7)
+			elif phase4 != 3 or not _pattern_summon("enemy_roar", "thornling", name + " roars!", "A Frost Thornling sprouts."):
+				_pattern_hit("enemy_gore", f, name + ": Gore!", 5)
 		14:
 			if phase4 == 0 and GameState.gold > 0:
 				var loss := mini(GameState.gold, 5 + randi() % 6)
 				GameState.gold -= loss
+				AudioManager.play_battle("enemy_audit")
 				_show_msg(name + ": AUDIT!", "He takes %d gold as a fee!" % loss, "next_enemy")
 			elif phase4 == 1:
+				AudioManager.play_battle("enemy_raise_anchor")
 				_show_msg("Grudge raises the anchor!", "ANCHOR DROP next! Guard!", "next_enemy")
 			elif phase4 == 2:
-				_pattern_party_hit(f, "Grudge: ANCHOR DROP!", 8)
-			elif phase4 != 3 or not _pattern_summon("deckhand", "Grudge: All hands!", "A Deckhand runs in."):
-				_pattern_hit(f, "Grudge: Tusk Jab!", 6)
+				_pattern_party_hit("enemy_anchor_drop", f, "Grudge: ANCHOR DROP!", 8)
+			elif phase4 != 3 or not _pattern_summon("enemy_all_hands", "deckhand", "Grudge: All hands!", "A Deckhand runs in."):
+				_pattern_hit("enemy_tusk_jab", f, "Grudge: Tusk Jab!", 6)
 		15:
 			if phase4 == 1:
+				AudioManager.play_battle("enemy_frost_breath")
 				_show_msg(name + " breathes in...", "FROST NOVA next! Guard!", "next_enemy")
 			elif phase4 == 2:
-				_pattern_party_hit(f, name + ": FROST NOVA!", 4, 2)
-			elif phase4 != 3 or not _pattern_summon("rimewisp", name + " calls a wisp!", "A Rime Wisp floats in."):
-				_pattern_hit(f, name + ": Chill Touch!", 1, -1, true)
+				_pattern_party_hit("enemy_frost_nova", f, name + ": FROST NOVA!", 4, 2)
+			elif phase4 != 3 or not _pattern_summon("enemy_rime_wisp", "rimewisp", name + " calls a wisp!", "A Rime Wisp floats in."):
+				_pattern_hit("enemy_chill_touch", f, name + ": Chill Touch!", 1, -1, true)
 		16:
 			if phase3 == 0:
-				_pattern_hit(f, name + ": Fine Print!", 4, -1, false, true)
+				_pattern_hit("enemy_fine_print", f, name + ": Fine Print!", 4, -1, false, true)
 			elif phase3 == 1:
-				if not _pattern_summon("deckhand", name + ": You're hired!", "A Deckhand runs in."):
-					_pattern_hit(f, name + ": Golden Pen!", 8)
+				if not _pattern_summon("enemy_hired", "deckhand", name + ": You're hired!", "A Deckhand runs in."):
+					_pattern_hit("enemy_golden_pen", f, name + ": Golden Pen!", 8)
 			else:
-				_pattern_hit(f, "Founder: HOSTILE TAKEOVER!", 6, _weakest_enemy_target(f))
+				_pattern_hit("enemy_hostile_takeover", f, "Founder: HOSTILE TAKEOVER!", 6, _weakest_enemy_target(f))
+		18:
+			if phase3 == 0:
+				var mid := _pick_enemy_target(f)
+				f["marked_member"] = mid
+				AudioManager.play_battle("enemy_flag_audit")
+				_show_msg("UNAUTHORIZED FREE HEALING!", GameState.member_name(mid) + " is flagged for audit!", "next_enemy")
+			elif phase3 == 1:
+				var mid := int(f.get("marked_member", -1))
+				if mid not in party_ids or not GameState.member_alive(mid):
+					mid = _pick_enemy_target(f)
+				f.erase("marked_member")
+				_pattern_hit("enemy_frost_beam", f, name + ": FROST BEAM!", 6, mid)
+			elif not _pattern_summon("enemy_audit_backup", "drone", name + ": AUDIT BACKUP!", "A Frost Drone hovers in."):
+				_pattern_hit("enemy_cooling_pulse", f, name + ": Cooling Pulse!", 3)
+		19:
+			if phase4 == 1:
+				AudioManager.play_battle("enemy_shell_glow")
+				_show_msg("Cinderkeeper's shell glows!", "EMBER QUAKE next! Guard!", "next_enemy")
+			elif phase4 == 2:
+				_pattern_party_hit("enemy_ember_quake", f, "Cinderkeeper: EMBER QUAKE!", 7)
+			elif phase4 != 3 or not _pattern_summon("enemy_wake_wisp", "rimewisp", "Cinderkeeper wakes a wisp!", "A Rime Wisp drifts in."):
+				_pattern_hit("enemy_shell_slam", f, "Cinderkeeper: Shell Slam!", 5)
+		20:
+			if phase3 == 0:
+				_pattern_hit("enemy_todo_attack", f, "Placeholder: Steel Punch!", 3)
+			elif phase3 == 1:
+				_pattern_party_hit("enemy_missing_texture", f, "Placeholder: MISSING TEXTURE!", 2)
+			else:
+				var mimic_nm := str(DataStore.get_enemy(GameState.spire.last_enemy).get("name", "Mossling"))
+				_pattern_hit("enemy_copy", f, "Placeholder copies %s!" % mimic_nm, 4)
+		21:
+			# Clockwork Concierge (F10 Warden): pulls time back to Present after each Past turn while pylons remain
+			if concierge_era == 0 and concierge_pylons > 0:
+				concierge_era = 1
+				_pattern_hit("enemy_rewind", f, "Concierge rewinds to PRESENT!", 2)
+			elif phase3 == 1 and concierge_pylons > 0:
+				AudioManager.play_battle("enemy_pylons")
+				_show_msg("Gear-Pylons hum (%d active)!" % concierge_pylons, "Shift to PAST to smash one!", "next_enemy")
+			elif phase3 == 2:
+				_pattern_party_hit("enemy_grand_chime", f, "Concierge: GRAND CHIME!", 4)
+			else:
+				_pattern_hit("enemy_pendulum", f, "Concierge: Pendulum Swing!", 3)
+		22:
+			# The Overdue Librarian (F15 Mid-Boss): unguarded hits raise Noise (+2); Noise >= 3 grants Noise Shield + Overdue Rage!
+			var unguarded_cnt := 0
+			for mid in party_ids:
+				if GameState.member_alive(mid) and int(guard_by.get(mid, 0)) != 1:
+					unguarded_cnt += 1
+			if librarian_noise >= 3:
+				_pattern_party_hit("enemy_silence", f, "OVERDUE RAGE! SILENCE! (Noise %d/5)" % librarian_noise, 10 + librarian_noise * 4)
+				if unguarded_cnt > 0:
+					librarian_noise = mini(5, librarian_noise + 1)
+			elif phase3 == 0:
+				var tgt := _pick_enemy_target(f)
+				var was_guarded := int(guard_by.get(tgt, 0)) == 1
+				_pattern_hit("enemy_shush", f, "Librarian: SHUSH! (Noise %d/5)" % librarian_noise, librarian_noise * 3, tgt)
+				if not was_guarded:
+					librarian_noise = mini(5, librarian_noise + 2)
+					if librarian_noise >= 2:
+						ailment_by[tgt] = "silenced"
+			elif phase3 == 1:
+				_pattern_party_hit("enemy_whisper", f, "Whispering Ledger! Guard to hush!", librarian_noise * 3)
+				if unguarded_cnt >= 2:
+					librarian_noise = mini(5, librarian_noise + 2)
+			else:
+				var tgt2 := _pick_enemy_target(f)
+				var was_g2 := int(guard_by.get(tgt2, 0)) == 1
+				_pattern_hit("enemy_book_drop", f, "Librarian: Overdue Book Drop!", 3 + librarian_noise * 3, tgt2)
+				if not was_g2:
+					librarian_noise = mini(5, librarian_noise + 2)
+		23:
+			# Tidebinder, the Twin Tide (F20 Warden):
+			# Past Twin & Future Twin take turns becoming solid (100% opaque, targetable) while the other fades
+			# to ~35% ghostly and surges +60% Tide Meter (0 -> 60% SHIFT warning -> 100% SURGE takeover).
+			# Each twin uses distinct moves!
+			tidebinder_frost_shield = maxi(0, tidebinder_frost_shield - 1)
+			var unfaced_tide := 0
+			var unfaced_lbl := ""
+			if tidebinder_era == 0:
+				tidebinder_future_tide = mini(100, tidebinder_future_tide + 60)
+				unfaced_tide = tidebinder_future_tide
+				unfaced_lbl = "Future Twin"
+			else:
+				tidebinder_past_tide = mini(100, tidebinder_past_tide + 60)
+				unfaced_tide = tidebinder_past_tide
+				unfaced_lbl = "Past Twin"
+			tidebinder_pending_swap = false
+			if unfaced_tide >= 100:
+				# Ghostly twin bursts into visibility to unleash Twin Tide Surge, pushing the other twin to 60%!
+				if tidebinder_era == 0:
+					tidebinder_era = 2
+					tidebinder_future_tide = 0
+					tidebinder_past_tide = 60
+				else:
+					tidebinder_era = 0
+					tidebinder_past_tide = 0
+					tidebinder_future_tide = 60
+				tidebinder_last_move = "%s: Twin Tide Surge" % unfaced_lbl
+				f.hp = mini(int(f.max_hp), int(f.hp) + TIDE_SURGE_HEAL)
+				_sync_primary_foe()
+				_pattern_party_hit("enemy_twin_surge", f, "%s: TWIN TIDE SURGE! (+%d HP)" % [unfaced_lbl, TIDE_SURGE_HEAL], 8)
+			elif tidebinder_era == 0:
+				# Past Twin's turn: heavy water slams & debuffs (Soaked + EN drain)
+				var move_idx := tidebinder_past_acts % 2
+				tidebinder_past_acts += 1
+				var heal_amt := 38 if unfaced_tide >= 60 else 20
+				f.hp = mini(int(f.max_hp), int(f.hp) + heal_amt)
+				_sync_primary_foe()
+				var tgt := _pick_enemy_target(f)
+				if tgt >= 0:
+					ailment_by[tgt] = "soaked"
+				var warn := " (%s %d%% - SHIFT!)" % [unfaced_lbl, unfaced_tide] if unfaced_tide >= 60 else ""
+				if move_idx == 0:
+					tidebinder_last_move = "Past Twin: Tidal Slam"
+					_pattern_hit("enemy_tidal_slam", f, "Past Twin: Tidal Slam!%s" % warn, 4, tgt, false, false, " Soaked! +%d HP" % heal_amt)
+				else:
+					tidebinder_last_move = "Past Twin: Eroding Undertow"
+					if tgt >= 0:
+						GameState.member_set_en(tgt, maxi(0, GameState.member_en(tgt) - 2))
+					_pattern_hit("enemy_undertow", f, "Past Twin: Eroding Undertow!%s" % warn, 2, tgt, false, false, " -2 EN & Soaked! +%d HP" % heal_amt)
+			else:
+				# Future Twin's turn: Freezing Spray (party chill) & Glacial Barrier (frost shield)
+				var move_idx := tidebinder_future_acts % 2
+				tidebinder_future_acts += 1
+				var heal_amt := 38 if unfaced_tide >= 60 else 20
+				f.hp = mini(int(f.max_hp), int(f.hp) + heal_amt)
+				_sync_primary_foe()
+				var warn := " (%s %d%% - SHIFT!)" % [unfaced_lbl, unfaced_tide] if unfaced_tide >= 60 else ""
+				if move_idx == 0:
+					tidebinder_last_move = "Future Twin: Freezing Spray"
+					_pattern_party_hit("enemy_freezing_spray", f, "Future Twin: Freezing Spray! (+%d HP)%s" % [heal_amt, warn], 1)
+				else:
+					tidebinder_last_move = "Future Twin: Glacial Barrier"
+					tidebinder_frost_shield = 1
+					var tgt2 := _pick_enemy_target(f)
+					_pattern_hit("enemy_glacial_barrier", f, "Future Twin: Glacial Barrier!%s" % warn, 2, tgt2, false, false, " Ice Shield! +%d HP" % heal_amt)
 		17:
 			if phase4 == 1:
+				AudioManager.play_battle("enemy_seed_glow")
 				_show_msg("The seed glows white!", "ETERNAL WINTER next! Guard!", "next_enemy")
 			elif phase4 == 2:
-				_pattern_party_hit(f, "ETERNAL WINTER!", 8)
+				_pattern_party_hit("enemy_eternal_winter", f, "ETERNAL WINTER!", 8)
 			elif phase4 == 3:
 				f.hp = mini(int(f.max_hp), int(f.hp) + 30)
-				_pattern_hit(f, name + ": Thaw Theft!", 4, -1, false, false, " +30 HP")
+				_pattern_hit("enemy_thaw_theft", f, name + ": Thaw Theft!", 4, -1, false, false, " +30 HP")
 			else:
-				_pattern_hit(f, name + ": Root Lash!", 6, -1, true, false, "", false)
+				_pattern_hit("enemy_root_lash", f, name + ": Root Lash!", 6, -1, true, false, "", false)
 		_:
 			return false
 	return true
@@ -1411,14 +2360,15 @@ func _weakest_enemy_target(f: Dictionary) -> int:
 	return target
 
 
-func _pattern_summon(key: String, title: String, detail: String) -> bool:
+func _pattern_summon(sound: String, key: String, title: String, detail: String) -> bool:
 	if not _summon_foe(key):
 		return false
+	AudioManager.play_battle(sound)
 	_show_msg(title, detail, "next_enemy")
 	return true
 
 
-func _pattern_hit(f: Dictionary, title: String, extra: int, target: int = -1, drain: bool = false, cut_shell: bool = false, suffix: String = "", show_drain: bool = true) -> void:
+func _pattern_hit(sound: String, f: Dictionary, title: String, extra: int, target: int = -1, drain: bool = false, cut_shell: bool = false, suffix: String = "", show_drain: bool = true) -> void:
 	if target < 0:
 		target = _pick_enemy_target(f)
 	var loss := _hurt_member(f, target, extra)
@@ -1436,11 +2386,11 @@ func _pattern_hit(f: Dictionary, title: String, extra: int, target: int = -1, dr
 			detail += " Shell cut!"
 	if loss >= 0:
 		hero_flash = 0.28
-		AudioManager.play_sfx("hit")
+	AudioManager.play_battle(sound if loss >= 0 else "enemy_dodge")
 	_show_msg(title, detail + suffix, "next_enemy")
 
 
-func _pattern_party_hit(f: Dictionary, title: String, extra: int, en_loss: int = 0, review: bool = false) -> void:
+func _pattern_party_hit(sound: String, f: Dictionary, title: String, extra: int, en_loss: int = 0, review: bool = false) -> void:
 	var total := 0
 	for mid in party_ids:
 		if not GameState.member_alive(mid):
@@ -1457,7 +2407,7 @@ func _pattern_party_hit(f: Dictionary, title: String, extra: int, en_loss: int =
 	elif en_loss > 0:
 		detail = "%d dmg, everyone -2 EN." % total
 	hero_flash = 0.28
-	AudioManager.play_sfx("hit")
+	AudioManager.play_battle(sound)
 	_show_msg(title, detail, "next_enemy")
 
 
@@ -1467,15 +2417,178 @@ func _begin_exec_transform() -> bool:
 	if active_boss_id not in ["exec","founder"] or exec_phase_two or foes.is_empty() or _all_party_down(): return false
 	if str(foes[0].key)!=("founder_frost" if active_boss_id=="founder" else "vp_frostbyte") or int(foes[0].hp)>0: return false
 	exec_phase_two=true
+	if active_boss_id == "founder": AudioManager.fade_boss_phase()
+	AudioManager.play_battle("enemy_winter_root" if active_boss_id == "founder" else "enemy_frostbyte_ex")
 	if active_boss_id=="founder": _show_msg("Founder Frost: You can't","cancel a CONTRACT!","exec_transform")
 	else: _show_msg("VP Frostbyte: Fine. Let's", "take this OFFLINE!", "exec_transform")
 	return true
 
 
 func _heal_hp(target: int, amount: int) -> int:
-	# SNES healOne: cap after Spirit Shell +6; caller decides revival eligibility.
-	if int(shell_by.get(target,0))==5 and int(shell_turns_by.get(target,0))>0:
-		amount+=6
+	var eff_amount := amount
+	if actor_mid == GameState.WATERYS_MEMBER and GameState.has_tidebinder_shawl_equipped():
+		eff_amount = int(round(float(amount) * 1.20))
+	if workshop.phase == 2:
+		foes[0].hp = mini(int(foes[0].max_hp),int(foes[0].hp)+eff_amount)
+		_sync_primary_foe()
+		return 0
 	var before := GameState.member_hp(target)
-	GameState.member_set_hp(target,before+amount)
-	return GameState.member_hp(target)-before
+	GameState.member_set_hp(target, CombatRules.healing_hp(before, GameState.member_max_hp(target),
+		eff_amount, int(shell_by.get(target, 0)) == 5 and int(shell_turns_by.get(target, 0)) > 0))
+	return GameState.member_hp(target) - before
+
+func revealed_weakness(fi: int) -> String:
+	if fi < 0 or fi >= foes.size() or not bool(foes[fi].get("weakness_revealed", false)): return ""
+	return CombatRules.element(DataStore.get_enemy(str(foes[fi].get("key", ""))).get("weak_to", "neutral"))
+
+func _reveal_weakness(fi: int) -> String:
+	if fi < 0 or fi >= foes.size() or int(foes[fi].get("hp", 0)) <= 0: return "No target."
+	foes[fi]["weakness_revealed"] = true
+	var element := revealed_weakness(fi)
+	return "No elemental weakness." if element == "neutral" else "Weak to " + element.capitalize() + "."
+
+
+func _record_charge(useful: bool, critical: bool = false, guard: bool = false) -> void:
+	if GameState.god_mode or GameState.debug_epoch != ultimate_ledger.debug_epoch:
+		ultimate_ledger.assisted=true
+	var perfects := 0
+	if attack_timing != null and attack_timing.finished and not _attack_grade.is_empty():
+		perfects=attack_timing.results.count("Perfect")
+	ultimate_ledger.record(actor_mid,"%d:%d"%[b_turn,actor_mid],useful,perfects,critical,guard)
+
+func _settle_ultimate_charge(victory: bool) -> void:
+	# Debug rollback owns the saved state if its epoch changed; never overwrite it.
+	var bank: Dictionary=ultimate_ledger.finish(victory,GameState.debug_epoch,GameState.god_mode)
+	if not GameState.god_mode and GameState.debug_epoch==ultimate_ledger.debug_epoch:
+		GameState.ultimate_charge=bank
+
+func _charge_snapshot() -> Dictionary:
+	var hp: Array=[];var energy: Array=[];var enemies: Array=[]
+	for mid in party_ids:
+		hp.append(GameState.member_hp(mid));energy.append(GameState.member_en(mid))
+	for f in foes:
+		enemies.append([int(f.hp),int(f.get("weak",0)),bool(f.get("weakness_revealed",false)),int(f.get("sunder_turns",0)),int(f.get("sunder_user",-1))])
+	return {"hp":hp,"en":energy,"foes":enemies,"guard":guard_by.duplicate(),"pep":pep_by.duplicate(),"shell":shell_by.duplicate(),"shell_turns":shell_turns_by.duplicate(),"sanctuary":sanctuary_turns,"ward":ultimate_protection_rounds,"ritual":ritual_by.duplicate(),"counter":counter_by.duplicate()}
+
+func _charge_changed(before: Dictionary) -> bool:
+	var after := _charge_snapshot()
+	for i in range(party_ids.size()):
+		if after.hp[i]>before.hp[i] or after.en[i]>before.en[i]: return true
+	for key in ["foes","guard","pep","shell","shell_turns","sanctuary","ward","ritual","counter"]:
+		if before[key]!=after[key]: return true
+	return false
+
+
+func ultimate_role() -> String:
+	return GameState.member_role(actor_mid)
+
+func ultimate_ability() -> Dictionary:
+	return UltimateCharge.data.abilities.get(ultimate_role(), {})
+
+func _execute_ultimate(target: int, timing: float = 1.0) -> bool:
+	var ability := ultimate_ability()
+	if ability.is_empty() or not GameState.member_alive(actor_mid) or not ultimate_ledger.can_spend(actor_mid):
+		_show_msg("Ultimate not ready.","", "menu")
+		return false
+	var targets: Array[int]=[]
+	if str(ability.target)=="foe":
+		if target>=0 and target<foes.size() and int(foes[target].hp)>0: targets.append(target)
+	elif str(ability.target)=="all":
+		for i in range(foes.size()):
+			if int(foes[i].hp)>0: targets.append(i)
+	if str(ability.target)!="party" and targets.is_empty():
+		_show_msg("No target.","Ultimate kept.","menu")
+		return false
+	if not ultimate_ledger.spend(actor_mid): return false
+	if ultimate_role() == "warlock" and ritual_by.erase(actor_mid):
+		# Split the boosted total after applying the existing per-phase boss cap.
+		ability = ability.duplicate()
+		ability.power *= 2
+		ability.strikes = 2
+	if not GameState.god_mode and GameState.debug_epoch==ultimate_ledger.debug_epoch:
+		GameState.ultimate_charge=ultimate_ledger.bank.duplicate()
+	ultimate_last_result={"damage":0,"healed":0,"energy":0,"strikes":[],"weakness":false}
+	var basic: Dictionary=DataStore.get_skill(int(ability.base_skill))
+	var shell := int(shell_by.get(actor_mid,0))
+	var shell_bonus := 4 if int(shell_turns_by.get(actor_mid,0))>0 and ((shell==4 and bool(basic.get("magic",false))) or (shell==6 and not bool(basic.get("magic",false)))) else 0
+	for ti in targets:
+		var foe: Dictionary=foes[ti]
+		var definition: Dictionary=DataStore.get_enemy(str(foe.key))
+		var weak := CombatRules.hits_weakness(ability.element,definition.get("weak_to","neutral"))
+		var phase_max := int(foe.get("phase_max_hp",foe.max_hp)) if bool(foe.get("no_run",false)) else 0
+		var amount := UltimateEffects.damage(int(basic.get("pow",0)),GameState.member_atk(actor_mid),int(foe.def),float(ability.power),timing,weak,shell_bonus,bool(pep_by.get(actor_mid,false)),GameState.debug_damage,int(foe.hp),phase_max,float(UltimateCharge.data.boss_cap),int(foe.get("hp_floor",definition.get("hp_floor",0))))
+		amount = KingBat.limit_damage(foe, workshop.damage(foe, amount, str(ability.element), true))
+		var hits := UltimateEffects.strikes(amount,int(ability.get("strikes",1)))
+		for hit in hits: foe.hp=int(foe.hp)-hit
+		ultimate_last_result.damage+=amount
+		ultimate_last_result.strikes.append(hits)
+		ultimate_last_result.weakness=bool(ultimate_last_result.weakness) or weak
+		if int(foe.hp)>0 and not "weak" in definition.get("status_immunities",[]):
+			foe.weak=maxi(int(foe.get("weak",0)),int(ability.get("weaken_turns",0)))
+		foe.flash=0.25
+	if not targets.is_empty(): pep_by[actor_mid]=false
+	for mid in party_ids:
+		if not GameState.member_alive(mid): continue
+		var old_hp := GameState.member_hp(mid)
+		var old_en := GameState.member_en(mid)
+		var amount_healed := roundi(GameState.member_max_hp(mid)*UltimateEffects.heal_fraction(ability,timing))
+		if workshop.phase == 2: _heal_hp(mid, amount_healed)
+		else: GameState.member_set_hp(mid,old_hp+amount_healed)
+		if mid!=actor_mid:
+			GameState.member_set_en(mid,old_en+roundi(GameState.member_max_en(mid)*float(ability.get("energy_others",0.0))))
+		ultimate_last_result.healed+=GameState.member_hp(mid)-old_hp
+		ultimate_last_result.energy+=GameState.member_en(mid)-old_en
+	ultimate_protection=maxf(ultimate_protection,float(ability.get("protection",0.0)))
+	ultimate_protection_rounds=maxi(ultimate_protection_rounds,int(ability.get("protection_rounds",0)))
+	enemy_flash=0.25
+	var detail := "%d damage / %d HP restored"%[ultimate_last_result.damage,ultimate_last_result.healed]
+	if int(ability.get("strikes",1))>1: detail="%d strikes: %d damage"%[int(ability.strikes),ultimate_last_result.damage]
+	if int(ultimate_last_result.energy)>0: detail="%d damage / +%d party EN"%[ultimate_last_result.damage,ultimate_last_result.energy]
+	if bool(ultimate_last_result.weakness): detail+=" Weak!"
+	AudioManager.play_battle("ultimate_" + ultimate_role())
+	_after_skill_message(str(ability.name),detail)
+	return true
+
+
+func _queue_ultimate(target: int) -> void:
+	if not ultimate_ledger.can_spend(actor_mid):
+		_show_menu()
+		return
+	_queue_skill({"kind":0,"ultimate":true,"qte_buttons":int(UltimateCharge.data.rings)},target)
+
+func _refresh_ultimate_ui() -> void:
+	for i in range(3):
+		var shown := i<party_ids.size()
+		_ultimate_stats[i].visible=shown
+		_ultimate_labels[i].visible=shown;_ultimate_meters[i].visible=shown;_ultimate_pending[i].visible=shown
+		if not shown: continue
+		var mid := party_ids[i]
+		_ultimate_stats[i].configure(mid,mid==actor_mid)
+		var charge := int(ultimate_ledger.bank.get(mid,0))
+		var pending := int(ultimate_ledger.pending.get(mid,0))
+		_ultimate_meters[i].max_value=int(UltimateCharge.data.charge.maximum)
+		_ultimate_pending[i].max_value=int(UltimateCharge.data.charge.maximum)
+		_ultimate_meters[i].value=charge
+		_ultimate_pending[i].value=charge+pending
+		_ultimate_labels[i].text="READY" if ultimate_ledger.can_spend(mid) else ("+%d"%pending if pending>0 else "")
+	_ultimate_caption.visible = bstate == "menu" and menu_layer != 0
+	if _ultimate_caption.visible:
+		_show_detail(menu_list[menu_sel])
+	_remember_selection()
+
+func _show_critical_art() -> void:
+	if not is_instance_valid(_timing_prompt):
+		_timing_prompt=AttackTimingPrompt.new();add_child(_timing_prompt)
+	_timing_prompt.show_critical()
+
+
+func _apply_level_extras(skill: Dictionary, target: int) -> void:
+	if skill.has("ward"):
+		ultimate_protection=maxf(ultimate_protection,float(skill.ward));ultimate_protection_rounds=maxi(1,ultimate_protection_rounds)
+	if skill.has("counter"):counter_by[actor_mid]=float(skill.counter)
+	if skill.has("energy_ratio"):
+		for mid in party_ids:
+			if GameState.member_alive(mid) and (str(skill.get("target",""))=="party" or mid==actor_mid):
+				GameState.member_set_en(mid,GameState.member_en(mid)+roundi(GameState.member_max_en(mid)*float(skill.energy_ratio)))
+	if skill.has("self_heal_ratio"):
+		_heal_hp(actor_mid,roundi(GameState.member_max_hp(actor_mid)*float(skill.self_heal_ratio)))

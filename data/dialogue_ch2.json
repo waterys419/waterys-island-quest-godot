@@ -253,9 +253,17 @@
       {
         "speaker": "System",
         "lines": [
-          "A huge bat hangs over",
-          "the passage, hugging a",
-          "lantern. It won't share."
+          "A huge bat hugs Tuck's lantern.",
+          "A tiny crown hangs upside down",
+          "from one ear."
+        ]
+      },
+      {
+        "speaker": "King Bat",
+        "lines": [
+          "I am King Bat, vampire lord",
+          "of this grotto! And yes, I",
+          "sleep with a night-light."
         ]
       }
     ],
@@ -263,9 +271,26 @@
       {
         "speaker": "System",
         "lines": [
-          "The King Bat flaps away.",
-          "Tuck's lantern lies in",
-          "the chest up north."
+          "The last little bat flaps away.",
+          "The vampire lord straightens",
+          "his cravat and bows."
+        ]
+      },
+      {
+        "speaker": "King Bat",
+        "portrait": "kingbat_lord",
+        "lines": [
+          "Tuck's lantern is in the",
+          "chest up north. I shall",
+          "return to my old ways."
+        ]
+      },
+      {
+        "speaker": "King Bat",
+        "portrait": "kingbat_lord",
+        "lines": [
+          "A glowworm on the dresser.",
+          "Two if it's stormy."
         ]
       }
     ],
@@ -399,9 +424,9 @@
       {
         "speaker": "Sign",
         "lines": [
-          "Present era.",
-          "Place name: placeholder.",
-          "[AUDREY NAMES IT]"
+          "Quiet, please.",
+          "Our vampire lord sleeps",
+          "until the moon clocks in."
         ]
       }
     ],
@@ -878,6 +903,163 @@
           "I have three free Sea Brews",
           "for you. Make room in your",
           "bag and come back!"
+        ]
+      }
+    ],
+    "akhir_before_warden": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "The Shade Warden guards",
+          "the Ember Sanctum on",
+          "the fourth floor."
+        ]
+      },
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Come see me after you",
+          "defeat it. I have a small",
+          "favor to ask."
+        ]
+      }
+    ],
+    "akhir_quest_offer": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "You have a steady heart.",
+          "If you have a quiet minute,",
+          "may I ask a small favor?"
+        ]
+      },
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "A little cold machine drifted",
+          "into the Reflecting Cloister",
+          "below. It blinks at guests."
+        ]
+      },
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "I do not wish it cruelty,",
+          "only that the hall be left",
+          "in peace. Come back after."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "New quest: Defeat the Frost",
+          "Scout in Tortuga Temple (Floor 2)",
+          "and return to Akhir."
+        ]
+      }
+    ],
+    "akhir_quest_active": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "The little cold machine still",
+          "hovers in the Reflecting Cloister",
+          "below. Rest here anytime first."
+        ]
+      }
+    ],
+    "akhir_quest_complete": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Ah... the draft from below",
+          "has grown warm and quiet",
+          "again. Thank you, my friend."
+        ]
+      },
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Take this with you\u2014an old",
+          "temple taper. It will not open",
+          "ordinary doors or melt frost."
+        ]
+      },
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "If you ever find this temple",
+          "closed and cold in another time,",
+          "hold it to the altar."
+        ]
+      },
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "Even a locked room remembers",
+          "its own light."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Got Akhir's Taper!",
+          "(Only works on the",
+          "Locked Tortuga Temple.)"
+        ]
+      }
+    ],
+    "akhir_quest_after": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "The candles burn steady again.",
+          "Keep that little flame safe.",
+          "There is always room here."
+        ]
+      }
+    ],
+    "akhir_quest_after_reliquary": [
+      {
+        "speaker": "Akhir",
+        "lines": [
+          "You look as though you carried",
+          "warmth a very long way.",
+          "I am glad it reached."
+        ]
+      }
+    ],
+    "frost_scout_intro": [
+      {
+        "speaker": "Frost Scout",
+        "lines": [
+          "ALERT. UNAUTHORIZED FREE",
+          "HEALING DETECTED ON PREMISES."
+        ]
+      },
+      {
+        "speaker": "Frost Scout",
+        "lines": [
+          "UNLICENSED CANDLE EMISSIONS.",
+          "INITIATING COOLING AUDIT."
+        ]
+      }
+    ],
+    "frost_scout_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The Frost Scout sputters,",
+          "drops a tiny citation slip,",
+          "and shuts down."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The Reflecting Cloister feels",
+          "peaceful again. Return to",
+          "Akhir on Floor 1!"
         ]
       }
     ]

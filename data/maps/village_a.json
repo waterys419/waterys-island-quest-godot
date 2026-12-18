@@ -56,6 +56,70 @@
         188,
         231
       ]
+    },
+    {
+      "id": "rowan_home_door",
+      "kind": "transition",
+      "rect_tiles": [
+        5,
+        5,
+        3,
+        1
+      ],
+      "target": "rowan_home",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
+    },
+    {
+      "id": "kitchen_door",
+      "kind": "transition",
+      "rect_tiles": [
+        14,
+        5,
+        3,
+        1
+      ],
+      "target": "kitchen",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
+    },
+    {
+      "id": "fenna_shop_door",
+      "kind": "transition",
+      "rect_tiles": [
+        24,
+        5,
+        3,
+        1
+      ],
+      "target": "fenna_shop",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
+    },
+    {
+      "id": "wren_home_door",
+      "kind": "transition",
+      "rect_tiles": [
+        5,
+        22,
+        3,
+        1
+      ],
+      "target": "wren_home",
+      "spawn_px": [
+        120,
+        125
+      ],
+      "threshold": true
     }
   ],
   "npcs": [
@@ -68,16 +132,6 @@
       ],
       "solid": true,
       "interaction": "past:rowan"
-    },
-    {
-      "id": "fenna",
-      "sprite": "fenna",
-      "tile": [
-        22,
-        15
-      ],
-      "solid": true,
-      "interaction": "past:fenna"
     },
     {
       "id": "moss",
@@ -175,43 +229,43 @@
   "doors": [
     {
       "tile": [
+        25,
+        21
+      ],
+      "action": "scene",
+      "scene": "door_cottage"
+    },
+    {
+      "tile": [
         6,
         4
       ],
-      "action": "scene",
-      "scene": "door_rowan"
+      "action": "enter",
+      "target": "rowan_home"
     },
     {
       "tile": [
         15,
         4
       ],
-      "action": "scene",
-      "scene": "door_bram"
+      "action": "enter",
+      "target": "kitchen"
     },
     {
       "tile": [
         25,
         4
       ],
-      "action": "scene",
-      "scene": "door_cottage"
+      "action": "enter",
+      "target": "fenna_shop"
     },
     {
       "tile": [
         6,
         21
       ],
-      "action": "scene",
-      "scene": "door_cottage"
-    },
-    {
-      "tile": [
-        25,
-        21
-      ],
-      "action": "scene",
-      "scene": "door_cottage"
+      "action": "enter",
+      "target": "wren_home"
     }
   ],
   "visual_props": [

@@ -6,6 +6,7 @@ var client: Node
 var started_at: int = int(Time.get_unix_time_from_system())
 var last_map := ""
 var elapsed := 0.0
+var in_menu := false
 
 func _ready() -> void:
 	if not ResourceLoader.exists(ADDON):
@@ -22,8 +23,20 @@ func _process(delta: float) -> void:
 		elapsed = 0.0
 		_update_activity()
 
+func set_in_menu(value: bool) -> void:
+	in_menu = value
+	_update_activity()
+
 func _update_activity() -> void:
+	if client == null:
+		return
 	var map_name: String = str(DataStore.get_map(GameState.map_id).get("name", ""))
+	# The practice fight restarts a throwaway party, which puts GameState back on the start map; while the
+	# Debug Room is open (room or fight) the presence always shows the room.
+	if in_menu:
+		map_name = "Main Menu"
+	elif bool(GameState.get("debug_room_active")):
+		map_name = str(DataStore.get_map("debug_room").get("name", "Debug Room"))
 	if map_name == last_map:
 		return
 	last_map = map_name
