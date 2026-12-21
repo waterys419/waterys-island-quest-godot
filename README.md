@@ -1,3 +1,5 @@
+**This game is a work in progress. Play only if you want to help me with testing and debugging. Otherwise, please wait and don't spoil it for yourself.**
+
 # Waterys Island Quest (WIP)
 
 **Work in progress.** A Godot 4 version of Waterys Island Quest. Art, balance and text are still changing.
