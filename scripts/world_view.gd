@@ -1173,6 +1173,11 @@ func _open_chest(chest: Dictionary) -> void:
 		# Reserve the chest ID as a battle slot. Only victory consumes it.
 		start_battle.emit("mimic", cid, _entity_px(chest), ["mimic"])
 		return
+	# A full bag (9 max) leaves the chest closed, so nothing is lost.
+	if str(chest.get("kind", "item")) == "item" and int(GameState.inv.get(int(chest.get("item_id", 1)), 0)) + int(chest.get("amount", 1)) > 9:
+		AudioManager.play_sfx("cancel")
+		trigger_dynamic.emit("", ["Your bag can't hold more (9 max)."], "")
+		return
 	GameState.chests_open[cid] = true
 	AudioManager.play_sfx("chest")
 	var kind := str(chest.get("kind", "item"))
