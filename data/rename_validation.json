@@ -90,7 +90,7 @@
     {
       "speaker": "Waterys",
       "lines": [
-        "The Mossback Woods.",
+        "The Turtle Town Woods.",
         "He wants to see it."
       ],
       "source": "data/dialogue.json/scenes/q59001_c/0"
@@ -136,7 +136,7 @@
     {
       "speaker": "System",
       "lines": [
-        "Mossback Woods: 1/1",
+        "Turtle Town Woods: 1/1",
         "Sightseeing done!"
       ],
       "source": "data/dialogue.json/scenes/stop_grove_obj/0"
@@ -162,7 +162,7 @@
     {
       "speaker": "Sign",
       "lines": [
-        "Mossback Woods",
+        "Turtle Town Woods",
         "Vines ahead. Bring patience",
         "and your special talent."
       ],
@@ -545,7 +545,7 @@
     {
       "speaker": "Waterys",
       "lines": [
-        "The Mossback Woods.",
+        "The Turtle Town Woods.",
         "He wants to see it."
       ],
       "source": "data/dialogue_ruins.json/scenes/q59001_c/0"
@@ -591,7 +591,7 @@
     {
       "speaker": "System",
       "lines": [
-        "Mossback Woods: 1/1",
+        "Turtle Town Woods: 1/1",
         "Sightseeing done!"
       ],
       "source": "data/dialogue_ruins.json/scenes/stop_grove_obj/0"
@@ -4734,7 +4734,7 @@
     {
       "speaker": "Waterys",
       "lines": [
-        "The Mossback Woods.",
+        "The Turtle Town Woods.",
         "He wants to see it."
       ],
       "source": "assets/dialogue.json/q59001_c/0"
@@ -4860,7 +4860,7 @@
     {
       "speaker": "Sign",
       "lines": [
-        "Waterys Island Square.",
+        "Tortuga Square.",
         "More quest chains:",
         "coming soon!"
       ],
@@ -4932,7 +4932,7 @@
     {
       "speaker": "System",
       "lines": [
-        "Mossback Woods: 1/1",
+        "Turtle Town Woods: 1/1",
         "Sightseeing done!"
       ],
       "source": "assets/dialogue.json/stop_grove_obj/0"
@@ -5487,7 +5487,7 @@
     {
       "speaker": "Sign",
       "lines": [
-        "Mossback Woods",
+        "Turtle Town Woods",
         "Vines ahead. Bring patience",
         "and your special talent."
       ],
@@ -6603,11 +6603,11 @@
     },
     {
       "line1": "Find Coldmountain in",
-      "line2": "Mossback Woods (east exit)."
+      "line2": "Turtle Town Woods (east exit)."
     },
     {
       "line1": "Follow the clue to",
-      "line2": "Shellstone Ruins (east of Mossback Woods)."
+      "line2": "Shellstone Ruins (east of Turtle Town Woods)."
     },
     {
       "line1": "Tell Waterys what",
@@ -6643,7 +6643,7 @@
     },
     {
       "line1": "Find people in Frozen",
-      "line2": "Turtle Town (Future, north-west)."
+      "line2": "Turtle Town (NW Gearhaven)."
     },
     {
       "line1": "Get the Heat Coil in",
@@ -6687,7 +6687,7 @@
     },
     {
       "line1": "Ask about SITE 0 in",
-      "line2": "Turtleberry Hollow (Past)."
+      "line2": "Elderroot's Turtleberry Hollow."
     },
     {
       "line1": "Calm the wild boar in",

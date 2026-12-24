@@ -2,6 +2,8 @@ extends Node
 ## DataStore: loads game data from res://data/*.json plus DeepSeek's exported SNES
 ## res://assets/dialogue.json and res://assets/maps.json when present.
 
+const CombatRules = preload("res://scripts/combat_rules.gd")
+
 var classes: Array = []
 var equipment_slots: Array = []
 var skills: Dictionary = {}
@@ -44,6 +46,12 @@ func reload_all() -> void:
 		skills[int(s["id"])] = s
 	items.clear()
 	for it in gd.get("items", []):
+		# Resolve once for battle, field inventory and shops.
+		it.desc = str(it.desc).format({
+			"amt": int(it.amt), "turns": CombatRules.SHELL_TURNS,
+			"power": CombatRules.SHELL_POWER, "healing": CombatRules.SHELL_HEALING,
+			"block": CombatRules.SHELL_BLOCK, "dodge": CombatRules.SHELL_DODGE_TENTHS * 10,
+		})
 		items[int(it["id"])] = it
 	gear.clear()
 	if FileAccess.file_exists("res://data/gear.json"):
@@ -78,7 +86,7 @@ func reload_all() -> void:
 
 	# Load gameplay map definitions (rows, NPCs, chests, triggers)
 	maps.clear()
-	for map_name in ["town_a", "smithy", "pip_house", "hq", "nell_shop", "forge", "dot_home", "rowan_home", "kitchen", "fenna_shop", "wren_home", "forest_b", "secret_island", "secret_home", "secret_loft"]:
+	for map_name in ["town_a", "smithy", "pip_house", "hq", "nell_shop", "forge", "dot_home", "rowan_home", "kitchen", "fenna_shop", "wren_home", "forest_b", "moonpaw", "secret_island", "secret_home", "secret_loft"]:
 		var m: Dictionary = _load_json("res://data/maps/%s.json" % map_name)
 		if not m.is_empty():
 			if map_name.begins_with("secret_"): m.name = island.place
@@ -164,7 +172,7 @@ func get_asset_map(map_id: String) -> Dictionary:
 
 
 func get_goal(qstate: int) -> Dictionary:
-	var best: Dictionary = {"line1": "Explore Waterys Island.", "line2": ""}
+	var best: Dictionary = {"line1": "Explore Tortuga.", "line2": ""}
 	for g in goals:
 		if int(g.get("qstate", -1)) == qstate:
 			return g

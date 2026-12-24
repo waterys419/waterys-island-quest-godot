@@ -6,11 +6,13 @@ extends Node2D
 
 signal trigger_scenes(scene_ids: Array, action_tag: String)
 signal trigger_dynamic(speaker: String, lines: Array, action_tag: String)
+signal challenge(boss_id: String)
 signal start_battle(enemy_key: String, slot: int, enemy_pos: Vector2, group_keys: Array)
 signal open_start_menu
 signal open_travel_menu
 signal debug_room_action(action: String) # Debug Room: "fight" (dummy) or "leave" (exit portal)
 
+const MOONPAW = preload("res://scripts/moonpaw.gd")
 const ERA_SCENERY = preload("res://scripts/era_scenery.gd")
 
 const GATE_FLAGS := {"hollow_b2":{"G":"RIDDLE","J":"ROOTGATE"},"deep_hollow":{"E":"EXEC","G":"CDOOR"},"snowstorm_tower":{"G":"GATE1"},"tower_2f":{"G":"SW_A","J":"SW_B"},"tower_3f":{"G":"PASSWORD"},"locked_shrine":{"G":"LOCKED_SHRINE_OPEN"}}
@@ -24,9 +26,17 @@ var _geometry_key := 0
 var _geometry_valid := false
 var _pillar_cells: Array[Vector2i] = []
 var _cave_minimap: ImageTexture
+var _map_image: Image
+const DungeonFog = preload("res://scripts/dungeon_fog.gd")
+const WATER := preload("res://scripts/water_tiles.gd")
+var _fog: DungeonFog
 
+const DungeonTerrain = preload("res://scripts/dungeon_terrain.gd")
+var _terrain: DungeonTerrain
 var cave_water: Sprite2D
 var map_data: Dictionary = {}
+var floor_title := preload("res://scripts/floor_title.gd").new()
+var _passage := Rect2i()
 var asset_map: Dictionary = {}
 var asset_tiles: Array = []
 var asset_sheet: String = ""
@@ -45,6 +55,17 @@ var secret = preload("res://scripts/secret_island.gd").new()
 var gear_floor := preload("res://scripts/gearworks_floor.gd").new()
 var spire_room := preload("res://scripts/spire_room.gd").new()
 var lens := preload("res://scripts/horizon_lens.gd").new()
+var moss = preload("res://scripts/mossback.gd").new() # Mossback Woods rhythms (breathing, heartbeat, tremors)
+## Dungeon floor changes fade through black so the map load happens off screen. Off under the headless
+## display (tests stay instant) and with TB_NO_FADE=1; fade_mode 1 forces it on, -1 forces it off.
+const FADE_OUT := 0.15
+const FADE_IN := 0.2
+static var fade_mode := 0
+var _fade_layer: CanvasLayer
+var _fade_rect: ColorRect
+var _fade_phase := 0 # 0 none, 1 darkening, 2 black (load next frame), 3 brightening
+var _fade_t := 0.0
+var _fade_go := Callable()
 var run_cool: float = 0.0
 var _latched_pads: Dictionary = {} # pad_id -> true until hero walks completely clear of the pad rect
 var paused: bool = false
@@ -52,6 +73,12 @@ var paused: bool = false
 var _paused_frame: int = -10
 var in_battle: bool = false
 var king_bat_bowing := false
+var king_exit_time := -1.0
+var king_exit_start := Vector2.ZERO
+var king_exit_action := ""
+var moonpaw_wake_t := -1.0
+var moonpaw_snore_t := 0.0
+var moonpaw_stir_t := 0.0
 var era_render_audit_enabled:=false
 var era_render_audit:Dictionary={}
 const ERA_RENDER=preload("res://scripts/era_render_rules.gd")
@@ -70,7 +97,7 @@ func _ready() -> void:
 
 
 func _use_v2_world() -> bool:
-	return (map_data.get("indoor",false) or map_data.has("spire_floor") or GameState.map_id in ["town_a", "smithy", "pip_house", "forest_b", "ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "locked_shrine_b1", "locked_shrine_b2", "locked_shrine_b3", "locked_shrine_b4", "frozen_coast"]) and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
+	return (map_data.get("indoor",false) or map_data.has("spire_floor") or map_data.has("mossback_floor") or GameState.map_id in ["town_a", "smithy", "pip_house", "forest_b", "ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "locked_shrine_b1", "locked_shrine_b2", "locked_shrine_b3", "locked_shrine_b4", "frozen_coast"]) and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
 
 
 func _use_v2_town() -> bool:
@@ -98,7 +125,15 @@ func _playable_map(mid: String) -> Dictionary:
 
 
 func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
+	_end_fade()
 	king_bat_bowing = false
+	king_exit_time = -1.0
+	king_exit_action = ""
+	moonpaw_wake_t = -1.0
+	moonpaw_snore_t = 0.0
+	moonpaw_stir_t = 0.0
+	if map_data.get("id", "") != new_map_id:
+		floor_title.elapsed = 0.0
 	map_data = _playable_map(new_map_id)
 	if map_data.is_empty():
 		push_error("WorldView: unknown map %s" % new_map_id)
@@ -153,7 +188,7 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 		GameState.py = 95.0
 	# The expanded cave retains its old map ID. Move only invalid old-save
 	# positions to this floor's safe arrival; retain quest/inventory flags.
-	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor")) and not can_stand(GameState.px, GameState.py):
+	if (new_map_id == "ruins_c" or map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("mine_floor") or map_data.has("mossback_floor")) and not can_stand(GameState.px, GameState.py):
 		var safe: Array = map_data["spawn_px"]
 		GameState.px = float(safe[0])
 		GameState.py = float(safe[1])
@@ -163,6 +198,8 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 	if map_data.has("spire_floor"):
 		gear_floor.arrive(self)
 	_latch_overlapping_pads()
+	if map_data.has("mossback_floor"):
+		moss.enter(self)
 	_update_camera()
 	AudioManager.play_music(str(map_data.get("song", "town")))
 	secret.setup(self)
@@ -174,13 +211,24 @@ func load_map(new_map_id: String, spawn_px: Vector2 = Vector2(-1, -1)) -> void:
 func _bind_map_tiles() -> void:
 	## Tiles, geometry, cave water and the SNES asset sheet for map_data (no gameplay side effects).
 	rows = map_data.get("rows", [])
+	var passage: Array = map_data.get("passage", [0,0,0,0])
+	_passage = Rect2i(passage[0], passage[1], passage[2], passage[3])
 	map_w = int(map_data.get("width", 32))
 	map_h = int(map_data.get("height", 28))
 	border_tile = str(map_data.get("border_tile", "T"))
 	invalidate_geometry_cache()
+	_fog = null
+	if map_data.has("cave_floor") or map_data.has("mine_floor") or map_data.has("shrine_floor") or map_data.has("reliquary_floor") or map_data.has("spire_floor") or map_data.has("mossback_floor"):
+		floor_title.bind(map_data)
+		_fog = DungeonFog.new(GameState.map_id, Vector2i(map_w,map_h), 11 if map_data.has("mossback_floor") else DungeonFog.RADIUS)
 	if map_data.has("cave_floor"):
 		_ensure_geometry_cache()
 
+	if is_instance_valid(_terrain):
+		_terrain.free()
+	if map_data.has("cave_floor") or map_data.has("mine_floor") or map_data.has("shrine_floor") or GameState.map_id=="ruins_c":
+		_terrain = DungeonTerrain.new()
+		add_child(_terrain)
 	if is_instance_valid(cave_water):
 		cave_water.free()
 	if (map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("reliquary_floor") or map_data.has("mine_floor")) and "~" in "".join(rows):
@@ -188,7 +236,7 @@ func _bind_map_tiles() -> void:
 		add_child(cave_water)
 		cave_water.configure(rows, map_w, map_h)
 	# Bind exported SNES tile sheet & tile indices from assets/maps.json if present
-	asset_map = {} if map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("reliquary_floor") or map_data.has("mine_floor") or map_data.has("spire_floor") else DataStore.get_asset_map(GameState.map_id)
+	asset_map = {} if GameState.map_id == "ruins_c" or map_data.has("mossback_floor") or map_data.has("cave_floor") or map_data.has("shrine_floor") or map_data.has("reliquary_floor") or map_data.has("mine_floor") or map_data.has("spire_floor") else DataStore.get_asset_map(GameState.map_id)
 	asset_tiles = asset_map.get("tiles", [])
 	asset_sheet = str(asset_map.get("sheet", ""))
 	asset_cols = int(asset_map.get("sheet_columns", 16))
@@ -319,15 +367,22 @@ func _raw_tile_char(tx: int, ty: int) -> String:
 	return row.substr(tx, 1)
 
 
-func _solid_tile(tx: int, ty: int) -> bool:
+func _solid_tile(tx: int, ty: int, walking := false) -> bool:
 	if tx < 0 or ty < 0 or tx >= map_w or ty >= map_h:
 		return true
 	if map_data.has("spire_floor"):
 		return spire_room.is_tile_solid_for_era(_raw_tile_char(tx, ty), Vector2i(tx, ty), Vector2i(feet_tile_x(), feet_tile_y()))
+	if map_data.has("mossback_floor"):
+		return moss.is_solid_at(tx, ty, _tile_char(tx, ty))
+	# Only the marked false wall admits feet. The masonry stays intact.
+	if walking and _passage.has_point(Vector2i(tx,ty)) and _raw_tile_char(tx,ty) == "O":
+		return false
 	return DataStore.is_tile_solid(_tile_char(tx, ty))
 
 
 func _obj_blocks(x: float, y: float) -> bool:
+	if GameState.map_id == MOONPAW.ID:
+		return MOONPAW.blocks(Vector2(x,y))
 	var ix := int(x)
 	var iy := int(y)
 	for npc in map_data.get("npcs", []):
@@ -357,9 +412,9 @@ func can_stand(x: float, y: float) -> bool:
 	var iy := int(y)
 	if ix < 0 or iy < 0 or ix > map_w * 8 - 12 or iy > map_h * 8 - 16:
 		return false
-	if _solid_tile((ix + 4) >> 3, (iy + 10) >> 3) or _solid_tile((ix + 11) >> 3, (iy + 10) >> 3):
+	if _solid_tile((ix + 4) >> 3, (iy + 10) >> 3, true) or _solid_tile((ix + 11) >> 3, (iy + 10) >> 3, true):
 		return false
-	if _solid_tile((ix + 4) >> 3, (iy + 15) >> 3) or _solid_tile((ix + 11) >> 3, (iy + 15) >> 3):
+	if _solid_tile((ix + 4) >> 3, (iy + 15) >> 3, true) or _solid_tile((ix + 11) >> 3, (iy + 15) >> 3, true):
 		return false
 	return not _obj_blocks(x, y)
 
@@ -404,6 +459,73 @@ func _entity_px(ent: Dictionary) -> Vector2:
 	return Vector2(float(t[0]) * 8.0 - 4.0, float(t[1]) * 8.0 - 9.0)
 
 
+static func is_dungeon_floor(id: String) -> bool:
+	var md := DataStore.get_map(id)
+	return id == "ruins_c" or md.has("cave_floor") or md.has("shrine_floor") or md.has("mine_floor") or md.has("mossback_floor")
+
+
+## Fade when either side of a pad is one of the dungeon floors.
+func fades_floor(from_id: String, to_id: String) -> bool:
+	if fade_mode < 0 or (fade_mode == 0 and (DisplayServer.get_name() == "headless" or OS.get_environment("TB_NO_FADE") == "1")):
+		return false
+	return is_dungeon_floor(from_id) or is_dungeon_floor(to_id)
+
+
+func fading() -> bool:
+	return _fade_phase != 0
+
+
+func _start_fade(go: Callable) -> void:
+	if _fade_layer == null:
+		_fade_layer = CanvasLayer.new()
+		_fade_layer.layer = 90
+		_fade_rect = ColorRect.new()
+		_fade_rect.color = Color(0, 0, 0, 0)
+		_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_fade_layer.add_child(_fade_rect)
+		add_child(_fade_layer)
+	_fade_go = go
+	_fade_phase = 1
+	_fade_t = 0.0
+	_fade_rect.color.a = 0.0
+	_fade_layer.visible = true
+	moving = false
+
+
+func _end_fade() -> void:
+	_fade_phase = 0
+	if _fade_layer != null:
+		_fade_layer.visible = false
+
+
+## Runs the fade; true while it holds the field still.
+func _fade_tick(delta: float) -> bool:
+	if _fade_phase == 0:
+		return false
+	# The load frame is long: never let it jump the fade-in.
+	_fade_t += minf(delta, 1.0 / 30.0)
+	if _fade_phase == 1:
+		_fade_rect.color.a = clampf(_fade_t / FADE_OUT, 0.0, 1.0)
+		if _fade_t >= FADE_OUT:
+			_fade_rect.color.a = 1.0
+			_fade_phase = 2
+	elif _fade_phase == 2:
+		# Fully black was drawn last frame: load now, behind it.
+		var go := _fade_go
+		_fade_go = Callable()
+		go.call()
+		_fade_phase = 3
+		_fade_t = 0.0
+		_fade_layer.visible = true
+	else:
+		_fade_rect.color.a = 1.0 - clampf(_fade_t / FADE_IN, 0.0, 1.0)
+		if _fade_t >= FADE_IN:
+			_end_fade()
+	queue_redraw()
+	return true
+
+
 func _near(pos: Vector2, radius: float) -> bool:
 	return absf(GameState.px - pos.x) < radius and absf(GameState.py - pos.y) < radius
 
@@ -422,18 +544,38 @@ func _update_camera() -> void:
 	else:
 		cy = clampf(gear_floor.visual().y + 8.0 - VIEW_H * 0.5, 0.0, world_h - VIEW_H)
 	cam_offset = Vector2(floorf(cx), floorf(cy))
+	if is_instance_valid(_terrain):
+		_terrain.sync(self)
+	if _fog:
+		_fog.visit(Vector2i(feet_tile_x(),feet_tile_y()))
 
 
 func _process(delta: float) -> void:
 	if not visible:
 		return
 	anim_t += delta
+	if _fade_tick(delta):
+		return
 	lens.tick(delta)
 	secret.tick(self,delta)
 	if run_cool > 0.0:
 		run_cool = maxf(0.0, run_cool - delta)
 	if paused or in_battle:
+		if is_instance_valid(_terrain): _terrain.sync(self)
 		_paused_frame = Engine.get_process_frames()
+		moving = false
+		queue_redraw()
+		return
+
+	if _fog != null:
+		floor_title.elapsed += delta
+
+	if map_data.has("mossback_floor") and moss.tick(self, delta):
+		_update_camera()
+		queue_redraw()
+		return
+
+	if GameState.map_id == MOONPAW.ID and MOONPAW.tick(self, delta):
 		moving = false
 		queue_redraw()
 		return
@@ -444,19 +586,17 @@ func _process(delta: float) -> void:
 
 	if map_data.has("spire_floor"):
 		spire_room.tick(delta)
-		if Input.is_action_just_pressed("era_shift") and Engine.get_process_frames() - _paused_frame > 1:
-			spire_room.try_era_shift(self, -1, 1)
-			queue_redraw()
-			return
-		if Input.is_action_just_pressed("era_shift_prev") and Engine.get_process_frames() - _paused_frame > 1:
-			spire_room.try_era_shift(self, -1, -1)
-			queue_redraw()
-			return
-
-	elif Engine.get_process_frames() - _paused_frame > 1 and GameState.flags.has("HORIZON_LENS"):
-		if Input.is_action_just_pressed("era_shift") or Input.is_action_just_pressed("era_shift_prev"):
-			lens.shift(self, 1 if Input.is_action_just_pressed("era_shift") else -1)
-			return
+	if Engine.get_process_frames() - _paused_frame > 1:
+		var direction := int(Input.is_action_just_pressed("era_shift")) - int(Input.is_action_just_pressed("era_shift_prev"))
+		if direction != 0:
+			if map_data.has("spire_floor"):
+				if spire_room.shift_available():
+					spire_room.try_era_shift(self, -1, direction)
+					queue_redraw()
+					return
+			elif not lens.destination(direction).is_empty():
+				lens.shift(self, direction)
+				return
 
 	var vx := Input.get_axis("move_left", "move_right")
 	var vy := Input.get_axis("move_up", "move_down")
@@ -501,6 +641,11 @@ func _process(delta: float) -> void:
 				var dx_i := -1 if vx < 0.0 else 1
 				if spire_room.try_push_block(self, Vector2i(feet_tile_x() + dx_i, feet_tile_y()), Vector2i(dx_i, 0)):
 					_step_x(signf(vx) * step, hold_y)
+			elif map_data.has("mossback_floor") and absf(GameState.px - before_x) < 0.05:
+				if vx < 0.0 and moss.try_lookout_hop(self):
+					queue_redraw()
+					return
+				moss.try_push(self, Vector2i(feet_tile_x() + (-1 if vx < 0.0 else 1), feet_tile_y()), Vector2i(-1 if vx < 0.0 else 1, 0))
 		if hold_y:
 			var before_y := GameState.py
 			_step_y(signf(vy) * step, hold_x)
@@ -511,6 +656,8 @@ func _process(delta: float) -> void:
 				var dy_i := -1 if vy < 0.0 else 1
 				if spire_room.try_push_block(self, Vector2i(feet_tile_x(), feet_tile_y() + dy_i), Vector2i(0, dy_i)):
 					_step_y(signf(vy) * step, hold_x)
+			elif map_data.has("mossback_floor") and absf(GameState.py - before_y) < 0.05:
+				moss.try_push(self, Vector2i(feet_tile_x(), feet_tile_y() + (-1 if vy < 0.0 else 1)), Vector2i(0, -1 if vy < 0.0 else 1))
 		if map_data.has("spire_floor") and moving:
 			var ft := Vector2i(feet_tile_x(), feet_tile_y())
 			if spire_room.is_ice_tile(_raw_tile_char(ft.x, ft.y), ft):
@@ -560,6 +707,13 @@ func check_world_events() -> void:
 			return
 		GameState.flags["FUT_ARRIVED"] = true
 		GameState.save_game()
+	# Final act opener: back in the Present after Founder Frost escaped, the sleeping woods stir once.
+	if GameState.flags.has("FOUNDER") and not GameState.flags.has("MOSS_OPEN") and GameState.map_id in ["ow_present", "town_a"]:
+		trigger_scenes.emit(["moss_tremor"], "moss:open")
+		return
+	if map_data.has("mossback_floor") and not GameState.flags.has("MOSS_INSIDE"):
+		trigger_scenes.emit(["moss_enter"], "moss:inside")
+		return
 	# Frostcopper Mine arrival guard: pitch dark without Tuck's Lantern -> bounce out; first lit entry sets MINE_LIT (SNES main.c:1508-1509)
 	if GameState.map_id == "mine_e" and not _mine_checked:
 		_mine_checked = true
@@ -630,20 +784,27 @@ func check_world_events() -> void:
 			if bool(pad.get("requires_spire_key", false)) and not GameState.spire.has_key(str(pad.get("floor_key_id", GameState.map_id))):
 				trigger_scenes.emit(["spire_key_needed"], "")
 				return
-			if pad.has("guard_slot"):
-				for foe in map_data.get("foes",[]):
-					if int(foe.slot)==int(pad.guard_slot) and not _cave_foe_cleared(foe):
-						_latched_pads.erase(pid)
-						if run_cool > 0: return
-						start_battle.emit(str(foe.enemy),int(foe.slot),_entity_px(foe),foe.group)
-						return
+			var guard := _active_pad_guard(pad)
+			if not guard.is_empty():
+				_latched_pads.erase(pid)
+				if run_cool > 0: return
+				start_battle.emit(str(guard.enemy), int(guard.slot), _entity_px(guard), guard.group)
+				return
 			var target_map := str(pad.get("target", ""))
 			var sp: Array = pad.get("spawn_px", [8, 76])
 			AudioManager.play_sfx("door")
-			load_map(target_map, Vector2(float(sp[0]), float(sp[1])))
-			# Spire rule (DESIGN §1): Rest & saves ONLY on F5, F10, and Base Lobby (no auto-save on puzzle floors!)
-			if not (target_map.begins_with("spire_f") and not target_map.ends_with("_arena")):
-				GameState.save_game()
+			if GameState.moss_test and not target_map.begins_with("mossback_f"):
+				debug_room_action.emit("leave") # The tour ends at the woods' edge: back to the real game.
+				return
+			var go := func() -> void:
+				load_map(target_map, Vector2(float(sp[0]), float(sp[1])))
+				# Spire rule (DESIGN §1): Rest & saves ONLY on F5, F10, and Base Lobby (no auto-save on puzzle floors!)
+				if not (target_map.begins_with("spire_f") and not target_map.ends_with("_arena")):
+					GameState.save_game()
+			if fades_floor(GameState.map_id, target_map):
+				_start_fade(go)
+			else:
+				go.call()
 			return
 		elif pad.has("scene"):
 			trigger_scenes.emit([str(pad["scene"])], str(pad.get("action", "")))
@@ -708,6 +869,7 @@ func _room_variant() -> String:
 	return GameState.map_id + ("_after" if not flag.is_empty() and GameState.flags.has(flag) else "")
 
 func try_interact() -> bool:
+	if MOONPAW.interact(self): return true
 	if gear_floor.remaining > 0:
 		gear_floor.regroup()
 		_update_camera()
@@ -715,6 +877,11 @@ func try_interact() -> bool:
 		trigger_scenes.emit([_room_variant()], "")
 		return true
 	if secret.here(): return secret.interact(self)
+	if secret.near_wreck():
+		secret.say(self,"wreck")
+		return true
+	if map_data.has("mossback_floor") and moss.interact(self):
+		return true
 	if map_data.has("debug_room"):
 		return _debug_room_interact()
 	var hxc := GameState.px + 8.0
@@ -990,7 +1157,11 @@ func try_interact() -> bool:
 	if ptx >= 0 and pty >= 0 and ptx < map_w and pty < map_h:
 		var probe_ch := _tile_char(ptx, pty)
 		var look_sid := DataStore.look_scene_for(probe_ch)
-		if not look_sid.is_empty() and DataStore.is_tile_solid(probe_ch) and not can_stand(GameState.px + step_dx, GameState.py + step_dy):
+		var blocks := DataStore.is_tile_solid(probe_ch)
+		if map_data.has("mossback_floor"):
+			look_sid = moss.look_scene(map_data, ptx, pty, probe_ch)
+			blocks = moss.is_solid_at(ptx, pty, probe_ch)
+		if not look_sid.is_empty() and blocks and not can_stand(GameState.px + step_dx, GameState.py + step_dy):
 			trigger_scenes.emit([look_sid], "")
 			return true
 	return false
@@ -998,11 +1169,17 @@ func try_interact() -> bool:
 
 func _open_chest(chest: Dictionary) -> void:
 	var cid := int(chest.get("id", 0))
+	if chest.get("kind") == "mimic":
+		# Reserve the chest ID as a battle slot. Only victory consumes it.
+		start_battle.emit("mimic", cid, _entity_px(chest), ["mimic"])
+		return
 	GameState.chests_open[cid] = true
 	AudioManager.play_sfx("chest")
 	var kind := str(chest.get("kind", "item"))
 	var lines: Array = ["You found:"]
-	if kind == "item":
+	if kind == "joke":
+		lines = chest.lines
+	elif kind == "item":
 		var iid := int(chest.get("item_id", 1))
 		var amt := int(chest.get("amount", 1))
 		GameState.give_item(iid, amt)
@@ -1029,6 +1206,15 @@ func _open_chest(chest: Dictionary) -> void:
 		lines.append(str(chest.get("label", "Key Item")))
 	GameState.save_game()
 	trigger_dynamic.emit("", lines, "")
+
+
+# Ladder labels and walk-on battles must agree, including on a reloaded save.
+func _active_pad_guard(pad: Dictionary) -> Dictionary:
+	if pad.has("guard_slot"):
+		for foe in map_data.get("foes", []):
+			if int(foe.slot) == int(pad.guard_slot) and not _cave_foe_cleared(foe):
+				return foe
+	return {}
 
 
 func _cave_foe_cleared(foe: Dictionary) -> bool:
@@ -1154,7 +1340,30 @@ func _wing_tile_idx(tx: int, ty: int) -> int:
 		return grass_f[posmod(tx * 3 + ty * 11, grass_f.size())]
 
 
+func begin_king_exit(action: String) -> bool:
+	king_bat_bowing = false
+	for boss in map_data.get("bosses",[]):
+		if boss.get("id") != "kingbat": continue
+		king_exit_start = _entity_px(boss)+BattleView.KingBat.BOW_OFFSET-cam_offset-Vector2(0,14)
+		king_exit_time = 0
+		king_exit_action = action
+		paused = true
+		queue_redraw()
+		return true
+	return false
+
+
+func _draw_king_exit() -> void:
+	if king_exit_time<0: return
+	draw_set_transform(Vector2.ZERO,0,Vector2(2,2))
+	BattleView.KingBat.draw_exit(self,king_exit_start,king_exit_time)
+	draw_set_transform(Vector2.ZERO)
+
+
 func _draw() -> void:
+	if GameState.map_id == MOONPAW.ID:
+		MOONPAW.draw(self)
+		return
 	if secret.here():
 		secret.draw(self)
 		lens.draw(self)
@@ -1165,12 +1374,14 @@ func _draw() -> void:
 	if map_data.has("debug_room"):
 		preload("res://scripts/debug_room_draw.gd").draw_world(self)
 		return
-	if _use_v2_world():
+	if _use_v2_world() or secret.phase=="land":
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		if map_data.has("spire_floor"):
 			load("res://scripts/spire_draw.gd").draw_world(self)
 		elif map_data.has("mine_floor"):
 			preload("res://scripts/mine_expansion.gd").draw(self)
+		elif map_data.has("mossback_floor"):
+			preload("res://scripts/mossback_draw.gd").draw_world(self)
 		elif GameState.map_id in ["ow_present", "ow_future", "ow_past"]:
 			_draw_overworld_v2()
 		elif GameState.map_id in ["hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "frozen_coast"]:
@@ -1195,12 +1406,15 @@ func _draw() -> void:
 			_draw_dungeon_v2()
 		else:
 			_draw_town_a_v2()
+		_draw_king_exit()
 		lens.draw(self)
 		return
 	# Classic SNES mode renders at exact 2x integer pixel scale on the 768x432 base viewport
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2(2.0, 2.0))
 	_draw_classic()
+	_draw_king_exit()
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	MOONPAW.trail(self)
 	lens.draw(self)
 
 
@@ -1628,6 +1842,8 @@ func _draw_forest_b_v2() -> void:
 			var xtex := AssetStore.get_v2_stone_x_pad_tex()
 			draw_texture_rect(xtex, Rect2(center - Vector2(24.0, 24.0), Vector2(48.0, 48.0)), false)
 
+	MOONPAW.trail(self)
+
 	# 5. Depth-sorted world objects at EXACT 1:1 sizes
 	var drawables: Array = []
 
@@ -1655,7 +1871,7 @@ func _draw_forest_b_v2() -> void:
 			var fp := Vector2(float(tx) * 16.0 + ox + float(posmod(tx * 13, 9) - 4), 2.1 * 16.0 + oy + float(posmod(tx * 7, 7) - 3))
 			drawables.append({"y": fp.y, "pos": fp - t_top["anc"], "size": t_top["sz"], "tex": t_top["tex"], "shadow": Rect2(fp.x - 16.0, fp.y - 10.0, t_top["sz"].x * 0.85, 26.0)})
 		var t_bot: Dictionary = grove_trees[posmod(tx * 7 + 2, 2)] # deeper oak/tall on south edge
-		if t_bot["tex"] != null:
+		if tx != 13 and t_bot["tex"] != null:
 			var by_tile := 26.8 if (tx >= 8 and tx <= 22) else 25.0
 			var fp := Vector2(float(tx) * 16.0 + ox + float(posmod(tx * 11, 9) - 4), by_tile * 16.0 + oy + float(posmod(tx * 5, 7) - 3))
 			drawables.append({"y": fp.y, "pos": fp - t_bot["anc"], "size": t_bot["sz"], "tex": t_bot["tex"], "shadow": Rect2(fp.x - 16.0, fp.y - 10.0, t_bot["sz"].x * 0.85, 26.0)})
@@ -1837,7 +2053,7 @@ func _draw_forest_b_v2() -> void:
 func _is_ruins_visual_sand(tx: int, ty: int) -> bool:
 	## Organic irregular visual sand mask over Shellstone Ruins's stone courtyard (breaks up the strict rectangle
 	## & removes the vertical west-entrance sand strip so the entrance stays clean weathered stone; zero collision change!).
-	if tx <= 2 or ty < 1 or tx >= map_w - 1 or ty >= 24:
+	if tx <= 2 or ty < 1 or tx >= map_w - 1 or ty >= map_h or _tile_char(tx, ty) == "O":
 		return false
 	# Taper the west edge of the courtyard sand organically on rows 10..11 (no vertical wall strip!)
 	if tx == 3:
@@ -1864,44 +2080,26 @@ func _is_ruins_visual_sand(tx: int, ty: int) -> bool:
 	return str(rows[ty]).substr(tx, 1) == "s"
 
 
-func _draw_ruins_c_v2() -> void:
-	const S := 2.0 # 1 logical SNES px -> 2 viewport px (768x432)
-	var ox := -cam_offset.x * S
-	var oy := -cam_offset.y * S
-	var high_fx := SettingsManager.high_quality()
-	var shadow_tex := AssetStore.get_soft_shadow_texture()
-
-	# 1. Weathered limestone courtyard floor (32x32 variants) + chipped masonry outer borders & 16:9 side wings
-	for gy in range(-1, 15):
-		for gx in range(0, 24):
-			var vidx := posmod(gx * 5 + gy * 7 + (gx ^ gy), 3)
-			var ftex := AssetStore.get_v2_ruins_tile_variant("floor", vidx)
-			if ftex != null:
-				draw_texture_rect(ftex, Rect2(float(gx * 32), float(gy * 32) + oy, 32.0, 32.0), false)
-
-	# Chipped masonry stone walls along outer ruin perimeter & 16:9 wings (keeping west entry rows 8..13 open!)
-	var min_tx := int(floorf(cam_offset.x / 8.0)) - 2
-	var max_tx := int(ceilf((cam_offset.x + VIEW_W) / 8.0)) + 2
-	for ty in range(0, map_h, 2):
-		for tx in range(min_tx, max_tx, 2):
-			var is_west_entry := (tx <= 0 and ty >= 8 and ty <= 13)
-			var is_wall := false
-			if is_west_entry:
-				is_wall = false
-			elif tx < 0 or tx >= map_w - 1 or ty <= 0 or ty >= 24:
-				is_wall = true
-			if is_wall:
-				var wv := posmod(tx * 3 + ty * 11, 3)
-				var wtex := AssetStore.get_v2_ruins_tile_variant("wall", wv)
-				if wtex != null:
-					draw_texture_rect(wtex, Rect2(float(tx) * 16.0 + ox, float(ty) * 16.0 + oy, 32.0, 32.0), false)
-
-	# 2. West entrance corridor (rows 8..13) stays clean weathered limestone flagstones matching the courtyard
-	#    (no harsh orange cobbled strip; masonry walls above/below + west trailhead signpost clearly frame the exit!)
+func _ruins_terrain(canvas: Node2D, area: Rect2i) -> void:
+	# Sample each quarter of the 32 px masonry atlas separately so even
+	# one-tile jambs and the open west road match the collision grid.
+	var min_ty := area.position.y
+	var max_ty := area.end.y
+	for ty in range(min_ty, max_ty):
+		for tx in range(area.position.x, area.end.x):
+			var wall := _tile_char(tx, ty) == "O"
+			var gx := floori(tx / 2.0)
+			var gy := floori(ty / 2.0)
+			var variant := posmod(gx * 5 + gy * 7 + (gx ^ gy), 3)
+			var tex := AssetStore.get_v2_ruins_tile_variant("wall" if wall else "floor", variant)
+			if tex != null:
+				var dest := Rect2(tx * 16, ty * 16, 16, 16)
+				var src := Rect2(posmod(tx, 2) * 16, posmod(ty, 2) * 16, 16, 16)
+				canvas.draw_texture_rect_region(tex, dest, src)
 
 	# 3. Irregular wind-blown golden sand drifts with soft feathered edges over weathered limestone!
-	for ty in range(1, 24):
-		for tx in range(1, map_w - 1):
+	for ty in range(min_ty, max_ty):
+		for tx in range(maxi(1,area.position.x), mini(map_w-1,area.end.x)):
 			if not _is_ruins_visual_sand(tx, ty):
 				continue
 			var mask := 0
@@ -1912,7 +2110,15 @@ func _draw_ruins_c_v2() -> void:
 			var sv := posmod((tx / 2) * 5 + (ty / 2) * 7, 3)
 			var stex := AssetStore.get_v2_ruins_sand_edge_tile(mask, sv, tx % 2, ty % 2)
 			if stex != null:
-				draw_texture_rect(stex, Rect2(float(tx) * 16.0 + ox, float(ty) * 16.0 + oy, 16.0, 16.0), false)
+				canvas.draw_texture_rect(stex, Rect2(float(tx) * 16.0, float(ty) * 16.0, 16.0, 16.0), false)
+
+
+func _draw_ruins_c_v2() -> void:
+	const S := 2.0 # 1 logical SNES px -> 2 viewport px (768x432)
+	var ox := -cam_offset.x * S
+	var oy := -cam_offset.y * S
+	var high_fx := SettingsManager.high_quality()
+	var shadow_tex := AssetStore.get_soft_shadow_texture()
 
 	_draw_prologue_paths(Vector2(ox, oy))
 	_draw_prologue_exits(Vector2(ox, oy))
@@ -1925,11 +2131,16 @@ func _draw_ruins_c_v2() -> void:
 			draw_texture_rect(rub_tex, Rect2(srf - Vector2(20.0, 28.0), Vector2(40.0, 32.0)), false, Color(1.0, 0.96, 0.90, 0.92))
 
 	# 4. In-world landmark & west exit signpost (no flat rectangles!)
-	# Carved stone X landmark positioned cleanly clear of pillar [4, 2] & west signpost
-	var xtex := AssetStore.get_v2_stone_x_pad_tex()
-	if xtex != null:
-		var xcenter := Vector2(2.3 * 16.0 + ox, 4.6 * 16.0 + oy)
-		draw_texture_rect(xtex, Rect2(xcenter - Vector2(24.0, 24.0), Vector2(48.0, 48.0)), false)
+	for pad in map_data.pads:
+		if pad.id not in ["ruins_overworld_pad", "ruins_return"]:
+			continue
+		var center := _pad_rect_px(pad).get_center() * S + Vector2(ox, oy)
+		var shortcut: bool = pad.id == "ruins_return"
+		var tex := AssetStore.get_v2_ladder_tex() if shortcut else AssetStore.get_v2_stone_x_pad_tex()
+		if tex != null:
+			draw_texture_rect(tex, Rect2(center - Vector2(24,24), Vector2(48,48)), false)
+		if shortcut:
+			draw_string(ThemeDB.fallback_font, center + Vector2(-40,38), "Entrance", HORIZONTAL_ALIGNMENT_CENTER, 80, 13)
 
 	# 5. Depth-sorted 1:1 Ruins props, NPCs, foes, and party (with soft directional cast shadows!)
 	var drawables: Array = []
@@ -1943,12 +2154,9 @@ func _draw_ruins_c_v2() -> void:
 	# Source weathered stone pillars at every 'P' tile in ruins_c.json (exact 1:1 48x80, anchor [24, 76])
 	var pil_tex := AssetStore.get_v2_tex("ruins/pillar.png")
 	if pil_tex != null:
-		for ty in range(map_h):
-			var rstr := str(rows[ty])
-			for tx in range(mini(map_w, rstr.length())):
-				if rstr.substr(tx, 1) == "P":
-					var pf := Vector2((float(tx) + 0.5) * 16.0 + ox, (float(ty) + 0.9) * 16.0 + oy)
-					drawables.append({"y": pf.y, "pos": pf - Vector2(24.0, 76.0), "size": Vector2(48.0, 80.0), "tex": pil_tex, "shadow": Rect2(pf.x - 10.0, pf.y - 7.0, 46.0, 18.0)})
+		for cell in _pillar_cells:
+			var pf := Vector2((cell.x + 0.5) * 16.0 + ox, (cell.y + 0.9) * 16.0 + oy)
+			drawables.append({"y": pf.y, "pos": pf - Vector2(24.0, 76.0), "size": Vector2(48.0, 80.0), "tex": pil_tex, "shadow": Rect2(pf.x - 10.0, pf.y - 7.0, 46.0, 18.0)})
 
 	# Decorative Ruins architecture (south arch clear of Sand Crab, broken walls, rubble, glowing altar brazier — zero collision!)
 	var arch_tex := AssetStore.get_v2_tex("ruins/arch.png")
@@ -2066,8 +2274,6 @@ func _draw_coast_g_v2() -> void:
 	var oy := -cam_offset.y * S
 	var high_fx := SettingsManager.high_quality()
 	var shadow_tex := AssetStore.get_soft_shadow_texture()
-	var water_f := int(anim_t * 3.5) % 4
-	var water_tex := AssetStore.get_v2_coast_water_frame(water_f)
 
 	# 1. Golden beach sand across the full 768x432 frame (exact 1:1 32x32 Besty sand-variants.png!)
 	for gy in range(-1, 15):
@@ -2082,6 +2288,7 @@ func _draw_coast_g_v2() -> void:
 	# 2. Sparkling turquoise ocean along the sinuous eastern shoreline + 16:9 east ocean wing + gentle foam edge!
 	var min_tx := int(floorf(cam_offset.x / 8.0)) - 2
 	var max_tx := int(ceilf((cam_offset.x + VIEW_W) / 8.0)) + 2
+	var sea: PackedVector2Array = []
 	for ty in range(0, map_h):
 		for tx in range(min_tx, max_tx):
 			var is_sea := false
@@ -2093,17 +2300,17 @@ func _draw_coast_g_v2() -> void:
 				continue
 			var wx := float(tx) * 16.0 + ox
 			var wy := float(ty) * 16.0 + oy
-			if water_tex != null:
-				var src_x := float(posmod(tx, 2) * 16)
-				var src_y := float(posmod(ty, 2) * 16)
-				draw_texture_rect_region(water_tex, Rect2(wx, wy, 16.0, 16.0), Rect2(src_x, src_y, 16.0, 16.0))
-			else:
-				draw_rect(Rect2(wx, wy, 16.0, 16.0), Color("#1f8cc7"))
-			# Animated white sea-foam where ocean laps onto sandy shore
-			if tx > 0 and tx < map_w and str(rows[ty]).substr(tx - 1, 1) != "~":
-				var foam_shift := 2.0 * sin(anim_t * 2.8 + float(ty) * 0.55)
-				draw_rect(Rect2(wx - 3.0 + foam_shift, wy, 5.0, 16.0), Color(0.92, 0.98, 1.0, 0.72))
-				draw_rect(Rect2(wx + 2.0 + foam_shift, wy, 3.0, 16.0), Color(0.62, 0.90, 0.98, 0.45))
+			WATER.draw_base(self, "coast", Rect2(wx, wy, 16.0, 16.0), Vector2(tx, ty) * 16.0, anim_t)
+			sea.append(Vector2(tx, ty) * 16.0)
+	for at: Vector2 in sea:
+		WATER.draw_crests(self, "coast", Rect2(at + Vector2(ox, oy), Vector2(16, 16)), at, anim_t)
+	# Foam last, over the neighbouring water.
+	for ty in range(1, map_h - 1):
+		for tx in range(maxi(1, min_tx), mini(map_w - 1, max_tx)):
+			if str(rows[ty])[tx] != "~": continue
+			var land := [str(rows[ty - 1])[tx] != "~" and ty > 1, false, str(rows[ty + 1])[tx] != "~" and ty < map_h - 2, str(rows[ty])[tx - 1] != "~"]
+			if true in land:
+				WATER.foam(self, Vector2(tx, ty) * 16.0 + Vector2(ox, oy), Vector2(tx, ty) * 16.0, land, anim_t)
 
 	# 3. Cozy seaside picnic blanket + wicker basket + chips right beside Gamersnacks!
 	var picnic_tex := AssetStore.get_v2_coast_picnic_tex()
@@ -2223,16 +2430,26 @@ func _draw_coast_g_v2() -> void:
 			drawables.append({"y": ffoot.y, "pos": ffoot - Vector2(fsz.x * 0.5, fsz.y - 4.0 + bob), "size": fsz, "tex": ftex, "shadow": Rect2(ffoot.x - 10.0, ffoot.y - 5.0, 32.0, 11.0)})
 
 	last_portal_screen_pos = Vector2.ZERO
-	_append_party_v2(drawables, ox, oy, false)
+	if secret.wreck_visible():
+		var seat:Vector2 = secret.WRECK + Vector2(ox,oy)
+		var wreck:Texture2D = preload("res://assets/art_v2/secret/broken.png")
+		drawables.append({"y":seat.y+14,"pos":seat-Vector2(49,24),"size":wreck.get_size(),"tex":wreck})
+		drawables.append({"y":seat.y+15,"pos":seat+Vector2(-37,-3),"size":secret.REEF.get_size(),"tex":secret.REEF})
+	if secret.phase!="land":
+		_append_party_v2(drawables, ox, oy, false)
 	drawables.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["y"]) < float(b["y"]))
 	for d in drawables:
 		if high_fx and d.has("shadow") and shadow_tex != null:
 			draw_texture_rect(shadow_tex, d["shadow"], false)
 		draw_texture_rect(d["tex"], Rect2(d["pos"], d["size"]), false)
+	if secret.phase=="land":
+		secret.draw_landing(self)
 
 
 func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, high_fx: bool) -> void:
 	const S := 2.0
+	# Keep a generous margin for tall sprites, shadows and crystal glows.
+	const VISIBLE_FEET := Rect2(-128,-128,1024,688)
 	var is_spire_sign := map_data.has("spire_floor")
 	var sign_path := "house/tea-sign.png" if GameState.map_id == "tea_house" else "ruins/signpost.png"
 	if is_spire_sign:
@@ -2247,6 +2464,7 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 	for sign_obj in map_data.get("signs", []):
 		var sp := Vector2(float(sign_obj["px"][0]), float(sign_obj["px"][1])) * S + Vector2(ox, oy) if sign_obj.has("px") else Vector2(float(sign_obj["tile"][0]) * 16.0 + ox, float(sign_obj["tile"][1]) * 16.0 + oy)
 		var foot := sp + Vector2(16.0, 28.0)
+		if not VISIBLE_FEET.has_point(foot): continue
 		var stex := sign_tex if sign_tex != null else AssetStore.get_prop_sprite("sign", 0)
 		if is_spire_sign and sign_tex != null:
 			drawables.append({"y": foot.y, "pos": foot - Vector2(20.0, 39.0), "size": Vector2(40.0, 42.0), "tex": stex, "shadow": Rect2(foot.x - 8.0, foot.y - 4.0, 32.0, 12.0)})
@@ -2259,6 +2477,7 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 		var cid := int(chest.get("id", 0))
 		var cp := _entity_px(chest) * S + Vector2(ox, oy)
 		var foot := cp + Vector2(16.0, 28.0)
+		if not VISIBLE_FEET.has_point(foot): continue
 		var ctex: Texture2D = (ch_open if GameState.chests_open.has(cid) else ch_closed)
 		if ctex == null:
 			ctex = AssetStore.get_prop_sprite("chest_open" if GameState.chests_open.has(cid) else "chest_closed", 0)
@@ -2267,6 +2486,7 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 	for npc in map_data.get("npcs", []):
 		var np := _entity_px(npc) * S + Vector2(ox, oy)
 		var foot := np + Vector2(16.0, 30.0)
+		if not VISIBLE_FEET.has_point(foot): continue
 		var role := str(npc.get("sprite", "akhir"))
 		if role == "crystal":
 			var ctex := AssetStore.get_v2_save_crystal_tex(int(anim_t * 3.0) % 2)
@@ -2307,10 +2527,11 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 					"size": Vector2(64,64), "tex": BattleView.KingBat.FIELD})
 				continue
 			var bflag := str(boss.get("flag", ""))
-			if not bflag.is_empty() and GameState.flags.has(bflag):
+			if (not bflag.is_empty() and GameState.flags.has(bflag)) or boss.get("unseen", false):
 				continue
 			var bp := _entity_px(boss) * S + Vector2(ox, oy)
 			var bfoot := bp + Vector2(16.0, 30.0)
+			if not VISIBLE_FEET.has_point(bfoot): continue
 			var bekey := str(boss.get("enemy", "kingbat"))
 			var bdraw := _field_foe_drawable(bekey, bfoot, 0, _boss_faces_right(boss))
 			if not bdraw.is_empty():
@@ -2327,10 +2548,11 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 			var slot := int(foe.get("slot", 0))
 			if _cave_foe_cleared(foe):
 				continue
-			if run_cool > 0.0 and int(anim_t * 16.0) % 2 == 0:
+			if run_cool > 0.0 and not foe.has("guard_flag") and int(anim_t * 16.0) % 2 == 0:
 				continue
 			var fp := _foe_patrol_pos(foe) * S + Vector2(ox, oy)
 			var ffoot := fp + Vector2(16.0, 28.0)
+			if not VISIBLE_FEET.has_point(ffoot): continue
 			var ekey := str(foe.get("enemy", "bat"))
 			var fdraw := _field_foe_drawable(ekey, ffoot, slot, _foe_faces_right(foe))
 			if not fdraw.is_empty():
@@ -2344,84 +2566,49 @@ func _append_common_dungeon_entities_v2(drawables: Array, ox: float, oy: float, 
 			drawables.append({"y": ffoot.y, "pos": ffoot - Vector2(fsz.x * 0.5, fsz.y - 4.0 + bob), "size": fsz, "tex": ftex, "shadow": Rect2(ffoot.x - 10.0, ffoot.y - 5.0, 32.0, 11.0)})
 
 
+func _cave_terrain(canvas: Node2D, area: Rect2i) -> void:
+	var level := int(map_data.cave_floor)
+	var floor_tint := Color("#efd2bd") if level==3 else Color(str(map_data.visual_palette[0]))
+	var wall_tint: Color = [Color("#b09a83"),Color("#968b7b"),Color("#555a85"),Color("#92796a")][level]
+	var metal_tex := AssetStore.get_v2_mine_metal_block_tex()
+	for y in range(area.position.y,area.end.y):
+		for x in range(area.position.x,area.end.x):
+			var tile := _tile_char(x,y)
+			var pos := Vector2(x*16,y*16)
+			if tile == "~": continue
+			if tile == "O":
+				_draw_cave_wall(canvas,x,y,pos,wall_tint)
+				continue
+			if level == 1:
+				_draw_cave_dock(canvas,x,y,pos)
+				continue
+			var gx := x/2
+			var gy := y/2
+			var variant := posmod(gx*5+gy*11+(gx^gy),3)
+			var tex: Texture2D = _cached_dungeon_tile_variant(GameState.map_id,"floor",variant).tex
+			var rect := Rect2(pos,Vector2(16,16))
+			var src := Rect2(x%2*16,y%2*16,16,16)
+			if tex: canvas.draw_texture_rect_region(tex,rect,src,floor_tint)
+			else: canvas.draw_rect(rect,floor_tint)
+			if tile=="L":
+				if metal_tex: canvas.draw_texture_rect_region(metal_tex,rect,src)
+				else:
+					canvas.draw_rect(Rect2(pos+Vector2(1,1),Vector2(14,14)),Color("#364559"))
+					canvas.draw_rect(Rect2(pos+Vector2(2,2),Vector2(12,5)),Color("#637d99"))
+					canvas.draw_rect(Rect2(pos+Vector2(3,11),Vector2(10,2)),Color("#e6b830"))
+	_draw_cave_details(canvas,area)
+
+
 func _draw_dungeon_v2() -> void:
-	## Style-2 cavern renderer for King Bat's Grotto (warm slate), Frostcopper Mine (frozen crystal blue), and Frostcopper Depths (iron boss hall).
 	const S := 2.0
 	var ox := -cam_offset.x * S
 	var oy := -cam_offset.y * S
 	var high_fx := SettingsManager.high_quality()
 	var shadow_tex := AssetStore.get_soft_shadow_texture()
-	var floor_tint := Color("#8a8fa6")
-	var wall_tint := Color("#4e536b")
-	var bg_col := Color("#161824")
-	if GameState.map_id == "mine_e":
-		floor_tint = Color("#8cb8d6")
-		wall_tint = Color("#4a6b8c")
-		bg_col = Color("#111e2e")
-	elif GameState.map_id == "mine_depths":
-		floor_tint = Color("#7e7b94")
-		wall_tint = Color("#3f3c54")
-		bg_col = Color("#12111f")
-
-	var expanded := map_data.has("cave_floor")
-	if expanded:
-		floor_tint = Color(str(map_data["visual_palette"][0]))
-		if int(map_data.cave_floor) == 3: floor_tint = Color("#efd2bd")
-		wall_tint = Color(str(map_data["visual_palette"][1]))
-		bg_col = wall_tint.darkened(0.78)
-		wall_tint = [Color("#b09a83"), Color("#968b7b"), Color("#555a85"), Color("#92796a")][int(map_data["cave_floor"])]
-	if not expanded:
-		draw_rect(Rect2(0.0, 0.0, 768.0, 432.0), bg_col)
 	if is_instance_valid(cave_water):
 		cave_water.visible = true
-		cave_water.position = Vector2(ox, oy)
-		cave_water.material.set_shader_parameter("water_time", anim_t)
-	_ensure_geometry_cache()
-	var min_ty := maxi(0, int(floorf(cam_offset.y / 8.0)) - 2)
-	var max_ty := mini(map_h, int(ceilf((cam_offset.y + VIEW_H) / 8.0)) + 2)
-	var min_tx := int(floorf(cam_offset.x / 8.0)) - 2
-	var max_tx := int(ceilf((cam_offset.x + VIEW_W) / 8.0)) + 2
-	var metal_tex := AssetStore.get_v2_mine_metal_block_tex()
-	for ty in range(min_ty, max_ty):
-		var gy := int(floorf(float(ty) / 2.0))
-		for tx in range(min_tx, max_tx):
-			var gx := int(floorf(float(tx) / 2.0))
-			var ch := _tile_char(tx, ty)
-			var wx := float(tx) * 16.0 + ox
-			var wy := float(ty) * 16.0 + oy
-			var src_rect := Rect2(float(posmod(tx, 2) * 16), float(posmod(ty, 2) * 16), 16.0, 16.0)
-			if expanded and ch == "~": continue
-			if ch == "O":
-				if expanded:
-					_draw_cave_wall(tx, ty, Vector2(wx, wy), wall_tint)
-					continue
-				var winfo := _cached_dungeon_tile_variant(GameState.map_id, "wall", posmod(gx * 3 + gy * 7, 3))
-				var wtex: Texture2D = winfo["tex"]
-				if wtex != null:
-					draw_texture_rect_region(wtex, Rect2(wx, wy, 16.0, 16.0), src_rect, wall_tint if expanded or not bool(winfo["is_custom"]) else Color.WHITE)
-				else:
-					draw_rect(Rect2(wx, wy, 16.0, 16.0), wall_tint)
-			else:
-				if expanded and int(map_data.cave_floor) == 1:
-					_draw_cave_dock(tx,ty,Vector2(wx,wy))
-					continue
-				var finfo := _cached_dungeon_tile_variant(GameState.map_id, "floor", posmod(gx * 5 + gy * 11 + (gx ^ gy), 3))
-				var ftex: Texture2D = finfo["tex"]
-				if ftex != null:
-					draw_texture_rect_region(ftex, Rect2(wx, wy, 16.0, 16.0), src_rect, floor_tint if expanded or not bool(finfo["is_custom"]) else Color.WHITE)
-				else:
-					draw_rect(Rect2(wx, wy, 16.0, 16.0), floor_tint)
-				if ch == "L":
-					if metal_tex != null:
-						draw_texture_rect_region(metal_tex, Rect2(wx, wy, 16.0, 16.0), src_rect)
-					else:
-						draw_rect(Rect2(wx + 1.0, wy + 1.0, 14.0, 14.0), Color("#364559"))
-						draw_rect(Rect2(wx + 2.0, wy + 2.0, 12.0, 5.0), Color("#637d99"))
-						draw_rect(Rect2(wx + 3.0, wy + 11.0, 10.0, 2.0), Color("#e6b830"))
-
-	if expanded:
-		_draw_cave_details(ox, oy)
-
+		cave_water.position = Vector2(ox,oy)
+		cave_water.material.set_shader_parameter("water_time",anim_t)
 	# Carved stone X pads & wooden cave ladders
 	var xtex := AssetStore.get_v2_stone_x_pad_tex()
 	var lad_tex := AssetStore.get_v2_ladder_tex()
@@ -2433,27 +2620,16 @@ func _draw_dungeon_v2() -> void:
 		elif xtex != null:
 			draw_texture_rect(xtex, Rect2(center - Vector2(24.0, 24.0), Vector2(48.0, 48.0)), false)
 
-	if expanded:
-		for pad in map_data.get("pads", []):
-			if str(pad.get("kind", "")) != "ladder": continue
-			var pr := _pad_rect_px(pad)
-			var center := (pr.position + pr.size * 0.5) * S + Vector2(ox, oy)
-			draw_rect(Rect2(center + Vector2(-23, 18), Vector2(46, 17)), Color("#131823"))
-			draw_string(ThemeDB.fallback_font, center + Vector2(-20, 31), str(pad.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f7e2b0"))
-			if pad.has("guard_slot") and not GameState.flags.has("CAVE_GUARD_"+str(int(map_data.cave_floor))) and not GameState.flags.has("KINGBAT"):
-				draw_rect(Rect2(center+Vector2(-55,-39),Vector2(110,18)),Color("#241b29"))
-				draw_string(ThemeDB.fallback_font,center+Vector2(-50,-26),"Guarded descent",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#ffd093"))
+	for pad in map_data.get("pads", []):
+		if str(pad.get("kind", "")) != "ladder": continue
+		var pr := _pad_rect_px(pad)
+		var center := (pr.position + pr.size * 0.5) * S + Vector2(ox, oy)
+		draw_rect(Rect2(center + Vector2(-23, 18), Vector2(46, 17)), Color("#131823"))
+		draw_string(ThemeDB.fallback_font, center + Vector2(-20, 31), str(pad.get("label", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f7e2b0"))
+		if not _active_pad_guard(pad).is_empty():
+			draw_rect(Rect2(center+Vector2(-55,-39),Vector2(110,18)),Color("#241b29"))
+			draw_string(ThemeDB.fallback_font,center+Vector2(-50,-26),"Guarded descent",HORIZONTAL_ALIGNMENT_LEFT,-1,12,Color("#ffd093"))
 	var drawables: Array = []
-	# Frostcopper Mine Ice Wall across [15..17, 10] while not MELTED
-	if GameState.map_id == "mine_e" and not GameState.flags.has("MELTED"):
-		var ice_tex := AssetStore.get_v2_ice_wall_tex()
-		var icenter := Vector2(16.5 * 16.0 + ox, 10.8 * 16.0 + oy)
-		if high_fx:
-			var iglow := AssetStore.get_radial_glow_texture(Color(0.45, 0.86, 1.0, 0.45), "ice_wall_glow")
-			draw_texture_rect(iglow, Rect2(icenter - Vector2(44.0, 48.0), Vector2(88.0, 88.0)), false)
-		drawables.append({"y": icenter.y, "pos": icenter - Vector2(24.0, 40.0), "size": Vector2(48.0, 48.0), "tex": ice_tex, "shadow": Rect2(icenter.x - 22.0, icenter.y - 6.0, 48.0, 14.0)})
-
-	# Stone/industrial pillars in Frostcopper Depths
 	var pil_tex := AssetStore.get_v2_zone_pillar_tex(GameState.map_id)
 	if pil_tex != null:
 		for cell in _pillar_cells:
@@ -2469,82 +2645,81 @@ func _draw_dungeon_v2() -> void:
 			draw_texture_rect(shadow_tex, d["shadow"], false)
 		draw_texture_rect(d["tex"], Rect2(d["pos"], d["size"]), false)
 
-	if expanded:
-		_draw_cave_map_panel()
+	_draw_cave_map_panel()
 
 
-func _draw_dark_cave_wall(x: int, y: int, pos: Vector2) -> void:
+func _draw_dark_cave_wall(canvas: Node2D, x: int, y: int, pos: Vector2) -> void:
 	var neutral := int(map_data.cave_floor) == 0
 	var info := _cached_dungeon_tile_variant("mine_e","wall",posmod(x/2+y/2,3))
 	var tex: Texture2D = info["tex"]
-	draw_rect(Rect2(pos,Vector2(16,16)),(Color("#101010") if neutral else Color("#090d17")))
+	canvas.draw_rect(Rect2(pos,Vector2(16,16)),(Color("#101010") if neutral else Color("#090d17")))
 	if tex != null:
-		draw_texture_rect_region(tex,Rect2(pos,Vector2(16,16)),Rect2(posmod(x,2)*16,posmod(y,2)*16,16,16),(Color(0.23,0.17,0.12) if neutral else Color(0.12,0.13,0.17)))
+		canvas.draw_texture_rect_region(tex,Rect2(pos,Vector2(16,16)),Rect2(posmod(x,2)*16,posmod(y,2)*16,16,16),(Color(0.23,0.17,0.12) if neutral else Color(0.12,0.13,0.17)))
 	if _tile_char(x,y+1) != "O":
-		draw_rect(Rect2(pos+Vector2(0,5),Vector2(16,11)),(Color("#191919") if neutral else Color("#111723")))
-		draw_line(pos+Vector2(0,5),pos+Vector2(16,5),(Color("#555555") if neutral else Color("#47515d")),2)
-		draw_rect(Rect2(pos+Vector2(0,13),Vector2(16,3)),(Color("#090909") if neutral else Color("#060912")))
-	if _tile_char(x,y-1) != "O": draw_line(pos,pos+Vector2(16,0),(Color("#404040") if neutral else Color("#333d49")),2)
-	if _tile_char(x-1,y) != "O": draw_rect(Rect2(pos,Vector2(2,16)),(Color("#3b3b3b") if neutral else Color("#303946")))
-	if _tile_char(x+1,y) != "O": draw_rect(Rect2(pos+Vector2(14,0),Vector2(2,16)),(Color("#0d0d0d") if neutral else Color("#080d17")))
+		canvas.draw_rect(Rect2(pos+Vector2(0,5),Vector2(16,11)),(Color("#191919") if neutral else Color("#111723")))
+		canvas.draw_line(pos+Vector2(0,5),pos+Vector2(16,5),(Color("#555555") if neutral else Color("#47515d")),2)
+		canvas.draw_rect(Rect2(pos+Vector2(0,13),Vector2(16,3)),(Color("#090909") if neutral else Color("#060912")))
+	if _tile_char(x,y-1) != "O": canvas.draw_line(pos,pos+Vector2(16,0),(Color("#404040") if neutral else Color("#333d49")),2)
+	if _tile_char(x-1,y) != "O": canvas.draw_rect(Rect2(pos,Vector2(2,16)),(Color("#3b3b3b") if neutral else Color("#303946")))
+	if _tile_char(x+1,y) != "O": canvas.draw_rect(Rect2(pos+Vector2(14,0),Vector2(2,16)),(Color("#0d0d0d") if neutral else Color("#080d17")))
 
 
-func _draw_cave_dock(x: int, y: int, pos: Vector2) -> void:
+func _draw_cave_dock(canvas: Node2D, x: int, y: int, pos: Vector2) -> void:
 	for board in range(2):
 		var tone := Color("#92724d") if posmod(y*2+board,3)==0 else Color("#806346")
-		draw_rect(Rect2(pos+Vector2(0,board*8),Vector2(16,8)),tone)
-		draw_line(pos+Vector2(0,board*8),pos+Vector2(16,board*8),Color("#b39467"),1)
-		draw_line(pos+Vector2(0,board*8+7),pos+Vector2(16,board*8+7),Color("#493c33"),1)
-		draw_line(pos+Vector2(0,board*8+3),pos+Vector2(16,board*8+3),Color(0.25,0.18,0.12,0.22),1)
-		if posmod(x+y*2+board*2,4)==0: draw_line(pos+Vector2(1,board*8),pos+Vector2(1,board*8+7),Color("#514133"),1)
+		canvas.draw_rect(Rect2(pos+Vector2(0,board*8),Vector2(16,8)),tone)
+		canvas.draw_line(pos+Vector2(0,board*8),pos+Vector2(16,board*8),Color("#b39467"),1)
+		canvas.draw_line(pos+Vector2(0,board*8+7),pos+Vector2(16,board*8+7),Color("#493c33"),1)
+		canvas.draw_line(pos+Vector2(0,board*8+3),pos+Vector2(16,board*8+3),Color(0.25,0.18,0.12,0.22),1)
+		if posmod(x+y*2+board*2,4)==0: canvas.draw_line(pos+Vector2(1,board*8),pos+Vector2(1,board*8+7),Color("#514133"),1)
 	for side in [Vector2i(0,-1),Vector2i(0,1),Vector2i(-1,0),Vector2i(1,0)]:
 		if _tile_char(x+side.x,y+side.y) != "~": continue
 		var a := pos+Vector2(0 if side.x<=0 else 13,0 if side.y<=0 else 12)
 		var size := Vector2(16,4) if side.x==0 else Vector2(3,16)
-		draw_rect(Rect2(a,size),Color("#45382c"))
-		draw_line(a,a+Vector2(size.x,0),Color("#c0a275"),1)
+		canvas.draw_rect(Rect2(a,size),Color("#45382c"))
+		canvas.draw_line(a,a+Vector2(size.x,0),Color("#c0a275"),1)
 		if posmod(x+y,4)==0:
 			var post := a+Vector2(4,0) if side.x==0 else a+Vector2(0,4)
-			draw_rect(Rect2(post+Vector2(-1,-3),Vector2(5,8)),Color("#392d25"))
-			draw_rect(Rect2(post+Vector2(-1,-3),Vector2(5,3)),Color("#ba9a68"))
+			canvas.draw_rect(Rect2(post+Vector2(-1,-3),Vector2(5,8)),Color("#392d25"))
+			canvas.draw_rect(Rect2(post+Vector2(-1,-3),Vector2(5,3)),Color("#ba9a68"))
 
 
-func _draw_cave_wall(x: int, y: int, pos: Vector2, tint: Color) -> void:
+func _draw_cave_wall(canvas: Node2D, x: int, y: int, pos: Vector2, tint: Color) -> void:
 	if int(map_data.cave_floor) in [0,3]:
-		_draw_dark_cave_wall(x,y,pos)
+		_draw_dark_cave_wall(canvas,x,y,pos)
 		return
 	# Solid rock has broad strata, a lit cap and a continuous vertical face.
 	var info := _cached_dungeon_tile_variant("mine_e" if int(map_data.cave_floor) == 2 else "cave_d_b2", "wall", posmod(x / 2 + y / 2, 3))
 	var tex: Texture2D = info["tex"]
-	draw_rect(Rect2(pos, Vector2(16,16)), tint.darkened(0.25))
+	canvas.draw_rect(Rect2(pos, Vector2(16,16)), tint.darkened(0.25))
 	if tex != null:
-		draw_texture_rect_region(tex, Rect2(pos, Vector2(16,16)), Rect2(posmod(x,2)*16,posmod(y,2)*16,16,16),tint.lightened(0.15))
+		canvas.draw_texture_rect_region(tex, Rect2(pos, Vector2(16,16)), Rect2(posmod(x,2)*16,posmod(y,2)*16,16,16),tint.lightened(0.15))
 	if _tile_char(x,y+1) != "O":
-		draw_rect(Rect2(pos+Vector2(0,5),Vector2(16,11)),tint.darkened(0.38))
-		draw_line(pos+Vector2(0,5),pos+Vector2(16,5),tint.lightened(0.26),2)
-		draw_rect(Rect2(pos+Vector2(0,13),Vector2(16,3)),tint.darkened(0.65))
+		canvas.draw_rect(Rect2(pos+Vector2(0,5),Vector2(16,11)),tint.darkened(0.38))
+		canvas.draw_line(pos+Vector2(0,5),pos+Vector2(16,5),tint.lightened(0.26),2)
+		canvas.draw_rect(Rect2(pos+Vector2(0,13),Vector2(16,3)),tint.darkened(0.65))
 		for i in range(4):
-			draw_rect(Rect2(pos+Vector2(0,16+i*2),Vector2(16,2)),Color(0.02,0.03,0.06,0.20-float(i)*0.04))
+			canvas.draw_rect(Rect2(pos+Vector2(0,16+i*2),Vector2(16,2)),Color(0.02,0.03,0.06,0.20-float(i)*0.04))
 	if _tile_char(x,y-1) != "O":
-		draw_line(pos,pos+Vector2(16,0),tint.lightened(0.2),2)
+		canvas.draw_line(pos,pos+Vector2(16,0),tint.lightened(0.2),2)
 	if _tile_char(x-1,y) != "O":
-		draw_rect(Rect2(pos,Vector2(2,16)),tint.lightened(0.12))
+		canvas.draw_rect(Rect2(pos,Vector2(2,16)),tint.lightened(0.12))
 	if _tile_char(x+1,y) != "O":
-		draw_rect(Rect2(pos+Vector2(14,0),Vector2(2,16)),tint.darkened(0.55))
+		canvas.draw_rect(Rect2(pos+Vector2(14,0),Vector2(2,16)),tint.darkened(0.55))
 
 
-func _draw_cave_details(ox: float, oy: float) -> void:
-	for y in range(maxi(0, int(cam_offset.y / 8) - 2), mini(map_h, int((cam_offset.y + VIEW_H) / 8) + 3)):
-		for x in range(maxi(0, int(cam_offset.x / 8) - 2), mini(map_w, int((cam_offset.x + VIEW_W) / 8) + 3)):
+func _draw_cave_details(canvas: Node2D, area: Rect2i) -> void:
+	for y in range(area.position.y,area.end.y):
+		for x in range(area.position.x,area.end.x):
 			if _tile_char(x,y) != "O" and _tile_char(x,y) != "~" and _tile_char(x,y-1) == "O":
 				for i in range(4):
-					draw_rect(Rect2(Vector2(x*16+ox,y*16+oy+i*2),Vector2(16,2)),Color(0.02,0.03,0.06,0.26-float(i)*0.05))
+					canvas.draw_rect(Rect2(Vector2(x*16,y*16+i*2),Vector2(16,2)),Color(0.02,0.03,0.06,0.26-float(i)*0.05))
 			if int(map_data.cave_floor) == 1: continue
 			if _tile_char(x,y) != "=": continue
-			var pos := Vector2(x * 16 + ox, y * 16 + oy)
-			draw_rect(Rect2(pos,Vector2(16,16)),Color("#8a7757"))
-			for k in [2,7,12]: draw_line(pos+Vector2(1,k),pos+Vector2(15,k),Color("#4b4c47"),1)
-			draw_line(pos+Vector2(1,0),pos+Vector2(1,16),Color("#c0b18a"),2)
+			var pos := Vector2(x * 16, y * 16)
+			canvas.draw_rect(Rect2(pos,Vector2(16,16)),Color("#8a7757"))
+			for k in [2,7,12]: canvas.draw_line(pos+Vector2(1,k),pos+Vector2(15,k),Color("#4b4c47"),1)
+			canvas.draw_line(pos+Vector2(1,0),pos+Vector2(1,16),Color("#c0b18a"),2)
 
 
 func _cached_dungeon_tile_variant(zone: String, kind: String, index: int) -> Dictionary:
@@ -2558,6 +2733,8 @@ func _cached_dungeon_tile_variant(zone: String, kind: String, index: int) -> Dic
 
 func invalidate_geometry_cache() -> void:
 	_geometry_valid = false
+	if is_instance_valid(_terrain):
+		_terrain.geometry_key = -1
 
 
 func _ensure_geometry_cache(need_map: bool = false) -> void:
@@ -2609,13 +2786,26 @@ func _ensure_geometry_cache(need_map: bool = false) -> void:
 						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#237ea5"))
 					elif not spire_room.is_tile_solid_for_era(tile, Vector2i(x, y), hero_t):
 						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#9eabb3"))
+				elif map_data.has("mossback_floor"):
+					# Mossback: open moss and floors; ridges, curtains, gates and other puzzle tiles in amber.
+					if tile in [".", ",", ":", "_", "q", "x", "a"]:
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#9eabb3"))
+					elif tile in ["=", "F", "M", "W", "R", "I", "o", "p", "P", "H"]:
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#c9a46a"))
+					else:
+						# Explored walls, chasm and sea stay visible, so black only ever means "not seen yet".
+						image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color({"T": "#2f5232", "#": "#4a3424", "~": "#2a1c16", "S": "#1d4a66"}.get(tile, "#4a3424")))
 				elif tile == "~" or not DataStore.is_tile_solid(tile):
 					image.fill_rect(Rect2i(x * 2, y * 2, 2, 2), Color("#237ea5") if tile == "~" else Color("#9eabb3"))
+	_map_image = image
 	if image != null:
 		_cave_minimap = ImageTexture.create_from_image(image)
 
 
 func _spire_map_offset() -> Vector2:
+	# Keep the trunk vents and the den ladder visible on the east side of Mossback.
+	if GameState.map_id in ["mossback_f2", "mossback_f3"] and cam_offset.x > (map_w * 8 - VIEW_W) * 0.5:
+		return Vector2(-596, 0)
 	if map_data.has("spire_room"):
 		var feet := (gear_floor.visual() + Vector2(8, 13) - cam_offset) * 2
 		# Leave the entire vertical mirror path visible, including the lower receiver.
@@ -2636,40 +2826,51 @@ func _minimap_rect() -> Rect2:
 	return Rect2(area.get_center() - size * 0.5, size)
 
 
-func _draw_spire_minimap_panel() -> void:
-	draw_rect(Rect2(Vector2(605, 292) + _spire_map_offset(), Vector2(154, 129)), Color(0.04, 0.06, 0.10, 0.92))
+func _visible_minimap() -> Texture2D:
 	_ensure_geometry_cache(true)
-	var rect := _minimap_rect()
-	var scale_px := rect.size / (Vector2(map_w, map_h) * 8.0)
-	draw_texture_rect(_cave_minimap, rect, false)
-	for foe in map_data.get("foes", []):
-		if _cave_foe_cleared(foe): continue
-		var dot := rect.position + (_foe_patrol_pos(foe) + Vector2(8, 8)) * scale_px
-		draw_circle(dot, 2.5, Color("#32182a"))
-		draw_circle(dot, 1.5, Color("#ff786c"))
-	for pad in map_data.get("pads", []):
-		var center := rect.position + _pad_rect_px(pad).get_center() * scale_px
-		draw_rect(Rect2(center - Vector2(2, 2), Vector2(4, 4)), Color("#f2ca79"))
-	var marker := rect.position + Vector2(GameState.px + 8, GameState.py + 13) * scale_px
-	draw_circle(marker, 4, Color("#182533"))
-	draw_circle(marker, 3, Color("#fff7df"))
+	return _fog.render(_map_image)
+
+
+func _explored_at(pos: Vector2) -> bool:
+	return _fog.known(Vector2i(pos/8))
+
+
+func _draw_spire_minimap_panel() -> void:
+	_draw_minimap(true)
 
 
 func _draw_cave_map_panel() -> void:
-	draw_rect(Rect2(605,292,154,129), Color(0.04,0.06,0.10,0.92))
-	# The panel requests the map even when a previous pass cached only pillars.
-	_ensure_geometry_cache(true)
+	_draw_minimap(false)
+	floor_title.draw_banner(self, false)
+
+
+func minimap_panel() -> Rect2:
+	return Rect2(Vector2(605,292) + _spire_map_offset(), Vector2(154,129))
+
+
+func _draw_minimap(spire: bool) -> void:
+	var panel := minimap_panel()
+	draw_rect(panel, floor_title.PANEL_COLOR)
+	floor_title.draw_label(self, panel)
 	var rect := _minimap_rect()
-	var scale_px := rect.size / (Vector2(map_w, map_h) * 8.0)
-	draw_texture_rect(_cave_minimap, rect, false)
+	var scale_px := rect.size / (Vector2(map_w,map_h)*8.0)
+	draw_texture_rect(_visible_minimap(),rect,false)
+	if spire:
+		for foe in map_data.get("foes", []):
+			if _cave_foe_cleared(foe): continue
+			var pos := _foe_patrol_pos(foe) + Vector2(8,8)
+			if not _explored_at(pos): continue
+			var dot := rect.position + pos*scale_px
+			draw_circle(dot,2.5,Color("#32182a"))
+			draw_circle(dot,1.5,Color("#ff786c"))
 	for pad in map_data.get("pads", []):
-		var center := rect.position + _pad_rect_px(pad).get_center() * scale_px
-		draw_rect(Rect2(center - Vector2(2,2), Vector2(4,4)), Color("#f2ca79"))
-	var marker := rect.position + Vector2(GameState.px+8,GameState.py+13) * scale_px
-	draw_circle(marker, 4, Color("#182533"))
-	draw_circle(marker, 3, Color("#fff7df"))
-	draw_rect(Rect2(12,40,410,27),Color(0.04,0.06,0.10,0.88))
-	draw_string(ThemeDB.fallback_font,Vector2(22,59),str(map_data["subtitle"]),HORIZONTAL_ALIGNMENT_LEFT,-1,16,Color("#ead9ba"))
+		var center := _pad_rect_px(pad).get_center()
+		if not _explored_at(center): continue
+		draw_rect(Rect2(rect.position + center*scale_px - Vector2(2,2),Vector2(4,4)),Color("#f2ca79"))
+	var marker := rect.position + Vector2(GameState.px+8,GameState.py+13)*scale_px
+	draw_circle(marker,4,Color("#182533"))
+	draw_circle(marker,3,Color("#fff7df"))
+
 
 func _draw_shrine_f_v2() -> void:
 	## Style-2 sanctuary for Tortuga Temple: emerald meadow perimeter, weathered stone sanctuary floor,
@@ -2975,6 +3176,10 @@ func _draw_classic() -> void:
 			var ftex := _classic_foe_frame(str(foe.get("enemy", "mossling")))
 			drawables.append({"y": fp.y, "pos": fp, "size": Vector2(16, 16), "tex": ftex, "flip_h": false})
 
+	if secret.wreck_visible():
+		var wreck:Texture2D = preload("res://assets/art_v2/secret/broken.png")
+		drawables.append({"y":secret.WRECK.y/2+7,"pos":(secret.WRECK-Vector2(49,24))/2,"size":wreck.get_size()/2,"tex":wreck})
+
 	# Party snake in Classic mode (Waterys -> Gamersnacks -> Coldmountain -> Hero)
 	if not in_battle:
 		var slot_k := 1
@@ -3038,7 +3243,7 @@ func overworld_label_rect(pad: Dictionary) -> Rect2:
 		width = maxf(width, _overworld_label_font().get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, _overworld_label_font_size()).x)
 	var center := _pad_rect_px(pad).get_center() * 2.0
 	var size := Vector2(width + 8.0, lines.size() * 14.0 + 4.0)
-	if GameState.map_id in ["ow_past","ow_future"]:
+	if GameState.map_id in ["ow_past","ow_future"] or pad.get("label_below", false):
 		return Rect2(center + Vector2(-size.x/2.0,30),size)
 	return Rect2(center - Vector2(size.x / 2.0, 18.0 + size.y), size)
 
@@ -3089,6 +3294,8 @@ func _draw_overworld_v2() -> void:
 						draw_rect(Rect2(pos + Vector2(2,2), Vector2(12,12)), Color("536e7b"))
 	if island != null:
 		draw_texture(island, offset)
+	if GameState.map_id == "ow_present" and GameState.flags.has("MOSS_GIANT"):
+		preload("res://scripts/mossback_draw.gd").overworld_breath(self, offset)
 	# Present labels sit above their 64 × 48 icons. Past and Future labels
 	# sit below, leaving room for 64 × 64 art at the same pad centers.
 	var era_landmarks: Texture2D = AssetStore.get_v2_tex(era_dir + "landmarks.png") if not era_dir.is_empty() else null
@@ -3302,7 +3509,9 @@ func _draw_era_local_v2() -> void:
 			if GameState.map_id=="warming_hut" and ch=="O":continue
 			if (tx<0 or ty<0 or tx>=map_w or ty>=map_h) and border_tile in ["L","O"]:
 				var margin_file:=ERA_RENDER.margin_texture(GameState.map_id)
-				if not margin_file.is_empty():
+				if GameState.map_id == "frozen_coast":
+					WATER.draw(self, "frozen", Rect2(pos, Vector2(16, 16)), Vector2(tx, ty) * 16.0, anim_t)
+				elif not margin_file.is_empty():
 					var margin:=AssetStore.get_present_terrain(margin_file,posmod(tx+ty,3))
 					if margin!=null:draw_texture_rect_region(margin,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
 				continue
@@ -3320,9 +3529,11 @@ func _draw_era_local_v2() -> void:
 			if GameState.map_id=="past_cove": terrain="deck" if ch=="w" else "sand"
 			if GameState.map_id=="frozen_coast": terrain="ice" if ch=="I" else "sand"
 			var tex := AssetStore.get_present_terrain(folder+terrain+"-variants.png",posmod((tx/2)*5+(ty/2)*7,3))
-			if ch=="~": tex=AssetStore.get_present_terrain(era+"/overworld/water-variants.png",int(anim_t*3)%3)
 			tex = ERA_SCENERY.ground_texture(self, ch, tx, ty, tex)
-			if tex!=null:
+			var water_kind := "past" if ch == "~" else ("frozen" if GameState.map_id == "frozen_coast" and ch == "I" else "")
+			if not water_kind.is_empty():
+				WATER.draw(self, water_kind, Rect2(pos, Vector2(16, 16)), Vector2(tx, ty) * 16.0, anim_t)
+			elif tex!=null:
 				draw_texture_rect_region(tex,Rect2(pos,Vector2(16,16)),Rect2(posmod(tx,2)*16,posmod(ty,2)*16,16,16))
 			var module_file:=ERA_RENDER.module_file(GameState.map_id,era,ch)
 			if not module_file.is_empty():

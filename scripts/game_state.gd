@@ -30,6 +30,7 @@ var god_mode := false # Any debug option active; normal saves stay paused.
 var debug_room_active := false # Inside the Debug Room: nothing is ever written (see debug_room.gd).
 # Only populated inside the Debug Room snapshot. Never part of a slot payload.
 var _spire_test_checkpoint: Dictionary = {}
+var moss_test := false # Debug Room tour of the Mossback Woods (shares the Spire test's in-memory checkpoint)
 var debug_invincible := false
 var debug_damage := 1
 var debug_infinite_en := false
@@ -108,6 +109,7 @@ var gold: int = 10
 var inv: Dictionary = {}         # item_id (int) -> count (int)
 var gear_owned: Dictionary = {}  # gear_id (int) -> true
 var equipped: Dictionary = {}    # member_id (int) -> Dictionary(slot_key -> gear_id or -1)
+var explored: Dictionary = {} # map ID -> packed discovery bits
 var chests_open: Dictionary = {} # chest_id (int) -> true
 var foes_dead: Dictionary = {}   # slot (int) -> true (resets on map change)
 
@@ -160,12 +162,12 @@ func _bootstrap_ruins_data() -> void:
 					break
 			if not exists:
 				DataStore.goals.append(g)
-	for extra_map in ["ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "locked_shrine_b1", "locked_shrine_b2", "locked_shrine_b3", "locked_shrine_b4", "frozen_coast", "spire_base", "spire_f01", "spire_f02", "spire_f03", "spire_f03_r2", "spire_f04", "spire_f05", "spire_f05_arena", "spire_f06", "spire_f06_r2", "spire_f07", "spire_f07_r2", "spire_f08", "spire_f09", "spire_f09_r2", "spire_f10", "spire_f10_arena", "spire_f11", "spire_f12", "spire_f13", "spire_f14", "spire_f15", "spire_f15_arena", "spire_f16", "spire_f17", "spire_f17_r2", "spire_f18", "spire_f19", "spire_f20", "spire_f20_arena", "debug_room"]:
+	for extra_map in ["mossback_f1", "mossback_f2", "mossback_f3", "mossback_f4", "mossback_f5", "ruins_c", "coast_g", "cave_d", "cave_d_b2", "cave_d_b3", "cave_d_b4", "shrine_f", "shrine_f_b2", "shrine_f_b3", "shrine_f_b4", "mine_e", "mine_b2", "mine_b3", "mine_depths", "portal_hub", "ow_present", "tea_house", "ow_future", "ow_past", "hollow_b2", "hollow_b3", "past_cave", "deep_hollow", "past_shrine", "past_temple", "past_cove", "old_forest", "village_a", "frozen_town", "warming_hut", "frozen_forest", "buried_ruins", "ice_cave", "snowstorm_tower", "tower_2f", "tower_3f", "boardroom", "locked_shrine", "locked_shrine_b1", "locked_shrine_b2", "locked_shrine_b3", "locked_shrine_b4", "frozen_coast", "spire_base", "spire_f01", "spire_f02", "spire_f03", "spire_f03_r2", "spire_f04", "spire_f05", "spire_f05_arena", "spire_f06", "spire_f06_r2", "spire_f07", "spire_f07_r2", "spire_f08", "spire_f09", "spire_f09_r2", "spire_f10", "spire_f10_arena", "spire_f11", "spire_f12", "spire_f13", "spire_f14", "spire_f15", "spire_f15_arena", "spire_f16", "spire_f17", "spire_f17_r2", "spire_f18", "spire_f19", "spire_f20", "spire_f20_arena", "debug_room"]:
 		var md := _read_json_dict("res://data/maps/%s.json" % extra_map)
 		if not md.is_empty():
 			DataStore.maps[extra_map] = md
 	preload("res://scripts/spire_encounters.gd").register(_read_json_dict("res://data/spire_encounters.json"))
-	for extra_dlg_path in ["res://data/dialogue_ruins.json", "res://data/dialogue_coast.json", "res://data/dialogue_ch2.json", "res://data/dialogue_future.json", "res://data/dialogue_past.json", "res://data/dialogue_spire.json"]:
+	for extra_dlg_path in ["res://data/dialogue_ruins.json", "res://data/dialogue_coast.json", "res://data/dialogue_ch2.json", "res://data/dialogue_future.json", "res://data/dialogue_past.json", "res://data/dialogue_spire.json", "res://data/dialogue_mossback.json"]:
 		var edlg := _read_json_dict(extra_dlg_path)
 		if edlg.has("scenes") and typeof(edlg["scenes"]) == TYPE_DICTIONARY:
 			for sid in edlg["scenes"].keys():
@@ -231,6 +233,7 @@ func new_game(cls_id: int, persist := true) -> void:
 	inv = {1: 2} # 2 Sea Brews, matching SNES newParty()
 	gear_owned.clear()
 	_init_empty_equipment()
+	explored.clear()
 	chests_open.clear()
 	foes_dead.clear()
 	waterys_joined = false
@@ -695,9 +698,15 @@ func award_xp(member_id: int, amount: int) -> int:
 	if level>before_level:last_level_rewards[member_id]={"from":before_level,"level":level,"gains":gains,"skills":new_skills,"milestones":milestones,"next":Leveling.next_skill(member_role(member_id),level)}
 	return level-before_level
 
+const SHELL_WARD_SKILL := 33
+
+
 func _with_level_skills(mid: int, skills: Array[int]) -> Array[int]:
 	for sid in Leveling.learned(member_role(mid),member_lv(mid))+known_level_skills.get(mid,[]):
 		if DataStore.skills.has(int(sid)) and int(sid) not in skills:skills.append(int(sid))
+	# Old Mossback's gift: the whole party learns Shell Ward.
+	if flags.has("SHELL_WARD") and DataStore.skills.has(SHELL_WARD_SKILL) and SHELL_WARD_SKILL not in skills:
+		skills.append(SHELL_WARD_SKILL)
 	return skills
 
 func skill_for_member(mid: int, sid: int) -> Dictionary:
@@ -767,6 +776,10 @@ func join_gamersnacks(level_override: int = -1) -> void:
 	active_party_ids()
 	flags["GAMER_JOINED"] = true
 	AudioManager.play_sfx("levelup")
+
+
+func can_talk() -> bool:
+	return map_id.begins_with("secret_") or waterys_joined or gamersnacks_joined or dog_shown()
 
 
 func next_banter_scene() -> String:
@@ -873,9 +886,9 @@ func get_current_goal() -> Dictionary:
 		if qstate == 0:
 			return {"line1": "Talk to Waterys in", "line2": "the middle of Turtle Town."}
 		if qstate == 1:
-			return {"line1": "Find Coldmountain in", "line2": "Mossback Woods (east exit)."}
+			return {"line1": "Find Coldmountain in", "line2": "Turtle Town Woods (east exit)."}
 		if qstate == 2:
-			return {"line1": "Follow the clue to", "line2": "Shellstone Ruins (east of Mossback Woods)."}
+			return {"line1": "Follow the clue to", "line2": "Shellstone Ruins (east of Turtle Town Woods)."}
 		if qstate == 3:
 			return {"line1": "Tell Waterys what", "line2": "happened (Turtle Town)."}
 	if not waterys_joined:
@@ -894,7 +907,7 @@ func get_current_goal() -> Dictionary:
 		return {"line1": "The portal door in", "line2": "Turtle Town is open!"}
 	if flags.has("FUT_ARRIVED"):
 		if not flags.has("PIP_MET"):
-			return {"line1": "Find people in Frozen", "line2": "Turtle Town (Future, north-west)."}
+			return {"line1": "Find people in Frozen", "line2": "Turtle Town (NW Gearhaven)."}
 		if not flags.has("OVERSEER"):
 			return {"line1": "Get the Heat Coil in", "line2": "Frozen Mossback Woods (north-east)"}
 		if not flags.has("HEARTH"):
@@ -916,7 +929,7 @@ func get_current_goal() -> Dictionary:
 		if not flags.has("SITE0"):
 			return {"line1": "Go to the Past: the door", "line2": "in Frostroot Cavern is open."}
 		if not flags.has("ROWAN_MET"):
-			return {"line1": "Ask about SITE 0 in", "line2": "Turtleberry Hollow (Past)."}
+			return {"line1": "Ask about SITE 0 in", "line2": "Elderroot's Turtleberry Hollow."}
 		if not flags.has("THORNHORN"):
 			return {"line1": "Calm the wild boar in", "line2": "Old Mossback Woods (north-east)."}
 		if not flags.has("GRUDGE"):
@@ -929,6 +942,10 @@ func get_current_goal() -> Dictionary:
 			return {"line1": "Open the Contract Door", "line2": "in Frostroot Cavern."}
 		if not flags.has("FOUNDER"):
 			return {"line1": "Find the Frost Seed, deep", "line2": "under Frostroot Cavern."}
+		if not flags.has("MOSS_INSIDE"):
+			return {"line1": "Something is wrong with", "line2": "Mossback Woods (north-east)."}
+		if not flags.has("MOSS_GIANT"):
+			return {"line1": "Calm the Sleeping Giant", "line2": "in Mossback Woods."}
 		return {"line1": "To be continued: the", "line2": "final act! (next update)"}
 	return {"line1": "Explore the Past and", "line2": "the Future (portal)."}
 
@@ -1066,7 +1083,11 @@ func _save_payload() -> Dictionary:
 		if member_state.has(mid):
 			members_out[str(mid)] = member_state[mid].duplicate()
 
+	var discovery := {}
+	for id in explored:
+		discovery[id] = Marshalls.raw_to_base64(explored[id])
 	var payload := {
+		"explored": discovery,
 		"version": 6,
 		"play_seconds": play_seconds,
 		"clock_min": clock_min,
@@ -1080,6 +1101,7 @@ func _save_payload() -> Dictionary:
 		"gate_open": gate_open,
 		"foe_down": foe_down,
 		"map_id": map_id,
+		"layout_version": DataStore.get_map(map_id).get("layout_version", 0),
 		"px": px,
 		"py": py,
 		"face": face,
@@ -1147,6 +1169,11 @@ func load_game() -> bool:
 
 func _apply_save_payload(d: Dictionary) -> bool:
 	d=_migrate_leveling(d)
+	explored.clear()
+	if d.get("explored") is Dictionary:
+		for id in d.explored:
+			if d.explored[id] is String:
+				explored[id] = Marshalls.base64_to_raw(d.explored[id])
 	play_seconds = _play_seconds(d)
 	clock_min = DayNight.wrap_min(float(d.get("clock_min", DayNight.START_MINUTES))) if (d.get("clock_min", 0) is float or d.get("clock_min", 0) is int) else DayNight.START_MINUTES
 	spire.deserialize(d.get("spire", {}))
@@ -1165,6 +1192,12 @@ func _apply_save_payload(d: Dictionary) -> bool:
 		map_id = "town_a"
 	px = float(d.get("px", 120.0))
 	py = float(d.get("py", 200.0))
+	# Relocated rooms can leave a formerly legal position behind a gate.
+	# Only migrate saves from an earlier layout, keeping the current floor.
+	var floor_data := DataStore.get_map(map_id)
+	if int(d.get("layout_version", 0)) < int(floor_data.get("layout_version", 0)):
+		px = float(floor_data.spawn_px[0])
+		py = float(floor_data.spawn_px[1])
 	if not d.get("spire_expanded", false) and map_id.begins_with("spire_f"):
 		var arena := DataStore.get_map(map_id)
 		if arena.has("spire_aisle"):
@@ -1195,6 +1228,8 @@ func _apply_save_payload(d: Dictionary) -> bool:
 	if d.has("flags") and typeof(d["flags"]) == TYPE_DICTIONARY:
 		for k in d["flags"].keys():
 			flags[str(k)] = d["flags"][k]
+	if flags.has("ISLE_LANDED") and not flags.has("BOAT_WRECKED"):
+		flags["BOAT_WRECKED"] = true
 	# Older F30 victories predate the field lens. Never replay the gear/shard award.
 	if flags.has("SPIRE_F30_BOSS"):
 		flags["HORIZON_LENS"] = true

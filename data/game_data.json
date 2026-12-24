@@ -435,7 +435,7 @@
       "price": 6,
       "kind": 1,
       "amt": 25,
-      "desc": "Heals 25 HP (one ally)."
+      "desc": "Restores {amt} HP to one ally."
     },
     {
       "id": 2,
@@ -443,7 +443,7 @@
       "price": 18,
       "kind": 2,
       "amt": 20,
-      "desc": "Heals 20 HP (everyone)."
+      "desc": "Restores {amt} HP to each living ally."
     },
     {
       "id": 3,
@@ -451,7 +451,7 @@
       "price": 10,
       "kind": 3,
       "amt": 10,
-      "desc": "Restores 10 EN (one ally)."
+      "desc": "Restores {amt} EN to one ally."
     },
     {
       "id": 4,
@@ -459,7 +459,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "Magic hits +4 (4 turns)."
+      "desc": "Magic hits deal {power} more damage. ({turns} turns)"
     },
     {
       "id": 5,
@@ -467,7 +467,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "Heals +6 HP (4 turns)."
+      "desc": "Receive {healing} more HP per heal. ({turns} turns)"
     },
     {
       "id": 6,
@@ -475,7 +475,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "Weapon hits +4 (4 turns)."
+      "desc": "Weapon hits deal {power} more damage. ({turns} turns)"
     },
     {
       "id": 7,
@@ -483,7 +483,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "Take 3 less damage (4 t)."
+      "desc": "Take {block} less damage per hit. ({turns} turns)"
     },
     {
       "id": 8,
@@ -491,7 +491,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "Foes miss more (4 turns)."
+      "desc": "{dodge}% chance to dodge. ({turns} turns)"
     },
     {
       "id": 9,
@@ -499,7 +499,7 @@
       "price": 12,
       "kind": 4,
       "amt": 0,
-      "desc": "Wider attack timing (4 t)."
+      "desc": "Widens normal attack timing. ({turns} turns)"
     },
     {
       "id": 10,
@@ -507,7 +507,7 @@
       "price": 20,
       "kind": 1,
       "amt": 45,
-      "desc": "Heals 45 HP (one ally)."
+      "desc": "Restores {amt} HP to one ally."
     },
     {
       "id": 11,
@@ -515,7 +515,7 @@
       "price": 45,
       "kind": 2,
       "amt": 35,
-      "desc": "Heals 35 HP (everyone)."
+      "desc": "Restores {amt} HP to each living ally."
     },
     {
       "id": 12,
@@ -523,7 +523,7 @@
       "price": 40,
       "kind": 5,
       "amt": 30,
-      "desc": "Wakes a fallen ally: 30 HP."
+      "desc": "Revives one ally with {amt} HP in battle."
     },
     {
       "id": 13,
@@ -531,7 +531,7 @@
       "price": 32,
       "kind": 1,
       "amt": 70,
-      "desc": "Heals 70 HP (one ally)."
+      "desc": "Restores {amt} HP to one ally."
     },
     {
       "id": 14,
@@ -539,7 +539,7 @@
       "price": 75,
       "kind": 2,
       "amt": 50,
-      "desc": "Heals 50 HP (everyone)."
+      "desc": "Restores {amt} HP to each living ally."
     },
     {
       "id": 15,
@@ -547,7 +547,7 @@
       "price": 28,
       "kind": 3,
       "amt": 15,
-      "desc": "Restores 15 EN (one ally)."
+      "desc": "Restores {amt} EN to one ally."
     },
     {
       "id": 16,
@@ -680,12 +680,12 @@
     {
       "qstate": 1,
       "line1": "Find Coldmountain in",
-      "line2": "Mossback Woods (east exit)."
+      "line2": "Turtle Town Woods (east exit)."
     },
     {
       "qstate": 2,
       "line1": "Follow the clue to",
-      "line2": "Shellstone Ruins (east of Mossback Woods)."
+      "line2": "Shellstone Ruins (east of Turtle Town Woods)."
     }
   ]
 }

@@ -4,6 +4,7 @@ extends RefCounted
 ## Sanctuary/Lobby maps (16x16px per tile at cell_scale=1), seamlessly using Picky's &
 ## Worker 3's art_v2/spire/* assets when present with crisp Wing-themed fallbacks.
 
+const WATER := preload("res://scripts/water_tiles.gd")
 static func _spire_tex(rel: String) -> Texture2D:
 	return AssetStore.get_v2_tex("spire/" + rel)
 
@@ -107,10 +108,8 @@ static func _draw_seed_lock(w, lock: Dictionary, origin: Vector2, cs: float, era
 
 
 static func era_label(sr: SpireRoom) -> String:
-	var label := "ERA: " + GameState.spire.era_name(sr.current_era()).to_upper()
-	if sr.era_locked: return label + " [LOCK]"
-	if sr.has_lens_ability(): return label + " [" + InputPrompts.era_pair() + "]"
-	return label
+	if not sr.shift_available(): return ""
+	return "ERA: " + GameState.spire.era_name(sr.current_era()).to_upper() + " [" + InputPrompts.era_pair() + "]"
 
 
 static func draw_world(w) -> void:
@@ -249,23 +248,22 @@ static func draw_world(w) -> void:
 	draw_shimmer(w, sr.shimmer_t, era_accent[era])
 
 	# Spire HUD bar
-	w.draw_rect(Rect2(10, 8, 412, 26), Color(0.05, 0.07, 0.12, 0.90))
-	var sub := str(w.map_data.get("subtitle", w.map_data.get("name", "Endless Spire")))
 	var testing := GameState.in_spire_test()
-	w.draw_string(ThemeDB.fallback_font, Vector2(18, 25), sub, HORIZONTAL_ALIGNMENT_LEFT, 306 if testing else -1, 13, Color("#f5e6c4"))
+	w.floor_title.draw_banner(w, true, testing)
 	if testing:
 		_tag(w, Vector2(373, 21), "SPIRE TEST", Color("#ffdf86"))
 
-	var hud_x := 430.0
-	w.draw_rect(Rect2(hud_x, 8, 328, 26), Color(0.05, 0.07, 0.12, 0.90))
 	var era_badge := era_label(sr)
-	w.draw_string(ThemeDB.fallback_font, Vector2(hud_x + 8, 25), era_badge, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, era_accent[era])
+	var hud_x := 580.0 if era_badge.is_empty() else 430.0
+	w.draw_rect(Rect2(hud_x, 8, 758-hud_x, 26), Color(0.05, 0.07, 0.12, 0.90))
+	if not era_badge.is_empty():
+		w.draw_string(ThemeDB.fallback_font, Vector2(hud_x + 8, 25), era_badge, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, era_accent[era])
 	var extra_badge := ""
 	if sr.has_water_mechanics():
 		extra_badge = "POOL " if sr.valves.is_empty() else "H2O:%s " % SpireRoom.water_level_name(sr.water_level)
 	var key_str := ("KEY:OK " if sr.room_key_taken else "KEY:-- ") if (sr.has_puzzle and sr.has_key_obj) else ""
 	var shard_str := "SH:%d" % GameState.spire.shards
-	w.draw_string(ThemeDB.fallback_font, Vector2(hud_x + 158, 25), extra_badge + key_str + shard_str, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ffd978"))
+	w.draw_string(ThemeDB.fallback_font, Vector2(588, 25), extra_badge + key_str + shard_str, HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ffd978"))
 
 	if not sr.seeds.is_empty():
 		var prompt := seed_prompt(sr, sr.hero_cell(w), era, lock)
@@ -450,6 +448,36 @@ static func _foyer_office(w, sr: SpireRoom, origin: Vector2, objects: Array) -> 
 		objects.append({"tex":pillar,"pos":foot-Vector2(24,80),"size":Vector2(48,80),"y":foot.y})
 
 
+# Keep the raised face inside the blocked cell. Only exposed sides get an
+# outline, so adjacent wall cells read as a continuous barrier.
+static func _future_wall_edges(w, rect: Rect2, north: bool, east: bool, south: bool, west: bool) -> void:
+	var ink := Color("#0a1124")
+	var x := rect.position.x
+	var y := rect.position.y
+	var size := rect.size.x
+	var depth := 9.0 if size == 32 else 5.0
+	if south:
+		var lip := rect.end.y - depth
+		w.draw_rect(Rect2(x, lip, size, depth), ink)
+		w.draw_rect(Rect2(x + 1, lip + 2, size - 2, depth - 3), Color("#182644"))
+		w.draw_rect(Rect2(x, lip, size, 1), Color("#82b8d6"))
+		w.draw_rect(Rect2(x + 2, lip + 2, 2, depth - 3), Color("#354b6a"))
+	if north:
+		w.draw_rect(Rect2(x, y, size, 2), ink)
+		w.draw_rect(Rect2(x, y + 2, size, 1), Color("#92cbe2"))
+	if west:
+		w.draw_rect(Rect2(x, y, 2, size), ink)
+	if east:
+		w.draw_rect(Rect2(rect.end.x - 2, y, 2, size), ink)
+
+
+# Paint on the receiving row, after its floor texture, before puzzle objects.
+static func _future_wall_shadow(w, rect: Rect2) -> void:
+	var size := rect.size.x
+	w.draw_rect(Rect2(rect.position, Vector2(size, size / 8)), Color("#0a11244d"))
+	w.draw_rect(Rect2(rect.position, Vector2(size, size / 16)), Color("#0a11245c"))
+
+
 static func _draw_puzzle_room(w, sr: SpireRoom, wing: int, era: int, ox: float, oy: float,
 		floor_cols: Array, floor_alt: Array, wall_cols: Array, wall_top: Array, era_accent: Array,
 		floor_tex: Texture2D, wall_tex: Texture2D, bridge_tex: Texture2D, gap_tex: Texture2D,
@@ -488,6 +516,11 @@ static func _draw_puzzle_room(w, sr: SpireRoom, wing: int, era: int, ox: float, 
 						w.draw_rect(Rect2(pos + Vector2(0, cs - 10), Vector2(cs, 10)), wall_top[era])
 						w.draw_line(pos + Vector2(0, cs - 10), pos + Vector2(cs, cs - 10), era_accent[era], 2.0)
 						w.draw_rect(Rect2(pos + Vector2(0, cs), Vector2(cs, 5)), Color(0, 0, 0, 0.30))
+				if era == SpireRoom.ERA_FUTURE:
+					_future_wall_edges(w, rect, sr.raw_grid_char(cell + Vector2i.UP, era) != "#",
+						sr.raw_grid_char(cell + Vector2i.RIGHT, era) != "#",
+						sr.raw_grid_char(cell + Vector2i.DOWN, era) != "#",
+						sr.raw_grid_char(cell + Vector2i.LEFT, era) != "#")
 				continue
 
 			if raw_t == "o":
@@ -519,13 +552,13 @@ static func _draw_puzzle_room(w, sr: SpireRoom, wing: int, era: int, ox: float, 
 					elif th > 0:
 						w.draw_string(ThemeDB.fallback_font, pos + Vector2(3, 11), SpireRoom.water_level_name(th), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.75, 0.90, 0.98, 0.70))
 				else:
-					if water_tex != null:
-						w.draw_texture_rect(water_tex, rect, false)
-					else:
-						var wave := 0.05 * sin(w.anim_t * 3.0 + float(cx + cy))
-						w.draw_rect(rect, Color(0.11, 0.32 + wave, 0.52 + wave, 1.0))
-						w.draw_line(pos + Vector2(4, 11), pos + Vector2(24, 11), Color("#6ec2eb"), 2.0)
-						w.draw_line(pos + Vector2(8, 22), pos + Vector2(26, 22), Color("#4da3cf"), 1.5)
+					var world := Vector2(cx, cy) * cs
+					WATER.draw(w, "library-" + era_tag, rect, world, w.anim_t)
+					# A lost page (Past) or a lump of ice (Future) drifts here and there.
+					var hsh := posmod(cx * 73 + cy * 151 + cx * cy * 7, 23)
+					if hsh < 3 and water_tex != null and era != SpireRoom.ERA_PRESENT:
+						var bit := Rect2(17, 18, 11, 6) if era == SpireRoom.ERA_FUTURE else Rect2(18, 22, 8, 6)
+						w.draw_texture_rect_region(water_tex, Rect2(pos + Vector2(3 + hsh * 8, 6 + (cx * 5 + cy * 3) % 18 + roundf(sin(w.anim_t * 1.7 + float(hsh + cx)))), bit.size), bit)
 					# On-map depth tinting (shallow turquoise at LOW -> rich teal at MID -> deep abyssal blue at HIGH)
 					var depth := clampf(vlv - float(th) + 1.0, 0.0, 3.0)
 					var tint_col: Color
@@ -536,10 +569,6 @@ static func _draw_puzzle_room(w, sr: SpireRoom, wing: int, era: int, ox: float, 
 					else:
 						tint_col = Color(0.03, 0.14, 0.40, 0.52)
 					w.draw_rect(rect, tint_col)
-					var crest_shift := sin(w.anim_t * 2.8 + float(cx) * 0.9 + float(cy) * 0.6) * 2.5
-					w.draw_line(pos + Vector2(4 + crest_shift, 10), pos + Vector2(18 + crest_shift, 10), Color(0.74, 0.94, 1.0, 0.42 if depth < 2.0 else 0.28), 1.5)
-					if depth >= 1.8:
-						w.draw_line(pos + Vector2(10 - crest_shift, 23), pos + Vector2(25 - crest_shift, 23), Color(0.55, 0.82, 0.98, 0.32), 1.5)
 					if sr.water_anim_t > 0.0:
 						var flow_a := (sr.water_anim_t / SpireRoom.WATER_ANIM_DURATION) * 0.48
 						var fy := pos.y + fposmod(w.anim_t * (32.0 if sr.water_anim_dir < 0 else -32.0) + float(cx * 7), cs)
@@ -547,7 +576,12 @@ static func _draw_puzzle_room(w, sr: SpireRoom, wing: int, era: int, ox: float, 
 					if sr.is_v2 and sr.water_thresholds.has(cell):
 						var mtex2: Texture2D = mark1_tex if th == 1 else (mark2_tex if th == 2 else null)
 						if mtex2 != null:
-							w.draw_texture_rect(mtex2, rect, false)
+							# The depth gauge stands along the banks, on every other cell: no grid of signs on open water.
+							var bank := false
+							for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+								if sr.raw_grid_char(cell + d, era) != "~" or int(sr.water_thresholds.get(cell + d, 0)) != th: bank = true
+							if bank and (cx + cy) % 2 == 0:
+								w.draw_texture_rect(mtex2, rect, false)
 						elif th > 0:
 							w.draw_string(ThemeDB.fallback_font, pos + Vector2(3, 11), SpireRoom.water_level_name(th), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.85, 0.96, 1.0, 0.60))
 				# Past floating books / crates — visibly rise & bob on water, sink onto dry shelves!
@@ -604,6 +638,8 @@ static func _draw_puzzle_room(w, sr: SpireRoom, wing: int, era: int, ox: float, 
 				w.draw_rect(Rect2(pos + Vector2(2, 6), Vector2(cs - 4, cs - 12)), Color("#458a3c"))
 				w.draw_line(pos + Vector2(2, 12), pos + Vector2(cs - 2, 12), Color("#73bd59"), 2.0)
 				w.draw_line(pos + Vector2(4, 20), pos + Vector2(cs - 4, 20), Color("#37692e"), 2.0)
+			if era == SpireRoom.ERA_FUTURE and cy > 0 and sr.raw_grid_char(cell + Vector2i.UP, era) == "#":
+				_future_wall_shadow(w, rect)
 
 	if w.map_data.has("spire_foyer_offset"):
 		_foyer_office(w, sr, Vector2(ox,oy), objects)
@@ -843,12 +879,19 @@ static func _draw_free_room(w, sr: SpireRoom, era: int, ox: float, oy: float,
 						w.draw_rect(Rect2(pos + Vector2(0, 10), Vector2(16, 6)), wall_top[era])
 						w.draw_line(pos + Vector2(0, 10), pos + Vector2(16, 10), era_accent[era], 2)
 						w.draw_rect(Rect2(pos + Vector2(0, 16), Vector2(16, 4)), Color(0, 0, 0, 0.28))
+				if era == SpireRoom.ERA_FUTURE:
+					_future_wall_edges(w, rect, w._raw_tile_char(x, y - 1) not in ["O", "#"],
+						w._raw_tile_char(x + 1, y) not in ["O", "#"],
+						w._raw_tile_char(x, y + 1) not in ["O", "#"],
+						w._raw_tile_char(x - 1, y) not in ["O", "#"])
 				continue
 			if floor_tex != null:
 				var src := Rect2(posmod(x, 2) * 16, posmod(y, 2) * 16, 16, 16)
 				w.draw_texture_rect_region(floor_tex, rect, src)
 			else:
 				w.draw_rect(rect, floor_cols[era] if checker else floor_alt[era])
+			if era == SpireRoom.ERA_FUTURE and y > 0 and w._raw_tile_char(x, y - 1) in ["O", "#"]:
+				_future_wall_shadow(w, rect)
 			if raw_ch == "P" and pillar_tex != null:
 				var foot := pos + Vector2(8, 14)
 				objects.append({"y": foot.y, "pos": foot - Vector2(24, 76), "size": Vector2(48, 80), "tex": pillar_tex, "shadow": Rect2(foot + Vector2(-12, -5), Vector2(40, 16))})
@@ -875,7 +918,8 @@ static func _draw_caption(w, caption: Dictionary, objects: Array) -> void:
 	var x := clampf(center.x - width/2, 24, 736-width)
 	var best := Rect2()
 	var cost := INF
-	var panel := Rect2(Vector2(605,292) + w._spire_map_offset(), Vector2(154,129))
+	var panel: Rect2 = w.minimap_panel()
+	panel = panel.merge(w.floor_title.strip_rect(panel))
 	var left_gap := 42 if w.spire_room.map_id == "spire_f15" else 20
 	for at in [Vector2(x,center.y+19), Vector2(x,center.y-37), center+Vector2(-width-left_gap,-8), center+Vector2(20,-8)]:
 		var box := Rect2(at, Vector2(width,17))

@@ -129,10 +129,10 @@ func run() -> void:
 	var file_before := save_file()
 	var pos_before := Vector2(GameState.px, GameState.py)
 
-	# ---- pause menu: 12 options in two columns; enter
+	# ---- pause menu: 12 possible commands; enter
 	var sm = main.start_menu
 	main._on_open_start_menu()
-	check(sm.MAIN_OPTS.size() == 12 and sm.MAIN_ROWS == 6 and sm.MAIN_OPTS.find("Debug Room") >= 0, "pause menu option, two columns")
+	check(sm.MAIN_OPTS.size() == 12 and sm.MAIN_OPTS[sm.SETTINGS_INDEX] == "Settings" and sm.MAIN_OPTS.find("Debug Room") >= 0, "pause menu option and settings shortcut")
 	check(sm.main_label(sm.MAIN_OPTS.find("Debug Room")) == "Debug Room", "label outside")
 	sm.select_main_by_name("Debug Room")
 	check(room.busy() and room.fx.visible, "portal swirl plays")

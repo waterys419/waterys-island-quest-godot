@@ -21,7 +21,7 @@ func _ready() -> void:
 	for file in ResourceLoader.list_directory(AudioManager.BATTLE_PATH.get_base_dir()):
 		if file.ends_with(".wav") and file.get_basename() not in keys:
 			keys.append(file.get_basename())
-	check(keys.size() == 197, "Complete battle library")
+	check(keys.size() == 198, "Complete battle library")
 	var approved := {"skill_25":2.5, "skill_14":2.4, "skill_1000":1.7, "skill_6":1.6, "skill_13":2.08}
 	for key in keys:
 		var stream := load(AudioManager.BATTLE_PATH % key) as AudioStreamWAV

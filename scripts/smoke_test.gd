@@ -200,7 +200,7 @@ func _run_smoke() -> void:
 	_assert(dlg_steps >= 17, "expected >= 17 dialogue steps for Waterys intro, got %d" % dlg_steps)
 	_assert(GameState.qstate == 1, "expected qstate == 1 after Waterys intro")
 	_assert(GameState.dog_shown(), "Coldmountain should follow hero after Waterys intro")
-	_assert("Mossback Woods" in main.start_menu.get_next_goal_text(), "Next: goal should point to Mossback Woods at qstate 1")
+	_assert("Turtle Town Woods" in main.start_menu.get_next_goal_text(), "Next: goal should point to Mossback Woods at qstate 1")
 
 	# 3. Start menu: Save + Status + Settings check
 	main._on_open_start_menu()
@@ -344,7 +344,7 @@ func _run_smoke() -> void:
 
 	# 8. Equipment slots (9 approved slots from gear.json) + auto-equip + exclusivity + before/after preview
 	_assert(DataStore.equipment_slots.size() == 9, "expected 9 approved equipment slots (incl trinket x2, ring x2)")
-	_assert(DataStore.gear.size() == 41 and DataStore.gear.has(108) and DataStore.gear.has(24) and DataStore.gear.has(25) and DataStore.gear.has(28) and DataStore.gear.has(29) and DataStore.gear.has(30) and DataStore.gear.has(31), "expected 41 gear items loaded from res://data/gear.json, got %d" % DataStore.gear.size())
+	_assert(DataStore.gear.size() == 47 and DataStore.gear.has(32) and DataStore.gear.has(33) and DataStore.gear.has(34) and DataStore.gear.has(37) and DataStore.gear.has(108) and DataStore.gear.has(24) and DataStore.gear.has(25) and DataStore.gear.has(28) and DataStore.gear.has(29) and DataStore.gear.has(30) and DataStore.gear.has(31), "expected 47 gear items loaded from res://data/gear.json, got %d" % DataStore.gear.size())
 	var def_base := GameState.def_stat()
 	GameState.give_gear(7) # Sturdy Boots (shoes, DEF +1) -> auto-equips
 	_assert(GameState.get_equipped(0, "shoes") == 7, "Sturdy Boots should auto-equip into shoes slot")
@@ -505,7 +505,7 @@ func _run_smoke() -> void:
 		AudioManager.play_music("battle")
 		var picked := AudioManager.get_current_track_path()
 		_assert(picked == bg_path or picked == bi_path,
-			"battle music must always be battle-G.wav or battle-I.wav (got '%s')" % picked)
+			"regular battle music must always be battle-G.wav or battle-I.wav (got '%s')" % picked)
 		if picked == bg_path:
 			seen_g += 1
 		elif picked == bi_path:
@@ -534,7 +534,7 @@ func _run_smoke() -> void:
 	GameState.py = 88.0
 	main.world_view.check_world_events()
 	_assert(GameState.map_id == "ruins_c", "Mossback Woods east road should enter Shellstone Ruins after the clue")
-	_assert(main.world_view.map_w == 32 and main.world_view.map_h == 28, "Shellstone Ruins must be 32x28")
+	_assert(main.world_view.map_w == 46 and main.world_view.map_h == 34, "Shellstone Ruins must be 46x34")
 	for west_tx in range(0, 3):
 		for west_ty in range(1, 24):
 			_assert(not main.world_view._is_ruins_visual_sand(west_tx, west_ty),
@@ -597,7 +597,7 @@ func _run_smoke() -> void:
 	GameState.px = 2.0
 	GameState.py = 76.0
 	main.world_view.check_world_events()
-	_assert(GameState.map_id == "forest_b", "Ruins west exit must return to Mossback Woods")
+	_assert(GameState.map_id == "forest_b", "Ruins west exit must return to Turtle Town Woods")
 	main.world_view.load_map("town_a", Vector2(96.0, 76.0))
 	GameState.px = 96.0
 	GameState.py = 76.0
@@ -731,6 +731,7 @@ func _run_smoke() -> void:
 	# 15. Three-foe party battle (up to 3 foes, every ally acts, targeting works).
 	var xp_before_party := GameState.xp
 	main._on_start_battle("bat", 3, Vector2.ZERO, ["bat", "crab", "bat"])
+	_assert(AudioManager.get_current_track_path() in AudioManager.BATTLE_MUSIC_FILES, "Ordinary groups keep G/I")
 	_assert(main.mode == MainController.Mode.BATTLE and main.battle_view.active, "group battle should start")
 	_assert(main.battle_view.party_ids.size() == 2 and main.battle_view.foes.size() == 3,
 		"battle must hold two allies and three foes")
@@ -939,16 +940,17 @@ func _run_smoke() -> void:
 		"Finishing gulls_intro must immediately start the Gulls boss battle")
 	_assert(main.battle_view.no_run and main.battle_view.foes.size() == 3 and str(main.battle_view.foes[0]["key"]) == "captain",
 		"Gulls boss battle must be no-run with Gull Captain + 2 Sky Gulls")
-	# Explicitly verify Gull Captain starts at full 55 HP (never 12!) in both foes[] data and _foe_lbl UI!
+	# Explicitly verify Gull Captain starts at full 55 HP (never 12!) in both foes[] data and the enemy bars!
 	_assert(int(main.battle_view.foes[0]["hp"]) == 55 and int(main.battle_view.foes[0]["max_hp"]) == 55,
 		"Gull Captain must start at 55/55 HP (got %d/%d)" % [int(main.battle_view.foes[0]["hp"]), int(main.battle_view.foes[0]["max_hp"])])
 	_assert(int(main.battle_view.foes[1]["hp"]) == 12 and int(main.battle_view.foes[2]["hp"]) == 12,
 		"Sky Gull A & B must start at 12 HP each")
-	_assert("Gull Captain 55" in main.battle_view._foe_lbl.text and "Sky Gull A 12" in main.battle_view._foe_lbl.text,
-		"Battle header must display 'Gull Captain 55' at fight start (got: %s)" % main.battle_view._foe_lbl.text)
+	var gull_bars := main.battle_view._enemy_bars
+	_assert(gull_bars.entries[0].title=="Gull Captain" and gull_bars.entries[0].numbers=="55/55" and gull_bars.entries[1].title=="Sky Gull A" and gull_bars.entries[1].numbers=="12/12",
+		"Battle bars must show the captain and escort with their own health")
 	var boss_track := AudioManager.get_current_track_path()
-	_assert(boss_track == bg_path or boss_track == bi_path,
-		"Gulls boss battle music must honor Audrey's G/I battle tracks (got '%s')" % boss_track)
+	_assert(boss_track == "res://assets/audio/unpaid_god.ogg",
+		"Gull Captain and escorts must use the boss track (got '%s')" % boss_track)
 	# Verify Run refuses during Gulls boss fight!
 	main.battle_view.step_confirm() # intro -> menu
 	var run_idx := main.battle_view.menu_list.find(BattleView.RUN_CODE)
@@ -964,8 +966,8 @@ func _run_smoke() -> void:
 	main.battle_view._enemy_act()
 	_assert("whistles" in main.battle_view.msg1.to_lower() and int(main.battle_view.foes[1]["hp"]) == 12,
 		"Gull Captain (beh 4) must summon a fresh Sky Gull into a dead slot on turn 2")
-	_assert(str(main.battle_view.foes[0]["name"]) == "Gull Captain" and int(main.battle_view.foes[0]["hp"]) == 55 and "Gull Captain 55" in main.battle_view._foe_lbl.text,
-		"Gull Captain summon must keep Gull Captain at 55 HP in data and UI (got: %s)" % main.battle_view._foe_lbl.text)
+	_assert(str(main.battle_view.foes[0]["name"]) == "Gull Captain" and int(main.battle_view.foes[0]["hp"]) == 55 and gull_bars.entries[0].numbers=="55/55" and gull_bars.entries[1].fraction==1.0,
+		"Gull Captain summon must keep Gull Captain at 55 HP in data and UI")
 	# Win the Gulls boss battle -> sets GULLS flag -> plays gamer_join -> Gamersnacks joins!
 	main.battle_view.foes[0]["hp"] = 1
 	main.battle_view.foes[1]["hp"] = 0
@@ -1080,19 +1082,19 @@ func _run_smoke() -> void:
 	main.battle_view.move_target_cursor(1)
 	var b1_v2 := main.battle_stage.get_target_arrow_rect()
 	var b1_cl := main.battle_view.get_classic_target_arrow_rect()
-	_assert(absf((b1_v2.position.x + 16.0) - BattleStage.FOE_FEET[1].x) <= 1.0 and b1_cl.position.x > b0_cl.position.x,
+	_assert(absf((b1_v2.position.x + 16.0) - main.battle_view.foe_foot(1,false).x) <= 1.0 and b1_cl.position.x > b0_cl.position.x,
 		"Moving target cursor to foe 1 must move both Modern and Classic arrows to slot 1")
 	main.battle_view.move_target_cursor(1)
 	var b2_v2 := main.battle_stage.get_target_arrow_rect()
 	var b2_cl := main.battle_view.get_classic_target_arrow_rect()
-	_assert(absf((b2_v2.position.x + 16.0) - BattleStage.FOE_FEET[2].x) <= 1.0 and b2_cl.position.x > b1_cl.position.x,
+	_assert(absf((b2_v2.position.x + 16.0) - main.battle_view.foe_foot(2,false).x) <= 1.0 and b2_cl.position.x > b1_cl.position.x,
 		"Moving target cursor to foe 2 must move both Modern and Classic arrows to slot 2")
 	# Dead slot 0 skip: arrow must jump straight to living slot 1!
 	main.battle_view._cancel_current()
 	main.battle_view.foes[0]["hp"] = 0
 	main.battle_view.choose_menu_index(0)
 	var skip_v2 := main.battle_stage.get_target_arrow_rect()
-	_assert(absf((skip_v2.position.x + 16.0) - BattleStage.FOE_FEET[1].x) <= 1.0,
+	_assert(absf((skip_v2.position.x + 16.0) - main.battle_view.foe_foot(1,false).x) <= 1.0,
 		"When foe 0 is dead, target arrow must point directly over living foe 1")
 	# Ally targeting via Item (Sea Brew) across 3-member party [Hero, Waterys, Gamersnacks]!
 	GameState.give_item(1, 2)
@@ -1303,6 +1305,13 @@ func _run_smoke() -> void:
 	GameState.px = 476.0
 	GameState.py = 375.0
 	main.world_view.check_world_events()
+	_assert(GameState.map_id == "mine_e" and main.battle_view.active and main.battle_view.enemy_slot == 3209,
+		"Frostcopper descent must start the ladder guard fight")
+	if main.battle_view.active:
+		main.battle_view.win_step = 1
+		main.battle_view._advance_win()
+	_assert(GameState.flags.has("MINE_GUARD_0"), "Frostcopper ladder victory persists")
+	main.world_view.check_world_events()
 	_assert(GameState.map_id == "mine_b2" and main.world_view.is_pad_latched("mine_1_up"),
 		"Frostcopper Mine descends to pump galleries with a latched return")
 	GameState.px = 100.0
@@ -1365,6 +1374,7 @@ func _run_smoke() -> void:
 	_drain_dialogue(main.dialogue_box)
 	_assert(main.mode == MainController.Mode.BATTLE and main.battle_view.active and main.battle_view.no_run,
 		"King Bat intro must start a no-run boss fight")
+	_assert(AudioManager.get_current_track_path() == "res://assets/audio/unpaid_god.ogg", "King Bat uses the boss song")
 	_assert(main.battle_view.foes.size() == 2 and str(main.battle_view.foes[0]["key"]) == "kingbat" and int(main.battle_view.foes[0]["hp"]) == 100,
 		"King Bat fight must spawn King Bat (100 HP) + Grumpy Bat")
 	main.battle_view.foes[0]["hp"] = 1
@@ -1383,6 +1393,13 @@ func _run_smoke() -> void:
 	_assert(main.dialogue_box.active and "flaps away" in main.dialogue_box._full_text.to_lower(),
 		"Winning King Bat fight must play kingbat_after")
 	_drain_dialogue(main.dialogue_box)
+
+	_assert(main.world_view.king_exit_time==0 and main.world_view.paused,"Speech starts King Bat's exit")
+	main.dialogue_box.advance()
+	main._advance_king_exit(0.5)
+	_assert(main.world_view.paused and not main.battle_view.active,"Bat flight blocks movement")
+	main._advance_king_exit(2.0)
+	_assert(not main.world_view.paused and main.world_view.king_exit_time<0 and GameState.flags.has("KINGBAT"),"King Bat flies off and returns control")
 
 	# 20b. Shade Warden in Tortuga Temple ([16, 12]) -> warden_intro -> ["warden", "wisp"] -> beh 7 summon + drain -> WARDEN + warden_after
 	GameState.heal_all()

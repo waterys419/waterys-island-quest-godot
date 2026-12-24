@@ -23,12 +23,22 @@ func check(ok: bool, note: String) -> void:
 		push_error(note)
 
 func layout() -> void:
+	var panel:Rect2=b._panel.get_rect()
+	check(panel.position.y>=119 and panel.end.y<b._party_panel.position.y,"Menu clears stage and strip")
+	if b.bstate=="menu" and b.menu_layer==0:
+		check(panel.get_area()+b._party_panel.get_rect().get_area()<384*216*0.25,"Split command coverage")
+	check(b._heading.visible==(b.bstate=="menu" and b.menu_layer==0),"Heading only on root menu")
+	if b.force_classic:
+		check(not panel.intersects(Rect2(334,100,24,24)),"Clears lowest classic enemy during bob")
+	else:
+		for foot in BattleStage.FOE_FEET:
+			check(panel.position.y>foot.y/2+3,"Clears HD enemy including bob")
 	var controls := []
-	for cell in b._opt_labels + [b._ultimate_caption, b._scroll_up_lbl, b._scroll_dn_lbl]:
+	for cell in b._opt_labels + [b._heading,b._ultimate_caption, b._scroll_up_lbl, b._scroll_dn_lbl]:
 		if not cell.visible: continue
 		var rect: Rect2 = cell.get_rect()
 		var end_x := 0.0
-		check(Rect2(Vector2.ZERO,b._panel.size).encloses(rect) and rect.position.y >= 46, "Panel overflow "+cell.text)
+		check(Rect2(Vector2.ZERO,b._panel.size).encloses(rect), "Panel overflow "+cell.text)
 		if cell.title.is_empty():
 			check(cell.text in ["^","v"], "Scroll marker")
 		for native in [true,false]:
@@ -143,6 +153,46 @@ func run() -> void:
 		b.choose_menu_index(0)
 		b._confirm_target()
 		check(b.bstate == "timing" and b.attack_timing.count == (2 if role == 1 else 1),"Basic timing "+str(role))
+	GameState.new_game(0)
+	GameState.join_waterys()
+	GameState.join_gamersnacks()
+	for key in ["clockwork_concierge","tidebinder","the_placeholder"]:
+		b.begin_battle_group([key],254)
+		b.step_confirm()
+		b._show_menu()
+		b.menu_sel=5
+		b._refresh_ui()
+		layout()
+		check(b._panel.get_rect()==Rect2(230,119,148,57),"Commands bottom right")
+		check(b._opt_labels[5].title==("Run" if key=="the_placeholder" else "Era Shift"),"Boss command")
+		check(b._enemy_bars.entries[0].boss and b._enemy_bars.entries[0].box.end.x==758,"Boss frame stays on right")
+	b.force_classic=true
+	b.begin_battle_group(["mossling","mossling","mossling"],7)
+	b.step_confirm()
+	b._show_menu()
+	layout()
+	check(b._panel.position.x==230,"Classic trio keeps bottom-right commands")
+	b.choose_menu_index(0)
+	layout()
+	b.bstate="msg"
+	b.msg1="Waterys takes 8 damage."
+	b.msg2=""
+	b._refresh_ui()
+	await get_tree().process_frame
+	layout()
+	check(b._panel.get_rect()==Rect2(80,156,224,20) and b._content_lbl.visible,"Short message replaces commands")
+	for cell in b._opt_labels:check(not cell.visible,"Commands hidden during message")
+	b.msg1="This long battle message has enough words to wrap onto a second line."
+	b.msg2="Waterys takes 8 damage."
+	b._refresh_ui()
+	await get_tree().process_frame
+	layout()
+	check(b._content_lbl.get_line_count()==3 and Rect2(Vector2.ZERO,b._panel.size).encloses(b._content_lbl.get_rect()),"Wrapped message fits")
+	b.msg2=b.msg1
+	b._refresh_ui()
+	await get_tree().process_frame
+	layout()
+	check(b._content_lbl.get_line_count()==4 and Rect2(Vector2.ZERO,b._panel.size).encloses(b._content_lbl.get_rect()),"Two wrapped messages fit")
 	check(seen.size() == 81,"Full roster")
 	print("BATTLE_MENU checks=",checks," failed=",failed)
 	if not failed: print("BATTLE_MENU_OK")

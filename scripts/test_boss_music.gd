@@ -16,8 +16,8 @@ func check(ok: bool, label: String) -> void:
 
 func check_loop() -> void:
 	var track := load(TRACK) as AudioStreamOggVorbis
-	check(track.loop and absf(track.loop_offset - 20.169979) < 0.0001, "Skip opening on repeat")
-	check(absf(track.get_length() - track.loop_offset - 94 * 240.0 / 150) < 0.01, "94 bars")
+	check(track.loop and absf(track.loop_offset - 63.34) < 0.0001, "Skip opening on repeat")
+	check(absf(track.get_length() - track.loop_offset - 72 * 240.0 / 150) < 0.01, "72 bars")
 	var decoder := track.instantiate_playback()
 	decoder.start(track.get_length() - 0.25)
 	var frames := int(AudioServer.get_mix_rate() / 2)
@@ -51,6 +51,31 @@ func boss(map_id: String, id: String) -> void:
 	check(AudioManager.get_current_track_path() == TRACK and player.playing and player.stream.resource_path == TRACK, "Boss song " + id)
 
 
+func check_roster() -> void:
+	var battle := main.battle_view
+	var bodies := {"frostbyte_ex": true, "the_winter_root": true}
+	var ids := {}
+	for map_id in DataStore.maps:
+		for encounter in DataStore.maps[map_id].get("bosses", []):
+			ids[encounter.id] = true
+			bodies[encounter.enemy] = true
+			boss(map_id, encounter.id)
+	check(ids.size() == 23 and bodies.size() == 25, "All encounters and transformed bodies loaded")
+	# Direct starts use no encounter ID. Derive expectations from the map roster,
+	# independently of the enemy definition used by BattleView.
+	for key in DataStore.enemies:
+		battle.begin_battle(key, 254)
+		if bodies.has(key):
+			check(player.playing and player.stream.resource_path == TRACK, "Direct boss " + key)
+		else:
+			check(player.playing and player.stream.resource_path in AudioManager.BATTLE_MUSIC_FILES, "Regular " + key)
+	battle.begin_battle_group(["bat", "kingbat"], 254)
+	check(player.stream.resource_path == TRACK, "Boss behind an escort")
+	battle.begin_battle("bat", 255)
+	check(battle.no_run and player.stream.resource_path in AudioManager.BATTLE_MUSIC_FILES, "Forced regular fight")
+	print("Music roster ", ids.size(), " encounters, ", bodies.size(), " bodies, ", DataStore.enemies.size() - bodies.size(), " regular foes")
+
+
 func victory(song: String) -> void:
 	var battle := main.battle_view
 	for foe in battle.foes: foe.hp = 0
@@ -81,11 +106,23 @@ func _ready() -> void:
 	main.enter_world("spire_f25_arena", Vector2(-1,-1))
 	AudioManager._title_fade.pause()
 	AudioManager._title_fade.custom_step(0.81)
-	main._begin_boss_from_map("boss_quality_assurance")
-	check(player.stream.resource_path in AudioManager.BATTLE_MUSIC_FILES, "Other bosses keep G/I")
+	check_roster()
 	var battle := main.battle_view
-	boss("spire_f30_arena", "boss_the_patch_notes")
+	boss("cave_d_b4", "kingbat")
 	var playback := player.get_stream_playback()
+	battle._damage_foe(0, 9999, false)
+	battle._after_ally()
+	check(battle.foes[0].name == "Vampire Lord", "King Bat reveal")
+	check_phase(playback)
+	boss("boardroom", "exec")
+	playback = player.get_stream_playback()
+	battle.foes[0].hp = 0
+	battle._after_ally()
+	battle.step_confirm()
+	check(battle.foes[0].key == "frostbyte_ex", "VP transformation")
+	check_phase(playback)
+	boss("spire_f30_arena", "boss_the_patch_notes")
+	playback = player.get_stream_playback()
 	battle._damage_foe(0,9999,false)
 	check(battle.workshop.phase == 2, "v3.1")
 	check_phase(playback)

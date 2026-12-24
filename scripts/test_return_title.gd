@@ -53,10 +53,9 @@ func run() -> void:
 	await tap("move_down")
 	var menu := main.start_menu
 	check(menu.active and menu.main_label(menu._sel) == RETURN, "Keyboard navigation")
-	for i in range(menu._main_labels.size()):
-		var label := menu._main_labels[i]
-		var edge := menu._main_labels[i+menu.MAIN_ROWS].position.x if i+menu.MAIN_ROWS < menu._main_labels.size() else 308.0
-		check(label.position.x + label.get_minimum_size().x <= edge, "Label fits: " + label.text)
+	for command in menu._pause.commands:
+		check(menu._pause._width(menu._pause.caption(command)) <= 84, "Command fits: "+command)
+		check(menu._pause._width(menu._pause.HELP[command]) <= 190, "Help fits: "+command)
 	await tap("confirm")
 	var prompt := main.choice_menu
 	check(prompt.active and prompt.options == ["Yes", "No"] and prompt.selected == 1, "Default No")

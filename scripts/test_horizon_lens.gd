@@ -20,6 +20,65 @@ func press(action: String) -> void:
 	w._process(0.0)
 	Input.action_release(action)
 
+func check_bindings() -> void:
+	GameState.new_game(0,false)
+	enter("spire_f01",Vector2(-1,-1))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var room := w.spire_room
+	var era := room.current_era()
+	for action in ["era_shift","era_shift_prev"]:
+		for binding in InputMap.action_get_events(action):
+			room.show_toast("Existing hint")
+			for pressed in [true,false]:
+				var event := binding.duplicate()
+				event.pressed = pressed
+				Input.parse_input_event(event)
+				await get_tree().process_frame
+				await get_tree().process_frame
+			check(room.toast_text=="Existing hint" and room.current_era()==era,"F1 ignores "+binding.as_text())
+
+
+func hidden_controls() -> void:
+	const Art = preload("res://scripts/spire_draw.gd")
+	GameState.new_game(0,false)
+	var menu := main.start_menu
+	for mid in ["spire_f01","spire_f03","spire_f02"]:
+		if mid == "spire_f02": GameState.flags.ERA_LENS = true
+		enter(mid,Vector2(-1,-1))
+		var room := w.spire_room
+		var era := room.current_era()
+		check(Art.era_label(room).is_empty(),mid+" hides entire era badge")
+		room.show_toast("Existing hint")
+		for direction in [-1,1]:
+			check(not room.try_era_shift(w,-1,direction) and room.toast_text == "Existing hint" and room.current_era() == era,mid+" silent shift")
+		main._on_open_start_menu()
+		menu.select_main_by_name("Key Items")
+		check(menu.get_mode()=="main",mid+" no lens controls")
+		menu.close_menu()
+	enter("spire_f03",Vector2(-1,-1))
+	check("[" in Art.era_label(w.spire_room),"Shift prompt after lens")
+	main._on_open_start_menu()
+	menu.select_main_by_name("Key Items")
+	check(menu.get_mode()=="keys" and menu._sub_rows[0].text=="Era Lens","Usable Spire hints")
+	menu.close_menu()
+	enter("ow_present")
+	var badge: ClockBadge = main.get_node("FieldLayer/ClockBadge")
+	badge._process(0.2)
+	check(badge.era == -1 and not w.lens.shift(w,1) and w.lens.toast_time == 0,"No Horizon controls with just Spire lens")
+	main._on_open_start_menu()
+	menu.select_main_by_name("Key Items")
+	check(menu.get_mode()=="main","No Spire shortcuts outdoors")
+	check(not menu._pause.commands.has("Talk"),"No empty Talk")
+	menu.select_main_by_name("Talk")
+	check(menu.active and menu.get_mode()=="main","Unavailable Talk cannot be selected")
+	menu.close_menu()
+	GameState.join_waterys()
+	main._on_open_start_menu()
+	check(menu._pause.commands.has("Talk"),"Talk returns with a companion")
+	menu.close_menu()
+
+
 func reward() -> void:
 	GameState.new_game(0, false)
 	GameState.flags.ERA_LENS = true
@@ -116,8 +175,14 @@ func guards() -> void:
 	enter("ow_present")
 	for key in ["PORTAL","FOREMAN","FUT_ARRIVED","PAST_ARRIVED","HORIZON_LENS"]:
 		GameState.flags.erase(key)
-		check(not w.lens.shift(w,-1 if key == "PAST_ARRIVED" else 1) and GameState.map_id == "ow_present", key)
+		check(not w.lens.shift(w,-1 if key == "PAST_ARRIVED" else 1) and GameState.map_id == "ow_present" and w.lens.toast_time == 0, key)
 		GameState.flags[key] = true
+	GameState.flags.erase("FUT_ARRIVED")
+	main._on_open_start_menu()
+	main.start_menu.select_main_by_name("Key Items")
+	check(main.start_menu._sub_rows[3].visible and not main.start_menu._sub_rows[4].visible,"Only visited direction shown")
+	main.start_menu.close_menu()
+	GameState.flags.FUT_ARRIVED = true
 	main._on_open_start_menu()
 	main.start_menu.select_main_by_name("Key Items")
 	check(main.start_menu.get_mode() == "keys" and main.start_menu._sub_rows[0].text == "Horizon Lens", "key list")
@@ -139,7 +204,7 @@ func guards() -> void:
 	w.visible = true
 	for mid in ["tea_house","cave_d_b2","portal_hub","spire_base","spire_f03"]:
 		enter(mid)
-		check(not w.lens.shift(w,1) and GameState.map_id == mid, "no field shift in "+mid)
+		check(not w.lens.shift(w,1) and GameState.map_id == mid and w.lens.toast_time == 0, "no field shift in "+mid)
 	enter("deep_hollow")
 	for key in ["LANTERN","MINE_LIT"]:
 		GameState.flags.erase(key)
@@ -181,9 +246,29 @@ func routes() -> void:
 	for row in w.lens.PLACES:
 		for i in 3:
 			var mid: String = row[i]
-			enter(row[(i+2)%3])
-			check(w.lens.shift(w,1) and GameState.map_id == mid, "route to "+mid)
+			var from: String = row[(i+2)%3]
+			enter(from)
+			var here: Vector2 = w.lens.spot(from, (i+2)%3)
+			var there: Vector2 = w.lens.spot(mid, i)
+			var same_spot: bool = here == w.lens.NONE or (there != w.lens.NONE and here.distance_to(there) <= 24.0)
+			var expect: String = mid if same_spot else w.lens.PLACES[0][i]
+			check(w.lens.shift(w,1) and GameState.map_id == expect, "route %s -> %s" % [from, expect])
 			check(w.can_stand(GameState.px, GameState.py) and w._latched_pads.is_empty(), "walkable, off pads "+mid)
+			# Never across the island: the landing is at the same overworld spot as where you were.
+			if here != w.lens.NONE:
+				var at: Vector2 = w.lens.spot(GameState.map_id, i) if GameState.map_id != w.lens.PLACES[0][i] else Vector2(GameState.px + 8, GameState.py + 13)
+				check(at.distance_to(here) <= 72.0, "lens stays put: %s -> %s (%.0f px)" % [from, GameState.map_id, at.distance_to(here)])
+	# Turtle Town Woods and the old forest (now Mossback's spot) are different places: no zone jumps.
+	enter("old_forest")
+	check(w.lens.shift(w,1) and GameState.map_id == "ow_present" and Vector2(GameState.px, GameState.py).distance_to(Vector2(41*8+4, 22*8+12) - Vector2(8,13)) < 80, "old forest -> Present: outside Mossback, not Turtle Town Woods")
+	enter("forest_b")
+	check(w.lens.shift(w,-1) and GameState.map_id == "ow_past" and Vector2(GameState.px, GameState.py).distance_to(Vector2(188,231)) < 72, "Turtle Town Woods -> Past: by Turtle Town's spot, not the old forest")
+	enter("ow_present", Vector2(41*8-4, 27*8-10))
+	check(w.lens.shift(w,-1) and GameState.map_id == "ow_past" and Vector2(GameState.px, GameState.py).distance_to(Vector2(41*8-4, 27*8-10)) < 48, "by Mossback's head -> same spot in the Past")
+	w.lens.cooldown = 0
+	enter("mossback_f1")
+	check(not w.lens.shift(w,1) and GameState.map_id == "mossback_f1", "inside the giant the lens stays put")
+	w.lens.cooldown = 0
 	check(GameState.flags == before and GameState.qstate == 4 and GameState.spire.era == spire_era, "quest and Spire untouched")
 	enter("ow_present", Vector2(188,231))
 	press("era_shift")
@@ -223,6 +308,8 @@ func _ready() -> void:
 	add_child(main)
 	await get_tree().process_frame
 	w = main.world_view
+	await check_bindings()
+	hidden_controls()
 	reward()
 	field_hud()
 	guards()

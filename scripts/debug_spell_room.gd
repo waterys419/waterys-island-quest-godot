@@ -19,7 +19,7 @@ func _ready() -> void:
 	super()
 	mode_label = get_node_or_null("../Mode")
 	help_label = get_node_or_null("../Help")
-	_foe_lbl.position.y = -82 # Leave two lines for the debug keys.
+	_enemy_bars.top = 64 # Leave two lines for the debug keys.
 	if embedded:
 		return # debug_room.gd calls start_class() when the party touches the dummy.
 	# new_game itself autosaves. Enable the existing save guard FIRST.

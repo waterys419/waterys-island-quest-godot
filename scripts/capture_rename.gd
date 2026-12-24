@@ -63,7 +63,7 @@ func capture() -> void:
 	for box in boxes:
 		var text := " ".join(box.lines)
 		var renamed := false
-		for place in ["Turtle Town", "Mossback Woods", "Shellstone Ruins", "King Bat's Grotto", "Frostcopper", "Tortuga Temple", "Snackwreck Beach", "Turtleberry Hollow", "Shellspire Temple", "Pearlscale Inlet", "Frostroot", "Ice Grotto"]:
+		for place in ["Turtle Town", "Turtle Town Woods", "Mossback Woods", "Shellstone Ruins", "King Bat's Grotto", "Frostcopper", "Tortuga Temple", "Snackwreck Beach", "Turtleberry Hollow", "Shellspire Temple", "Pearlscale Inlet", "Frostroot", "Ice Grotto"]:
 			if place in text:
 				renamed = true
 		if not renamed:

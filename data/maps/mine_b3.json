@@ -8,8 +8,8 @@
     {
       "id": 3120,
       "tile": [
-        8,
-        43
+        32,
+        26
       ],
       "kind": "gold",
       "amount": 35
@@ -17,18 +17,56 @@
     {
       "id": 3121,
       "tile": [
-        61,
-        10
+        100,
+        8
       ],
       "kind": "gold",
       "amount": 35
+    },
+    {
+      "id": 8501,
+      "tile": [
+        59,
+        37
+      ],
+      "kind": "item",
+      "item_id": 3,
+      "amount": 2
+    },
+    {
+      "id": 8502,
+      "tile": [
+        99,
+        73
+      ],
+      "kind": "mimic"
+    },
+    {
+      "id": 8503,
+      "tile": [
+        11,
+        46
+      ],
+      "kind": "gold",
+      "amount": 32,
+      "gold": 32
+    },
+    {
+      "id": 8504,
+      "tile": [
+        32,
+        39
+      ],
+      "kind": "item",
+      "item_id": 6,
+      "amount": 2
     }
   ],
   "foes": [
     {
       "tile": [
-        29,
-        28
+        60,
+        23
       ],
       "enemy": "mole",
       "group": [
@@ -39,8 +77,8 @@
     },
     {
       "tile": [
-        48,
-        31
+        76,
+        62
       ],
       "enemy": "mole",
       "group": [
@@ -48,6 +86,68 @@
       ],
       "radius": 22,
       "slot": 3221
+    },
+    {
+      "tile": [
+        32,
+        15
+      ],
+      "enemy": "drone",
+      "group": [
+        "drone",
+        "mole"
+      ],
+      "slot": 502,
+      "stationary": true
+    },
+    {
+      "tile": [
+        81,
+        9
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ],
+      "slot": 503
+    },
+    {
+      "tile": [
+        100,
+        42
+      ],
+      "enemy": "drone",
+      "group": [
+        "drone",
+        "bat"
+      ],
+      "slot": 504
+    },
+    {
+      "tile": [
+        11,
+        68
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole"
+      ],
+      "slot": 505
+    },
+    {
+      "slot": 3229,
+      "tile": [
+        40,
+        48
+      ],
+      "enemy": "mole",
+      "group": [
+        "mole",
+        "drone"
+      ],
+      "stationary": true,
+      "guard_flag": "MINE_GUARD_2",
+      "guard_clear_boss": "FOREMAN"
     }
   ],
   "bosses": [],
@@ -82,69 +182,100 @@
         47,
         3,
         3
-      ]
+      ],
+      "guard_slot": 3229
     }
   ],
-  "width": 72,
-  "height": 56,
+  "width": 112,
+  "height": 86,
   "border_tile": "O",
   "rows": [
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO______________________________________OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOO_______OOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOO_____OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO__________________________OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO__________________________OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO__________________________OOOOOOOOOOOOOO_____OOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOO__________________________OOOOOOOOOOOOOO_____________________OOOOO",
-    "OOOOOO__________________________OOOOOOOOOOOOOO_____________________OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOOO_____OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____OOOOO",
-    "OOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_____________________________OOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO______________OOOOOOOOO_______________OOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OO______________OOOOOOOOO_______________OOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OO______________OOOOOOOOO_______________OOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO__________________________________________________________________________________________________________OOOO",
+    "OO______________OOOOOOOOO_______________OOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OO______________OOOOOOOOO_______________OOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OO______________OOOOOOOOO_______________OOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOO_______OOOOOOOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO______________________OO______OO_______________________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______________________________________________________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______________________________________________________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______________________________________________________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______________________________________________________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________________________________________________OOOO",
+    "OOO_______________OOOOOOOOOOOOOOO_______________OOOOO______________________OO______OO_______________________OOOO",
+    "OOO_______________OOOOOOOOOOOOOOO_______________OOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOO_______________OOOOOOOOOOOOOOO_______________OOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOO_____________________________________________OOOOO_______________OOOO_______________OOOOOO_______________OOOO",
+    "OOO_____________________________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOO_____________________________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOO_____________________________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOO_____________________________________________OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOO_____________________________________________OOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_____________________________________________OOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_______________OOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_______________OOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOOOOOO___________________________OO______OO__OOOO",
+    "OOO_______________OOOOOOOOOOOOOOO_______________OOOOOOOOOOOOOOOOOOOOO_______________________________________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________________________________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________________________________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________________________________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________________________________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO___________________________OO______OO__OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOOOOOO_______OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO_______OOOOOOOOOOOOOOOOO_______OOOOOOOO",
+    "OOO_______________OOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_______________OOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_______________OOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_____________________OO______OO__________________________________________________________________________OOOO",
+    "OOO_________________________________________________________________________________________________________OOOO",
+    "OOO_________________________________________________________________________________________________________OOOO",
+    "OOO_________________________________________________________________________________________________________OOOO",
+    "OOO______________________________________________________________________________________________O___O______OOOO",
+    "OOO_________________________________________________________________________________________________________OOOO",
+    "OOO_____________________OO______OO__________________________________________________________________________OOOO",
+    "OOO_______________OOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_______________OOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOO_______________OOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOOOOOOO_______________OOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
   ],
   "mine_floor": 2,
   "subtitle": "Frostcopper Mine / 3 - Copper rail galleries",
@@ -163,36 +294,93 @@
       8
     ],
     [
-      8,
-      28
+      32,
+      8
     ],
     [
-      29,
-      28
+      60,
+      8
     ],
     [
-      29,
-      10
+      60,
+      39
     ],
     [
-      48,
-      10
+      79,
+      39
     ],
     [
-      48,
-      31
+      100,
+      39
     ],
     [
-      64,
-      31
+      100,
+      73
     ],
     [
-      64,
+      76,
+      73
+    ],
+    [
+      52,
+      73
+    ],
+    [
+      28,
+      73
+    ],
+    [
+      10,
+      73
+    ],
+    [
+      10,
       48
     ],
     [
       40,
       48
     ]
+  ],
+  "layout_version": 1,
+  "passage": [
+    31,
+    33,
+    3,
+    2
+  ],
+  "signs": [
+    {
+      "id": "note_hollow",
+      "scene": "note_hollow",
+      "tile": [
+        32,
+        30
+      ]
+    },
+    {
+      "id": "note_switch",
+      "scene": "note_switch",
+      "tile": [
+        60,
+        8
+      ]
+    },
+    {
+      "id": "note_union",
+      "scene": "note_union",
+      "tile": [
+        53,
+        72
+      ]
+    },
+    {
+      "id": "note_lost",
+      "scene": "note_lost",
+      "tile": [
+        77,
+        74
+      ]
+    }
   ]
 }

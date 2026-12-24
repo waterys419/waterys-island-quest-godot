@@ -44,7 +44,7 @@
     {
       "id": "buried_ruins_exit",
       "kind": "transition",
-      "label": "Future Island",
+      "label": "Gearhaven",
       "rect_tiles": [
         1,
         12,

@@ -8,6 +8,13 @@ const VIEW := Vector2(768,432)
 const DOCK_END := Vector2(1252,462) # pilings and end beam over the last planks (island px)
 const STROKE_FPS := 6.4 # 8 frames: one stroke in 1.25 s
 const TEX := "res://assets/art_v2/secret/"
+const CROSSING := 9.5
+const IMPACT := 2.5 # Seconds after the coast loads under the sea mist.
+const ASHORE := 6.4
+const WRECK := Vector2(316,254) # Coast art pixels, just across the water collision edge.
+const REEF := preload("res://assets/art_v2/objects/rocks.png")
+const LANDING := Vector2(43,95)
+const MIST := Color(0.88,0.96,0.96)
 const SPOTS := {
 	SHORE: { "planks": Vector2i(10,24), "raft": Vector2i(12,25), "robot":Vector2i(6,14),
 		"bin":Vector2i(17,6), "home":Vector2i(21,10), "boat":Vector2i(40,15),
@@ -97,9 +104,27 @@ func begin(main) -> void:
 	clock = 0.0
 
 func tick(w,dt:float) -> void:
-	if not here(): return
-	if surf.playing:
+	if here() and surf.playing:
 		surf.volume_db = linear_to_db(SettingsManager.sfx_volume / 100.0) - (14 if w.in_battle else 0)
+	if phase in ["row","land"]:
+		# Ignore the press that accepted the boat prompt.
+		var skip := (phase=="land" or clock > 0.3) and Input.is_action_just_pressed("confirm")
+		var previous := clock
+		clock += dt
+		if phase == "row" and (skip or clock >= CROSSING):
+			var elapsed := maxf(0.0,clock - CROSSING)
+			w.load_map("coast_g", LANDING)
+			# Map setup clears any old cinematic.
+			phase = "land"
+			clock = elapsed
+			previous = 0.0
+		if phase == "land":
+			if skip or clock >= ASHORE:
+				finish_landing(w)
+			elif previous < IMPACT and clock >= IMPACT:
+				AudioManager.play_sfx("hit")
+		return
+	if not here(): return
 	if GameState.map_id==HOME and not w.paused: cat_time+=dt
 	if not w.paused: location_time=maxf(0,location_time-dt)
 	if phase.is_empty(): return
@@ -107,14 +132,23 @@ func tick(w,dt:float) -> void:
 	if phase == "wake" and clock >= 4.6:
 		phase = "ask"
 		say(w,"wake","name")
-	elif phase == "row" and clock >= 6.0:
-		phase = ""
-		GameState.flags["ISLE_LANDED"] = true
-		GameState.face = 3
-		w.load_map("coast_g",Vector2(43,95))
-		for i in GameState.trail.size(): GameState.trail[i] = Vector2(43-mini(21,i*4),95)
-		GameState.save_game()
-		say(w,"land")
+
+func finish_landing(w) -> void:
+	phase = ""
+	GameState.flags["ISLE_LANDED"] = true
+	GameState.flags["BOAT_WRECKED"] = true
+	GameState.face = 3
+	for i in GameState.trail.size():
+		GameState.trail[i] = LANDING - Vector2(mini(21,i*4),0)
+	GameState.save_game()
+	say(w,"land")
+
+func wreck_visible() -> bool:
+	return GameState.map_id=="coast_g" and GameState.flags.has("BOAT_WRECKED") and phase!="land"
+
+func near_wreck() -> bool:
+	var feet := Vector2(GameState.px+8, GameState.py+13)
+	return wreck_visible() and feet.distance_to(WRECK/2) <= 30
 
 func follow() -> void:
 	var pos := Vector2(GameState.px, GameState.py)
@@ -349,9 +383,9 @@ func draw(w) -> void:
 	var offset:Vector2 = -w.cam_offset*2
 	var t:float=w.anim_t
 	var rowing:=phase=="row"
-	var progress:=smoothstep(0.0,5.8,clock) if rowing else 0.0
-	if rowing:
-		offset.x-=progress*420
+	var progress:=smoothstep(0.0,6.0,clock) if rowing else 0.0
+	var drift:=roundf(62*clock) if rowing else 0.0
+	offset.x-=round(progress*460) + drift
 	if GameState.map_id==SHORE:
 		draw_open_sea(w,offset)
 	w.draw_texture(art[GameState.map_id.trim_prefix("secret_")],offset)
@@ -371,7 +405,7 @@ func draw(w) -> void:
 			var crab:=AssetStore.get_v2_battle_foe_frame("crab",false)
 			if crab:
 				for i in 2: w.draw_texture_rect(crab,Rect2(Vector2(424+38*i,677+sin(t*4+i)*3)+offset,Vector2(40,40)),false)
-		var seat:=Vector2(1325+progress*300,492+round(sin(t*2)*2))+offset
+		var seat:=Vector2(1325+round(progress*300)+drift,492+round(sin(t*2)*2))+offset
 		if rowing:
 			draw_oar(w,seat,1)
 			actor(w,"waterys",seat+Vector2(-20,1),3,false)
@@ -381,11 +415,7 @@ func draw(w) -> void:
 			detail(w,seat,Rect2(180,84,22,18),Vector2(-15,-14))
 		if rowing:
 			draw_oar(w,seat,0)
-			for i in 10:
-				var cloud := Vector2(840-980*progress+(i%3)*210,54*i-20)
-				for layer in 24:
-					w.draw_circle(cloud,300-layer*10,Color(0.84,0.96,0.98,progress*0.013))
-			w.draw_rect(Rect2(0,0,768,432),Color(0.88,0.96,0.96,smoothstep(3.2,5.9,clock)))
+			w.draw_rect(Rect2(Vector2.ZERO,VIEW), Color(MIST,smoothstep(CROSSING-1.6,CROSSING,clock)))
 			return
 	if w.in_battle: return
 	if phase in ["wake","ask"]:
@@ -420,3 +450,47 @@ func draw(w) -> void:
 		var p:=hero-Vector2(0,68+round(2*sin(t*4)))
 		w.draw_circle(p,7,Color("#251935"))
 		w.draw_colored_polygon(PackedVector2Array([p+Vector2(-4,-2),p+Vector2(4,-2),p+Vector2(0,4)]),Color("#ffe592"))
+
+# The moving hull and the permanent beach object share the same anchor.
+func draw_landing(w) -> void:
+	var offset:Vector2 = -w.cam_offset*2
+	var role:=str(DataStore.get_class_data(GameState.hero_class).key)
+	var seat:=WRECK+offset
+	if clock < IMPACT:
+		w.draw_texture(REEF,seat+Vector2(-37,-3))
+		seat.x += round(260.0*(1.0-clock/IMPACT))
+		seat.y += round(3*sin(clock*5))
+		draw_oar(w,seat,1)
+		actor(w,"waterys",seat+Vector2(-20,1),3,false)
+		actor(w,role,seat+Vector2(19,1),2,false)
+		w.draw_texture(art.boat,seat-Vector2(49,24))
+		draw_oar(w,seat,0)
+		w.draw_rect(Rect2(Vector2.ZERO,VIEW),Color(MIST,1.0-smoothstep(0.0,1.45,clock)))
+		return
+	var age := clock-IMPACT
+	var lift := sin(PI*clampf(age/0.5,0,1))
+	var hull := seat-Vector2(0,round(9*lift))
+	# Hop over the near gunwale, then walk through the shallows in front of the boat.
+	var hop := smoothstep(0.44,1.0,age)
+	var step := smoothstep(1.0,ASHORE-IMPACT,age)
+	var jump_y := 36*hop-24*sin(PI*hop)
+	if hop < 0.5:
+		actor(w,"waterys",hull+Vector2(-20,jump_y-18*lift),2,false)
+		actor(w,role,hull+Vector2(19,jump_y-18*lift),2,false)
+	w.draw_texture(art.broken,hull-Vector2(49,24))
+	w.draw_texture(REEF,seat+Vector2(-37,-3))
+	if hop >= 0.5:
+		for i in 2:
+			var start := seat+Vector2(-20 if i==0 else 19,jump_y)
+			var end := offset+LANDING*2+Vector2(-26 if i==0 else 16,30)
+			var feet := start.lerp(end,step)
+			feet.y += 18*sin(PI*step)
+			actor(w,"waterys" if i==0 else role,feet,2 if step<0.99 else 3,step>0 and step<0.99)
+			if step>0 and feet.x>seat.x-32:
+				var width:=roundf(14+4*sin(age*16+i))
+				w.draw_rect(Rect2(feet-Vector2(width,4),Vector2(2*width,5)),Color(0.85,1,1,0.8))
+	if age < 0.8:
+		for i in 18:
+			var t:=age/0.8
+			var drop:=seat+Vector2((i-8.5)*(4+6*t),10-4*t*(1-t)*(32+i%5*13))
+			w.draw_circle(drop.round(),(1-t)*5,Color.WHITE if i%2 else Color("#87e4ee"))

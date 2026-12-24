@@ -109,15 +109,7 @@ func _equipment() -> void:
 
 func _update_hints(force := false) -> void:
 	if not visible or frame == null: return
-	var cancel := "?"
-	for binding in InputMap.action_get_events("cancel"):
-		if InputPrompts.last_pad and binding is InputEventJoypadButton:
-			cancel = InputPrompts.face_glyph(binding.button_index,InputPrompts.pad_name,InputPrompts.pad_guid)
-			break
-		if not InputPrompts.last_pad and binding is InputEventKey:
-			cancel = InputPrompts.key_label(binding)
-			break
-	var labels: Array[String] = [InputPrompts.confirm_glyph(),cancel]
+	var labels := InputPrompts.action_pair()
 	if not force and labels == hints and _pad == InputPrompts.last_pad: return
 	_pad = InputPrompts.last_pad
 	hints = labels
@@ -125,22 +117,8 @@ func _update_hints(force := false) -> void:
 	if _show_switch:
 		_text(18,198,"< >",GOLD)
 		_text(48,198,"Member",MUTED)
-	_hint(217,hints[0],"Equipment",SKY)
-	_hint(322,hints[1],"Party",Color("ff9894"))
+	_hint(217,hints[0],"Equipment",SKY,_pad)
+	_hint(322,hints[1],"Party",Color("ff9894"),_pad)
 	frame.resize(768,432,Image.INTERPOLATE_NEAREST)
 	frame.blend_rect(_portrait(row.role,104),Rect2i(0,0,104,104),Vector2i(104,24))
 	_present()
-
-
-func _hint(x: int, key: String, action: String, tint: Color) -> void:
-	var w := maxi(14,_width(key)+6)
-	if _pad:
-		for j in range(-9,9):
-			var half := roundi(sqrt(81-(j+0.5)**2))
-			frame.fill_rect(Rect2i(x-12-half,204+j,half*2,1),tint)
-			if absi(j*2+1) < 17: frame.fill_rect(Rect2i(x-11-half,204+j,half*2-2,1),INK)
-	else:
-		frame.fill_rect(Rect2i(x-w-5,197,w,14),tint)
-		frame.fill_rect(Rect2i(x-w-4,198,w-2,12),INK)
-	_text(x-5-(w+_width(key))/2,198,key,tint)
-	_text(x,198,action,IVORY)

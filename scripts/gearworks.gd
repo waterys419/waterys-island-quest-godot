@@ -65,6 +65,9 @@ func banner(mid: int) -> String:
 		3: return "v3.2   Two good presses required. Per hit."
 	return ""
 
+static func boundary(max_hp: int, current_phase: int) -> int:
+	return ceili(float(max_hp) * (3-current_phase) / 3.0)
+
 func damage(foe: Dictionary, amount: int, element: String, timed: bool) -> int:
 	if (filed or phase == 2) and not accepted:
 		return 0
@@ -73,9 +76,9 @@ func damage(foe: Dictionary, amount: int, element: String, timed: bool) -> int:
 	if phase == 1 and element == "fire":
 		amount = maxi(1, amount / 2)
 	if phase in [1,2]:
-		var boundary := ceili(float(foe.max_hp) * (3-phase) / 3.0)
-		if int(foe.hp) - amount <= boundary:
-			amount = maxi(0,int(foe.hp)-boundary)
+		var threshold := boundary(foe.max_hp,phase)
+		if int(foe.hp) - amount <= threshold:
+			amount = maxi(0,int(foe.hp)-threshold)
 			phase += 1
 			phase_changed.emit()
 			accepted = false

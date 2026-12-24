@@ -94,10 +94,8 @@ static func draw_world(w) -> void:
 			continue
 		center.x = clampf(center.x, 62, 706)
 		var label: String = str(pad.get("label", ""))
-		if pad.has("guard_slot"):
-			for foe in w.map_data.foes:
-				if int(foe.slot) == int(pad.guard_slot) and not w._cave_foe_cleared(foe):
-					label = "GUARDED · DOWN"
+		if not w._active_pad_guard(pad).is_empty():
+			label = "GUARDED · DOWN"
 		w.draw_rect(Rect2(center + Vector2(-60, 20), Vector2(120, 18)), Color("#141a24"))
 		w.draw_string(ThemeDB.fallback_font, center + Vector2(-55, 33), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#dff0ff"))
 

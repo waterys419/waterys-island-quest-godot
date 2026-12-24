@@ -17,9 +17,13 @@ signal request_rename
 signal request_save
 signal request_debug_room
 signal request_spire_test(map_id: String, era: int)
+signal request_moss_test(floor_no: int)
 
 var warp := preload("res://scripts/spire_warp.gd").new()
+var moss_warp := preload("res://scripts/moss_warp.gd").new()
 
+var world: WorldView
+var _options: Array[int] = []
 var active: bool = false
 var _mode: String = "main"
 # Modes: "main", "items", "magic_caster", "magic_skill", "magic_target",
@@ -51,13 +55,13 @@ var _stats_lbl: Label
 var _goal_title_lbl: Label
 var _goal_body_lbl: Label
 var _gold_lbl: Label
-var _main_labels: Array[Label] = []
+var _pause := preload("res://scripts/pause_panel.gd").new()
 var _sub_title_lbl: Label
 var _sub_rows: Array[Label] = []
 var _sub_detail_lbl: Label
 
 const MAIN_OPTS := ["Magic", "Items", "Key Items", "Equip", "Status", "Talk", "Settings", "Save", "Return to Main Menu", "Rename", "Debug Room", "Close"]
-const MAIN_ROWS := 6
+const SETTINGS_INDEX := 6
 const COL_DISABLED := Color("#6f7ea3")
 
 
@@ -103,14 +107,6 @@ func _ready() -> void:
 	_bot_panel.add_theme_stylebox_override("panel", UiTheme.make_panel_style())
 	add_child(_bot_panel)
 
-	for i in range(MAIN_OPTS.size()):
-		var lbl := UiTheme.make_label("", 8, UiTheme.COL_TEXT)
-		var col := i / MAIN_ROWS
-		var row := i % MAIN_ROWS
-		lbl.position = Vector2(16 + col * 138, 10 + row * 16)
-		_bot_panel.add_child(lbl)
-		_main_labels.append(lbl)
-
 	_sub_title_lbl = UiTheme.make_label("", 8, UiTheme.COL_GOLD)
 	_sub_title_lbl.position = Vector2(10, 7)
 	_sub_title_lbl.size = Vector2(292, 14)
@@ -128,11 +124,24 @@ func _ready() -> void:
 	_sub_detail_lbl.position = Vector2(10, 96)
 	_sub_detail_lbl.size = Vector2(292, 14)
 	_bot_panel.add_child(_sub_detail_lbl)
+	add_child(_pause)
 	add_child(_status_list)
 	add_child(_status_detail)
 
 
+func _has_lens_controls() -> bool:
+	if not world: return false
+	if world.map_data.has("spire_floor"): return world.spire_room.shift_available()
+	return world.lens.available()
+
+
 func open_menu() -> void:
+	# Keep command IDs stable as optional actions become available.
+	_options.clear()
+	for i in MAIN_OPTS.size():
+		if MAIN_OPTS[i] == "Key Items" and not _has_lens_controls(): continue
+		if MAIN_OPTS[i] == "Talk" and not (GameState.can_talk() or GameState.debug_room_active): continue
+		_options.append(i)
 	active = true
 	visible = true
 	_mode = "main"
@@ -173,11 +182,23 @@ func get_status_summary(member_id: int = 0) -> String:
 
 
 func _refresh() -> void:
+	for i in range(_sub_rows.size()):
+		_sub_rows[i].visible=false
+		_sub_rows[i].position.x=12
+		_sub_rows[i].size.x=288
+		_row_icons[i].visible=false
+
 	var listing := _mode == "party_status"
 	_status_list.visible = listing
 	_status_detail.visible = _mode == "status"
-	_top_panel.visible = not (listing or _status_detail.visible)
+	_pause.visible = _mode == "main"
+	_top_panel.visible = not (listing or _status_detail.visible or _pause.visible)
 	_bot_panel.visible = _top_panel.visible
+	if _pause.visible:
+		var commands: Array[String] = []
+		for id in _options: commands.append(main_label(id))
+		_pause.populate(commands,_options.find(_sel))
+		return
 	if listing or _status_detail.visible:
 		_party_ids = GameState.active_party_ids()
 		_char_sel = clampi(_char_sel, 0, _party_ids.size() - 1)
@@ -196,44 +217,22 @@ func _refresh() -> void:
 	_goal_title_lbl.text = "NEXT:"
 	_goal_body_lbl.text = get_next_goal_text()
 
-	var is_main := (_mode == "main")
-	for i in range(_main_labels.size()):
-		_main_labels[i].visible = is_main
-		if is_main:
-			var mark := "> " if i == _sel else "  "
-			_main_labels[i].text = mark + main_label(i)
-			_main_labels[i].add_theme_color_override("font_color", UiTheme.COL_GOLD if i == _sel else UiTheme.COL_TEXT)
-
-	_sub_title_lbl.visible = not is_main
-	_sub_detail_lbl.visible = not is_main
 	_sub_detail_lbl.add_theme_color_override("font_color", UiTheme.COL_MUTED)
-	for i in range(_sub_rows.size()):
-		_sub_rows[i].visible=false
-		_sub_rows[i].position.x=12
-		_sub_rows[i].size.x=288
-		_row_icons[i].visible=false
-
-	if is_main:
-		return
-
 	match _mode:
 		"spire_test": warp.draw(self)
+		"moss_test": moss_warp.draw(self)
 		"keys":
 			_sub_title_lbl.text = "KEY ITEMS"
-			if GameState.flags.has("HORIZON_LENS"):
-				_set_row(0, "Horizon Lens", UiTheme.COL_GOLD)
-				_set_row(1, "Shift at matching landmarks.")
+			var spire := world.map_data.has("spire_floor")
+			_set_row(0, "Era Lens" if spire else "Horizon Lens", UiTheme.COL_GOLD)
+			_set_row(1, "Shift inside the Spire." if spire else "Shift at matching landmarks.")
+			if not spire:
 				_set_row(2, "Visit each era by portal first.")
-				_set_row(3, "Q / LB    Previous era")
-				_set_row(4, "E / RB    Next era")
 				_set_row(5, "Recharges in 2 seconds.")
-			elif GameState.flags.has("ERA_LENS"):
-				_set_row(0, "Era Lens", UiTheme.COL_GOLD)
-				_set_row(1, "Shift inside the Spire.")
-				_set_row(3, "Q / LB    Previous era")
-				_set_row(4, "E / RB    Next era")
-			else:
-				_set_row(0, "No travel lenses yet.", UiTheme.COL_MUTED)
+			if spire or not world.lens.destination(-1).is_empty():
+				_set_row(3, InputPrompts.era_glyph(false) + "    Previous era")
+			if spire or not world.lens.destination(1).is_empty():
+				_set_row(4, InputPrompts.era_glyph(true) + "    Next era")
 			_sub_detail_lbl.text = "Cancel: back"
 		"items": _draw_items()
 		"item_target": _draw_item_target()
@@ -462,13 +461,15 @@ func _draw_equip_pick() -> void:
 func main_label(i: int) -> String:
 	if GameState.debug_room_active:
 		if MAIN_OPTS[i] == "Rename": return "Spire Test"
+		if MAIN_OPTS[i] == "Talk": return "Mossback Test"
 		if MAIN_OPTS[i] == "Debug Room":
 			return "Leave Test" if GameState.in_spire_test() else "Leave Room"
 	return MAIN_OPTS[i]
 
 
 func select_main_option(index: int) -> void:
-	_sel = clampi(index, 0, MAIN_OPTS.size() - 1)
+	if index not in _options: return
+	_sel = index
 	_activate_main()
 
 
@@ -496,6 +497,10 @@ func step_confirm() -> void:
 			active = false
 			hide()
 			request_spire_test.emit(warp.map_id(), warp.era)
+		"moss_test":
+			active = false
+			hide()
+			request_moss_test.emit(moss_warp.floor_no)
 		"items": _use_selected_item()
 		"item_target": _confirm_item_target()
 		"magic_caster":
@@ -601,8 +606,6 @@ func _activate_main() -> void:
 				request_scene.emit(bscene, false)
 			elif GameState.dog_shown():
 				request_dialogue.emit("Coldmountain", ["Woof! (He wags his tail", "toward the east road.)"], false)
-			else:
-				request_dialogue.emit("", ["No one to talk with yet."], false)
 		"Save":
 			active = false
 			visible = false
@@ -614,6 +617,9 @@ func _activate_main() -> void:
 		"Spire Test":
 			_mode = "spire_test"
 			warp.row = 0
+			_refresh()
+		"Mossback Test":
+			_mode = "moss_test"
 			_refresh()
 		"Debug Room", "Leave Room", "Leave Test":
 			active = false
@@ -649,7 +655,7 @@ func _use_selected_item() -> void:
 		AudioManager.play_sfx("cancel")
 		active = false
 		visible = false
-		request_dialogue.emit("", ["Sea Shells work in", "battle (4 turns)."], true)
+		request_dialogue.emit("", ["Sea Shells work in", "battle (%d turns)." % preload("res://scripts/combat_rules.gd").SHELL_TURNS], true)
 		return
 	if kind == 2:
 		# Party heal (e.g. Picnic Basket): require at least one party member below max HP before consuming
@@ -752,15 +758,38 @@ func handle_input() -> bool:
 			else:
 				return true
 			_refresh()
+		"moss_test":
+			if Input.is_action_just_pressed("cancel"):
+				_mode = "main"
+				AudioManager.play_sfx("cancel")
+			elif Input.is_action_just_pressed("confirm"):
+				step_confirm()
+				return true
+			elif Input.is_action_just_pressed("move_up") or Input.is_action_just_pressed("move_left"):
+				moss_warp.change(-1)
+				AudioManager.play_sfx("move")
+			elif Input.is_action_just_pressed("move_down") or Input.is_action_just_pressed("move_right"):
+				moss_warp.change(1)
+				AudioManager.play_sfx("move")
+			else:
+				return true
+			_refresh()
 		"main":
-			if Input.is_action_just_pressed("move_up") and _sel > 0:
-				_sel -= 1; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_down") and _sel + 1 < MAIN_OPTS.size():
-				_sel += 1; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_left") and _sel >= MAIN_ROWS:
-				_sel -= MAIN_ROWS; AudioManager.play_sfx("move"); _refresh()
-			elif Input.is_action_just_pressed("move_right") and _sel + MAIN_ROWS < MAIN_OPTS.size():
-				_sel += MAIN_ROWS; AudioManager.play_sfx("move"); _refresh()
+			var index := _options.find(_sel)
+			var right := _options.find(SETTINGS_INDEX)
+			var target := index
+			if Input.is_action_just_pressed("move_up"):
+				target = maxi(0,index-1)
+			elif Input.is_action_just_pressed("move_down"):
+				target = mini(_options.size()-1,index+1)
+			elif Input.is_action_just_pressed("move_left") and index >= right:
+				target = mini(index-right,right-1)
+			elif Input.is_action_just_pressed("move_right") and index < right:
+				target = index+right
+			if target != index:
+				_sel = _options[target]
+				AudioManager.play_sfx("move")
+				_pause.select(target)
 			elif Input.is_action_just_pressed("cancel") or Input.is_action_just_pressed("menu"):
 				AudioManager.play_sfx("cancel"); close_menu()
 			elif Input.is_action_just_pressed("confirm"):

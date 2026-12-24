@@ -1,0 +1,585 @@
+{
+  "scenes": {
+    "mossback_sleeping": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Mossback Woods.",
+          "Shh. The woods are",
+          "sleeping."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "A wall of moss and roots",
+          "blocks the way. It feels",
+          "warm, and very still."
+        ]
+      }
+    ],
+    "moss_tremor": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The ground trembles.",
+          "Somewhere deep below,",
+          "something groans."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "North-east, the moss of",
+          "Mossback Woods parts",
+          "like a curtain."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Coldmountain lies down",
+          "and listens to the",
+          "ground. His tail is still."
+        ]
+      }
+    ],
+    "moss_enter": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The moss is warm",
+          "underfoot. It rises...",
+          "and slowly falls."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Like breathing."
+        ]
+      }
+    ],
+    "moss_sign_f1": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The shell plates rise",
+          "when the woods breathe",
+          "in. Cross before they"
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "sink again!",
+          "Every fourth breath is",
+          "long. Count them."
+        ]
+      }
+    ],
+    "moss_sign_f2": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Canopy Crown.",
+          "Short ferns part on",
+          "every breath in."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The big fern maze waits",
+          "for the LONG breath. The",
+          "bell rings twice first."
+        ]
+      }
+    ],
+    "moss_knot_dark": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The knot hole goes down",
+          "into warm darkness.",
+          "Too dark to go on."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Deep below, something",
+          "goes thump... thump..."
+        ]
+      }
+    ],
+    "moss_nest": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An old nest of moss and",
+          "eggshell. The shell bits",
+          "are as big as a door."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Something hatched here,",
+          "long, long ago."
+        ]
+      }
+    ],
+    "moss_sign_f3": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Shell Hollows.",
+          "Under the shell plates,",
+          "the giant's heart beats."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Membrane gates open just",
+          "after each beat. Hurry",
+          "through, then wait."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "When foes are near, its",
+          "heart races and the",
+          "gates stay shut. Be still."
+        ]
+      }
+    ],
+    "moss_sign_drums": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Echo Drums. Strike each",
+          "drum on a heartbeat,",
+          "one beat after another."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Three drums, three beats",
+          "in a row, and the sealed",
+          "hollow will answer."
+        ]
+      }
+    ],
+    "moss_borer_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A machine is bolted into",
+          "the shell. A drill, half",
+          "sunk in the horn, whines."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "SNOWSTORM INC. SHELL BORER",
+          "MK II. PAYLOAD: COLD SPIKE",
+          "TARGET: THIS ISLAND."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Each turn of the drill,",
+          "the giant's breath",
+          "shudders. Stop it!"
+        ]
+      }
+    ],
+    "moss_borer_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The drill grinds to a stop",
+          "and drops from the shell.",
+          "Got the Borer's Gear!"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Deep below, a heartbeat.",
+          "Too fast."
+        ]
+      }
+    ],
+    "moss_borer_block": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The drill's frame blocks",
+          "the way down."
+        ]
+      }
+    ],
+    "moss_sign_f4": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Heartwood. Four chambers,",
+          "one heart. The sap moves",
+          "one chamber every beat."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Turn the valve flaps. Sap",
+          "that passes all four",
+          "chambers opens the door."
+        ]
+      }
+    ],
+    "moss_sign_seeds": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Seed Slope. When the giant",
+          "stirs, every seed rolls",
+          "down until it stops."
+        ]
+      },
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Push the seeds into the",
+          "cold vents and the pit.",
+          "The seed tree gives more."
+        ]
+      }
+    ],
+    "moss_heart_dark": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Below, the heart thunders.",
+          "The way is not open yet."
+        ]
+      }
+    ],
+    "moss_sign_f5": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Carved deep in the bark:",
+          "\"When the giant stirs,",
+          "stand where no shadow falls.\""
+        ]
+      }
+    ],
+    "moss_sign_ribs": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The ribs swing round",
+          "with every tremor.",
+          "Ride one, and wait."
+        ]
+      }
+    ],
+    "moss_giant_intro": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The heart fills the chamber,",
+          "as big as a house."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Cold Spikes glitter in it,",
+          "leaking frost with each beat."
+        ]
+      },
+      {
+        "speaker": "Old Mossback",
+        "lines": [
+          "...cold... so cold...",
+          "Who walks... inside me?"
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The giant is dreaming,",
+          "and the dream turns on you!"
+        ]
+      }
+    ],
+    "moss_giant_after": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The cold spike cracks.",
+          "The heartbeat slows...",
+          "and slows."
+        ]
+      },
+      {
+        "speaker": "Old Mossback",
+        "lines": [
+          "...Small ones. You took",
+          "the cold out of my heart."
+        ]
+      },
+      {
+        "speaker": "Old Mossback",
+        "lines": [
+          "I have slept so long",
+          "the trees forgot I was here."
+        ]
+      },
+      {
+        "speaker": "Old Mossback",
+        "lines": [
+          "Your town sits on my shell.",
+          "Your temple, on my brow."
+        ]
+      },
+      {
+        "speaker": "Old Mossback",
+        "lines": [
+          "This whole island is my back.",
+          "I am the island, little ones."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The whole island takes",
+          "a long, slow breath."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Coldmountain wags at",
+          "the giant's huge eye."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "The giant's calm settles",
+          "over the party.",
+          "Learned Shell Ward."
+        ]
+      },
+      {
+        "speaker": "Old Mossback",
+        "lines": [
+          "Go up into the light.",
+          "I will keep still for you."
+        ]
+      }
+    ],
+    "hub_sign_awake": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Turtle Town",
+          "Welcome home. Even if you",
+          "have only just arrived."
+        ]
+      },
+      {
+        "speaker": "System",
+        "lines": [
+          "Underfoot, slow and deep,",
+          "the island breathes."
+        ]
+      }
+    ],
+    "moss_sign_spiral": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Only the long breath",
+          "reaches the islet. It",
+          "lasts there and back."
+        ]
+      }
+    ],
+    "moss_look_seam": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A deep seam in the shell.",
+          "Warm air drifts up out",
+          "of the dark."
+        ]
+      }
+    ],
+    "moss_look_ridge": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The path has sunk. It",
+          "rises again when the",
+          "woods breathe in."
+        ]
+      }
+    ],
+    "moss_look_spiral": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A sunken path winds in",
+          "toward the islet. It is a",
+          "long way to walk."
+        ]
+      }
+    ],
+    "moss_look_sea": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The edge of the rim. Far",
+          "below, waves roll past.",
+          "They seem to be moving."
+        ]
+      }
+    ],
+    "moss_look_tree": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An old tree, furry with",
+          "moss. It leans a little",
+          "with every breath."
+        ]
+      }
+    ],
+    "moss_look_fern": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The ferns are shut tight.",
+          "They part when the woods",
+          "breathe in."
+        ]
+      }
+    ],
+    "moss_look_chasm": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A long way down. Warm",
+          "light pulses at the very",
+          "bottom."
+        ]
+      }
+    ],
+    "moss_look_heart": [
+      {
+        "speaker": "System",
+        "lines": [
+          "The giant's heart. You",
+          "feel each beat in your",
+          "teeth."
+        ]
+      }
+    ],
+    "moss_look_rootdoor": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A door of knotted roots,",
+          "pulled tight. Sap would",
+          "loosen it."
+        ]
+      }
+    ],
+    "moss_look_gate": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A thin membrane. It opens",
+          "for a moment after each",
+          "heartbeat."
+        ]
+      }
+    ],
+    "moss_look_seal": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A thick membrane, sealed",
+          "shut. It hums along with",
+          "the drums."
+        ]
+      }
+    ],
+    "moss_look_vent": [
+      {
+        "speaker": "System",
+        "lines": [
+          "An icy draught blows out",
+          "of this hole. Something",
+          "round would plug it."
+        ]
+      }
+    ],
+    "moss_look_pit": [
+      {
+        "speaker": "System",
+        "lines": [
+          "A round pit, too wide to",
+          "step over."
+        ]
+      }
+    ],
+    "moss_look_ice": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Solid ice. The cold is",
+          "coming from the vents."
+        ]
+      }
+    ],
+    "moss_look_wall": [
+      {
+        "speaker": "System",
+        "lines": [
+          "Warm old heartwood. It is",
+          "breathing, very slowly."
+        ]
+      }
+    ],
+    "moss_look_longfern": [
+      {
+        "speaker": "System",
+        "lines": [
+          "These ferns grow thick.",
+          "Only the long breath",
+          "parts them."
+        ]
+      }
+    ],
+    "moss_sign_longfern": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Ferns open on the LONG",
+          "breath: the big 4th dot."
+        ]
+      }
+    ]
+  }
+}

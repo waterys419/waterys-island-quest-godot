@@ -96,9 +96,11 @@ func _ready() -> void:
 	_ok(AmbientLayer.config_for("forest_b", {"spire_floor": 3}).is_empty(), "a Spire floor never gets ambient")
 
 	# 2. per-map spawns, real load path
+	SettingsManager.art_style = "v2"
 	for id in OUTDOOR:
 		main.enter_world(id, Vector2(-1, -1))
 		await get_tree().process_frame
+		_check_facades(amb, id)
 		var c: Dictionary = amb.cfg
 		var n := amb.counts()
 		_ok(amb.active and amb.visible, id + " ambient active")
@@ -477,3 +479,35 @@ func _weather_and_time(main: Node, wv: WorldView, amb: AmbientLayer) -> void:
 	amb.weather.stop(true)
 	amb.clock_override = -1.0
 
+
+
+# Independent points on the painted glass and doors, in 2x canvas pixels.
+func _check_facades(amb: AmbientLayer, id: String) -> void:
+	var glass := []
+	var doors := []
+	match id:
+		"town_a":
+			glass = [[52,86], [124,86], [316,89], [400,89], [130,330], [174,330]]
+			doors = [[88,98], [360,98], [152,341]]
+		"village_a":
+			glass = [[76,54], [132,54], [220,54], [276,54], [380,56], [434,56],
+				[76,326], [132,326], [380,328], [434,328]]
+			doors = [[104,62], [248,62], [408,64], [104,334], [408,336]]
+		"frozen_town":
+			glass = [[76,61], [132,61], [220,61], [276,61], [380,61], [436,61],
+				[76,317], [132,317], [380,317], [436,317]]
+			doors = [[104,64], [248,64], [408,64], [104,320], [408,320]]
+		_:
+			_ok(amb.windows.is_empty() and amb.thresholds.is_empty(), id + " clears town lights")
+			return
+	_ok(amb.windows.size() == glass.size() and amb.thresholds.size() == doors.size(), id + " facade counts")
+	for p in glass:
+		_ok(amb.windows.any(func(r: Rect2): return r.has_point(Vector2(p[0], p[1])) and r.size.x <= 17 and r.size.y <= 18), id + " glass " + str(p))
+	for p in doors:
+		_ok(amb.thresholds.any(func(r: Rect2): return r.has_point(Vector2(p[0], p[1]))), id + " door " + str(p))
+	SettingsManager.art_style = "classic"
+	SettingsManager.settings_changed.emit()
+	_ok(amb.windows.size() == (7 if id == "town_a" else 30) and amb.thresholds.size() == (2 if id == "town_a" else 5), id + " Classic tile lights")
+	SettingsManager.art_style = "v2"
+	SettingsManager.settings_changed.emit()
+	_ok(amb.windows.size() == glass.size(), id + " restores sprite lights without reloading")

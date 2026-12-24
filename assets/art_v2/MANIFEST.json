@@ -8430,6 +8430,230 @@
       "sha256": "73e51d5089f80f69e8088e4c0e0f960bc7b2aff6b56bb66dacafddc62be2cfc3"
     },
     {
+      "file": "field/elder_mossling.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "battle/elder_mossling.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "field/elder_sprout.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 24,
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "battle/elder_sprout.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "field/moss_tortlet.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "battle/moss_tortlet.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "field/shell_mite.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
+      "file": "battle/shell_mite.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art.cjs"
+    },
+    {
       "file": "field/mossling.png",
       "frame_size": [
         48,
@@ -11208,6 +11432,336 @@
         48,
         40
       ]
+    },
+    {
+      "file": "field/sap_slime.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 30,
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "battle/sap_slime.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "field/sap_droplet.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 22,
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "battle/sap_droplet.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "field/cold_spike_drone.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 24,
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "battle/cold_spike_drone.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "field/heart_crawler.png",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        24,
+        45
+      ],
+      "intended_in_game_size": [
+        48,
+        48
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 34,
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "battle/heart_crawler.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "field/shell_borer.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 4,
+      "directions": [
+        "left",
+        "right"
+      ],
+      "anchor": [
+        32,
+        61
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "walk1",
+        "walk2",
+        "walk3",
+        "walk4",
+        "blink"
+      ],
+      "blink_frame": 4,
+      "shadow_w": 52,
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "battle/shell_borer.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        48,
+        92
+      ],
+      "intended_in_game_size": [
+        96,
+        96
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art3.cjs"
+    },
+    {
+      "file": "battle/old_mossback.png",
+      "frame_size": [
+        128,
+        128
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        64,
+        124
+      ],
+      "intended_in_game_size": [
+        128,
+        128
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art4.cjs"
+    },
+    {
+      "file": "battle/cold_spike.png",
+      "frame_size": [
+        64,
+        64
+      ],
+      "frames": 2,
+      "directions": [
+        "none"
+      ],
+      "anchor": [
+        32,
+        60
+      ],
+      "intended_in_game_size": [
+        64,
+        64
+      ],
+      "frame_names": [
+        "idle",
+        "hit"
+      ],
+      "by": "w3",
+      "source": "tools/mossback/art4.cjs"
     }
   ],
   "alpha": "binary straight alpha (0 or 255); transparent PNGs for objects and characters",

@@ -30,7 +30,7 @@ func run() -> void:
 						b.b_turn=turn
 						b.guard_by.clear()
 						for mid in b.party_ids:
-							if not GameState.member_alive(mid):continue
+							if not GameState.member_alive(mid) or b._consume_mesmerize(mid):continue
 							b.actor_mid=mid
 							var target:=0
 							for fi in range(1,b.foes.size()):
@@ -47,7 +47,7 @@ func run() -> void:
 							break
 						var fi:=0
 						while fi<b.foes.size():
-							if b.foes[fi].hp>0:
+							if b.foes[fi].hp>0 and not b.foes[fi].erase("skip"):
 								b.enemy_turn_pos=fi
 								b._enemy_act()
 							fi+=1

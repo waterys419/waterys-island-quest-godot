@@ -1,0 +1,358 @@
+{
+  "id": "mossback_f2",
+  "name": "Mossback Woods",
+  "subtitle": "Canopy Crown · Floor 2 of 5",
+  "era": "present",
+  "song": "dungeon",
+  "width": 72,
+  "height": 52,
+  "border_tile": "T",
+  "dungeon_family": "mossback",
+  "mossback_floor": 1,
+  "spawn_face": 3,
+  "pads": [
+    {
+      "id": "moss_f2_down",
+      "kind": "ladder",
+      "label": "DOWN",
+      "rect_tiles": [
+        8,
+        46,
+        3,
+        2
+      ],
+      "target": "mossback_f1",
+      "spawn_px": [
+        276,
+        46
+      ]
+    },
+    {
+      "id": "moss_f2_knot",
+      "kind": "ladder",
+      "label": "KNOT HOLE",
+      "rect_tiles": [
+        63,
+        7,
+        3,
+        3
+      ],
+      "target": "mossback_f3",
+      "spawn_px": [
+        76,
+        54
+      ]
+    }
+  ],
+  "exits": {},
+  "doors": [],
+  "npcs": [],
+  "signs": [
+    {
+      "id": "sign_moss_f2",
+      "tile": [
+        14,
+        41
+      ],
+      "scene": "moss_sign_f2"
+    },
+    {
+      "id": "sign_moss_longfern",
+      "tile": [
+        28,
+        33
+      ],
+      "scene": "moss_sign_longfern"
+    }
+  ],
+  "sparkles": [],
+  "chests": [
+    {
+      "id": 9311,
+      "tile": [
+        30,
+        49
+      ],
+      "amount": 1,
+      "gold": 0,
+      "kind": "gear",
+      "gear_id": 33
+    },
+    {
+      "id": 9312,
+      "tile": [
+        7,
+        7
+      ],
+      "amount": 1,
+      "gold": 0,
+      "kind": "item",
+      "item_id": 7
+    },
+    {
+      "id": 9313,
+      "tile": [
+        49,
+        7
+      ],
+      "amount": 2,
+      "gold": 0,
+      "kind": "item",
+      "item_id": 13
+    },
+    {
+      "id": 9314,
+      "tile": [
+        60,
+        8
+      ],
+      "amount": 1,
+      "gold": 0,
+      "kind": "item",
+      "item_id": 14
+    }
+  ],
+  "foes": [
+    {
+      "slot": 9111,
+      "tile": [
+        29,
+        22
+      ],
+      "enemy": "shell_mite",
+      "group": [
+        "shell_mite",
+        "elder_sprout"
+      ]
+    },
+    {
+      "slot": 9112,
+      "tile": [
+        40,
+        30
+      ],
+      "enemy": "moss_tortlet",
+      "group": [
+        "moss_tortlet",
+        "elder_sprout"
+      ]
+    },
+    {
+      "slot": 9113,
+      "tile": [
+        32,
+        8
+      ],
+      "enemy": "elder_mossling",
+      "group": [
+        "elder_mossling",
+        "elder_sprout"
+      ]
+    },
+    {
+      "slot": 9114,
+      "tile": [
+        43,
+        45
+      ],
+      "enemy": "shell_mite",
+      "group": [
+        "shell_mite",
+        "moss_tortlet"
+      ]
+    },
+    {
+      "slot": 9115,
+      "tile": [
+        9,
+        30
+      ],
+      "enemy": "elder_sprout",
+      "group": [
+        "elder_sprout"
+      ]
+    },
+    {
+      "slot": 9116,
+      "tile": [
+        49,
+        9
+      ],
+      "enemy": "elder_mossling",
+      "group": [
+        "elder_mossling",
+        "shell_mite"
+      ]
+    }
+  ],
+  "bosses": [],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTT...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTT,........TTTTTTTTTTTTTTTTTT.TTTTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTT...........TTTTTTTTTT.........,........T......TTTT____________TTTTT",
+    "TTTT..,.........TTTTTTTT.,..................,.......TTT____________TTTTT",
+    "TTTT...........qqqqqqqqq..........,.TT..............TTT____________TTTTT",
+    "TTTT.,.........qqqqqqqqq,.........TTTT.....,........TTT____________TTTTT",
+    "TTTTTT........,.TTTTTTTT.........,.................TTTT____________TTTTT",
+    "TTTTTTTT.......TTTTTTTTTTT................,..TTT.TTTTTT____________TTTTT",
+    "TTTTTTTTT...TTTTTTTTTTTTTTTT....,.........TTTTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTTTTTTFFFTTTTTTTTTTTTTTTTTT....T.....TTTTTTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTTTTTTFFFTTTTTTTTTTTTTTTTT..,.TTTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTTTTTTFFFTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTTTTTT..,TTTTTTTTTTTTTTT...,..TTTTTTTTTTTTTTTTTTTTTT____________TTTTT",
+    "TTTTTTTTT...TTTTTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTT____________TTTTT",
+    "TTTTTTTT..,...TTTTTTTTTTTTTT.,...TTTTTTTTTTTTTTTTTTTTTT____________TTTTT",
+    "TTTTTTT.........T.TTTTTTTTT.......TTTT,..TTTTTTTTTTTTTT____________TTTTT",
+    "TTTTTT...,............TTTT..,..............TTTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTT.............,...TTT............,......TTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTT...,............TTT...,...........TT...TTTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTT............T..TT..............,..TTTT..TTTTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTTT.,........TTTTT.....,.TT...............TTTTTTTTTT____________TTTTT",
+    "TTTTTTTT.......TTTTT........T......,..........TTTTTTTTT____________TTTTT",
+    "TTTTTTTTTT.TTTTTTTT......,..................,..TTTTTTTT____________TTTTT",
+    "TTTTTTTT...TTTTTT.................,............TTTTTTTT____________TTTTT",
+    "TTTTTTT......T..........,..................,...TTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTTTT........,..................,.............TTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTT,..................,..........T.......,....TTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTT.........,..................,.TT...........TTTTTTTT~~~~~~~~~~~~TTTTT",
+    "TTTT..........T......T,..................,...T......FFF___________TTTTTT",
+    "TTTTT.......,.TTTTTTTTTTT......,..........TTTT....,.FFF___________TTTTTT",
+    "TTTTTT........TTTTTTTTTTT...TT.......TT.,TTTTT......FFF___________TTTTTT",
+    "TTTTTT.....,..TTTTTTTTTTTTFFTTTT...TTT...TTTTTTTTTTTTTT___________TTTTTT",
+    "TTTTTTT......TTTTTTTTTTTTTFFTTTTTTTTT..,.TTTTTTTTTTTTTT___________TTTTTT",
+    "TTTTTTTT..,.TTTTTTTFFFFFFFFFTTTTTTTTTT....TTTTTTTTTTTTT___________TTTTTT",
+    "TTTTTTTT....TTTTTTTFFFFFFFFFTTTTTTTTTT,...TTTTTTTTTTTTT___________TTTTTT",
+    "TTTTTT...,...TTTTTTFFTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTT___________TTTTTT",
+    "TTTT............TTTFFFFFFFFFFFFFFFFFTTT...T...TTTTTTTTT___________TTTTTT",
+    "TTT.....,........TTFFFFFFFFFFFFFFFFFTTT.......,T.......___________TTTTTT",
+    "TTT..............TTTTTTTTTTTTTTTTTFFTT.................,.TTTTTTTTTTTTTTT",
+    "TTT....,.........TTFFFFFFFFFFFFFFFFFTT.......,....TTTTTTTTTTTTTTTTTTTTTT",
+    "TTT.............TTTFFFFFFFFFFFFFFFFFTTT............TTTTTTTTTTTTTTTTTTTTT",
+    "TTTT..,.........TTTFFTTTTTTTTTTTTTTTTTT.....,.....TTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTT..........TTTTFFFFFFFFFFFFFFFFFTTT..........TTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTT.........TTTTFFFFFFFFFFFFFFFFFTTT....,...TTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTFFTTTTTTTT..TTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT........TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTT....,...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "spawn_px": [
+    76,
+    334
+  ],
+  "bells": [
+    [
+      35,
+      26
+    ]
+  ],
+  "lifts": [
+    {
+      "rect": [
+        61,
+        37,
+        3,
+        3
+      ],
+      "to": [
+        452,
+        198
+      ],
+      "perch": [
+        55,
+        24,
+        4,
+        4
+      ],
+      "down": [
+        468,
+        270
+      ]
+    },
+    {
+      "rect": [
+        63,
+        24,
+        3,
+        3
+      ],
+      "to": [
+        508,
+        134
+      ],
+      "perch": [
+        62,
+        16,
+        5,
+        4
+      ],
+      "down": [
+        468,
+        270
+      ]
+    },
+    {
+      "rect": [
+        55,
+        16,
+        3,
+        3
+      ],
+      "to": [
+        452,
+        62
+      ],
+      "perch": [
+        55,
+        6,
+        4,
+        6
+      ],
+      "down": [
+        468,
+        270
+      ]
+    }
+  ],
+  "vents": [
+    [
+      62,
+      38
+    ],
+    [
+      64,
+      25
+    ],
+    [
+      56,
+      17
+    ]
+  ],
+  "falls": [
+    {
+      "rect": [
+        55,
+        12,
+        12,
+        20
+      ],
+      "to": [
+        468,
+        270
+      ]
+    }
+  ],
+  "held_only": [
+    [
+      19,
+      35,
+      17,
+      14
+    ]
+  ],
+  "rhythm": "breath"
+}

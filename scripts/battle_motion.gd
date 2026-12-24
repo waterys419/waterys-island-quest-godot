@@ -13,7 +13,13 @@ const Warlock = preload("res://scripts/warlock_art.gd")
 const SpellArt = preload("res://scripts/spell_art.gd")
 const Acts = preload("res://scripts/battle_acts.gd")
 const Kitchen = preload("res://scripts/kitchen_art.gd")
+const EnemyArt = preload("res://scripts/enemy_art.gd")
 var spell_id := -1
+var from_foe := false
+var headroom := INF
+var enemy_anim := ""
+var dodged := false
+var _enemy_melee := false
 var actor: int
 var targets: Array[int]
 var hostile: bool
@@ -115,7 +121,27 @@ func _init(style: String, slot: int, recipients: Array[int], move: Dictionary, r
 			recovery = 0.59 if heavy else 0.43
 
 func melee() -> bool:
+	if from_foe: return _enemy_melee
 	return motif in ["jab", "cross", "slam", "sweep", "breaker", "parade"]
+
+
+static func for_enemy(style: String, slot: int, recipients: Array[int], move_id: String, hostile_move := true, was_dodged := false, enemy_key := ""):
+	var sp := EnemyArt.spec(move_id, enemy_key)
+	var m := new(style, slot, recipients, {})
+	m.from_foe = true
+	m.hostile = hostile_move
+	m.dodged = was_dodged
+	m.enemy_anim = str(sp.get("anim", "steel_punch"))
+	m._enemy_melee = bool(sp.get("melee", true))
+	m.ultimate = bool(sp.get("big", false))
+	m.tint = sp.get("color", GOLD)
+	if m.ultimate:
+		m.windup = 0.42 if m.heavy else 0.28
+		m.recovery = 0.44 if m.heavy else 0.30
+	else:
+		m.windup = 0.34 if m.heavy else 0.22
+		m.recovery = 0.36 if m.heavy else 0.24
+	return m
 
 # pep_talk (14) is the crowd cheer cue. Only the targeted ally gets the buff.
 func party_offset(slot: int) -> Vector2:
@@ -124,8 +150,25 @@ func party_offset(slot: int) -> Vector2:
 	return Vector2(0,-roundf(absf(sin(PI*beat))*(11 if spell_id==14 else 6)))
 
 func offset(origin: Vector2, destination: Vector2) -> Vector2:
+	var shift := _offset(origin,destination)
+	if from_foe and is_finite(headroom):
+		shift.y = clampf(shift.y,-headroom,1)
+	return shift
+
+func _offset(origin: Vector2, destination: Vector2) -> Vector2:
 	var charge := sin(PI * clampf((phase + 1.0) / 0.42, 0, 1))
 	var push := smoothstep(-0.65, -0.04, phase) * (1.0 - smoothstep(0.09, 0.94, phase))
+	if from_foe:
+		if not hostile:
+			var hop := sin(PI * clampf((phase + 1.0) * 0.5, 0.0, 1.0))
+			return Vector2(charge * 4.0 - push * 5.0, -(7.0 if heavy else 5.0) * hop).round()
+		if _enemy_melee:
+			var lunge := clampf(origin.x - destination.x - (34.0 if heavy else 42.0), 16.0, 118.0)
+			var hop_h := 12.0 if (heavy or ultimate) else 6.0
+			return Vector2(-push * lunge + charge * (9.0 if heavy else 5.0), charge * 2.0 - hop_h * sin(PI * push)).round()
+		var step := 10.0 if (heavy or ultimate) else 7.0
+		var cast_lift := 7.0 if (heavy or ultimate) else 4.0
+		return Vector2(-push * step + charge * (7.0 if heavy else 4.0), charge * 1.5 - cast_lift * push).round()
 	var reach := 8.0
 	var lift := 5.0
 	if spell_id == 6:
@@ -140,6 +183,10 @@ func offset(origin: Vector2, destination: Vector2) -> Vector2:
 	return Vector2(push * reach - charge * (11 if heavy else 5), charge * 2 - lift * jump).round()
 
 func recoil(slot: int) -> Vector2:
+	if from_foe:
+		if not hostile or dodged or slot not in targets or phase < 0: return Vector2.ZERO
+		var fbump := sin(PI * pow(minf(phase * recovery / 0.22, 1.0), 0.65))
+		return (Vector2(-(11 if heavy or ultimate else 6), -3) * fbump).round()
 	if not hostile or slot not in targets or phase < 0 or motif in ["scan", "item"]: return Vector2.ZERO
 	if spell_id == 6:
 		return Vector2(roundf(5*sin(phase*TAU*6)*(1-phase)),roundf(2*sin(phase*TAU*3)))
@@ -156,8 +203,12 @@ func render(origin: Vector2, ends: PackedVector2Array) -> void:
 	pixels.fill(Color.TRANSPARENT)
 	if phase <= -1.0 or phase >= 1.0 or targets.is_empty(): return
 	var travel := smoothstep(-0.69, 0.0, phase)
-	var hand := origin + offset(origin, ends[targets[0]]) + Vector2(13, -1)
+	var hand_off := Vector2(-13, -1) if (from_foe and hostile) else (Vector2(-6, -2) if from_foe else Vector2(13, -1))
+	var hand := origin + offset(origin, ends[targets[0]]) + hand_off
 	var power := smoothstep(-1.0, -0.58, phase) * (1.0 - smoothstep(0.0, 0.55, phase))
+	if from_foe and not enemy_anim.is_empty():
+		EnemyArt.paint(self, hand, ends)
+		return
 	if spell_id >= 1100:
 		Warlock.paint(self, hand, ends)
 		return

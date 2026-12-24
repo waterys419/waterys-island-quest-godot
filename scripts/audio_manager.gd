@@ -365,6 +365,7 @@ func _make_blip(sfx_key: String) -> AudioStreamWAV:
 		"heal": freq = 523.0; freq_end = 1046.0; dur = 0.18
 		"chest", "levelup": freq = 523.0; freq_end = 1174.0; dur = 0.24
 		"door": freq = 300.0; freq_end = 220.0; dur = 0.14
+	if sfx_key == "rustle": return _make_rustle(rate)
 	var samples := int(rate * dur)
 	var data := PackedByteArray()
 	data.resize(samples * 2)
@@ -384,6 +385,31 @@ func _make_blip(sfx_key: String) -> AudioStreamWAV:
 	wav.stereo = false
 	wav.data = data
 	return wav
+
+## Leaves swinging aside on a long breath: soft low-passed noise in three overlapping swells.
+static func _make_rustle(rate: int) -> AudioStreamWAV:
+	var random := RandomNumberGenerator.new()
+	random.seed = 4
+	var samples := int(rate * 0.9)
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	var low := 0.0
+	var lower := 0.0
+	for i in samples:
+		var t := float(i) / float(samples)
+		low = lerpf(low, random.randf_range(-1.0, 1.0), 0.34)
+		lower = lerpf(lower, low, 0.06)
+		var env := 0.0
+		for swell in [[0.12, 0.10, 0.7], [0.34, 0.14, 1.0], [0.62, 0.20, 0.55]]:
+			env += exp(-pow((t - swell[0]) / swell[1], 2.0)) * swell[2]
+		env *= minf(1.0, t * 20.0) * minf(1.0, (1.0 - t) * 8.0)
+		data.encode_s16(i * 2, clampi(int((low - lower) * env * 0.5 * 32767.0), -32768, 32767))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = rate
+	wav.data = data
+	return wav
+
 
 static func qte_pitch(key: String, step: int, cents: float) -> float:
 	var semitones: int = PERFECT_STEPS[clampi(step, 0, PERFECT_STEPS.size()-1)] if key == "qte_perfect" else 0

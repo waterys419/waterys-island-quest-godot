@@ -38,26 +38,47 @@ func unlocked(era: int) -> bool:
 		return GameState.flags.has("FUT_ARRIVED")
 	return true
 
+# Unlocks are per direction. A valid route can still lack safe landing terrain.
+func destination(direction: int) -> String:
+	if not GameState.flags.has("HORIZON_LENS") or direction not in [-1,1]:
+		return ""
+	if not GameState.flags.has("FOREMAN") or not GameState.flags.has("PORTAL"):
+		return ""
+	var row := place(GameState.map_id)
+	var current := row.find(GameState.map_id)
+	if current < 0 or not unlocked(current): return ""
+	var target := posmod(current + direction,3)
+	if not unlocked(target): return ""
+	if row[target] == "mine_e" and not (GameState.flags.has("LANTERN") and GameState.flags.has("MINE_LIT")):
+		return ""
+	return row[target]
+
+
+func available() -> bool:
+	return destination(1) != "" or destination(-1) != ""
+
+
 func shift(w, direction: int) -> bool:
 	if not w.visible or w.paused or w.in_battle or w.map_data.has("spire_floor") or GameState.map_id == "spire_base":
 		return false
-	if not GameState.flags.has("HORIZON_LENS") or direction not in [-1, 1]:
-		return false
+	var mid := destination(direction)
+	if mid.is_empty(): return false
 	if cooldown > 0:
 		AudioManager.play_sfx("move")
 		return false
-	var row := place(GameState.map_id)
-	var current := row.find(GameState.map_id)
-	if current < 0:
-		current = SpireState.ERA_NAMES.find(str(w.map_data.get("era", "present")).capitalize())
-	var target := posmod(current + direction, 3)
+	var target := place(mid).find(mid)
 	var era := GameState.spire.era_name(target)
-	var landing := NONE
-	var portal_open := GameState.flags.has("FOREMAN") and GameState.flags.has("PORTAL")
-	if not row.is_empty() and portal_open and unlocked(current) and unlocked(target):
-		var mid: String = row[target]
-		if mid != "mine_e" or (GameState.flags.has("LANTERN") and GameState.flags.has("MINE_LIT")):
-			landing = anchor(w, mid, target, Vector2(GameState.px, GameState.py))
+	# Changing eras never moves you across the island. If the other era's zone is entered from a
+	# different spot (Turtle Town Woods vs the old forest where Mossback now lies), land on that
+	# era's overworld at this zone's own spot instead.
+	var dest := mid
+	var origin := Vector2(GameState.px, GameState.py)
+	var here := spot(GameState.map_id, place(GameState.map_id).find(GameState.map_id))
+	var there := spot(mid, target)
+	if here != NONE and (there == NONE or here.distance_to(there) > 24.0):
+		dest = PLACES[0][target]
+		origin = here - Vector2(8, 13)
+	var landing := anchor(w, dest, target, origin)
 	if landing == NONE:
 		message = "Nothing to anchor to in the " + era
 		toast_time = 1.6
@@ -65,7 +86,7 @@ func shift(w, direction: int) -> bool:
 		w.queue_redraw()
 		return false
 	w.moving = false
-	w.load_map(row[target], landing)
+	w.load_map(dest, landing)
 	cooldown = RECHARGE
 	shimmer = 0.40
 	message = "Shifted to " + era
@@ -73,6 +94,21 @@ func shift(w, direction: int) -> bool:
 	AudioManager.play_sfx("heal")
 	GameState.save_game()
 	return true
+
+## Where a zone sits on its era's overworld (pixel centre of the pad into it, else where its own way
+## out lands). NONE for the overworlds themselves.
+func spot(mid: String, era: int) -> Vector2:
+	var ow: String = PLACES[0][era]
+	if mid == ow:
+		return NONE
+	for pad in DataStore.get_map(ow).get("pads", []):
+		if pad.get("target") == mid:
+			var r: Array = pad.rect_tiles
+			return Vector2(float(r[0]) + float(r[2]) * 0.5, float(r[1]) + float(r[3]) * 0.5) * 8.0
+	for pad in DataStore.get_map(mid).get("pads", []):
+		if pad.get("target") == ow and pad.has("spawn_px"):
+			return Vector2(float(pad.spawn_px[0]), float(pad.spawn_px[1])) + Vector2(8, 13)
+	return NONE
 
 # Start at the actual island entrance, never on the far side of a locked
 # door. Only walk the connected floor. A latched arrival pad can be exited.
@@ -83,10 +119,16 @@ func anchor(w, mid: String, era: int, origin: Vector2) -> Vector2:
 	var spawn: Array = data.get("spawn_px", [])
 	if mid != PLACES[0][era]:
 		spawn = []
+		var has_pad := false
 		for pad in DataStore.get_map(PLACES[0][era]).get("pads", []):
-			if pad.get("target") == mid and w._pad_when_ok(pad):
-				spawn = pad.spawn_px
-				break
+			if pad.get("target") == mid:
+				has_pad = true
+				if w._pad_when_ok(pad):
+					spawn = pad.spawn_px
+					break
+		# Turtle Town Woods (forest_b) is reached from Turtle Town's east road, not from the overworld.
+		if not has_pad:
+			spawn = data.get("spawn_px", [])
 	if spawn.size() != 2:
 		return NONE
 	var start := Vector2i((int(spawn[0])+8)>>3, (int(spawn[1])+13)>>3)
@@ -166,7 +208,7 @@ func outside_encounters(point: Vector2, hazards: Array[Rect2]) -> bool:
 	return true
 
 func draw(w) -> void:
-	if not GameState.flags.has("HORIZON_LENS") or w.map_data.has("spire_floor") or GameState.map_id == "spire_base" or w.paused or w.in_battle:
+	if not available() or w.map_data.has("spire_floor") or GameState.map_id == "spire_base" or w.paused or w.in_battle:
 		return
 	var row := place(GameState.map_id)
 	var font := ThemeDB.fallback_font

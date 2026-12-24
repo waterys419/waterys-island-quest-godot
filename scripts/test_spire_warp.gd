@@ -69,6 +69,7 @@ func _ready() -> void:
 		check(GameState.active_party_ids() == [0,1,2] and GameState.member_lv(1) == GameState.lv, "Practice party F%d" % n)
 		if n % 5 == 0: warp_to(n, true)
 	check_art(true)
+	check_future_contrast()
 	warp_to(14, false, 0)
 	check(GameState.spire.era == 0, "Past start")
 	warp_to(14, false, 2)
@@ -82,7 +83,7 @@ func _ready() -> void:
 	check(GameState.map_id == "spire_f25_arena" and not GameState.flags.has(boss.flag), "Retry from memory without a save")
 	seed(4281)
 	approach(boss)
-	check(AudioManager.get_current_song() == "battle", "Battle music")
+	check(AudioManager.get_current_track_path() == "res://assets/audio/unpaid_god.ogg", "Quality Assurance boss music")
 	check(play(main.battle_view, true), "Win a normal fight")
 	check(AudioManager._victory_player.stream != null and GameState.flags.has(boss.flag), "Victory fanfare and flag")
 	finish()
@@ -137,6 +138,7 @@ func _ready() -> void:
 	check(FileAccess.get_sha256(path) == digest and not FileAccess.file_exists(GameState.slot_path(1)), "Slot bytes unchanged")
 	GameState.spire.last_enemy = "snowstorm_intern"
 	check_art(false)
+	check_placeholder()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	AudioManager.stop_music()
 	AudioManager.stop_effects()
@@ -186,10 +188,29 @@ func check_prompts() -> void:
 		check((pair+" shift between") in lines, "Horizon Lens "+pair)
 	box.free()
 	room.era_locked = true
-	check(Art.era_label(room).ends_with("[LOCK]"), "Locked HUD")
+	check(Art.era_label(room).is_empty(), "Locked HUD")
 	room.era_locked = false
 	room.room_lens = false
-	check("[" not in Art.era_label(room), "No lens HUD")
+	check(Art.era_label(room).is_empty(), "No lens HUD")
+
+
+# Arenas sample one quadrant of a puzzle tile. Even the lightest wall quadrant
+# needs to read as blocked beside the darkest piece of floor, without hue.
+func check_future_contrast() -> void:
+	for wing in range(1, 4):
+		var floor_light := quadrant_light("spire/wing%d-floor-future.png" % wing)
+		var wall_light := quadrant_light("spire/wing%d-wall-future.png" % wing)
+		var contrast: float = (floor_light.min() + 0.05) / (wall_light.max() + 0.05)
+		check(contrast >= 3.0, "Future wing %d floor/wall contrast %.2f:1" % [wing, contrast])
+
+
+func quadrant_light(path: String) -> Array[float]:
+	var image := AssetStore.get_v2_tex(path).get_image()
+	var light: Array[float] = [0.0, 0.0, 0.0, 0.0]
+	for y in 32:
+		for x in 32:
+			light[(y >> 4) * 2 + (x >> 4)] += image.get_pixel(x, y).srgb_to_linear().get_luminance() / 256.0
+	return light
 
 
 func check_art(testing: bool) -> void:
@@ -239,3 +260,33 @@ func check_frames(key: String, expected: String, era: int) -> void:
 		check(main.battle_view._classic_foe_frame(expected, hit) == frame, "Classic battle "+expected)
 		check(sheet != null and frame is AtlasTexture and frame.atlas == sheet
 			and frame.region.position.x == (sheet.get_width()/2 if hit else 0), "Battle sheet "+expected)
+
+
+func check_placeholder() -> void:
+	main.enter_world("spire_f05_arena",Vector2(-1,-1))
+	var battle := main.battle_view
+	battle.begin_battle_group(["the_placeholder"],254,"boss_placeholder")
+	for hit in [false,true]:
+		var frame := BattleStage.foe_frame("the_placeholder",hit,1)
+		var pose := battle.boss_body(0,false)
+		var dest := BattleView.BossPose.frame_rect(frame,pose)
+		check(pose.size.y==188 and dest.size.y>=188,"F5 fills the boss footprint for idle and hit")
+	check(battle.boss_body(0,false).end.y+2 < battle._panel.position.y*2,"Robot clears party UI during bob")
+	check(battle._enemy_bars.entries[0].title == "The Placeholder" and battle._enemy_bars.entries[0].numbers == "260/260","Robot shows initial HP")
+	check(battle._enemy_bars.entries[0].box == Rect2(504,10,254,32),"F5 starts on enemy side")
+	battle.foes[0].hp = 254
+	battle.bstate = "target"
+	battle.target_mode = "foe"
+	battle.target_ids.assign([0])
+	battle._refresh_ui()
+	check(battle._enemy_bars.entries[0].numbers == "254/260","Robot label follows damage")
+	check(battle._enemy_bars.entries[0].box.position == Vector2(504,10),"HP stays on enemy side after damage")
+	for phase in [0.0,PI/16,-PI/16]:
+		battle.anim_t = phase
+		var modern := main.battle_stage.get_target_arrow_rect()
+		var classic := battle.get_classic_target_arrow_rect()
+		check(modern.end.y <= battle.boss_body(0,false).position.y and modern.position.y >= 0 and modern.get_center().x == 484,"Arrow above doubled robot")
+		check(classic.end.y <= battle.boss_body(0,true).position.y/2 and classic.position.y >= 0 and classic.get_center().x == 242,"Classic arrow above robot")
+		var frame_box: Rect2 = battle._enemy_bars.entries[0].box
+		var label := Rect2(frame_box.position/2,frame_box.size/2)
+		check(not label.intersects(classic) and not label.intersects(Rect2(modern.position/2,modern.size/2)),"Robot label clears target arrows")

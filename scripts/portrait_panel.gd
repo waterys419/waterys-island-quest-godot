@@ -129,3 +129,17 @@ func _present() -> void:
 		texture = ImageTexture.create_from_image(frame)
 	else:
 		texture.update(frame)
+
+
+func _hint(x: int, key: String, action: String, tint: Color, pad: bool) -> void:
+	var w := maxi(14,_width(key)+6)
+	if pad:
+		for j in range(-9,9):
+			var half := roundi(sqrt(81-(j+0.5)**2))
+			frame.fill_rect(Rect2i(x-12-half,204+j,half*2,1),tint)
+			if absi(j*2+1) < 17: frame.fill_rect(Rect2i(x-11-half,204+j,half*2-2,1),INK)
+	else:
+		frame.fill_rect(Rect2i(x-w-5,197,w,14),tint)
+		frame.fill_rect(Rect2i(x-w-4,198,w-2,12),INK)
+	_text(x-5-(w+_width(key))/2,198,key,tint)
+	_text(x,198,action,IVORY)

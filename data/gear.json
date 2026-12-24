@@ -331,7 +331,7 @@
     "stat": "def",
     "amt": 1,
     "price": 0,
-    "source": "Mossback Woods chest (new, near vine gate) NEW",
+    "source": "Turtle Town Woods chest (new, near vine gate) NEW",
     "desc": "A leafy pin. Waterys defense +1.",
     "new": true
   },
@@ -404,7 +404,7 @@
     "amt": 5,
     "price": 0,
     "source": "Frozen Reliquary - Ash Sanctum chest (Akhir's quest)",
-    "desc": "Woven by temple keepers. Waterys defense +5.",
+    "desc": "Temple-woven. Waterys defense +5.",
     "new": true
   },
   {
@@ -416,7 +416,7 @@
     "amt": 3,
     "price": 0,
     "source": "Endless Spire F10 (Clockwork Concierge)",
-    "desc": "First turn of every battle, party acts before foes. Hero defense +3.",
+    "desc": "Party acts first on turn 1. Hero defense +3.",
     "new": true
   },
   {
@@ -429,7 +429,7 @@
     "set": "spire",
     "price": 0,
     "source": "Endless Spire F5 (The Placeholder)",
-    "desc": "Spire Set (1/6). 2pc: +15 Max HP. Waterys defense +4.",
+    "desc": "Set 1/6. 2pc: +15 HP. Waterys def +4.",
     "new": true
   },
   {
@@ -442,7 +442,7 @@
     "set": "spire",
     "price": 0,
     "source": "Endless Spire Base Lobby (Shard Exchange, 35 Shards)",
-    "desc": "Spire Set (2/6). 2pc: +15 Max HP. Gamersnacks defense +4.",
+    "desc": "Set 2/6. 2pc: +15 HP. Gamersnacks def +4.",
     "new": true
   },
   {
@@ -454,7 +454,7 @@
     "amt": 6,
     "price": 0,
     "source": "Endless Spire F20 (Tidebinder, the Twin Tide)",
-    "desc": "Waterys's heals +20% and cleanses one ailment at turn start. Waterys defense +6.",
+    "desc": "Waterys heals +20%, turn-start cure. Def +6.",
     "new": true
   },
   {
@@ -467,7 +467,7 @@
     "set": "spire",
     "price": 0,
     "source": "Endless Spire F15 (The Overdue Librarian)",
-    "desc": "Spire Set (3/6). 2pc: +15 Max HP; 4pc: wider timed press. Gamersnacks defense +5.",
+    "desc": "Set 3/6. 2pc: +15 HP. Gamersnacks def +5.",
     "new": true
   },
   {
@@ -480,7 +480,7 @@
     "set": "spire",
     "price": 0,
     "source": "Gearworks F25",
-    "desc": "Spire Set 4/6. Four pieces widen timed presses.",
+    "desc": "Set 4/6. 4pc: wider timed press.",
     "new": true
   },
   {
@@ -492,7 +492,79 @@
     "amt": 3,
     "price": 0,
     "source": "Gearworks F30",
-    "desc": "Once per battle, revive the first fallen ally at 25% HP.",
+    "desc": "Once a fight: first KO back at 25% HP.",
+    "new": true
+  },
+  {
+    "id": 32,
+    "name": "Breathleaf Charm",
+    "slot": "ring",
+    "owner": "Waterys",
+    "stat": "atk",
+    "amt": 6,
+    "price": 0,
+    "source": "Mossback Woods F1 (the leaf-raft island)",
+    "desc": "Breathes with you. Waterys attack +6.",
+    "new": true
+  },
+  {
+    "id": 33,
+    "name": "Mossbark Buckler",
+    "slot": "shield",
+    "owner": "hero",
+    "stat": "def",
+    "amt": 5,
+    "price": 0,
+    "source": "Mossback Woods F2 (Canopy Crown)",
+    "desc": "Shell bark, soft with moss. Your defense +5.",
+    "new": true
+  },
+  {
+    "id": 34,
+    "name": "Sapglass Rod",
+    "slot": "trinket",
+    "owner": "Waterys",
+    "stat": "atk",
+    "amt": 7,
+    "price": 0,
+    "source": "Mossback Woods F3 (behind the Echo Drums)",
+    "desc": "Amber sap in glass. Waterys attack +7.",
+    "new": true
+  },
+  {
+    "id": 35,
+    "name": "Borer's Gear",
+    "slot": "trinket",
+    "owner": "hero",
+    "stat": "atk",
+    "amt": 6,
+    "price": 0,
+    "source": "Mossback Woods F3 (Shell Borer Mk II)",
+    "desc": "A Borer cog, warm now. Your attack +6.",
+    "new": true
+  },
+  {
+    "id": 36,
+    "name": "Scute Mail",
+    "slot": "robes",
+    "owner": "Gamersnacks",
+    "stat": "def",
+    "amt": 7,
+    "price": 0,
+    "source": "Mossback Woods F4 (the South Hall)",
+    "desc": "Shed scutes. Gamersnacks defense +7.",
+    "new": true
+  },
+  {
+    "id": 37,
+    "name": "Heartwood Blade",
+    "slot": "weapon",
+    "owner": "hero",
+    "stat": "atk",
+    "amt": 9,
+    "price": 0,
+    "source": "Mossback Woods F4 (behind the root door)",
+    "desc": "Grown, not forged. Your attack +9.",
     "new": true
   }
 ]

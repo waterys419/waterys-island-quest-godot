@@ -119,3 +119,15 @@ func any_qte_pressed() -> bool:
 		for button in range(4):
 			if Input.is_joy_button_pressed(device,button): return true
 	return false
+
+
+func action_pair() -> Array[String]:
+	var cancel := "?"
+	for binding in InputMap.action_get_events("cancel"):
+		if last_pad and binding is InputEventJoypadButton:
+			cancel = face_glyph(binding.button_index,pad_name,pad_guid)
+			break
+		if not last_pad and binding is InputEventKey:
+			cancel = key_label(binding)
+			break
+	return [confirm_glyph(),cancel]

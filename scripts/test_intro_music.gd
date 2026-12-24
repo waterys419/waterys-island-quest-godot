@@ -86,7 +86,7 @@ func _ready() -> void:
 		check(not world.paused and AudioManager.get_current_song() == "intro", "Control keeps island theme")
 		check(story.playing and story.get_stream_playback() == playback and not field.playing, "No control handoff")
 		world.secret.row()
-		world.secret.tick(world, 5.9)
+		world.secret.tick(world, world.secret.CROSSING - 0.1)
 		check(AudioManager.get_current_song() == "intro" and story.playing, "Music while rowing")
 		world.secret.tick(world, 0.2)
 		check(GameState.map_id == "coast_g" and AudioManager.get_current_song() == "field", "Coast starts map song")

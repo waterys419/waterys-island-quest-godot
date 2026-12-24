@@ -931,6 +931,10 @@ func is_stairs_ready(world) -> Dictionary:
 	return {"ready": true, "reason": ""}
 
 
+func shift_available() -> bool:
+	return not era_locked and has_lens_ability()
+
+
 func can_shift_to(world, target_era: int) -> bool:
 	if not has_puzzle:
 		return true
@@ -939,16 +943,10 @@ func can_shift_to(world, target_era: int) -> bool:
 
 
 func try_era_shift(world, target_era: int = -1, step_dir: int = 1) -> bool:
+	if not shift_available():
+		return false
 	world.gear_floor.regroup()
 	world._update_camera()
-	if not has_lens_ability():
-		show_toast("You haven't found the Era Lens yet.")
-		AudioManager.play_sfx("cancel")
-		return false
-	if era_locked:
-		show_toast("Era-locked room! The Era Lens flickers.")
-		AudioManager.play_sfx("cancel")
-		return false
 	var cur := current_era()
 	var next_e := ((cur + step_dir + 3) % 3) if target_era < 0 else clampi(target_era, 0, 2)
 	if next_e == cur:

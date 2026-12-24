@@ -132,6 +132,27 @@ func run() -> void:
 	for c in rec.calls:
 		if c.k == "tex" and c.tex == secret.art.get("dock-end"): dock = true
 	check(dock, "dock end drawn")
+	# Confirm during open water or the approach ends at the same saved landing.
+	world.paused = true
+	world.set_process(false)
+	var scenes: Array = []
+	world.trigger_scenes.connect(func(ids, _tag): scenes.append_array(ids))
+	for time in [1.0, secret.CROSSING + 1.0]:
+		world.load_map("secret_island", Vector2(624,236))
+		GameState.flags.erase("BOAT_WRECKED")
+		GameState.flags.erase("ISLE_LANDED")
+		secret.row()
+		secret.tick(world,time)
+		check(scenes.is_empty() and not secret.wreck_visible(),"No premature landing")
+		Input.action_press("confirm")
+		await get_tree().process_frame
+		secret.tick(world,0.02)
+		Input.action_release("confirm")
+		secret.tick(world,10.0)
+		check(scenes==["isle_land"] and secret.phase=="", "Skip triggers dialogue once")
+		check(GameState.map_id=="coast_g" and secret.wreck_visible() and GameState.flags.has("ISLE_LANDED"),"Skip leaves wreck")
+		scenes.clear()
+		await get_tree().process_frame
 	finish()
 
 func finish() -> void:

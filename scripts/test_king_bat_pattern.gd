@@ -49,6 +49,7 @@ func run()->void:
 	b._enemy_act()
 	check(b.foes.size()==3 and b.foes[2].key=="gull","seagull summon unchanged")
 	test_vampire(b)
+	test_human_moves(b)
 	print("SHRIEK_DAMAGE unguarded=",damage[0]," guarded=",damage[1])
 	print("KING_BAT_PATTERN_OK" if failures.is_empty() else str(failures))
 	get_tree().quit(0 if failures.is_empty() else 1)
@@ -94,7 +95,7 @@ func test_vampire(b: BattleView) -> void:
 	check(boss.get("vampire",false), "Healing cannot undo transformation")
 	b.b_turn = 3
 	b._enemy_act()
-	check("Cape" in b.msg1 and b.foes.size() == 2, "Cape replaces summoning")
+	check("Cape" in b.msg1 and b.foes.size() == 2, "Cape keeps the existing helper")
 	seed(51)
 	var reduced := int(b._damage_foe(0,0,false).dmg)
 	seed(51)
@@ -150,6 +151,99 @@ func test_vampire(b: BattleView) -> void:
 	box.advance()
 	box.advance()
 	check(box._portrait.visible and box._portrait.texture != null and box._body_lbl.position.x >= box._portrait.get_rect().end.x, "Portrait clears text")
+	for page in box._boxes:
+		if page.get("portrait","") == "kingbat_lord":
+			for line in page.lines:
+				check(UiTheme.get_pixel_font().get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x <= box._body_lbl.size.x, "Portrait text fits: " + line)
+	# Exercise the narrow margin even if the shipped lines are short.
+	var long_line := "My very best cloak is at the cleaners."
+	box._boxes = [{"portrait":"kingbat_lord", "lines":[long_line]}]
+	box._begin("")
+	check(box._boxes[0].lines == UiTheme.wrap_display_lines([long_line], box._body_lbl.size.x), "Portrait wraps to actual label width")
 	box.start_dynamic("Tuck", ["Thanks!"])
 	check(not box._portrait.visible and box._body_lbl.size.x == 300, "Next speaker restores full width")
 	box.free()
+
+
+func human_turn(b: BattleView, phase: int, guarded := false, target := 0) -> Dictionary:
+	GameState.heal_all()
+	b.begin_battle_group(["kingbat"],254,"kingbat")
+	b.step_confirm()
+	var lord: Dictionary = b.foes[0]
+	lord.vampire = true
+	lord.hp = 40
+	lord.sunder_user = target
+	lord.sunder_turns = 1
+	b.guard_by[target] = int(guarded)
+	b.b_turn = phase
+	b.enemy_turn_pos = 0
+	seed(99)
+	b._enemy_act()
+	return lord
+
+
+func test_human_moves(b: BattleView) -> void:
+	var lord := human_turn(b, 0)
+	b.step_confirm()
+	check(b.bstate == "msg" and "Mesmerized" in b.msg1 and b.actor_mid == 0, "Bite mesmerizes its target")
+	b.step_confirm()
+	check(b.bstate == "menu" and b.actor_mid == 1, "Only the charmed ally loses an action")
+	b._after_ally()
+	check("Guard" in b.msg2, "No change to Shriek warning")
+	b.step_confirm()
+	check(b.bstate == "menu" and b.actor_mid == 0, "Charmed hero can guard Shriek")
+	b.b_turn = 4
+	b.enemy_turn_pos = 0
+	lord.sunder_turns = 1
+	b._enemy_act()
+	b.step_confirm()
+	check(b.bstate == "menu" and b.actor_mid == 0, "No repeat charm")
+	human_turn(b, 0, false, 1)
+	b.step_confirm()
+	check(b.bstate == "menu" and b.actor_mid == 0, "Uncharmed leader still acts")
+	b._after_ally()
+	check(b.actor_mid == 1 and "Mesmerized" in b.msg1, "Charm follows the actual bite target")
+	b.step_confirm()
+	check("Guard" in b.msg2, "Last ally skip resumes enemy turns")
+	human_turn(b, 0, true)
+	b.step_confirm()
+	check(b.bstate == "menu" and b.actor_mid == 0, "Guard prevents charm")
+	human_turn(b, 0)
+	GameState.member_set_hp(1, 0)
+	b.step_confirm()
+	check(b.bstate == "menu" and b.actor_mid == 0, "Last survivor keeps their action")
+	lord = human_turn(b, 3)
+	check(lord.get("cape",false) and b.foes.size() == 2 and b.foes[1].key == "bat" and b.foes[1].hp == 4, "Lord summons one bat with Cape Guard")
+	if b.foes.size() == 2:
+		var hp := GameState.hp + GameState.member_hp(1)
+		b.step_confirm()
+		check(GameState.hp + GameState.member_hp(1) == hp and b.enemy_turn_pos == 1, "New bat waits on arrival")
+		b.step_confirm()
+		check(b.bstate == "menu" and not b.foes[1].has("skip"), "Bat joins normal order next round")
+		b.foes[1].hp = 0
+		b.enemy_turn_pos = 0
+		b.b_turn = 7
+		b._enemy_act()
+		check(b.foes[1].hp == 0, "No repeated human reinforcements")
+	b.begin_battle_group(["kingbat","bat"],254,"kingbat")
+	b.step_confirm()
+	b.foes[0].vampire = true
+	b.foes[1].hp = 0
+	b.b_turn = 3
+	b.enemy_turn_pos = 0
+	b._enemy_act()
+	check(b.foes.size() == 2 and b.foes[1].hp == 4 and b.foes[1].max_hp == 4, "Little Bat reuses a defeated helper slot")
+	# Same two strikes and damage rolls, with and without a fresh cape.
+	var skill := DataStore.get_skill(0).duplicate(true)
+	skill.merge({"bites":2,"hit_scale":1.0,"crit_chance":0.0,"pow":4}, true)
+	var totals: Array[int] = []
+	for cape in [false,true]:
+		b.begin_battle_group(["kingbat"],254,"kingbat")
+		b.step_confirm()
+		lord = b.foes[0]
+		lord.vampire = true
+		if cape: lord.cape = true
+		seed(22)
+		b._execute_skill(skill,0)
+		totals.append(100-int(lord.hp))
+	check(totals[0] > 6 and totals[1] == totals[0]-3 and not lord.has("cape"), "Cape reduces only the first strike of a multi-hit skill")

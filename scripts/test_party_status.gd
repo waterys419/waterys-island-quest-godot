@@ -56,6 +56,40 @@ func tap(action: String, pad := false) -> void:
 	check(false,"No input binding for "+action)
 
 
+func check_pause() -> void:
+	var page := menu._pause
+	check(page.visible and page.frame.get_size()==Vector2i(768,432),"Pause layout on native grid")
+	check(page.party.size()==3 and page.party[2].name=="Gamersnacks" and page.reserve.is_empty(),"Three active, no reserve")
+	check(page.party[0].hp==72 and page.party[1].mp==32,"Pause shows live HP and EN")
+	check_text("Magic",Vector2i(24,6),Status.GOLD,page)
+	check_text("Use a field skill.",Vector2i(10,198),Status.IVORY,page)
+	var old_map := GameState.map_id
+	for pair in [["town_a","Tortuga / Present"],["village_a","Elderroot / Past"],["frozen_town","Gearhaven / Future"]]:
+		GameState.map_id = pair[0]
+		check(page.location()[1]==pair[1],"Island and era "+pair[1])
+	for mid in DataStore.maps:
+		GameState.map_id = mid
+		var area := page.location()
+		check(UiTheme.wrap_display_lines([area[0]],134).size()<=3 and page._width(area[1])<=134,"Location fits "+mid)
+	GameState.map_id = old_map
+	GameState.play_seconds = 13620
+	GameState.gold = 12345
+	menu._refresh()
+	check_text("03:47",Vector2i(117-page._width("03:47"),117),Status.IVORY,page)
+	check_text("12,345",Vector2i(117-page._width("12,345"),130),Status.IVORY,page)
+	var pad := InputEventJoypadButton.new()
+	pad.pressed = true
+	InputPrompts.observe(pad,"DualSense")
+	check(page.hints==["X","O"],"PlayStation buttons on pause")
+	for i in range(1,page.commands.size()):
+		await tap("move_down",i%2==0)
+		check(page.selected==i and page.commands[i]==menu.main_label(menu._sel),"Command "+str(i))
+		check(page.first<=i and i<page.first+page.PAGE,"Cursor stays in view")
+	check(page.commands[page.selected]=="Close","Last command reachable")
+	for i in range(page.commands.size()-1): await tap("move_up")
+	check(page.first==0 and page.selected==0 and not InputPrompts.last_pad,"Keyboard returns to top")
+
+
 func _ready() -> void:
 	AudioManager._headless = true
 	GameState.save_path = "user://status_fixture_%d.json" % Time.get_ticks_usec()
@@ -72,6 +106,8 @@ func _ready() -> void:
 	menu = StartMenu.new()
 	add_child(menu)
 	menu.open_menu()
+	check(not menu._top_panel.visible and not menu._bot_panel.visible,"Main pause replaces stacked panels")
+	await check_pause()
 	menu.select_main_by_name("Status")
 	var screen := menu._status_list
 	check(screen.visible and not menu._bot_panel.visible and not menu._top_panel.visible,"List replaces old panels")
@@ -138,7 +174,7 @@ func _ready() -> void:
 		await tap("cancel",pad)
 		check(screen.visible and screen.selected == mid,"Back to highlighted member")
 	await tap("cancel")
-	check(menu.get_mode() == "main" and menu._bot_panel.visible,"Back to pause menu")
+	check(menu.get_mode() == "main" and menu._pause.visible,"Back to pause menu")
 	menu.select_main_by_name("Equip")
 	menu.step_confirm()
 	await tap("cancel")
@@ -179,6 +215,9 @@ func _ready() -> void:
 	# The third active slot now points at member 3, not the benched member 2.
 	GameState.hero_class = GameState.WARLOCK_CLASS
 	GameState.recruit_warlock()
+	menu.open_menu()
+	check(menu._pause.party[2].name=="Morrow" and menu._pause.reserve.size()==1,"Active Warlock and one reserve")
+	check_text("Gamersnacks",Vector2i(287,25),Status.IVORY,menu._pause)
 	GameState.member_set_hp(GameState.WARLOCK_MEMBER,12)
 	menu.select_main_by_name("Status")
 	check(screen.members.size()==3 and screen.members[2].name=="Morrow" and screen.members[2].role=="warlock","Recruited Warlock card")
@@ -195,6 +234,8 @@ func _ready() -> void:
 	await tap("cancel")
 	check(screen.visible and screen.selected==2,"Back to Morrow's card")
 	GameState.new_game(3,false)
+	menu.open_menu()
+	check(menu._pause.party.size()==1 and menu._pause.reserve.is_empty(),"No stale reserve after new game")
 	GameState.lv = int(GameState.Leveling.data.cap)
 	GameState.heal_all()
 	menu.select_main_by_name("Status")

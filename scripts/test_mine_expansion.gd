@@ -51,6 +51,8 @@ func run() -> void:
 	var closed=flood(w,Vector2(28,95))
 	check(near(closed,Vector2(476,375)).distance_to(Vector2(476,375))>20,"ice wall blocks expanded descent")
 	GameState.flags["MELTED"]=true
+	# This route test walks cleared ladders. test_ladder_guards covers the fights.
+	for i in range(3): GameState.flags["MINE_GUARD_"+str(i)] = true
 	var ids=["mine_e","mine_b2","mine_b3","mine_depths"]
 	for id in ids:
 		var m: Dictionary=DataStore.get_map(id)

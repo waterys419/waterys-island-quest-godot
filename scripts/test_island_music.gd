@@ -125,7 +125,7 @@ func run() -> void:
 	await tap()
 	check(world.secret.phase == "row", "Board boat")
 	story("Rowing")
-	world.secret.tick(world, 6.1)
+	world.secret.tick(world, world.secret.CROSSING + 0.1)
 	check(GameState.map_id == "coast_g" and AudioManager.get_current_song() == "field", "Arrival")
 	check(player.playing and AudioManager._music_player.playing, "Crossfade")
 	await get_tree().create_timer(1.7).timeout

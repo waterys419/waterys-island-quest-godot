@@ -40,6 +40,7 @@ var _coat_preview: TextureRect
 
 var discord_presence: Node
 var god_tag: Label
+var cinema := preload("res://scripts/cutscene_player.gd").new()
 var debug_room # scripts/debug_room.gd
 func _on_god_mode_changed(enabled: bool) -> void:
 	god_tag.text = GameState.debug_label()
@@ -50,10 +51,11 @@ func _on_god_mode_changed(enabled: bool) -> void:
 		GameState.foes_dead = cleared
 
 func _ready() -> void:
-	# Optional, source-only integration: absent addon is a supported configuration.
-	if ResourceLoader.exists("res://scripts/discord_presence.gd"):
-		discord_presence = load("res://scripts/discord_presence.gd").new()
-		add_child(discord_presence)
+	# Bundle the game adapter with Main. The Discord addon itself stays optional.
+	print("Discord IPC: main ready pid=", OS.get_process_id(), " os=", OS.get_name(),
+			" display=", DisplayServer.get_name())
+	discord_presence = preload("res://scripts/discord_presence.gd").new()
+	add_child(discord_presence)
 	world_view = WorldView.new()
 	world_view.name = "WorldView"
 	world_view.visible = false
@@ -102,6 +104,7 @@ func _ready() -> void:
 	battle_stage.battle_view = battle_view
 
 	start_menu = StartMenu.new()
+	start_menu.world = world_view
 	start_menu.name = "StartMenu"
 	ui_layer.add_child(start_menu)
 
@@ -136,10 +139,14 @@ func _ready() -> void:
 	world_view.trigger_scenes.connect(_on_world_scenes)
 	world_view.trigger_dynamic.connect(_on_world_dynamic)
 	world_view.start_battle.connect(_on_start_battle)
+	world_view.challenge.connect(_begin_boss_from_map)
 	world_view.open_start_menu.connect(_on_open_start_menu)
 	world_view.open_travel_menu.connect(_on_open_travel_menu)
 
 	battle_view.battle_ended.connect(_on_battle_ended)
+	if discord_presence:
+		battle_view.battle_started.connect(discord_presence.start_battle.bind(battle_view))
+		battle_view.battle_ended.connect(discord_presence.end_battle)
 	settings_menu.god_mode_changed.connect(_on_god_mode_changed)
 	var debug_layer := CanvasLayer.new()
 	debug_layer.layer = 100
@@ -175,12 +182,18 @@ func _ready() -> void:
 	slot_menu.chosen.connect(_on_slot_chosen)
 	slot_menu.cancelled.connect(_on_slots_cancelled)
 	start_menu.request_save.connect(_on_save_requested)
+	var cinema_layer := CanvasLayer.new()
+	cinema_layer.layer = 9
+	add_child(cinema_layer)
+	cinema_layer.add_child(cinema)
+
 	debug_room = preload("res://scripts/debug_room.gd").new()
 	debug_room.name = "DebugRoom"
 	debug_room.main = self
 	add_child(debug_room)
 	start_menu.request_debug_room.connect(debug_room.menu_request)
 	start_menu.request_spire_test.connect(debug_room.start_spire_test)
+	start_menu.request_moss_test.connect(debug_room.start_moss_test)
 	title_screen.debug_room_requested.connect(func(): debug_room.enter(true))
 	world_view.debug_room_action.connect(debug_room.on_world_action)
 	_show_title()
@@ -213,6 +226,7 @@ func _return_to_title() -> void:
 
 
 func _show_title() -> void:
+	world_view.floor_title.elapsed = 0.0
 	if discord_presence: discord_presence.set_in_menu(true)
 	world_view.in_battle = false
 	battle_view.active = false
@@ -343,6 +357,10 @@ func _on_hero_name_cancelled() -> void:
 
 
 func enter_world(map_id: String, spawn_px: Vector2) -> void:
+	if cinema.busy():
+		cinema.reset()
+		dialogue_box.set_process(true)
+		dialogue_box.active = false
 	finale_card.visible=false
 	mode = Mode.WORLD
 	title_screen.visible = false
@@ -368,6 +386,9 @@ func enter_world(map_id: String, spawn_px: Vector2) -> void:
 func _on_world_scenes(scene_ids: Array, action_tag: String) -> void:
 	world_view.paused = true
 	dialogue_box.start_scenes(scene_ids, action_tag)
+	if dialogue_box.active and cinema.play(action_tag):
+		dialogue_box.set_process(false)
+		dialogue_box.hide()
 
 
 func _on_world_dynamic(speaker: String, lines: Array, action_tag: String) -> void:
@@ -589,10 +610,28 @@ func _on_choice_chosen(tag: String, index: int) -> void:
 				world_view.paused = false
 
 
+func _advance_king_exit(delta: float) -> void:
+	var t := world_view.king_exit_time
+	if t<0: return
+	if t<BattleView.KingBat.PUFF and t+delta>=BattleView.KingBat.PUFF:
+		AudioManager.play_battle("enemy_roost")
+	world_view.king_exit_time += delta
+	world_view.queue_redraw()
+	if world_view.king_exit_time < BattleView.KingBat.EXIT_DURATION: return
+	var action := world_view.king_exit_action
+	world_view.king_exit_time = -1.0
+	world_view.king_exit_action = ""
+	_on_dialogue_finished(action)
+
+
 func _on_dialogue_finished(action_tag: String) -> void:
-	world_view.king_bat_bowing = false
+	if world_view.king_exit_time>=0: return
+	if world_view.king_bat_bowing and world_view.begin_king_exit(action_tag): return
 	if action_tag.begins_with("isle_"):
 		world_view.secret.finish(self,action_tag)
+		return
+	if action_tag.begins_with("moss:"):
+		preload("res://scripts/mossback.gd").on_action(self, action_tag.trim_prefix("moss:"))
 		return
 	if action_tag.begins_with("past_flag:"):
 		var flag := action_tag.trim_prefix("past_flag:")
@@ -949,6 +988,9 @@ func _on_battle_ended(outcome: String, _slot: int) -> void:
 		var bflag := str(boss_def.get("flag", ""))
 		if not bflag.is_empty():
 			GameState.flags[bflag] = true
+		# A reload during the thaw must not leave the boss gone and the skill lost.
+		if bflag == "MOSS_GIANT":
+			GameState.flags["SHELL_WARD"] = true
 		# The victory flag and its key must survive quitting during the reward dialogue together.
 		if bflag in ["SPIRE_F15_BOSS", "SPIRE_F20_BOSS"]:
 			var tide := bflag == "SPIRE_F20_BOSS"
@@ -971,7 +1013,7 @@ func _on_battle_ended(outcome: String, _slot: int) -> void:
 		if not after_scene.is_empty():
 			world_view.paused = true
 			world_view.king_bat_bowing = after_scene == "kingbat_after"
-			dialogue_box.start_scenes([after_scene], after_action)
+			_on_world_scenes([after_scene], after_action)
 			world_view.queue_redraw()
 			return
 	world_view.paused = false
@@ -1104,6 +1146,37 @@ func toggle_fullscreen() -> void:
 	SettingsManager.toggle_fullscreen_hotkey()
 
 
+# The first page keeps its original callback. While a shot is running no
+# input, typewriter advance or field movement can consume that callback.
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F6:
+		if mode == Mode.WORLD and GameState.map_id == "debug_room" and debug_room.active and not debug_room.busy() and not world_view.paused and not cinema.busy():
+			world_view.paused = true
+			cinema.selecting = true
+			cinema.show()
+			cinema.queue_redraw()
+			get_viewport().set_input_as_handled()
+
+
+func _cinema_tick(delta: float) -> bool:
+	if not cinema.busy():
+		if mode != Mode.WORLD or world_view.king_exit_time != 0: return false
+		if not cinema.play("king_exit"): return false
+	var demo := cinema.preview or cinema.selecting
+	cinema.advance(delta,Input.is_action_pressed("cancel"))
+	if not cinema.busy():
+		if demo:
+			world_view.paused = false
+		elif world_view.king_exit_time >= 0:
+			# The close-up already played the roost cue and flight.
+			world_view.king_exit_time = BattleView.KingBat.EXIT_DURATION
+			_advance_king_exit(0)
+		else:
+			dialogue_box.set_process(true)
+			dialogue_box.show()
+	return true
+
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("toggle_fullscreen"):
 		toggle_fullscreen()
@@ -1116,6 +1189,7 @@ func _process(delta: float) -> void:
 		GameState.play_seconds += delta
 	if mode == Mode.WORLD and not GameState.debug_room_active:
 		GameState.clock_min = DayNight.advance(GameState.clock_min, delta)
+	if _cinema_tick(delta): return
 	if hero_name_entry.visible:
 		return
 	if _name_input_cooldown:
@@ -1168,6 +1242,9 @@ func _process(delta: float) -> void:
 	lighting_layer.update_state(use_hd_light, delta, focus_pos, mood)
 	lighting_layer.set_daylight(world_view.ambient.daylight() if mode == Mode.WORLD and is_instance_valid(world_view.ambient) else 1.0)
 
+	if mode==Mode.WORLD and world_view.king_exit_time>=0:
+		_advance_king_exit(delta)
+		return
 	if _coat_active:
 		_handle_coat_input()
 		return

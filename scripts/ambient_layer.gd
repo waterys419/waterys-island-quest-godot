@@ -75,7 +75,9 @@ var flakes: Array = []            # snow / leaves / petals: {p, v, ph, kind, col
 var splashes: Array = []          # rain hitting the ground: {p (world), age, k}
 var ripples: Array = []           # rain splashes on water: {p (world), age}
 var fireflies: Array = []         # {p (world), v, ph}
-var windows: Array = []           # night lights in towns: [Vector2 world px, radius]
+var windows: Array[Rect2] = []    # glass bounds in 2x canvas pixels before camera offset
+var thresholds: Array[Rect2] = []
+var _light_rows: Array = []
 var sand_runs: Array = []         # Rect2 world px rows of sand (heat shimmer)
 var clock_override := -1.0        # capture scenes pin the time of day
 static var _fog_tex: Texture2D
@@ -227,6 +229,7 @@ func shimmer_amount() -> float:
 
 func configure(id: String, data: Dictionary, rows: Array, seed_value: int = -1) -> void:
 	map_id = id
+	_light_rows = rows
 	cfg = config_for(id, data)
 	rng.seed = hash(id) if seed_value < 0 else seed_value
 	t = 0.0
@@ -263,7 +266,6 @@ func configure(id: String, data: Dictionary, rows: Array, seed_value: int = -1) 
 		_collect_labels(data)
 		era = str(data.get("era", ""))
 		weather.set_biome(cfg.get("weather", {}), float(cfg.get("calm", 1.0)))
-		_collect_windows(data)
 		_collect_sand(rows)
 		_reseed_particles()
 		for c in clouds:
@@ -273,6 +275,7 @@ func configure(id: String, data: Dictionary, rows: Array, seed_value: int = -1) 
 
 
 func _refresh_enabled() -> void:
+	_collect_windows()
 	active = not cfg.is_empty() and enabled_by_settings()
 	visible = active
 	queue_redraw()
@@ -782,19 +785,96 @@ func _reseed_particles() -> void:
 		f["ph"] = rng.randf() * 10.0
 
 
-func _collect_windows(data: Dictionary) -> void:
+# Facade measurements use the same 2x canvas as the house sprites. Interaction
+# tiles can sit halfway up a roof, and some buildings have no interaction at all.
+func _collect_windows() -> void:
 	windows.clear()
+	thresholds.clear()
 	if not cfg.get("night_windows", false):
 		return
-	for d in data.get("doors", []):
-		var tl: Array = d.get("tile", [])
-		if tl.size() < 2: continue
-		var p := Vector2(float(tl[0]) * 8.0 + 4.0, float(tl[1]) * 8.0 + 4.0)
-		windows.append([p + Vector2(0, -2), 11.0])           # light spilling from the door / its lamp
-		windows.append([p + Vector2(-14, -11), 6.0])         # windows either side
-		windows.append([p + Vector2(14, -11), 6.0])
-	for l in cfg.get("lamps", []):
-		windows.append([Vector2(float(l[0]), float(l[1])), 9.0])
+	if SettingsManager.art_style != "v2" or not AssetStore.has_art_v2:
+		_classic_windows()
+	elif map_id == "town_a":
+		# WorldView._draw_town_a_v2: two full-sized cottages and Pip's Lookout.
+		_house(Vector2(16, -8), Vector2.ONE, false, false)
+		_house(Vector2(272, -8), Vector2.ONE, true, false)
+		windows.append(Rect2(124, 323, 13, 14))
+		windows.append(Rect2(168, 323, 13, 14))
+		thresholds.append(Rect2(144, 326, 16, 30))
+	else:
+		# EraScenery draws one scaled sprite per seven-tile roof run.
+		var snow := map_id == "frozen_town"
+		var size := Vector2(112, 82 if snow else 100)
+		for y in _light_rows.size():
+			var row := str(_light_rows[y])
+			for x in row.length():
+				if row[x] != "R" or (x > 0 and row[x-1] == "R") or (y > 0 and _light_rows[y-1][x] == "R"):
+					continue
+				var origin := Vector2(x * 16, (y + 3) * 16 - size.y)
+				_house(origin, size / Vector2(176 if x >= 15 else 144, 128), x >= 15, snow)
+
+
+func _house(origin: Vector2, scale_px: Vector2, wide: bool, snow: bool) -> void:
+	# Glass and recessed door in native sprite pixels. Scale each edge once
+	# to keep even the smaller village windows aligned with their mullions.
+	var glass := Rect2(36, 90, 17, 14) if wide else Rect2(28, 87, 17, 15)
+	var door := Rect2(81, 94, 14, 27) if wide else Rect2(65, 90, 14, 31)
+	var spacing := 84 if wide else 72
+	if snow:
+		glass = Rect2(36 if wide else 28, 89, 16, 18)
+		spacing = 88 if wide else 72
+		door = Rect2(78 if wide else 62, 88, 20, 30)
+	for r: Rect2 in [glass, Rect2(glass.position + Vector2(spacing, 0), glass.size), door]:
+		var start := (origin + r.position * scale_px).round()
+		var end := (origin + r.end * scale_px).round()
+		if r == door:
+			thresholds.append(Rect2(start, end - start))
+		else:
+			windows.append(Rect2(start, end - start))
+
+
+func _classic_windows() -> void:
+	if map_id == "town_a":
+		# The original town sheet has blank wall tiles and no southern cottage.
+		for x in [3, 6, 8, 20, 21, 23, 24]:
+			windows.append(Rect2(x * 16 + 4, 66, 8, 8))
+		for x in [5, 22]:
+			thresholds.append(Rect2(x * 16 + 3, 66, 10, 13))
+		return
+	for y in _light_rows.size():
+		var row := str(_light_rows[y])
+		for x in row.length():
+			if row[x] == "H":
+				windows.append(Rect2(x * 16 + 4, y * 16 + 4, 8, 6))
+			elif row[x] == "D":
+				thresholds.append(Rect2(x * 16 + 3, y * 16 + 2, 10, 13))
+
+
+func _draw_house_lights(n: Node2D, strength: float) -> void:
+	var offset := cam * 2.0
+	var amber := Color(1.0, 0.58, 0.18)
+	n.draw_set_transform(Vector2.ZERO)
+	for glass: Rect2 in windows:
+		var r := Rect2(glass.position - offset, glass.size)
+		var light := strength * (0.96 + 0.04 * sin(t * 3.0 + glass.position.x))
+		# Faint spill down the wall. Keep the crossbars between panes dark.
+		for i in range(4, 0, -1):
+			n.draw_rect(r.grow_individual(i, 0, i, 2*i), Color(amber, 0.024 * light))
+		if r.size.x <= 8:
+			n.draw_rect(r, Color(amber, 0.32 * light))
+			continue
+		var pane := (r.size * 0.5).floor() - Vector2.ONE
+		for x in [r.position.x, r.end.x - pane.x]:
+			for y in [r.position.y, r.end.y - pane.y]:
+				n.draw_rect(Rect2(Vector2(x, y), pane), Color(amber, 0.43 * light))
+	for door: Rect2 in thresholds:
+		var r := Rect2(door.position - offset, door.size)
+		# A little light between the planks and the sill, tapering onto the path.
+		n.draw_rect(r, Color(amber, 0.075 * strength))
+		n.draw_rect(Rect2(r.position.x, r.end.y - 1, r.size.x, 1), Color(amber, 0.42 * strength))
+		for i in range(6, 0, -1):
+			n.draw_rect(Rect2(r.position.x - i, r.end.y, r.size.x + i*2, i*2), Color(amber, 0.033 * strength))
+	n.draw_set_transform(Vector2.ZERO, 0.0, Vector2(2, 2))
 
 
 func _collect_sand(rows: Array) -> void:
@@ -1062,14 +1142,14 @@ func _draw_glow(n: Node2D) -> void:
 	var nt := night()
 	var view := Rect2(cam - Vector2(20, 20), VIEW + Vector2(40, 40))
 	if nt > 0.02:
-		var gc := DayNight.glow_color(era)
-		for w in windows:
-			var p: Vector2 = w[0]
+		if not windows.is_empty():
+			_draw_house_lights(n, nt)
+		for lamp in cfg.get("lamps", []):
+			var p := Vector2(lamp[0], lamp[1])
 			if not view.has_point(p): continue
-			var r: float = w[1]
 			var flick := 0.92 + 0.08 * sin(t * 7.0 + p.x * 0.3)
 			for k in 3:
-				n.draw_circle(p - cam, r * (1.0 - k * 0.3), Color(gc.r, gc.g, gc.b, 0.13 * nt * flick))
+				n.draw_circle(p - cam, 9.0 * (1.0 - k * 0.3), Color(DayNight.glow_color(era), 0.13 * nt * flick))
 		if int(cfg.get("fireflies", 0)) > 0 and nt > 0.4:
 			var count := mini(int(cfg.fireflies), MAX_FIREFLIES)
 			for i in count:

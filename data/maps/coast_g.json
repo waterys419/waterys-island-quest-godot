@@ -54,7 +54,7 @@
     {
       "id": "coast_exit_pad",
       "kind": "transition",
-      "label": "Present Island",
+      "label": "Tortuga",
       "rect_tiles": [
         1,
         12,

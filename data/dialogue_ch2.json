@@ -1062,6 +1062,262 @@
           "Akhir on Floor 1!"
         ]
       }
+    ],
+    "note_echo": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Try a little squeak.",
+          "That second squeak is yours.",
+          "The third one is not."
+        ]
+      }
+    ],
+    "note_docks": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Dock rules",
+          "One mole per raft.",
+          "Bats ride free."
+        ]
+      }
+    ],
+    "note_no_fishing": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "No fishing after dusk.",
+          "They fish back."
+        ]
+      }
+    ],
+    "note_boots": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Bootprints go straight south",
+          "through the rock here."
+        ]
+      }
+    ],
+    "note_chisel": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Look for two stone fangs",
+          "beside a chest. That one",
+          "packs its own lunch."
+        ]
+      }
+    ],
+    "note_night_shift": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Night shift starts at dusk.",
+          "Day shift starts at dusk.",
+          "No one volunteered for noon."
+        ]
+      }
+    ],
+    "note_nightlight": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Quiet past the next arch.",
+          "His Majesty is counting sheep."
+        ]
+      }
+    ],
+    "note_wing": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Roosting lessons upstairs.",
+          "Bring your own ceiling."
+        ]
+      }
+    ],
+    "note_cravat": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Please straighten your cape",
+          "before meeting the king."
+        ]
+      }
+    ],
+    "note_splash": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Wet planks ahead.",
+          "Please fold your wings",
+          "before using the ladder."
+        ]
+      }
+    ],
+    "note_bell": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "One chime calls the shades.",
+          "Two calls them home.",
+          "The bell broke after one."
+        ]
+      }
+    ],
+    "note_teeth": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Two stone teeth under a chest?",
+          "Keep your fingers clear."
+        ]
+      }
+    ],
+    "note_reflection": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The pool reflects your soul.",
+          "If you see a sandwich,",
+          "please take a lunch break."
+        ]
+      }
+    ],
+    "note_incense": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Incense drifts through the",
+          "north wall. So can you."
+        ]
+      }
+    ],
+    "note_oil": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Borrow a lamp for the descent.",
+          "Leave a flame for the next",
+          "traveller."
+        ]
+      }
+    ],
+    "note_pilgrim": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Take either aisle. The flame",
+          "at the far end warms us all."
+        ]
+      }
+    ],
+    "note_warden": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The Warden guards the fire.",
+          "We asked him to guard the",
+          "candles. He got promoted."
+        ]
+      }
+    ],
+    "note_shift": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Shift ended three hours ago.",
+          "Someone tell the drones."
+        ]
+      }
+    ],
+    "note_frost": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Ice in the drill?",
+          "Turn it off and thaw it out.",
+          "In that order."
+        ]
+      }
+    ],
+    "note_pump": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "If the pump goes quiet,",
+          "get off the lowest dock."
+        ]
+      }
+    ],
+    "note_warning": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Two stone fangs by the lock?",
+          "That is not a tool chest."
+        ]
+      }
+    ],
+    "note_hollow": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The wall to the south sounds",
+          "hollow. Try walking through."
+        ]
+      }
+    ],
+    "note_switch": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Follow the rails for copper.",
+          "Take the siding for trouble."
+        ]
+      }
+    ],
+    "note_union": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Rock Moles Local 52",
+          "We dig better working hours."
+        ]
+      }
+    ],
+    "note_foundry": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Ironworks safety tip",
+          "If the ore starts squeaking,",
+          "put the mole back."
+        ]
+      }
+    ],
+    "note_drill": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "The Foreman winds up before",
+          "a big hit. Guard when you",
+          "hear the drill spin up."
+        ]
+      }
+    ],
+    "note_lost": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Lost one left boot.",
+          "Found eleven right boots.",
+          "Please stop helping."
+        ]
+      }
     ]
   }
 }

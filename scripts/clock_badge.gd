@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 		modulate.a = 0
 		hide()
 		return
-	era = w.lens.place(GameState.map_id).find(GameState.map_id) if GameState.flags.has("HORIZON_LENS") else -1
+	era = w.lens.place(GameState.map_id).find(GameState.map_id) if w.lens.available() else -1
 	dial = shows_time()
 	var walking := main.mode == main.Mode.WORLD and not w.paused and not w.in_battle \
 			and not main.dialogue_box.visible and not main.finale_card.visible
@@ -62,8 +62,8 @@ func _process(delta: float) -> void:
 		return
 	if GameState.map_id in ["ow_present", "ow_past", "ow_future"] and w._use_v2_world():
 		_avoid_labels(w)
-	# The cave subtitle ends at x=422 and the minimap starts at y=292.
-	var cave_blocked := w.map_data.has("cave_floor") and (position.x <= 422 or get_rect().end.y >= 292)
+	# The cave subtitle ends at x=422 and the map label moves with the minimap.
+	var cave_blocked := w.map_data.has("cave_floor") and (position.x <= 422 or get_rect().end.y >= w.floor_title.strip_rect(w.minimap_panel()).position.y)
 	if cave_blocked or get_rect().end.y > view.y - MARGIN:
 		hide()
 		return

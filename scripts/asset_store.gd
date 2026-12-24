@@ -684,9 +684,14 @@ func get_battle_dungeon_family(map_id: String) -> String:
 
 
 func get_v2_battle_bg_tex(map_id: String = "") -> Texture2D:
+	if map_id == "moonpaw": return get_v2_tex("moonpaw/lake.png")
 	var dungeon_family := get_battle_dungeon_family(map_id)
 	if not dungeon_family.is_empty():
 		return get_v2_tex("battle/" + dungeon_family + "-background.png")
+	if map_id.begins_with("mossback_f"):
+		var moss_bg := get_v2_tex("battle/mossback-%s-background.png" % ("canopy" if map_id in ["mossback_f1", "mossback_f2"] else "heart"))
+		if moss_bg != null:
+			return moss_bg
 	if map_id=="locked_shrine":
 		return get_v2_tex("battle/future-shrine-background.png")
 	if map_id=="frozen_coast":
@@ -1733,6 +1738,8 @@ func get_classic_drazkul_sprite(frame: int = 0) -> Texture2D:
 
 
 func get_prop_sprite(prop_name: String, frame: int = 0) -> Texture2D:
+	if prop_name == "mimic":
+		return get_v2_battle_foe_frame("mimic", frame % 2 == 1)
 	if prop_name == "dog":
 		return get_classic_dog_sprite(frame)
 	if prop_name == "drazkul":

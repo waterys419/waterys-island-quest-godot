@@ -1,0 +1,80 @@
+{
+  "id": "moonpaw",
+  "name": "Moonpaw Mere",
+  "song": "field",
+  "width": 48,
+  "height": 27,
+  "border_tile": "T",
+  "spawn_px": [
+    184,
+    171
+  ],
+  "spawn_face": 1,
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTT............TTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTT....................TTTTTTTTTTTTTT",
+    "TTTTTTTTTTT..........................TTTTTTTTTTT",
+    "TTTTTTTTT..............................TTTTTTTTT",
+    "TTTTTTT..................................TTTTTTT",
+    "TTTTTT.............~~~~~~~~~~.............TTTTTT",
+    "TTTTT............~~~~~~~~~~~~~~............TTTTT",
+    "TTTTT..........~~~~~~~~~~~~~~~~~~..........TTTTT",
+    "TTTT..........~~~~~~~~~~~~~~~~~~~~..........TTTT",
+    "TTTT..........~~~~~~~~~~~~~~~~~~~~..........TTTT",
+    "TTTT..........~~~~~~~~~~~~~~~~~~~~..........TTTT",
+    "TTTT..........~~~~~~~~~~~~~~~~~~~~..........TTTT",
+    "TTTT........................................TTTT",
+    "TTTTT......................................TTTTT",
+    "TTTTT............~~~~~~~~~~~~~~............TTTTT",
+    "TTTTTT.............~~~~~~~~~~.............TTTTTT",
+    "TTTTTTT..................................TTTTTTT",
+    "TTTTTTTTT..............................TTTTTTTTT",
+    "TTTTTTTTTTT..........................TTTTTTTTTTT",
+    "TTTTTTTTTTTTTT....................TTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTT............TTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTT....TTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "pads": [
+    {
+      "id": "moonpaw_return",
+      "kind": "transition",
+      "rect_tiles": [
+        22,
+        26,
+        4,
+        1
+      ],
+      "target": "forest_b",
+      "spawn_px": [
+        100,
+        175
+      ]
+    }
+  ],
+  "bosses": [
+    {
+      "id": "moonpaw",
+      "flag": "MOONPAW_WON",
+      "tile": [
+        24,
+        5
+      ],
+      "enemy": "moonpaw",
+      "group": [
+        "moonpaw"
+      ],
+      "radius": 0,
+      "big": true
+    }
+  ],
+  "foes": [],
+  "chests": [],
+  "npcs": [],
+  "signs": [],
+  "sparkles": []
+}

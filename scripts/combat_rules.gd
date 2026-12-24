@@ -1,11 +1,18 @@
 extends RefCounted
 ## Combat calculations only. No drawing, UI, input or scene dependencies.
 
+# Also used by the inventory descriptions.
+const SHELL_TURNS := 4
+const SHELL_POWER := 4
+const SHELL_HEALING := 6
+const SHELL_BLOCK := 3
+const SHELL_DODGE_TENTHS := 3
+
 static func ally_damage(power: int, attack: int, defence: int, hp: int, magic: bool,
         shell: int, shell_active: bool, pep: bool, debug_multiplier: int, timing_multiplier: float = 1.0, weakness: bool = false, critical: bool = false) -> int:
     var damage := power + attack + randi() % 3
     if shell_active and ((shell == 4 and magic) or (shell == 6 and not magic)):
-        damage += 4
+        damage += SHELL_POWER
     if pep:
         damage += damage / 2
     damage = maxi(1, damage - defence)
@@ -17,9 +24,9 @@ static func enemy_hit(attack: int, extra: int, defence: int, weak: int,
     if weak > 0:
         damage = damage / 2
     if shell_active and shell == 7:
-        damage = maxi(1, damage - 3)
+        damage = maxi(1, damage - SHELL_BLOCK)
     damage = maxi(1, damage - defence / 2)
-    var dodge := guard == 2 or (shell_active and shell == 8 and randi() % 10 < 3)
+    var dodge := guard == 2 or (shell_active and shell == 8 and randi() % 10 < SHELL_DODGE_TENTHS)
     var reduction := maxf(0.5 if guard == 1 or sanctuary else 0.0, clampf(protection,0.0,1.0))
     if reduction > 0.0:
         damage = ceili(damage*(1.0-reduction))
@@ -36,7 +43,7 @@ static func round_member(alive: bool, energy: int, max_energy: int, shell_turns:
         "shell_turns": maxi(0, shell_turns - 1), "guard": 0}
 
 static func healing_hp(hp: int, max_hp: int, amount: int, spirit_shell: bool) -> int:
-    return clampi(hp + amount + (6 if spirit_shell else 0), 0, max_hp)
+    return clampi(hp + amount + (SHELL_HEALING if spirit_shell else 0), 0, max_hp)
 
 static func element(value: Variant) -> String:
     var name := str(value).to_lower()

@@ -90,7 +90,7 @@ func _play_fx(at_midpoint: Callable) -> void:
 
 func _arrive() -> void:
 	var w = main.world_view
-	_view = {"spire_room": w.spire_room, "lens": w.lens, "gear_floor": w.gear_floor, "secret": w.secret, "latched": w._latched_pads.duplicate(true),
+	_view = {"title_elapsed": w.floor_title.elapsed, "spire_room": w.spire_room, "lens": w.lens, "gear_floor": w.gear_floor, "secret": w.secret, "moss": w.moss, "latched": w._latched_pads.duplicate(true),
 		"run_cool": w.run_cool, "mine_checked": w._mine_checked, "surf": is_instance_valid(w.secret.surf) and w.secret.surf.playing}
 	if is_instance_valid(w.secret.surf):
 		w.secret.surf.stop()
@@ -98,6 +98,7 @@ func _arrive() -> void:
 	w.lens = preload("res://scripts/horizon_lens.gd").new()
 	w.gear_floor = preload("res://scripts/gearworks_floor.gd").new()
 	w.secret = preload("res://scripts/secret_island.gd").new()
+	w.moss = preload("res://scripts/mossback.gd").new()
 	w.run_cool = 0.0
 	if from_title:
 		main.title_screen.visible = false
@@ -125,6 +126,7 @@ func _restore_session() -> void:
 	w.lens = _view.lens
 	w.gear_floor = _view.gear_floor
 	w.secret = _view.secret
+	w.moss = _view.moss
 
 
 func _depart() -> void:
@@ -138,6 +140,7 @@ func _depart() -> void:
 	w.visible = true
 	w.in_battle = false
 	w.rebind_after_debug_room(GameState.map_id)
+	w.floor_title.elapsed = _view.title_elapsed
 	w._latched_pads = _view.latched
 	w.run_cool = _view.run_cool
 	w._mine_checked = _view.mine_checked
@@ -236,6 +239,8 @@ func start_fight() -> void:
 		battle.embedded = true
 		battle.selected_class = int(_snap.get("hero_class", 0))
 		battle.battle_ended.connect(_on_fight_ended)
+		if main.discord_presence:
+			battle.battle_ended.connect(main.discord_presence.end_battle)
 		main.add_child(practice)
 	practice.visible = true
 	battle.help_label.visible = true
@@ -243,6 +248,7 @@ func start_fight() -> void:
 		battle.selected_mid = GameState.WARLOCK_MEMBER
 		battle.solo = true
 	battle.start_class(battle.selected_class)
+	if main.discord_presence: main.discord_presence.start_battle(battle, true)
 	AudioManager.play_music("battle")
 
 
@@ -302,6 +308,48 @@ func start_spire_test(mid: String, era: int) -> void:
 	GameState.checkpoint_spire_test()
 
 
+# Tour of the Mossback Woods from any save. Everything below touches only the sandbox: leaving (Leave Test, or
+# walking out of the woods) restores the snapshot, so no Mossback flag ever reaches the real game.
+func start_moss_test(floor_no: int) -> void:
+	if not active or busy() or fighting: return
+	var mid := "mossback_f%d" % floor_no
+	if DataStore.get_map(mid).is_empty(): return
+	var baseline := _room_state if from_title else _snap
+	for key in baseline:
+		GameState.set(key, _copy(baseline[key]))
+	# A fresh dungeon, with the floors before this one done. MOSS_MET is a villager, not the woods.
+	for key in GameState.flags.keys():
+		if (str(key).begins_with("MOSS_") and key != "MOSS_MET") or key == "SHELL_WARD": GameState.flags.erase(key)
+	for n in range(1, 6):
+		var id := "mossback_f%d" % n
+		GameState.explored.erase(id)
+		for chest in DataStore.get_map(id).get("chests", []): GameState.chests_open.erase(int(chest.id))
+	var done: Array = ["FOUNDER", "MOSS_OPEN"]
+	if floor_no > 1: done.append("MOSS_INSIDE")
+	if floor_no > 3: done.append_array(["MOSS_DRUMS", "MOSS_BORER", "MOSS_BORER_GEAR"])
+	if floor_no > 4: done.append_array(["MOSS_ROOTDOOR", "MOSS_VENT_A", "MOSS_VENT_B", "MOSS_PIT", "MOSS_SEED_0", "MOSS_SEED_1", "MOSS_SEED_2"])
+	for flag in done: GameState.flags[flag] = true
+	_prepare_moss_party(17 + floor_no)
+	GameState.moss_test = true
+	main.world_view.run_cool = 0.0
+	main.enter_world(mid, Vector2(-1, -1))
+	GameState.checkpoint_spire_test() # Losing a fight retries from here, never from a real slot.
+
+
+# The woods open the final act (levels 18-22): raise whoever is lower, and fill gaps with the gear of that stretch.
+func _prepare_moss_party(level: int) -> void:
+	GameState.lv = maxi(GameState.lv, level)
+	if not GameState.waterys_joined: GameState.join_waterys(level)
+	if not GameState.gamersnacks_joined: GameState.join_gamersnacks(level)
+	for mid in GameState.active_party_ids():
+		if mid != 0:
+			GameState.member_state[mid].lv = maxi(int(GameState.member_state[mid].lv), level)
+	for gid in [16, 17, 22, 18, 19, 20, 21]: GameState.give_gear(gid) # equips itself only where it is better
+	for row in [[13, 5], [15, 5], [12, 3]]:
+		GameState.inv[row[0]] = maxi(int(GameState.inv.get(row[0], 0)), row[1])
+	GameState.heal_all()
+
+
 func _prepare_test_party(floor_no: int) -> void:
 	# Match the parties used to test each five-floor stretch and its boss.
 	var level: int = [10, 14, 15, 18, 22, 26][(floor_no - 1) / 5]
@@ -319,6 +367,6 @@ func _prepare_test_party(floor_no: int) -> void:
 func handle_save_request() -> bool:
 	if not active:
 		return false
-	var message := "Spire tests never save." if GameState.in_spire_test() else "Can't save in the Debug Room."
+	var message := "Mossback tests never save." if GameState.moss_test else "Spire tests never save." if GameState.in_spire_test() else "Can't save in the Debug Room."
 	main._on_menu_dialogue("", [message], true)
 	return true

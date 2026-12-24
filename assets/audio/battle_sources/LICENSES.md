@@ -44,9 +44,9 @@ The other battle sounds use additional takes from the same CC0 packs credited ab
 
 “A Taste of Happiness” by Alana Jordan, Pixabay #288590. Used under the [Pixabay Content License](https://pixabay.com/service/license-summary/). The game uses a loop-edited Ogg Vorbis version in `assets/audio/title_island.ogg`.
 
-## Final boss music
+## Boss music
 
-“Fall of the Unpaid God (Take 1)” — original song generated with ACE-Step 1.5 for Waterys Island Quest. Provided by Audrey. The game uses a loop-edited Ogg Vorbis version in `assets/audio/unpaid_god.ogg`.
+“Fall of the Unpaid God (Take 2)” is an original AI song provided by Audrey for Waterys Island Quest. The game uses a loop-edited Ogg Vorbis version in `assets/audio/unpaid_god.ogg`.
 
 ## Overworld music
 

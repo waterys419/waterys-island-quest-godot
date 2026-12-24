@@ -153,7 +153,7 @@
       {
         "speaker": "Waterys",
         "lines": [
-          "The Mossback Woods.",
+          "The Turtle Town Woods.",
           "He wants to see it."
         ]
       },
@@ -197,7 +197,7 @@
       {
         "speaker": "System",
         "lines": [
-          "Mossback Woods: 1/1",
+          "Turtle Town Woods: 1/1",
           "Sightseeing done!"
         ]
       }
@@ -435,6 +435,25 @@
           "Present era.",
           "Place name: placeholder.",
           "[AUDREY NAMES IT]"
+        ]
+      }
+    ],
+    "note_snacktrap": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "Two stone fangs below a chest?",
+          "That one bites."
+        ]
+      }
+    ],
+    "note_breeze": [
+      {
+        "speaker": "Sign",
+        "lines": [
+          "A cool breeze slips through",
+          "the west wall just south of",
+          "this sign."
         ]
       }
     ]

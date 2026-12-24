@@ -4,6 +4,7 @@ extends Control
 ## Party battles: every living ally picks an action, then every foe acts. Supports up to
 ## three foes, ally/foe targeting, Sunder, shell buffs, Guard, items, run, XP/gold/levels.
 
+signal battle_started
 signal battle_ended(outcome: String, slot: int) # "win", "run", "lose"
 
 const UltimateCharge = preload("res://scripts/ultimate_charge.gd")
@@ -15,6 +16,8 @@ var ultimate_last_result: Dictionary = {}
 
 const KingBat = preload("res://scripts/king_bat.gd")
 const CombatRules = preload("res://scripts/combat_rules.gd")
+const Windup = preload("res://scripts/battle_windup.gd")
+const MossBattle = preload("res://scripts/mossback_battle.gd")
 
 const AttackTiming = preload("res://scripts/attack_timing.gd")
 const AttackTimingPrompt = preload("res://scripts/attack_timing_prompt.gd")
@@ -126,6 +129,7 @@ var anim_t: float = 0.0
 const BattleMotion = preload("res://scripts/battle_motion.gd")
 var motion: BattleMotion
 var spring_rain: BattleMotion
+var _last_summon_slot: int = -1
 var enemy_flash: float = 0.0
 var hero_flash: float = 0.0
 var enemy_draw_pos: Vector2 = Vector2(236, 84)
@@ -150,9 +154,20 @@ var _ultimate_stats: Array[Control] = []
 const CommandLabel = preload("res://scripts/battle_command_label.gd")
 var _ultimate_caption: CommandLabel
 
+const STRIP := Rect2(6,180,372,32)
+const COMMANDS := Rect2(230,119,148,57)
+const CLASSIC_TRIO_COMMANDS := Rect2(230,124,148,55)
+const LIST := Rect2(10,125,364,51)
+const ITEM_LIST := Rect2(10,124,364,55)
+var _item_help: UltimateSliverLabel
+var _party_panel: Panel
+var _heading: CommandLabel
 var _panel: Panel
 var _party_lbl: Label
-var _foe_lbl: Label
+const BossPose = preload("res://scripts/boss_pose.gd")
+const MOONPAW = preload("res://scripts/moonpaw.gd")
+const CLASSIC_FOE_POS: Array[Vector2] = [Vector2(248,84),Vector2(292,70),Vector2(334,98)]
+var _enemy_bars := preload("res://scripts/enemy_hp_bars.gd").new()
 var _content_lbl: Label
 var _opt_labels: Array[CommandLabel] = []
 var _scroll_up_lbl: CommandLabel
@@ -168,87 +183,90 @@ func _ready() -> void:
 	visible = false
 	_weakness_badges = preload("res://scripts/weakness_badges.gd").new()
 	_weakness_badges.battle = self
-	add_child(_weakness_badges)
+	add_child(_enemy_bars)
+	_enemy_bars.add_child(_weakness_badges)
 
-	_panel = Panel.new()
-	_panel.position = Vector2(10, 114)
-	_panel.size = Vector2(364, 98)
 	var frame := StyleBoxFlat.new()
 	frame.bg_color = Color("091d2c")
 	frame.border_color = Color("679997")
 	frame.set_border_width_all(1)
 	frame.set_corner_radius_all(4)
-	_panel.add_theme_stylebox_override("panel", frame)
-	_panel.draw.connect(_draw_party_cards)
+	_party_panel = Panel.new()
+	_party_panel.position = STRIP.position
+	_party_panel.size = STRIP.size
+	_party_panel.add_theme_stylebox_override("panel",frame)
+	add_child(_party_panel)
+	_panel = Panel.new()
+	_panel.add_theme_stylebox_override("panel",frame)
 	add_child(_panel)
+	_heading = CommandLabel.new()
+	_heading.banner = true
+	_heading.position = Vector2(4,2)
+	_heading.size = Vector2(140,12)
+	_panel.add_child(_heading)
+	_item_help = UltimateSliverLabel.new()
+	_item_help.position = Vector2(12, 42)
+	_item_help.size = Vector2(340, 12)
+	_item_help.visible = false
+	_panel.add_child(_item_help)
 
 	_party_lbl = UiTheme.make_label("", 8, UiTheme.COL_GOLD)
 	_party_lbl.position = Vector2(8, 3)
 	_party_lbl.size = Vector2(188, 37)
 	_party_lbl.add_theme_constant_override("line_spacing", 0)
 	_party_lbl.clip_text = true
-	_panel.add_child(_party_lbl)
-
-	_foe_lbl = UiTheme.make_label("", 8, UiTheme.COL_ACCENT)
-	_foe_lbl.position = Vector2(198, -104)
-	_foe_lbl.size = Vector2(158, 37)
-	_foe_lbl.add_theme_constant_override("line_spacing", 0)
-	_foe_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_foe_lbl.clip_text = true
-	_panel.add_child(_foe_lbl)
-
-	var sep := ColorRect.new()
-	sep.position = Vector2(8, 42)
-	sep.size = Vector2(348, 1)
-	sep.color = Color("977c4b")
-	_panel.add_child(sep)
+	_party_panel.add_child(_party_lbl)
 
 	_content_lbl = UiTheme.make_label("", 8, UiTheme.COL_TEXT)
-	_content_lbl.position = Vector2(12, 48)
-	_content_lbl.size = Vector2(340, 44)
-	_content_lbl.add_theme_constant_override("line_spacing", 4)
+	_content_lbl.position = Vector2(8,4)
+	_content_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_content_lbl.add_theme_constant_override("line_spacing", 1)
 	_panel.add_child(_content_lbl)
 
-	# Spacious 2-col x 3-row scrollable option grid (native 8px bitmap font = 12px height, 16px row pitch = 4px clear gap!)
 	for i in range(MENU_VISIBLE_SLOTS):
 		var lbl := CommandLabel.new()
 		var row := i / MENU_COLS
 		var col := i % MENU_COLS
-		lbl.position = Vector2(12 + col * 168, 46 + row * 16)
+		lbl.position = Vector2(12 + col * 168, 3 + row * 16)
 		lbl.size = Vector2(162, 13)
 		_panel.add_child(lbl)
 		_opt_labels.append(lbl)
-		_item_icons.append(UiTheme.make_inventory_icon(_panel,Vector2(12+col*168,46+row*16)))
+		_item_icons.append(UiTheme.make_inventory_icon(_panel,Vector2(12+col*168,3+row*16)))
 
 	_scroll_up_lbl = CommandLabel.new()
 	_scroll_up_lbl.text = "^"
-	_scroll_up_lbl.position = Vector2(348, 46)
+	_scroll_up_lbl.position = Vector2(348, 3)
 	_scroll_up_lbl.size = Vector2(10, 13)
 	_scroll_up_lbl.visible = false
 	_panel.add_child(_scroll_up_lbl)
 
 	_scroll_dn_lbl = CommandLabel.new()
 	_scroll_dn_lbl.text = "v"
-	_scroll_dn_lbl.position = Vector2(348, 78)
+	_scroll_dn_lbl.position = Vector2(348, 35)
 	_scroll_dn_lbl.size = Vector2(10, 13)
 	_scroll_dn_lbl.visible = false
 	_panel.add_child(_scroll_dn_lbl)
 	for i in range(3):
 		var stats := preload("res://scripts/battle_status_row.gd").new()
-		stats.position=Vector2(6,3+i*13);stats.size=Vector2(258,12)
-		_panel.add_child(stats);_ultimate_stats.append(stats)
+		_party_panel.add_child(stats)
+		_ultimate_stats.append(stats)
 		var label := UltimateSliverLabel.new()
-		label.position=Vector2(316,3+i*13);label.size=Vector2(42,12)
-		_panel.add_child(label);_ultimate_labels.append(label)
+		label.size=Vector2(40,12)
+		_party_panel.add_child(label)
+		_ultimate_labels.append(label)
 		var pending := UltimateSliver.new()
-		pending.position=Vector2(264,8+i*13);pending.size=Vector2(48,3)
-		pending.background_color=Color("#172139");pending.fill_color=Color("#7798b8")
-		_panel.add_child(pending);_ultimate_pending.append(pending)
+		pending.size=Vector2(20,3)
+		pending.background_color=Color("#081627")
+		pending.fill_color=Color("#7798b8")
+		_party_panel.add_child(pending)
+		_ultimate_pending.append(pending)
 		var meter := UltimateSliver.new()
-		meter.position=pending.position;meter.size=pending.size;meter.fill_color=UiTheme.COL_GOLD
-		_panel.add_child(meter);_ultimate_meters.append(meter)
+		meter.size=pending.size
+		meter.fill_color=UiTheme.COL_GOLD
+		_party_panel.add_child(meter)
+		_ultimate_meters.append(meter)
 	_ultimate_caption=CommandLabel.new()
-	_ultimate_caption.position=Vector2(12,78);_ultimate_caption.size=Vector2(334,13)
+	_ultimate_caption.position=Vector2(12,35);_ultimate_caption.size=Vector2(334,13)
 	_panel.add_child(_ultimate_caption)
 
 
@@ -265,6 +283,7 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 	_attack_grade = ""
 	_timing_input_blocked = false
 	if is_instance_valid(_timing_prompt): _timing_prompt.hide()
+	_enemy_bars.entries.clear()
 	foes.clear()
 	active_boss_id = boss_id
 	exec_phase_two = false
@@ -303,9 +322,13 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 		var ks := str(k)
 		counts[ks] = int(counts.get(ks, 0)) + 1
 	var seen: Dictionary = {}
+	# Direct starts can lack a map encounter ID. Check the authored boss flag
+	# before special fights (e.g. the island crab) apply local escape rules.
+	var boss_music := not boss_id.is_empty()
 	for k in keys_use:
 		var ks := str(k)
 		var edata := DataStore.get_enemy(ks)
+		boss_music = boss_music or bool(edata.get("no_run", false))
 		if patrol and Patrol.NAMES.has(ks) and not edata.is_empty():
 			edata = Patrol.variant(edata, ks, spire_floor, keys_use.size())
 		if GameState.map_id == "secret_island" and ks == "crab":
@@ -385,10 +408,13 @@ func begin_battle_group(keys: Array, slot: int, boss_id: String = "") -> void:
 	turn_pos = 0
 	enemy_turn_pos = 0
 	bstate = "msg"
-	var final_boss := boss_id == "founder" or workshop.phase > 0
-	AudioManager.play_music("final_boss" if final_boss else "battle")
+	# A filmed entrance can already have started the track. Keep its beat.
+	if not boss_music or AudioManager.get_current_song() != "final_boss":
+		AudioManager.play_music("final_boss" if boss_music else "battle")
 	AudioManager.play_sfx("hit")
+	Windup.arm(self)
 	_show_msg(_foe_intro(), "", "begin_party")
+	battle_started.emit()
 
 
 func _foe_intro() -> String:
@@ -616,20 +642,50 @@ func _sync_actor_legacy() -> void:
 	shell_turns = int(shell_turns_by.get(actor_mid, 0))
 
 
-func _draw_party_cards() -> void:
-	for i in range(party_ids.size()):
-		var active_row := party_ids[i] == actor_mid
-		var rect := Rect2(4, 3 + i * 13, 356, 12)
-		_panel.draw_rect(rect, Color("245056") if active_row else Color("102f3b"))
-		_panel.draw_rect(Rect2(4,rect.position.y,2,12), CommandLabel.GOLD if active_row else Color("33616b"))
-		for x in [110,184,259,313]:
-			_panel.draw_rect(Rect2(x,rect.position.y+2,1,8),Color("3a6365"))
+func _layout_message() -> void:
+	var font := UiTheme.get_pixel_font()
+	var lines := PackedStringArray()
+	var width := 224.0
+	for line in _content_lbl.text.split("\n"):
+		var current := ""
+		for word in line.split(" "):
+			var next := word if current.is_empty() else current+" "+word
+			if font.get_string_size(next,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x>348 and not current.is_empty():
+				lines.append(current)
+				current=word
+			else:
+				current=next
+		lines.append(current)
+	for line in lines:
+		width=maxf(width,font.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x+16)
+	_content_lbl.text="\n".join(lines)
+	# Two long message strings can each wrap to a second line.
+	var padding := 2 if lines.size() >= 4 else 4
+	var spacing := 0 if lines.size() >= 4 else 1
+	_content_lbl.add_theme_constant_override("line_spacing",spacing)
+	_content_lbl.position.y = padding
+	_content_lbl.size = Vector2(width-16,12*lines.size()+spacing*(lines.size()-1))
+	_panel.size = _content_lbl.size+Vector2(16,2*padding)
+	_panel.position=Vector2(floorf((384-width)/2),176-_panel.size.y)
 
 
 func _refresh_ui() -> void:
-	_panel.queue_redraw()
 	_weakness_badges.queue_redraw()
 	_panel.visible = bstate not in ["timing","win"]
+	_party_panel.visible = _panel.visible
+	_enemy_bars.visible = _panel.visible
+	var root := bstate=="menu" and menu_layer==0
+	_heading.visible = root
+	var bounds := COMMANDS if root else LIST
+	_item_help.visible = bstate == "items" and not item_ids.is_empty()
+	if _item_help.visible:
+		bounds = ITEM_LIST
+		_item_help.text = DataStore.get_item(item_ids[item_sel]).desc
+	# The third classic sprite reaches y=124 at the bottom of its bob.
+	if root and not modern_art() and foes.size() >= 3:
+		bounds = CLASSIC_TRIO_COMMANDS
+	_panel.size = bounds.size
+	_panel.position = bounds.position
 	var plines: Array[String] = []
 	for mid in party_ids:
 		var alive := GameState.member_alive(mid)
@@ -643,26 +699,21 @@ func _refresh_ui() -> void:
 	_party_lbl.visible=false
 	_refresh_ultimate_ui()
 
-	var flines: Array[String] = []
-	for i in range(foes.size()):
-		var f: Dictionary = foes[i]
-		var hp := int(f.get("hp", 0))
-		if hp > 0:
-			if str(f.get("key", "")) == "tidebinder":
-				var sh := " [ICE]" if tidebinder_frost_shield > 0 else ""
-				flines.append("%s %d%s" % [tidebinder_active_display_name(), hp, sh])
-			else:
-				flines.append("%s %d" % [str(f.get("name", "Foe")).left(15), hp])
-	_foe_lbl.text = "\n".join(flines)
-
+	_enemy_bars.refresh(self)
 	var is_list := (bstate == "menu" or bstate == "items" or bstate == "target")
 	_content_lbl.visible = not is_list
 	_scroll_up_lbl.visible = false
 	_scroll_dn_lbl.visible = false
+	_scroll_dn_lbl.position.y = 29 if _item_help.visible else 35
 	for i in range(MENU_VISIBLE_SLOTS):
 		_opt_labels[i].visible = false
-		_opt_labels[i].position.x=12+(i%MENU_COLS)*168
-		_opt_labels[i].size.x=162
+		var col := i%MENU_COLS
+		var row := i/MENU_COLS
+		# Keep all six choices and align their icons above the item help.
+		var row_y := 1 + row * 14 if _item_help.visible else 3 + row * 16
+		_opt_labels[i].position = Vector2(4+col*71,15+row*13) if root else Vector2(12+col*168,row_y)
+		_item_icons[i].position.y = row_y
+		_opt_labels[i].size=Vector2(69,12) if root else Vector2(162,13)
 		_item_icons[i].visible=false
 
 	if bstate == "menu":
@@ -708,7 +759,13 @@ func _refresh_ui() -> void:
 					hint = str(sk.name)
 				else:
 					hint = _cost_text(sk)
-			var disabled := not _unavailable(code).is_empty()
+			var disabled := not _unavailable(code).is_empty() or (code==RUN_CODE and no_run)
+			if root:
+				if idx==menu_sel:
+					if hint.is_empty():
+						hint = {SKILLS_CODE:"Abilities", MAGIC_CODE:"Spells", ITEM_CODE:"Use an item", GUARD_CODE:"Reduce damage", RUN_CODE:"Locked" if no_run else "Escape"}.get(code,"")
+					_heading.set_entry(_actor_name(),hint,true)
+				hint=""
 			_opt_labels[slot].visible = true
 			_opt_labels[slot].set_entry(txt, hint, idx == menu_sel, disabled, menu_layer == 0)
 	elif bstate == "items":
@@ -751,6 +808,9 @@ func _refresh_ui() -> void:
 					label_txt = "%s%s (Visible)  HP %d" % [mark, tidebinder_active_display_name(), int(f.get("hp", 0))]
 				else:
 					label_txt = "%s%s  HP %d" % [mark, str(f.get("name", "Foe")), int(f.get("hp", 0))]
+			elif target_ids[idx] == MossBattle.GIANT:
+				var gf: Dictionary = foes[MossBattle.giant_index(self)]
+				label_txt = "%sOld Mossback  (calm %d/%d)" % [mark, int(gf.get("calm", 0)), MossBattle.CALM_TO_WAKE]
 			else:
 				var mid := target_ids[idx]
 				var hp := GameState.member_hp(mid)
@@ -761,12 +821,13 @@ func _refresh_ui() -> void:
 			_opt_labels[slot].set_entry(label_txt, "", idx == target_sel)
 	else:
 		_content_lbl.text = msg1 if msg2.is_empty() else (msg1 + "\n" + msg2)
+	if _content_lbl.visible and _panel.visible: _layout_message()
 	queue_redraw()
 
 
 func get_layout_audit() -> Dictionary:
-	## Smoke-test helper verifying real rendered font bounds: zero vertical/horizontal overlap,
-	## >= 3px clear gap between rows, zero text clipping, and 100% enclosed inside _panel!
+	## Smoke-test helper verifying font bounds and spacing.
+	## Check the compact grid and expanded lists against their own row spacing.
 	var ok := true
 	var reason := ""
 	var rects: Array[Rect2] = []
@@ -785,8 +846,8 @@ func get_layout_audit() -> Dictionary:
 		if not panel_rect.encloses(r):
 			ok = false
 			reason = "overflow:%s in %s" % [str(r), str(panel_rect)]
-		# Inflate vertically by 1.5px on each side to require >= 3px clear vertical breathing room!
-		var padded := r.grow_individual(0.0, 1.5, 0.0, 1.5)
+		var gap := 0.5 if _heading.visible else (1.0 if _item_help.visible else 1.5)
+		var padded := r.grow_individual(0.0,gap,0.0,gap)
 		for prev in rects:
 			if prev.intersects(padded):
 				ok = false
@@ -827,10 +888,71 @@ func get_active_target_info() -> Dictionary:
 		if tid < 0 or tid >= foes.size() or int(foes[tid].get("hp", 0)) <= 0:
 			return {"active": false, "mode": "foe", "slot_index": -1, "target_id": tid}
 		return {"active": true, "mode": "foe", "slot_index": tid, "target_id": tid}
+	if tid == MossBattle.GIANT:
+		var gi := MossBattle.giant_index(self)
+		return {"active": gi >= 0, "mode": "foe", "slot_index": gi, "target_id": tid}
 	var slot_idx := party_ids.find(tid)
 	if slot_idx < 0:
 		return {"active": false, "mode": "ally", "slot_index": -1, "target_id": tid}
 	return {"active": true, "mode": "ally", "slot_index": slot_idx, "target_id": tid}
+
+
+func target_has_floating_arrow() -> bool:
+	for row in _enemy_bars.entries.values():
+		if row.selected and not row.boss: return true
+	return false
+
+
+func boss_body(slot: int, classic: bool, era := -1) -> Rect2:
+	if slot<0 or slot>=foes.size() or not BossPose.applies(foes[slot]): return Rect2()
+	return BossPose.body(foes[slot],classic,tidebinder_era if era<0 else era)
+
+
+const MOSS_FEET := [Vector2(466,210), Vector2(594,184), Vector2(704,222)]
+
+
+func moss_regular(slot: int) -> bool:
+	if slot < 0 or slot >= foes.size() or not GameState.map_id.begins_with("mossback_f"):
+		return false
+	return foes[slot].key in ["elder_mossling", "elder_sprout", "moss_tortlet", "shell_mite",
+		"sap_slime", "sap_droplet", "cold_spike_drone", "heart_crawler", "cold_spike"]
+
+
+# Match the visible feet even when the recoil frame is shorter than idle.
+func stage_body(slot: int, hit := false) -> Rect2:
+	if not moss_regular(slot): return boss_body(slot, false)
+	var key: String = foes[slot].key
+	var frame := BattleStage.foe_frame(key, hit, 0)
+	if frame == null: return Rect2()
+	var factor := 2.0
+	if key == "cold_spike" and slot > 0 and BossPose.applies(foes[0]):
+		# Both spikes must fit beside the giant, even after a weakness scan.
+		factor = 1.5
+	var height := roundf(BossPose.ink(frame).size.y * factor)
+	var foot := foe_foot(slot, false)
+	return Rect2(foot - Vector2(0, height), Vector2(0, height))
+
+
+func foe_foot(slot: int, classic: bool) -> Vector2:
+	var body := boss_body(slot,classic)
+	if body.size.y>0: return body.end
+	if not classic and moss_regular(slot):
+		if BossPose.applies(foes[0]):
+			return Vector2(630,184) if slot == 1 else Vector2(722,222)
+		# Reserve the third lane for a droplet before the slime splits.
+		return MOSS_FEET[slot]
+	# Stagger escorts vertically so a wide boss cannot hide their tags.
+	if slot>0 and not foes.is_empty() and BossPose.applies(foes[0]):
+		return Vector2(694,138) if slot==1 else Vector2(712,224)
+	if classic: return CLASSIC_FOE_POS[slot]*2+Vector2(20,40)
+	return BattleStage.FOE_FEET[slot]
+
+
+func foe_point(slot: int, classic: bool, attacking: bool) -> Vector2:
+	var hit := slot >= 0 and slot < foes.size() and float(foes[slot].get("flash",0)) > 0
+	var body := boss_body(slot,true) if classic else stage_body(slot,hit)
+	if body.size.y>0: return body.get_center()*0.5
+	return foe_foot(slot,classic)*0.5-Vector2(0,10 if classic else (18 if attacking else 16))
 
 
 func get_classic_target_arrow_rect() -> Rect2:
@@ -841,19 +963,12 @@ func get_classic_target_arrow_rect() -> Rect2:
 	var slot_idx := int(info["slot_index"])
 	var arrow_bob := roundf(sin(anim_t * 8.0) * 2.0)
 	if str(info["mode"]) == "foe":
-		var foe_xs: Array[float] = [248.0, 292.0, 334.0]
-		var foe_ys: Array[float] = [84.0, 70.0, 98.0]
-		if slot_idx < 0 or slot_idx >= foe_xs.size() or slot_idx >= foes.size():
-			return Rect2()
-		var fsize := 24.0 if int(foes[slot_idx].get("big", 0)) > 0 else 20.0
-		var fx: float = foe_xs[slot_idx]
-		var fy: float = foe_ys[slot_idx]
-		if str(foes[slot_idx].get("key", "")) == "tidebinder":
-			fx = 246.0 if tidebinder_era == 0 else 304.0
-			fy = 86.0 if tidebinder_era == 0 else 72.0
-		var ax: float = fx + fsize * 0.5 - 8.0
-		var ay: float = maxf(2.0, fy - 18.0 + arrow_bob)
-		return Rect2(ax, ay, 16.0, 16.0)
+		if slot_idx<0 or slot_idx>=foes.size(): return Rect2()
+		var body := boss_body(slot_idx,true)
+		if body.size.y>0:
+			var arrow := BossPose.arrow(body,arrow_bob*2)
+			return Rect2(arrow.position/2,arrow.size/2)
+		return Rect2(foe_foot(slot_idx,true)/2+Vector2(-8,-38+arrow_bob),Vector2(16,16))
 	var slots: Array[Vector2] = [Vector2(76, 84), Vector2(124, 88), Vector2(168, 82)]
 	if slot_idx < 0 or slot_idx >= slots.size():
 		return Rect2()
@@ -928,6 +1043,7 @@ func _activate_menu() -> void:
 	if code == GUARD_CODE:
 		workshop.guard()
 		guard_by[actor_mid] = 1
+		Windup.guard(self)
 		AudioManager.play_battle("skill_%d" % GUARD_CODE)
 		if SettingsManager.battle_animation != "off": _start_motion(DataStore.get_skill(GUARD_CODE), actor_mid)
 		_record_charge(true, false, true)
@@ -996,6 +1112,8 @@ func _begin_target(mode: String, code: int, item_id: int, fallen_only: bool = fa
 		for mid in party_ids:
 			if GameState.member_alive(mid)!=fallen_only:
 				target_ids.append(mid)
+		if not fallen_only and _heals_giant(code, item_id):
+			target_ids.append(MossBattle.GIANT)
 		if target_ids.is_empty():
 			_after_ally()
 			return
@@ -1003,6 +1121,19 @@ func _begin_target(mode: String, code: int, item_id: int, fallen_only: bool = fa
 	bstate = "target"
 	AudioManager.play_sfx("move")
 	_refresh_ui()
+
+
+## Phase 3 of Old Mossback: single-target heals may go to the giant too.
+func _heals_giant(code: int, item_id: int) -> bool:
+	if MossBattle.giant_index(self) < 0:
+		return false
+	if item_id >= 0:
+		return int(DataStore.get_item(item_id).get("kind", 0)) == 1
+	return int(GameState.skill_for_member(actor_mid, code).get("kind", 0)) in [1, 8]
+
+
+func _who(target: int) -> String:
+	return "Old Mossback" if target == MossBattle.GIANT else GameState.member_name(target)
 
 
 func _confirm_target() -> void:
@@ -1083,6 +1214,47 @@ func _start_motion(move: Dictionary, target: int, role := "", item := false) -> 
 			if motion.icon != null:
 				motion.icon.convert(Image.FORMAT_RGBA8)
 				motion.icon.resize(20, 20, Image.INTERPOLATE_NEAREST)
+
+
+func _start_enemy_motion(move_id: String, foe_slot: int, target_slots: Array, hostile_move := true, was_dodged := false, enemy_key := "") -> void:
+	var style := SettingsManager.battle_animation
+	if style == "off": return
+	if foe_slot < 0 or foe_slot >= mini(3, foes.size()): return
+	var recipients: Array[int] = []
+	for s in target_slots:
+		var si := int(s)
+		if si >= 0 and si < 3 and si not in recipients:
+			recipients.append(si)
+	if recipients.is_empty(): return
+	motion = BattleMotion.for_enemy(style, foe_slot, recipients, move_id, hostile_move, was_dodged, enemy_key)
+	var pose := stage_body(foe_slot) if modern_art() else boss_body(foe_slot,true)
+	if pose.size.y>0:
+		motion.headroom = maxf(0,(pose.position.y-BossPose.HUD_BOTTOM)*0.5)
+
+
+func _living_party_slots() -> Array[int]:
+	var slots_out: Array[int] = []
+	for i in range(mini(3, party_ids.size())):
+		if GameState.member_alive(party_ids[i]):
+			slots_out.append(i)
+	return slots_out
+
+
+func _party_slot_array(mid: int) -> Array[int]:
+	var out: Array[int] = []
+	var idx := party_ids.find(mid)
+	if idx >= 0 and idx < 3:
+		out.append(idx)
+	return out
+
+
+func _summon_target_slots() -> Array[int]:
+	var out: Array[int] = []
+	if _last_summon_slot >= 0 and _last_summon_slot < 3:
+		out.append(_last_summon_slot)
+	else:
+		out.append(enemy_turn_pos)
+	return out
 
 
 func _advance_motion(delta: float) -> void:
@@ -1216,7 +1388,7 @@ func _execute_skill(sk: Dictionary, target: int) -> void:
 	sk=GameState.Leveling.effective(sk,GameState.member_role(actor_mid),GameState.member_lv(actor_mid))
 	if sk.is_empty():return
 	var destination:=str(sk.get("target",""))
-	if destination in ["ally","fallen"] and (target not in party_ids or GameState.member_alive(target)==(destination=="fallen")):
+	if destination in ["ally","fallen"] and target != MossBattle.GIANT and (target not in party_ids or GameState.member_alive(target)==(destination=="fallen")):
 		_show_msg("No valid target.","","menu");return
 	var before := _charge_snapshot()
 	var real_crit := false
@@ -1298,8 +1470,8 @@ func _execute_skill(sk: Dictionary, target: int) -> void:
 				_show_critical_art()
 				AudioManager.play_sfx(AttackTiming.sound_key("", [], true, false, true))
 		1, 8:
-			var healed := _heal_hp(target, GameState.skill_healing(actor_mid,target,sk))
-			detail = "%d HP to %s." % [healed, GameState.member_name(target)]
+			var healed := _heal_hp(target, GameState.skill_healing(actor_mid,target,sk) if target != MossBattle.GIANT else int(sk.get("pow",0))+GameState.member_atk(actor_mid)/2)
+			detail = "%d HP to %s.%s" % [healed, _who(target), MossBattle.heal_note(self, target)]
 		2:
 			guard_by[target if target in party_ids else actor_mid] = spow
 			detail = "Vanishes in smoke!" if spow == 2 else "Braces for the next hit."
@@ -1342,6 +1514,8 @@ func _execute_skill(sk: Dictionary, target: int) -> void:
 				var old := GameState.member_en(actor_mid)
 				GameState.member_set_en(actor_mid, old + int(sk.exchange))
 				detail = "-%d HP, +%d EN" % [price, GameState.member_en(actor_mid) - old]
+			elif sk.has("ward_rounds"):
+				detail="The party braces: -%d%% damage, %d rounds." % [roundi(float(sk.ward)*100.0), int(sk.ward_rounds)]
 			else:
 				detail="Support ready."
 		14:
@@ -1389,7 +1563,9 @@ func _damage_foe(fi: int, spow: int, magic: bool, element: String = "neutral", c
 		else:
 			dmg = maxi(1, int(round(float(dmg) * 0.70)))
 	pep_by[actor_mid] = false
+	dmg = MossBattle.adjust_damage(f, dmg, element)
 	dmg = KingBat.limit_damage(f, workshop.damage(f, dmg, element, true))
+	dmg = Windup.hit(self, f, dmg, int(skill.get("cost", 0)) > 0)
 	f["hp"] = int(f.get("hp", 0)) - dmg
 	f["flash"] = 0.25
 	enemy_flash = 0.25
@@ -1412,9 +1588,9 @@ func _execute_item(iid: int, target: int) -> void:
 	var detail := ""
 	if kind == 6:
 		detail = _reveal_weakness(target)
-	elif kind == 1 and target >= 0:
+	elif kind == 1 and (target >= 0 or target == MossBattle.GIANT):
 		var healed := _heal_hp(target, amt)
-		detail = "%d HP to %s." % [healed, GameState.member_name(target)]
+		detail = "%d HP to %s.%s" % [healed, _who(target), MossBattle.heal_note(self, target)]
 	elif kind == 2:
 		var healed := 0
 		for mid in party_ids:
@@ -1429,8 +1605,8 @@ func _execute_item(iid: int, target: int) -> void:
 		detail = "%s is back up!" % GameState.member_name(target)
 	elif kind == 4 and target >= 0:
 		shell_by[target] = iid
-		shell_turns_by[target] = 4
-		detail = "The shell glows! (4 turns)"
+		shell_turns_by[target] = CombatRules.SHELL_TURNS
+		detail = "The shell glows! (%d turns)" % CombatRules.SHELL_TURNS
 	_record_charge(_charge_changed(before))
 	_after_skill_message(title, detail)
 
@@ -1451,6 +1627,21 @@ func _start_round() -> void:
 	_start_ally_turn()
 
 
+# The gaze belongs to this fight's King Bat. It expires even if the
+# target is down, and never takes away the last survivor's action.
+func _consume_mesmerize(mid: int) -> bool:
+	if foes.is_empty() or foes[0].get("charmed_mid", -1) != mid:
+		return false
+	var lord := foes[0]
+	lord.erase("charmed_mid")
+	if lord.hp <= 0 or lord.charm_round != b_turn:
+		return false
+	for ally in party_ids:
+		if ally != mid and GameState.member_alive(ally):
+			return true
+	return false
+
+
 func _start_ally_turn() -> void:
 	var hp: Array = []
 	for mid in party_ids: hp.append(GameState.member_hp(mid))
@@ -1462,6 +1653,9 @@ func _start_ally_turn() -> void:
 			_start_enemy_phase()
 		return
 	actor_mid = party_ids[turn_pos]
+	if _consume_mesmerize(actor_mid):
+		_show_msg("%s: Mesmerized!" % GameState.member_name(actor_mid), "Misses one turn.", "after_ally")
+		return
 	# Tidebinder Shawl (Gear #28): Waterys cleanses one ailment at the start of her turn!
 	if actor_mid == GameState.WATERYS_MEMBER and GameState.has_tidebinder_shawl_equipped() and not ailment_by.is_empty():
 		var cleanse_id: int = GameState.WATERYS_MEMBER if ailment_by.has(GameState.WATERYS_MEMBER) else int(ailment_by.keys()[0])
@@ -1479,6 +1673,7 @@ func _reveal_king(resume: String) -> bool:
 		foe.flash = 0.0
 		foe.swirl = KingBat.DURATION
 		_sync_primary_foe()
+		AudioManager.fade_boss_phase()
 		AudioManager.play_battle("enemy_roost")
 		_show_msg("King Bat is a vampire lord!", "A swirl of bats. A very fine cape.", resume)
 		return true
@@ -1494,6 +1689,7 @@ func _after_ally() -> void:
 	if _all_party_down():
 		_lose_battle()
 		return
+	if Windup.react(self): return
 	turn_pos += 1
 	_start_ally_turn()
 
@@ -1526,7 +1722,7 @@ func _enemy_step() -> void:
 	_enemy_act()
 
 
-func _summon_foe(ekey: String) -> bool:
+func _summon_foe(ekey: String, little_bat := false) -> bool:
 	## Exact SNES summon() (main.c:683-689): fills the first dead or empty foe slot up to 3 foes.
 	var slot_idx := -1
 	for i in range(3):
@@ -1561,10 +1757,17 @@ func _summon_foe(ekey: String) -> bool:
 		"sunder_turns": 0,
 		"flash": 0.0
 	}
+	if little_bat:
+		entry.name = "Little Bat"
+		entry.hp = 4
+		entry.max_hp = entry.hp
+		entry.phase_max_hp = entry.hp
+		entry.skip = "Flutters into place"
 	if slot_idx < foes.size():
 		foes[slot_idx] = entry
 	else:
 		foes.append(entry)
+	_last_summon_slot = slot_idx
 	return true
 
 
@@ -1591,6 +1794,32 @@ func _enemy_act() -> void:
 	var f: Dictionary = foes[enemy_turn_pos]
 	var beh := int(f.get("behaviour", 0))
 	var fname := str(f.get("name", "Foe"))
+	if f.get("key","") == "moonpaw":
+		match b_turn % 4:
+			0, 3:
+				f["moonpaw_pose"] = "attack"
+				_pattern_hit("enemy_attack", f, "Moonpaw: Pounce!", 4)
+			1:
+				f["moonpaw_pose"] = "inhale"
+				_start_enemy_motion("enemy_inhale", enemy_turn_pos, [enemy_turn_pos], false, false, "moonpaw")
+				AudioManager.play_battle("enemy_inhale")
+				_show_msg("Moonpaw: Moonrise!", "The whole pond goes quiet...", "next_enemy")
+			2:
+				f["moonpaw_pose"] = "howl"
+				var hit_slots := _living_party_slots()
+				var total := 0
+				for mid in party_ids:
+					if not GameState.member_alive(mid):
+						continue
+					var tide_raw := maxi(int(f.get("atk", 18)) + 10, roundi(float(GameState.member_max_hp(mid)) * 1.20) + GameState.member_def(mid) / 2)
+					var loss := _hurt_member(f, mid, tide_raw - int(f.get("atk", 18)))
+					if loss >= 0:
+						total += loss
+				hero_flash = 0.28
+				_start_enemy_motion("enemy_sonic_shriek", enemy_turn_pos, hit_slots, true, false, "moonpaw")
+				AudioManager.play_battle("enemy_sonic_shriek")
+				_show_msg("Moonpaw: High Tide Howl!", "%d damage to the party!" % total, "next_enemy")
+		return
 	if _pattern_enemy_act(f, beh):
 		return
 	if str(f.get("key","")) == "kingbat":
@@ -1600,49 +1829,73 @@ func _enemy_act() -> void:
 			if phase == 0:
 				f.lunging = true
 				var target := _pick_enemy_target(f)
-				var loss := _hurt_member(f, target, 1)
+				# A gentler bite pays for the lost action. Guard still
+				# reduces its damage even when it prevents the charm.
+				var first_bite: bool = not f.has("charm_round")
+				var can_charm: bool = first_bite and guard_by.get(target, 0) == 0 and sanctuary_turns == 0
+				var loss := _hurt_member(f, target, -2 if first_bite else 1)
 				var healed := mini(3, maxi(0, loss / 2)) if f.hp > 0 else 0
 				f.hp = mini(int(f.max_hp), f.hp + healed)
 				_sync_primary_foe()
 				if loss > 0: hero_flash = 0.25
+				_start_enemy_motion("enemy_velvet_bite", enemy_turn_pos, _party_slot_array(target), true, loss < 0, "kingbat")
 				AudioManager.play_battle("enemy_drain" if loss >= 0 else "enemy_dodge")
 				var who := GameState.member_name(target)
 				var detail := who + " dodges!" if loss < 0 else "%d to %s. Drained %d HP." % [loss, who, healed]
-				_show_msg("Vampire Lord: Velvet Bite!", detail, "next_enemy")
+				# The next party turn precedes the warning, never the Shriek.
+				if can_charm and loss > 0 and f.hp > 0 and GameState.member_alive(target):
+					f.charmed_mid = target
+					f.charm_round = b_turn + 1
+				_show_msg(fname + ": Velvet Bite!", detail, "next_enemy")
 				return
 			if phase == 3:
 				f.cape = true
+				_start_enemy_motion("enemy_cape_guard", enemy_turn_pos, [enemy_turn_pos], false, false, "kingbat")
 				AudioManager.play_battle("enemy_shell_glow")
-				_show_msg("Vampire Lord: Cape Guard!", "Next hit loses up to 3 damage.", "next_enemy")
+				# One replacement, never a second live escort. Allow a full
+				# party turn before the newcomer can attack.
+				var title := fname + ": Cape Guard!"
+				var escorted := foes.any(func(foe): return foe.key == "bat" and foe.hp > 0)
+				if not escorted and not f.has("called_bat") and _summon_foe("bat", true):
+					f.called_bat = true
+					title = "Cape Guard! A bat swoops in!"
+					AudioManager.play_battle("enemy_roost")
+				_show_msg(title, "Next hit loses up to 3 damage.", "next_enemy")
 				return
 		if phase == 1:
+			_start_enemy_motion("enemy_inhale", enemy_turn_pos, [enemy_turn_pos], false, false, "kingbat")
 			AudioManager.play_battle("enemy_inhale")
-			_show_msg("King Bat draws a deep breath!", "Sonic Shriek next turn - Guard!", "next_enemy")
+			_show_msg(fname + " draws a deep breath!", "Sonic Shriek next turn - Guard!", "next_enemy")
 			return
 		if phase == 2:
+			var shriek_slots := _living_party_slots()
 			var total := 0
 			for mid in party_ids:
 				if GameState.member_alive(mid):
 					var braced := int(guard_by.get(mid,0)) == 1 or sanctuary_turns > 0
 					total += maxi(0,_hurt_member(f,mid,-2 if braced else 10))
+			_start_enemy_motion("enemy_sonic_shriek", enemy_turn_pos, shriek_slots, true, false, "kingbat")
 			AudioManager.play_battle("enemy_sonic_shriek")
-			_show_msg("King Bat unleashes Sonic Shriek!", "%d party damage. Guard muffles the blast." % total, "next_enemy")
+			_show_msg(fname + " unleashes Sonic Shriek!", "%d party damage. Guard muffles the blast." % total, "next_enemy")
 			return
 		if phase == 3:
 			var helpers := 0
 			for helper in foes:
 				if str(helper.get("key",""))=="bat" and int(helper.get("hp",0))>0: helpers+=1
 			if helpers<2 and _summon_foe("bat"):
+				_start_enemy_motion("enemy_roost", enemy_turn_pos, _summon_target_slots(), false, false, "kingbat")
 				AudioManager.play_battle("enemy_roost")
-				_show_msg("King Bat calls the roost!", "A Grumpy Bat joins the fight.", "next_enemy")
+				_show_msg(fname + " calls the roost!", "A Grumpy Bat joins the fight.", "next_enemy")
 				return
 	# Exact SNES main.c:800: Gull Captain (beh 4) whistles for another Sky Gull every 3rd turn when a slot is free!
 	if beh == 4 and (b_turn % 3) == 2 and _summon_foe("gull"):
+		_start_enemy_motion("enemy_whistle", enemy_turn_pos, _summon_target_slots(), false, false, str(f.get("key", "")))
 		AudioManager.play_battle("enemy_whistle")
 		_show_msg("%s whistles!" % fname, "Another gull dives in.", "next_enemy")
 		return
 	# Exact SNES main.c:800: Shade Warden (beh 7) summons a Candle Wisp every 3rd turn when a slot is free!
 	if beh == 7 and (b_turn % 3) == 2 and _summon_foe("wisp"):
+		_start_enemy_motion("enemy_candle_wisp", enemy_turn_pos, _summon_target_slots(), false, false, str(f.get("key", "")))
 		AudioManager.play_battle("enemy_candle_wisp")
 		_show_msg("%s calls a wisp!" % fname, "A Candle Wisp floats in.", "next_enemy")
 		return
@@ -1651,10 +1904,12 @@ func _enemy_act() -> void:
 	if beh == 5:
 		var phase := b_turn & 3
 		if phase == 1:
+			_start_enemy_motion("enemy_wind_up", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 			AudioManager.play_battle("enemy_wind_up")
 			_show_msg("%s winds up!" % fname, "(Guard now!)", "next_enemy")
 			return
 		elif phase == 2:
+			var drill_slots := _living_party_slots()
 			var total_dmg := 0
 			var hit_any := false
 			for mid in party_ids:
@@ -1666,10 +1921,12 @@ func _enemy_act() -> void:
 					hit_any = true
 			if hit_any:
 				hero_flash = 0.28
+			_start_enemy_motion("enemy_mega_drill", enemy_turn_pos, drill_slots, true, not hit_any, str(f.get("key", "")))
 			AudioManager.play_battle("enemy_mega_drill")
 			_show_msg("MEGA DRILL!", "Hits everyone! (%d total)" % total_dmg, "next_enemy")
 			return
 		elif phase == 3 and _summon_foe("drone"):
+			_start_enemy_motion("enemy_deploy_drone", enemy_turn_pos, _summon_target_slots(), false, false, str(f.get("key", "")))
 			AudioManager.play_battle("enemy_deploy_drone")
 			_show_msg("%s deploys a drone!" % fname, "A Frost Drone hovers in.", "next_enemy")
 			return
@@ -1679,6 +1936,7 @@ func _enemy_act() -> void:
 		for j in range(foes.size()):
 			if j != enemy_turn_pos and int(foes[j].get("hp", 0)) > 0 and int(foes[j].get("hp", 0)) < int(foes[j].get("max_hp", 1)) / 2:
 				foes[j]["hp"] = mini(int(foes[j].get("max_hp", 1)), int(foes[j].get("hp", 0)) + 10)
+				_start_enemy_motion("enemy_heal_friend", enemy_turn_pos, [j], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_heal_friend")
 				_show_msg("%s heals a friend!" % fname, "%s +10 HP." % str(foes[j].get("name", "Foe")), "next_enemy")
 				return
@@ -1689,6 +1947,7 @@ func _enemy_act() -> void:
 		return
 	if beh == 6 and randi() % 10 < 3:
 		GameState.member_set_en(target_mid, maxi(0, GameState.member_en(target_mid) - 2))
+		_start_enemy_motion("enemy_complaint", enemy_turn_pos, _party_slot_array(target_mid), true, false, str(f.get("key", "")))
 		AudioManager.play_battle("enemy_complaint")
 		_show_msg(fname + " files a complaint!", GameState.member_name(target_mid) + " loses 2 EN.", "next_enemy")
 		return
@@ -1697,11 +1956,15 @@ func _enemy_act() -> void:
 	if beh == 1 and GameState.gold > 0 and (randi() % 10) < 3:
 		var stolen := mini(GameState.gold, 2 + (randi() % 4))
 		GameState.gold -= stolen
+		_start_enemy_motion("enemy_snatch", enemy_turn_pos, _party_slot_array(target_mid), true, false, str(f.get("key", "")))
 		AudioManager.play_battle("enemy_snatch")
 		_show_msg("%s snatches gold!" % fname, "It took %d gold!" % stolen, "next_enemy")
 		return
 
 	var dmg := _hurt_member(f, target_mid, 4 if foreman_drill else 0)
+	var fkey := str(f.get("key", ""))
+	var atk_move := "enemy_drill" if foreman_drill else ("boss_kingbat_drain" if fkey == "kingbat" else ("enemy_drain" if beh in [2, 7] else "enemy_attack"))
+	_start_enemy_motion(atk_move, enemy_turn_pos, _party_slot_array(target_mid), true, dmg < 0, fkey)
 	if dmg < 0:
 		AudioManager.play_battle("enemy_dodge")
 		_show_msg("%s attacks!" % fname, "%s dodges!" % GameState.member_name(target_mid), "next_enemy")
@@ -1818,6 +2081,11 @@ func _advance_win() -> void:
 	if enemy_slot == 255:
 		GameState.foe_down = true
 	else:
+		if enemy_key == "mimic":
+			for chest in DataStore.get_map(GameState.map_id).get("chests", []):
+				if chest.kind == "mimic" and int(chest.id) == enemy_slot:
+					GameState.chests_open[enemy_slot] = true
+					break
 		GameState.foes_dead[enemy_slot] = true
 		for foe in DataStore.get_map(GameState.map_id).get("foes",[]):
 			if int(foe.get("slot",-1))==enemy_slot and foe.has("guard_flag"):
@@ -1840,6 +2108,7 @@ func step_confirm() -> void:
 	elif bstate == "msg":
 		motion = null
 		for foe in foes:
+			foe.erase("moonpaw_pose")
 			if not foe.get("vampire", false): continue
 			foe.erase("swirl")
 			foe.erase("lunging")
@@ -1902,6 +2171,7 @@ func _process(delta: float) -> void:
 		advance_visual(spring_rain, delta)
 		if spring_rain.phase >= 1 or SettingsManager.battle_animation == "off":
 			spring_rain = null
+	_enemy_bars.advance(delta)
 	anim_t += delta
 	if is_tidebinder_battle():
 		var target_blend := 0.0 if tidebinder_era == 0 else 1.0
@@ -1922,7 +2192,21 @@ func modern_art() -> bool:
 	return not force_classic and SettingsManager.art_style == "v2" and AssetStore.has_art_v2
 
 
+func _classic_boss_rect(tex: Texture2D, pose: Rect2, delta: Vector2) -> Rect2:
+	var frame := BossPose.frame_rect(tex,pose)
+	return Rect2(frame.position*0.5+delta,frame.size*0.5)
+
+
+func moonpaw_pose(foe: Dictionary, is_hit: bool) -> String:
+	if is_hit: return "hit"
+	var posed := str(foe.get("moonpaw_pose", ""))
+	if not posed.is_empty(): return posed
+	if b_turn % 4 == 2 and bstate != "win": return "inhale"
+	return "idle"
+
+
 func _classic_foe_frame(key: String, hit: bool) -> Texture2D:
+	if key == "moonpaw": return MOONPAW.battle_frame("hit" if hit else "idle")
 	if DataStore.get_map(GameState.map_id).has("spire_floor"):
 		return AssetStore.get_v2_battle_foe_frame(key, hit)
 	return AssetStore.get_prop_sprite(key, int(anim_t * 4.0) % 2)
@@ -1939,14 +2223,15 @@ func _draw() -> void:
 
 	# Party on the left, facing right.
 	var slots := [Vector2(76, 84), Vector2(124, 88), Vector2(168, 82)]
-	var foe_xs := [248.0, 292.0, 334.0]
-	var foe_ys := [84.0, 70.0, 98.0]
 	var origin := Vector2.ZERO
 	var ends := PackedVector2Array()
 	if motion != null and motion.phase > -1:
-		origin = slots[motion.actor] + Vector2(8, 0)
 		for i in range(3):
-			ends.append(Vector2(foe_xs[i]+10, foe_ys[i]+10) if motion.hostile else slots[i]+Vector2(8,0))
+			var foe_target := foe_point(i,true,motion.from_foe)
+			var ally_point: Vector2 = slots[i] + Vector2(8, 0)
+			if motion.actor == i:
+				origin = foe_target if motion.from_foe else ally_point
+			ends.append(foe_target if motion.hostile != motion.from_foe else ally_point)
 	for i in range(mini(party_ids.size(), 3)):
 		var mid := party_ids[i]
 		if not GameState.member_alive(mid):
@@ -1955,13 +2240,18 @@ func _draw() -> void:
 		if flash > 0.0 and int(anim_t * 24.0) % 2 == 0:
 			continue
 		var posv: Vector2 = slots[i]
-		if not ends.is_empty(): posv += motion.party_offset(i)
-		if not ends.is_empty() and motion.actor == i:
+		var ally_acting := not ends.is_empty() and not motion.from_foe and motion.actor == i
+		var ally_hit := not ends.is_empty() and motion.from_foe and motion.hostile and not motion.dodged and motion.phase >= 0.0 and i in motion.targets
+		if not ends.is_empty() and not motion.from_foe: posv += motion.party_offset(i)
+		if ally_acting:
 			posv += motion.offset(origin, ends[motion.targets[0]])
+		if ally_hit:
+			posv += motion.recoil(i)
 		var fi := AssetStore.get_character_frame(GameState.member_role(mid), 3, int(anim_t * 3.0) % 2)
 		if GameState.member_role(mid) == "warlock":
-			fi.tex = AssetStore.warlock_battle_frame(motion.phase if motion != null and motion.actor == i else -1.0)
-		draw_texture_rect(fi["tex"], Rect2(posv.x, posv.y - 16.0, 16.0, 32.0), false)
+			fi.tex = AssetStore.warlock_battle_frame(motion.phase if ally_acting else -1.0)
+		var acol := Color.WHITE.lerp(motion.tint, 0.42 * (1.0 - motion.phase)) if ally_hit else Color.WHITE
+		draw_texture_rect(fi["tex"], Rect2(posv.x, posv.y - 16.0, 16.0, 32.0), false, acol)
 	if GameState.dog_shown():
 		var dtex := AssetStore.get_prop_sprite("dog", int(anim_t * 4.0) % 2)
 		draw_texture_rect(dtex, Rect2(52, 90, 16, 16), false)
@@ -1972,36 +2262,50 @@ func _draw() -> void:
 		if int(f.get("hp", 0)) <= 0:
 			continue
 		var is_hit := float(f.get("flash", 0.0)) > 0.0
-		var shouting := not ends.is_empty() and motion.spell_id == 6 and i in motion.targets
+		var foe_acting := not ends.is_empty() and motion.from_foe and motion.actor == i
+		var shouting := not ends.is_empty() and not motion.from_foe and motion.spell_id == 6 and i in motion.targets
 		if is_hit and not shouting and int(anim_t * 24.0) % 2 == 0:
 			continue
 		var bob := 2.0 if (int(anim_t * 4.0) % 2 == 1 and not is_hit) else 0.0
-		var fsize := 24.0 if int(f.get("big", 0)) > 0 else 20.0
+		var body := boss_body(i,true)
 		if str(f.get("key", "")) == "tidebinder":
-			var ptex := _classic_foe_frame("tidebinder_past", is_hit and tidebinder_era == 0)
-			var ftex2 := _classic_foe_frame("tidebinder_future", is_hit and tidebinder_era == 2)
+			var ptex := BattleStage.foe_frame("tidebinder", is_hit and tidebinder_era == 0,0)
+			var ftex2 := BattleStage.foe_frame("tidebinder", is_hit and tidebinder_era == 2,2)
 			var pa := get_tidebinder_twin_alpha("past")
 			var fa := get_tidebinder_twin_alpha("future")
-			var ppos := Vector2(246.0, 86.0 + (bob if tidebinder_era == 0 else 0.0))
-			var fpos := Vector2(304.0, 72.0 + (bob if tidebinder_era == 2 else 0.0))
-			if shouting:
+			var ppos := Vector2(0,bob if tidebinder_era==0 else 0.0)
+			var fpos := Vector2(0,bob if tidebinder_era==2 else 0.0)
+			if foe_acting:
+				var aoff := motion.offset(origin, ends[motion.targets[0]])
+				if tidebinder_era == 0: ppos += aoff
+				else: fpos += aoff
+			if shouting or (is_hit and not ends.is_empty() and not motion.from_foe):
 				if tidebinder_era == 0: ppos += motion.recoil(i)
 				else: fpos += motion.recoil(i)
 			var pcol := Color(1.0, 0.85, 0.58, pa) if tidebinder_era != 0 else Color(1.0, 1.0, 1.0, pa)
 			var fcol := Color(0.65, 0.88, 1.0, fa) if tidebinder_era != 2 else Color(1.0, 1.0, 1.0, fa)
-			draw_texture_rect(ftex2, Rect2(fpos, Vector2(fsize, fsize)), false, fcol)
-			draw_texture_rect(ptex, Rect2(ppos, Vector2(fsize, fsize)), false, pcol)
+			draw_texture_rect(ftex2, _classic_boss_rect(ftex2,boss_body(i,true,2),fpos), false, fcol)
+			draw_texture_rect(ptex, _classic_boss_rect(ptex,boss_body(i,true,0),ppos), false, pcol)
 			continue
 		var human := bool(f.get("vampire", false)) and not f.has("reveal")
-		var ftex := KingBat.frame(f, is_hit) if human else _classic_foe_frame(str(f.get("key", "mossling")), is_hit)
-		var posv := Vector2(foe_xs[i], foe_ys[i] + bob)
+		var ftex: Texture2D
+		if human: ftex = KingBat.frame(f,is_hit)
+		elif f.get("key", "") == "moonpaw": ftex = MOONPAW.battle_frame(moonpaw_pose(f, is_hit))
+		elif body.size.y>0: ftex = BattleStage.foe_frame(f.key,is_hit,tidebinder_era)
+		else: ftex = _classic_foe_frame(str(f.get("key","mossling")),is_hit)
+		var posv := Vector2(0,bob)
 		var color := Color.WHITE
-		if not ends.is_empty() and motion.hostile and i in motion.targets and (is_hit or motion.spell_id == 6):
+		if foe_acting:
+			posv += motion.offset(origin, ends[motion.targets[0]])
+			if motion.phase < 0.0:
+				color = color.lerp(motion.tint, 0.25 * (1.0 + motion.phase))
+		if not ends.is_empty() and not motion.from_foe and motion.hostile and i in motion.targets and (is_hit or motion.spell_id == 6):
 			posv += motion.recoil(i)
 			if motion.spell_id != 6: color = color.lerp(motion.tint, 0.4)
-		draw_texture_rect(ftex, Rect2(posv, Vector2(fsize, fsize)), false, color)
+		var dest := _classic_boss_rect(ftex,body,posv) if body.size.y>0 else Rect2(foe_foot(i,true)/2-Vector2(10,20)+posv,Vector2(20,20))
+		Windup.draw_foe(self, f, ftex, dest, color, anim_t, 0.5)
 		if f.get("swirl", 0.0) > 0:
-			KingBat.draw_swarm(self, posv + Vector2.ONE * fsize * 0.5, fsize, f.swirl)
+			KingBat.draw_swarm(self, body.get_center()/2+posv, body.size.y/2, f.swirl)
 	if spring_rain != null:
 		var allies := PackedVector2Array()
 		for slot in slots:
@@ -2011,7 +2315,7 @@ func _draw() -> void:
 
 	# Live animated target arrow over whoever is currently targeted on the Classic stage (foes, bosses, or allies!)
 	var arrow_rect := get_classic_target_arrow_rect()
-	if arrow_rect.size.x > 0.0:
+	if arrow_rect.size.x > 0.0 and not target_has_floating_arrow():
 		var is_ally := (target_mode == "ally")
 		var atex := AssetStore.get_battle_target_arrow_tex(is_ally, int(anim_t * 6.0) % 2)
 		if atex != null:
@@ -2088,6 +2392,8 @@ func handle_input() -> bool:
 
 # Source main.c enemyAct phases 6/7. Return false only for an ordinary attack.
 func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
+	if beh >= 60 and beh < 80:
+		return MossBattle.act(self, f, beh)
 	var name := str(f.get("name", "Foe"))
 	var phase3 := b_turn % 3
 	var phase4 := b_turn & 3
@@ -2102,6 +2408,7 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 			if phase3 == 0:
 				var mid := _pick_enemy_target(f)
 				f["marked_member"] = mid
+				_start_enemy_motion("enemy_scan", enemy_turn_pos, _party_slot_array(mid), true, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_scan")
 				_show_msg(name + " scans...", GameState.member_name(mid) + " is locked on!", "next_enemy")
 			elif phase3 == 1:
@@ -2115,9 +2422,11 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 		9:
 			if phase4 == 1 and int(f.hp) < int(f.max_hp):
 				f.hp = mini(int(f.max_hp), int(f.hp) + 30)
+				_start_enemy_motion("enemy_buy_pass", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_buy_pass")
 				_show_msg(name + " buys a Pass!", "It heals 30 HP.", "next_enemy")
 			elif phase4 == 2:
+				_start_enemy_motion("enemy_finale_warning", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_finale_warning")
 				_show_msg(name + ": FINALE soon!", "(Guard now!)", "next_enemy")
 			elif phase4 == 3:
@@ -2139,6 +2448,7 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 				return false
 		12:
 			if phase4 == 1:
+				_start_enemy_motion("enemy_charge_up", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_charge_up")
 				_show_msg(name + " charges up!", "Q4 PROJECTION next! Guard!", "next_enemy")
 			elif phase4 == 2:
@@ -2149,6 +2459,7 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 				_pattern_hit("enemy_takeover", f, name + ": Takeover!", 5)
 		13:
 			if phase4 == 1:
+				_start_enemy_motion("enemy_paw_ground", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_paw_ground")
 				_show_msg(name + " paws the ground!", "STAMPEDE next! Guard!", "next_enemy")
 			elif phase4 == 2:
@@ -2159,9 +2470,11 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 			if phase4 == 0 and GameState.gold > 0:
 				var loss := mini(GameState.gold, 5 + randi() % 6)
 				GameState.gold -= loss
+				_start_enemy_motion("enemy_audit", enemy_turn_pos, _living_party_slots(), true, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_audit")
 				_show_msg(name + ": AUDIT!", "He takes %d gold as a fee!" % loss, "next_enemy")
 			elif phase4 == 1:
+				_start_enemy_motion("enemy_raise_anchor", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_raise_anchor")
 				_show_msg("Grudge raises the anchor!", "ANCHOR DROP next! Guard!", "next_enemy")
 			elif phase4 == 2:
@@ -2170,6 +2483,7 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 				_pattern_hit("enemy_tusk_jab", f, "Grudge: Tusk Jab!", 6)
 		15:
 			if phase4 == 1:
+				_start_enemy_motion("enemy_frost_breath", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_frost_breath")
 				_show_msg(name + " breathes in...", "FROST NOVA next! Guard!", "next_enemy")
 			elif phase4 == 2:
@@ -2183,11 +2497,12 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 				if not _pattern_summon("enemy_hired", "deckhand", name + ": You're hired!", "A Deckhand runs in."):
 					_pattern_hit("enemy_golden_pen", f, name + ": Golden Pen!", 8)
 			else:
-				_pattern_hit("enemy_hostile_takeover", f, "Founder: HOSTILE TAKEOVER!", 6, _weakest_enemy_target(f))
+				_pattern_hit("enemy_hostile_takeover", f, name + ": HOSTILE TAKEOVER!", 6, _weakest_enemy_target(f))
 		18:
 			if phase3 == 0:
 				var mid := _pick_enemy_target(f)
 				f["marked_member"] = mid
+				_start_enemy_motion("enemy_flag_audit", enemy_turn_pos, _party_slot_array(mid), true, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_flag_audit")
 				_show_msg("UNAUTHORIZED FREE HEALING!", GameState.member_name(mid) + " is flagged for audit!", "next_enemy")
 			elif phase3 == 1:
@@ -2200,6 +2515,7 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 				_pattern_hit("enemy_cooling_pulse", f, name + ": Cooling Pulse!", 3)
 		19:
 			if phase4 == 1:
+				_start_enemy_motion("enemy_shell_glow", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_shell_glow")
 				_show_msg("Cinderkeeper's shell glows!", "EMBER QUAKE next! Guard!", "next_enemy")
 			elif phase4 == 2:
@@ -2220,6 +2536,7 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 				concierge_era = 1
 				_pattern_hit("enemy_rewind", f, "Concierge rewinds to PRESENT!", 2)
 			elif phase3 == 1 and concierge_pylons > 0:
+				_start_enemy_motion("enemy_pylons", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_pylons")
 				_show_msg("Gear-Pylons hum (%d active)!" % concierge_pylons, "Shift to PAST to smash one!", "next_enemy")
 			elif phase3 == 2:
@@ -2322,8 +2639,9 @@ func _pattern_enemy_act(f: Dictionary, beh: int) -> bool:
 					_pattern_hit("enemy_glacial_barrier", f, "Future Twin: Glacial Barrier!%s" % warn, 2, tgt2, false, false, " Ice Shield! +%d HP" % heal_amt)
 		17:
 			if phase4 == 1:
+				_start_enemy_motion("enemy_seed_glow", enemy_turn_pos, [enemy_turn_pos], false, false, str(f.get("key", "")))
 				AudioManager.play_battle("enemy_seed_glow")
-				_show_msg("The seed glows white!", "ETERNAL WINTER next! Guard!", "next_enemy")
+				_show_msg(name + " glows white!", "ETERNAL WINTER next! Guard!", "next_enemy")
 			elif phase4 == 2:
 				_pattern_party_hit("enemy_eternal_winter", f, "ETERNAL WINTER!", 8)
 			elif phase4 == 3:
@@ -2363,6 +2681,8 @@ func _weakest_enemy_target(f: Dictionary) -> int:
 func _pattern_summon(sound: String, key: String, title: String, detail: String) -> bool:
 	if not _summon_foe(key):
 		return false
+	var caster_key := str(foes[enemy_turn_pos].get("key", "")) if enemy_turn_pos >= 0 and enemy_turn_pos < foes.size() else ""
+	_start_enemy_motion(sound, enemy_turn_pos, _summon_target_slots(), false, false, caster_key)
 	AudioManager.play_battle(sound)
 	_show_msg(title, detail, "next_enemy")
 	return true
@@ -2386,11 +2706,13 @@ func _pattern_hit(sound: String, f: Dictionary, title: String, extra: int, targe
 			detail += " Shell cut!"
 	if loss >= 0:
 		hero_flash = 0.28
+	_start_enemy_motion(sound, enemy_turn_pos, _party_slot_array(target), true, loss < 0, str(f.get("key", "")))
 	AudioManager.play_battle(sound if loss >= 0 else "enemy_dodge")
 	_show_msg(title, detail + suffix, "next_enemy")
 
 
-func _pattern_party_hit(sound: String, f: Dictionary, title: String, extra: int, en_loss: int = 0, review: bool = false) -> void:
+func _pattern_party_hit(sound: String, f: Dictionary, title: String, extra: int, en_loss: int = 0, review: bool = false, suffix: String = "") -> void:
+	var hit_slots := _living_party_slots()
 	var total := 0
 	for mid in party_ids:
 		if not GameState.member_alive(mid):
@@ -2407,8 +2729,9 @@ func _pattern_party_hit(sound: String, f: Dictionary, title: String, extra: int,
 	elif en_loss > 0:
 		detail = "%d dmg, everyone -2 EN." % total
 	hero_flash = 0.28
+	_start_enemy_motion(sound, enemy_turn_pos, hit_slots, true, false, str(f.get("key", "")))
 	AudioManager.play_battle(sound)
-	_show_msg(title, detail, "next_enemy")
+	_show_msg(title, detail + suffix, "next_enemy")
 
 
 func _begin_exec_transform() -> bool:
@@ -2417,8 +2740,10 @@ func _begin_exec_transform() -> bool:
 	if active_boss_id not in ["exec","founder"] or exec_phase_two or foes.is_empty() or _all_party_down(): return false
 	if str(foes[0].key)!=("founder_frost" if active_boss_id=="founder" else "vp_frostbyte") or int(foes[0].hp)>0: return false
 	exec_phase_two=true
-	if active_boss_id == "founder": AudioManager.fade_boss_phase()
-	AudioManager.play_battle("enemy_winter_root" if active_boss_id == "founder" else "enemy_frostbyte_ex")
+	AudioManager.fade_boss_phase()
+	var tx_sound := "enemy_winter_root" if active_boss_id == "founder" else "enemy_frostbyte_ex"
+	_start_enemy_motion(tx_sound, 0, [0], false, false, str(foes[0].get("key", "")))
+	AudioManager.play_battle(tx_sound)
 	if active_boss_id=="founder": _show_msg("Founder Frost: You can't","cancel a CONTRACT!","exec_transform")
 	else: _show_msg("VP Frostbyte: Fine. Let's", "take this OFFLINE!", "exec_transform")
 	return true
@@ -2432,6 +2757,8 @@ func _heal_hp(target: int, amount: int) -> int:
 		foes[0].hp = mini(int(foes[0].max_hp),int(foes[0].hp)+eff_amount)
 		_sync_primary_foe()
 		return 0
+	if target == MossBattle.GIANT:
+		return MossBattle.heal_giant(self, eff_amount)
 	var before := GameState.member_hp(target)
 	GameState.member_set_hp(target, CombatRules.healing_hp(before, GameState.member_max_hp(target),
 		eff_amount, int(shell_by.get(target, 0)) == 5 and int(shell_turns_by.get(target, 0)) > 0))
@@ -2510,7 +2837,7 @@ func _execute_ultimate(target: int, timing: float = 1.0) -> bool:
 	ultimate_last_result={"damage":0,"healed":0,"energy":0,"strikes":[],"weakness":false}
 	var basic: Dictionary=DataStore.get_skill(int(ability.base_skill))
 	var shell := int(shell_by.get(actor_mid,0))
-	var shell_bonus := 4 if int(shell_turns_by.get(actor_mid,0))>0 and ((shell==4 and bool(basic.get("magic",false))) or (shell==6 and not bool(basic.get("magic",false)))) else 0
+	var shell_bonus := CombatRules.SHELL_POWER if int(shell_turns_by.get(actor_mid,0))>0 and ((shell==4 and bool(basic.get("magic",false))) or (shell==6 and not bool(basic.get("magic",false)))) else 0
 	for ti in targets:
 		var foe: Dictionary=foes[ti]
 		var definition: Dictionary=DataStore.get_enemy(str(foe.key))
@@ -2518,6 +2845,7 @@ func _execute_ultimate(target: int, timing: float = 1.0) -> bool:
 		var phase_max := int(foe.get("phase_max_hp",foe.max_hp)) if bool(foe.get("no_run",false)) else 0
 		var amount := UltimateEffects.damage(int(basic.get("pow",0)),GameState.member_atk(actor_mid),int(foe.def),float(ability.power),timing,weak,shell_bonus,bool(pep_by.get(actor_mid,false)),GameState.debug_damage,int(foe.hp),phase_max,float(UltimateCharge.data.boss_cap),int(foe.get("hp_floor",definition.get("hp_floor",0))))
 		amount = KingBat.limit_damage(foe, workshop.damage(foe, amount, str(ability.element), true))
+		amount = Windup.hit(self, foe, amount, true)
 		var hits := UltimateEffects.strikes(amount,int(ability.get("strikes",1)))
 		for hit in hits: foe.hp=int(foe.hp)-hit
 		ultimate_last_result.damage+=amount
@@ -2563,7 +2891,6 @@ func _refresh_ultimate_ui() -> void:
 		_ultimate_labels[i].visible=shown;_ultimate_meters[i].visible=shown;_ultimate_pending[i].visible=shown
 		if not shown: continue
 		var mid := party_ids[i]
-		_ultimate_stats[i].configure(mid,mid==actor_mid)
 		var charge := int(ultimate_ledger.bank.get(mid,0))
 		var pending := int(ultimate_ledger.pending.get(mid,0))
 		_ultimate_meters[i].max_value=int(UltimateCharge.data.charge.maximum)
@@ -2571,6 +2898,28 @@ func _refresh_ultimate_ui() -> void:
 		_ultimate_meters[i].value=charge
 		_ultimate_pending[i].value=charge+pending
 		_ultimate_labels[i].text="READY" if ultimate_ledger.can_spend(mid) else ("+%d"%pending if pending>0 else "")
+		var card := _ultimate_stats[i]
+		var stride := int(STRIP.size.x-3)/party_ids.size()
+		card.position=Vector2(3+i*stride,3)
+		card.size=Vector2(stride-2,26)
+		var label := _ultimate_labels[i]
+		var meter := _ultimate_meters[i]
+		meter.visible = not ultimate_ledger.can_spend(mid)
+		meter.position = card.position + Vector2(card.size.x-meter.size.x-4,6)
+		# Reserve only the space occupied by the visible charge indicators.
+		var right := card.get_rect().end.x
+		var name_end := meter.position.x if meter.visible else right
+		if not label.text.is_empty():
+			var pixel_width := UiTheme.get_pixel_font().get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x
+			var hd_width := CommandLabel.SERIF.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,9).x
+			label.size.x = maxf(pixel_width,hd_width)
+			label.position = Vector2(name_end-label.size.x-2,card.position.y)
+			name_end = label.position.x
+		_ultimate_pending[i].visible=meter.visible
+		_ultimate_pending[i].position=meter.position
+		_ultimate_pending[i].size=meter.size
+		var acting := mid == actor_mid and bstate in ["menu","items","target"]
+		card.configure(mid,acting,int(right-name_end)+1)
 	_ultimate_caption.visible = bstate == "menu" and menu_layer != 0
 	if _ultimate_caption.visible:
 		_show_detail(menu_list[menu_sel])
@@ -2584,7 +2933,7 @@ func _show_critical_art() -> void:
 
 func _apply_level_extras(skill: Dictionary, target: int) -> void:
 	if skill.has("ward"):
-		ultimate_protection=maxf(ultimate_protection,float(skill.ward));ultimate_protection_rounds=maxi(1,ultimate_protection_rounds)
+		ultimate_protection=maxf(ultimate_protection,float(skill.ward));ultimate_protection_rounds=maxi(int(skill.get("ward_rounds",1)),ultimate_protection_rounds)
 	if skill.has("counter"):counter_by[actor_mid]=float(skill.counter)
 	if skill.has("energy_ratio"):
 		for mid in party_ids:

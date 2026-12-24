@@ -4,8 +4,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func _draw() -> void:
 	if battle == null or not battle.active: return
-	var modern: bool = battle.modern_art()
-	var feet := [Vector2(248,105),Vector2(293,92),Vector2(324,111)] if modern else [Vector2(258,104),Vector2(302,90),Vector2(344,118)]
 	var font := UiTheme.get_pixel_font()
 	for i in range(mini(3,battle.foes.size())):
 		if int(battle.foes[i].hp) <= 0: continue
@@ -13,7 +11,10 @@ func _draw() -> void:
 		if element.is_empty(): continue
 		var word := "None" if element == "neutral" else element.capitalize()
 		var width := font.get_string_size(word,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x + 14
-		var pos: Vector2 = feet[i] + Vector2(-width/2,-57)
+		if not battle._enemy_bars.entries.has(i): continue
+		var row: Dictionary = battle._enemy_bars.entries[i]
+		var pos: Vector2 = row.box.position + Vector2(floorf((row.box.size.x-width)/2),1)
+		if row.boss: pos = row.box.end - Vector2(width+8,16)
 		draw_rect(Rect2(pos,Vector2(width,13)),Color("#101827"))
 		var center := pos + Vector2(6,6)
 		var color := UiTheme.COL_GOLD

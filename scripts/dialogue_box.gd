@@ -4,6 +4,8 @@ extends Control
 
 signal finished(action_tag: String)
 
+const BODY_WIDTH := 300
+const PORTRAIT_INSET := 54
 const KING_PORTRAIT := preload("res://assets/art_v2/portraits/kingbat_lord.png")
 var _portrait := TextureRect.new()
 var _panel: Panel
@@ -47,7 +49,7 @@ func _ready() -> void:
 
 	_body_lbl = UiTheme.make_label("", 8, UiTheme.COL_TEXT)
 	_body_lbl.position = Vector2(12, 20)
-	_body_lbl.size = Vector2(300, 38)
+	_body_lbl.size = Vector2(BODY_WIDTH, 38)
 	_body_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_panel.add_child(_body_lbl)
 
@@ -76,11 +78,15 @@ func start_dynamic(speaker: String, lines: Array, action_tag: String = "") -> vo
 	_begin(action_tag)
 
 
+func _portrait_inset(box: Dictionary) -> int:
+	return PORTRAIT_INSET if box.get("portrait", "") == "kingbat_lord" else 0
+
+
 func _begin(action_tag: String) -> void:
 	_panel.position.y = 8 if GameState.map_id in ["secret_home","secret_loft"] and GameState.py >= 132 else 144
 	var fitted: Array = []
 	for box in _boxes:
-		var width := 246.0 if box.get("portrait", "") == "kingbat_lord" else 300.0
+		var width := BODY_WIDTH - _portrait_inset(box)
 		var lines := UiTheme.wrap_display_lines(box.get("lines", []), width)
 		for start in range(0, maxi(1, lines.size()), 3):
 			var page: Dictionary = box.duplicate()
@@ -96,13 +102,13 @@ func _begin(action_tag: String) -> void:
 
 func _load_current_box() -> void:
 	var box: Dictionary = _boxes[_box_idx]
-	var inset := 54 if box.get("portrait", "") == "kingbat_lord" else 0
+	var inset := _portrait_inset(box)
 	_portrait.visible = inset > 0
 	_portrait.texture = KING_PORTRAIT if inset else null
 	_speaker_lbl.position.x = 10 + inset
 	_speaker_lbl.size.x = 290 - inset
 	_body_lbl.position.x = 12 + inset
-	_body_lbl.size.x = 300 - inset
+	_body_lbl.size.x = BODY_WIDTH - inset
 	var speaker := str(box.get("speaker", ""))
 	if not GameState.custom_hero_name.is_empty() and speaker in ["You", "MAGE", "WARRIOR", "ROGUE", "PRIEST", "WARLOCK"]:
 		speaker = GameState.hero_name()

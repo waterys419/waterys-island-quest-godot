@@ -3,8 +3,8 @@
   "name": "Shellstone Ruins",
   "subtitle": "Sand Ruins",
   "song": "field",
-  "width": 32,
-  "height": 28,
+  "width": 46,
+  "height": 34,
   "border_tile": "O",
   "spawn_px": [
     8,
@@ -12,34 +12,40 @@
   ],
   "spawn_face": 3,
   "rows": [
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "Os_____________________________O",
-    "Os__P___P___P___P___P___P___P__O",
-    "Os_X___________________________O",
-    "Os_____________________________O",
-    "Os__P_______________________P__O",
-    "Os_____________________________O",
-    "Os_____________________________O",
-    "=s______ssssssssssssssss_______O",
-    "=s______ssssssssssssssss_______O",
-    "=sssssssssssssssssssssss________",
-    "=sssssssssssssssssssssss________",
-    "=s______ssssssssssssssss_______O",
-    "=s______ssssssssssssssss_______O",
-    "Os_____________________________O",
-    "Os_____________________________O",
-    "Os__P_______________________P__O",
-    "Os_____________________________O",
-    "Os_____________________________O",
-    "Os__P___P___P___P___P___P___P__O",
-    "Os_____________________________O",
-    "Os_____________________________O",
-    "Os_____________________________O",
-    "Os_____________________________O",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
-    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OO____________OO_______________OOOOOOOOOOOOOOO",
+    "OO_X__P_____P_OO_______________OOOOOOOOOOOOOOO",
+    "OO____________OO__P_________P__O____________OO",
+    "OO____________OO_______________O____________OO",
+    "OO____________OO_______________O___P_____P__OO",
+    "OO____________OO_______________O____________OO",
+    "=_______ssssssOOssssssssssssss______________OO",
+    "=_______ssssssOOssssssssssssss______________OO",
+    "=_______ssssssOOssssssssssssss______X_______OO",
+    "=_______ssssssOOssssssssssssss______________OO",
+    "=_______ssssssOOsssssssssssssssO____________OO",
+    "=_______ssssssOOsssssssssssssssO____________OO",
+    "OO_P__OOOO_P__OO______OO_______O____________OO",
+    "OO____OOOO____OO______OO_______OOOOOOO______OO",
+    "OO____OOOO____OO______OO____P__O____OO______OO",
+    "OO____OOOO____OO_P__P_OO_______O____OO______OO",
+    "OO____OOOO____OO______OO_______O____OO______OO",
+    "OO____OOOO____OO______OO_______O____OO______OO",
+    "OO_P________P_OO______OO_______O____OO______OO",
+    "OO____________OO______OO_______O____OO______OO",
+    "OO____________________OO_______O____OO______OO",
+    "OO____________________OO_______O____OO______OO",
+    "OO____________________OO_______OOOOOOO__P___OO",
+    "OO____________________OOOO_____OOOOOOO______OO",
+    "OO_______________OOOOOOO____________________OO",
+    "OOOO_____OO______OOOOOOO____________________OO",
+    "OOOO_____________OOOOOOO____________________OO",
+    "OOOO_____________OOOOOOO__P_________P_______OO",
+    "OOOO_____________OOOOOOO______O___O_________OO",
+    "OOOO_____________OOOOOOO____________________OO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO",
+    "OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO"
   ],
   "exits": {
     "west": {
@@ -54,7 +60,7 @@
     {
       "id": "ruins_west_road",
       "kind": "transition",
-      "label": "< Mossback Woods",
+      "label": "< Turtle Town Woods",
       "rect_tiles": [
         0,
         8,
@@ -72,9 +78,9 @@
       "kind": "pad",
       "label": "Sand Ruins",
       "rect_tiles": [
-        14,
+        16,
         8,
-        8,
+        6,
         6
       ],
       "scene": "ruins_arrive",
@@ -99,7 +105,7 @@
     {
       "id": "ruins_overworld_pad",
       "kind": "transition",
-      "label": "Present Island",
+      "label": "Tortuga",
       "rect_tiles": [
         2,
         2,
@@ -110,6 +116,22 @@
       "spawn_px": [
         364,
         271
+      ]
+    },
+    {
+      "id": "ruins_return",
+      "kind": "ladder",
+      "label": "Entrance",
+      "rect_tiles": [
+        35,
+        9,
+        3,
+        3
+      ],
+      "target": "ruins_c",
+      "spawn_px": [
+        8,
+        76
       ]
     }
   ],
@@ -136,6 +158,22 @@
         5
       ],
       "scene": "sign_2"
+    },
+    {
+      "id": "note_snacktrap",
+      "scene": "note_snacktrap",
+      "tile": [
+        14,
+        23
+      ]
+    },
+    {
+      "id": "note_breeze",
+      "scene": "note_breeze",
+      "tile": [
+        40,
+        16
+      ]
     }
   ],
   "sparkles": [],
@@ -149,6 +187,47 @@
       "kind": "gold",
       "amount": 25,
       "gold": 25
+    },
+    {
+      "id": 8220,
+      "tile": [
+        33,
+        19
+      ],
+      "kind": "gold",
+      "amount": 15,
+      "gold": 15
+    },
+    {
+      "id": 8521,
+      "tile": [
+        10,
+        4
+      ],
+      "kind": "item",
+      "item_id": 1,
+      "amount": 1
+    },
+    {
+      "id": 8522,
+      "tile": [
+        32,
+        29
+      ],
+      "kind": "mimic"
+    },
+    {
+      "id": 8523,
+      "tile": [
+        41,
+        9
+      ],
+      "kind": "joke",
+      "lines": [
+        "A note on a crumb reads,",
+        "\"I owe you one sandwich.\"",
+        "Even the signature is a bite."
+      ]
     }
   ],
   "foes": [
@@ -163,10 +242,63 @@
     {
       "slot": 1,
       "tile": [
-        14,
-        21
+        10,
+        29
       ],
       "enemy": "crab"
+    },
+    {
+      "tile": [
+        11,
+        9
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat"
+      ],
+      "slot": 502
+    },
+    {
+      "tile": [
+        4,
+        17
+      ],
+      "enemy": "crab",
+      "group": [
+        "crab"
+      ],
+      "slot": 503
+    },
+    {
+      "tile": [
+        20,
+        22
+      ],
+      "enemy": "bat",
+      "group": [
+        "bat"
+      ],
+      "slot": 504
+    },
+    {
+      "tile": [
+        40,
+        20
+      ],
+      "enemy": "crab",
+      "group": [
+        "crab",
+        "bat"
+      ],
+      "slot": 505,
+      "stationary": true
     }
+  ],
+  "layout_version": 1,
+  "passage": [
+    36,
+    18,
+    2,
+    4
   ]
 }

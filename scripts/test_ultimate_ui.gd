@@ -52,7 +52,7 @@ func run()->void:
 	check("Mega Munchy Madness" in b._ultimate_caption.text,"Approved name in live UI")
 	check(b.get_layout_audit().ok,"Menu grid remains inside panel without overlaps")
 	check(b._ultimate_stats[2].text.begins_with(">"),"Acting party member remains visibly marked")
-	check(b._panel.position==Vector2(10,114),"Meters do not cover the battle stage")
+	check(b._party_panel.position==Vector2(6,180),"Meters do not cover the battle stage")
 	for stats in b._ultimate_stats:
 		check(UiTheme.get_pixel_font().get_string_size(stats.text,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x<=stats.size.x,"Party stat text fits meter column")
 	check(b._ultimate_meters[1].value==62 and b._ultimate_labels[2].text.ends_with("READY"),"Separate visible meters")
@@ -78,13 +78,17 @@ func run()->void:
 				var label:Control=b._ultimate_labels[i]
 				var stats:Control=b._ultimate_stats[i]
 				if charge==0 and provisional==0 and i==0: print("METER_BOUNDS stats=",stats.get_rect()," label=",label.get_rect()," meter=",meter.get_rect()," font_height=",UiTheme.get_pixel_font().get_height(8))
-				check(meter.size==Vector2(48,3) and pending.size==Vector2(48,3),"Actual meter stays 48x3 after layout/value updates")
+				check(meter.size==Vector2(20,3) and pending.size==meter.size,"Compact meter stays aligned")
 				check(label.size.y==12 and UiTheme.get_pixel_font().get_height(8)<=label.size.y,"Caption fits actual fixed text height")
 				check(meter.get_combined_minimum_size()==Vector2.ZERO,"No theme-imposed bar minimum")
-				check(not meter.get_rect().intersects(stats.get_rect()) and not label.get_rect().intersects(stats.get_rect()),"Sliver and READY/+N never cover HP/EN")
-				check(not label.get_rect().intersects(meter.get_rect()),"Meter label remains beside sliver")
-				check(Rect2(Vector2.ZERO,b._panel.size).encloses(meter.get_rect()) and Rect2(Vector2.ZERO,b._panel.size).encloses(label.get_rect()),"Meter and label stay inside panel")
-				check(pending.fill_rect().size.x<=48 and meter.fill_rect().size.x<=48,"Overflow values clamp within thin track")
+				for node in [meter,pending,label]:
+					if not node.visible or (node==label and label.text.is_empty()):continue
+					check(stats.get_rect().encloses(node.get_rect()),"Charge stays inside card")
+					for native in [true,false]:
+						for rect in stats.text_bounds(native):
+							rect.position+=stats.position
+							check(not node.get_rect().intersects(rect),"Charge clears name and stats")
+				check(pending.fill_rect().size.x<=20 and meter.fill_rect().size.x<=20,"Overflow values clamp within thin track")
 				check(UiTheme.get_pixel_font().get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1,8).x<=label.size.x,"READY/+N text fits")
 	b.free();SettingsManager.attack_timing="normal"
 	var main=load("res://scenes/main.tscn").instantiate();add_child(main)

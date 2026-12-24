@@ -44,7 +44,7 @@
     {
       "id": "past_shrine_exit",
       "kind": "transition",
-      "label": "Past Island",
+      "label": "Elderroot",
       "rect_tiles": [
         1,
         12,

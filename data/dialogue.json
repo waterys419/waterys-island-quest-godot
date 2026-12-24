@@ -17,7 +17,7 @@
       {"speaker": "You", "lines": ["Where did he go this", "time?"]}
     ],
     "q59001_c": [
-      {"speaker": "Waterys", "lines": ["The Mossback Woods.", "He wants to see it."]},
+      {"speaker": "Waterys", "lines": ["The Turtle Town Woods.", "He wants to see it."]},
       {"speaker": "You", "lines": ["That's surprisingly", "specific."]},
       {"speaker": "Waterys", "lines": ["He left a note."]},
       {"speaker": "You", "lines": ["Of course he did."]},
@@ -27,7 +27,7 @@
       {"speaker": "Coldmountain", "lines": ["The next line points to", "the Sand Ruins, beyond", "the Gates."]}
     ],
     "stop_grove_obj": [
-      {"speaker": "System", "lines": ["Mossback Woods: 1/1", "Sightseeing done!"]}
+      {"speaker": "System", "lines": ["Turtle Town Woods: 1/1", "Sightseeing done!"]}
     ],
     "hub_hint": [
       {"speaker": "Waterys", "lines": ["The whistle works best", "outside town. East gate", "is that way."]}
@@ -36,7 +36,7 @@
       {"speaker": "Sign", "lines": ["Turtle Town", "Welcome home. Even if you", "have only just arrived."]}
     ],
     "sign_1": [
-      {"speaker": "Sign", "lines": ["Mossback Woods", "Vines ahead. Bring patience", "and your special talent."]},
+      {"speaker": "Sign", "lines": ["Turtle Town Woods", "Vines ahead. Bring patience", "and your special talent."]},
       {"speaker": "Sign", "lines": ["Present era.", "Place name: placeholder.", "[AUDREY NAMES IT]"]}
     ],
     "gate_mage": [
