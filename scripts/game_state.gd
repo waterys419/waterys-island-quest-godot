@@ -1278,13 +1278,6 @@ func _apply_save_payload(d: Dictionary) -> bool:
 	if warlock_joined(): recruit_warlock()
 	if gamersnacks_joined and not member_state.has(GAMER_MEMBER):
 		join_gamersnacks()
-	for mid in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
-		var joined := warlock_joined() if mid == WARLOCK_MEMBER else (waterys_joined if mid == WATERYS_MEMBER else gamersnacks_joined)
-		if joined:
-			_ensure_member_slots(mid)
-			member_state[mid]["hp"] = clampi(member_hp(mid), 0, member_max_hp(mid))
-			member_state[mid]["en"] = clampi(member_en(mid), 0, member_max_en(mid))
-
 	if d.has("equipped") and typeof(d["equipped"]) == TYPE_DICTIONARY:
 		var eq_in: Dictionary = d["equipped"]
 		for mid_str in eq_in.keys():
@@ -1299,6 +1292,14 @@ func _apply_save_payload(d: Dictionary) -> bool:
 		# Upgrade v1 saves: auto-equip owned gear via data-driven slot rules
 		for gid in gear_owned.keys():
 			give_gear(int(gid))
+
+	# Clamp after the gear is back: Spire set pieces raise max HP.
+	for mid in [WATERYS_MEMBER, GAMER_MEMBER, WARLOCK_MEMBER]:
+		var joined := warlock_joined() if mid == WARLOCK_MEMBER else (waterys_joined if mid == WATERYS_MEMBER else gamersnacks_joined)
+		if joined:
+			_ensure_member_slots(mid)
+			member_state[mid]["hp"] = clampi(member_hp(mid), 0, member_max_hp(mid))
+			member_state[mid]["en"] = clampi(member_en(mid), 0, member_max_en(mid))
 
 	chests_open.clear()
 	for cid in d.get("chests", []):
