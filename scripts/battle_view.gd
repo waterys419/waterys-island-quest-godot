@@ -1288,6 +1288,7 @@ func _queue_skill(sk: Dictionary, target: int) -> void:
 		_start_motion(sk, target)
 	_last_qte_button = attack_timing.button
 	attack_timing.mode = SettingsManager.attack_timing
+	attack_timing.bonus_window = GameState.spire_timing_bonus()
 	# Luck's former random mighty chance becomes the same explicit timing assist.
 	if attack_timing.mode == "normal" and int(shell_by.get(actor_mid, 0)) == 9 and int(shell_turns_by.get(actor_mid, 0)) > 0:
 		attack_timing.mode = "wide"

@@ -30,9 +30,10 @@ var used := false
 var finished := false
 var paused := false
 var result := "Miss"
+var bonus_window := 0.0 # Extra Good window from gear (four Spire set pieces).
 
 func good_window() -> float:
-    return 0.25 if mode == "wide" else 0.15
+    return (0.25 if mode == "wide" else 0.15) + maxf(0.0, bonus_window)
 
 func perfect_window() -> float:
     return 0.10 if mode == "wide" else 0.06
