@@ -817,18 +817,9 @@ func _on_dialogue_finished(action_tag: String) -> void:
 		"spire_f25_reward", "spire_f30_reward":
 			preload("res://scripts/gearworks.gd").award(25 if action_tag == "spire_f25_reward" else 30)
 			world_view.paused = false
-		"spire_placeholder_reward":
-			GameState.give_gear(26)
-			GameState.spire.add_shards(25)
-			GameState.spire.grant_key("spire_f05")
-			GameState.save_game()
-			world_view.paused = false
-		"spire_concierge_reward":
-			GameState.give_gear(25)
-			GameState.spire.add_shards(50)
-			GameState.spire.unlocked_wing = maxi(1, GameState.spire.unlocked_wing)
-			GameState.spire.grant_key("spire_f10")
-			GameState.flags["SPIRE_ELEVATOR_W1"] = true
+		"spire_placeholder_reward", "spire_concierge_reward":
+			# The victory already gave the reward (see GameState.settle_boss_rewards).
+			GameState.settle_boss_rewards()
 			GameState.save_game()
 			world_view.paused = false
 		"spire_librarian_reward", "spire_tidebinder_reward":
@@ -988,6 +979,7 @@ func _on_battle_ended(outcome: String, _slot: int) -> void:
 		var bflag := str(boss_def.get("flag", ""))
 		if not bflag.is_empty():
 			GameState.flags[bflag] = true
+			GameState.settle_boss_rewards()
 		# A reload during the thaw must not leave the boss gone and the skill lost.
 		if bflag == "MOSS_GIANT":
 			GameState.flags["SHELL_WARD"] = true

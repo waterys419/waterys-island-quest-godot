@@ -858,6 +858,25 @@ func give_gear(gear_id: int) -> void:
 		equip_gear(m, best_replace_slot, gear_id)
 
 
+## Rewards that an after-battle talk used to hand out. They come with the
+## victory flag, so closing the game during that talk can never lose them.
+## Safe to call again: each reward is given once.
+func settle_boss_rewards() -> void:
+	if flags.has("SPIRE_F5_BOSS") and not spire.has_key("spire_f05"):
+		give_gear(26)
+		spire.add_shards(25)
+		spire.grant_key("spire_f05")
+	if flags.has("SPIRE_F10_BOSS") and not spire.has_key("spire_f10"):
+		give_gear(25)
+		spire.add_shards(50)
+		spire.unlocked_wing = maxi(1, spire.unlocked_wing)
+		spire.grant_key("spire_f10")
+		flags["SPIRE_ELEVATOR_W1"] = true
+	if flags.has("MOSS_BORER") and not flags.has("MOSS_BORER_GEAR"):
+		flags["MOSS_BORER_GEAR"] = true
+		give_gear(35)
+
+
 func dog_shown() -> bool:
 	return qstate >= 4 or (coldmountain_enabled and qstate >= 1)
 
@@ -1289,4 +1308,5 @@ func _apply_save_payload(d: Dictionary) -> bool:
 	en = clampi(int(d.get("en", max_en())), 0, max_en())
 	foes_dead.clear()
 	reset_trail()
+	settle_boss_rewards() # Repairs saves made during an older after-battle talk.
 	return true
